@@ -16,7 +16,20 @@
       "quay_lai": "‹ Chọn dấu hiệu khác",
       "khoa_nho": "Mở khi gia hạn",
       "gia_han": "Xem cách gia hạn",
-      "vuon_trong": "Dạ vườn mình chưa có cây nào ạ. Anh/chị quét mã QR trên thẻ chăm để thêm cây, hoặc nhắn shop giúp mình nha."
+      "vuon_trong": "Dạ vườn mình chưa có cây nào ạ. Anh/chị quét mã QR trên thẻ chăm để thêm cây, hoặc nhắn shop giúp mình nha.",
+      "_cho_duyet_2811": "Chữ bước 5 'Gửi ảnh cho shop' (28/11) bên dưới anh CHƯA duyệt — chỉ các khóa gui_*",
+      "nut_gui_anh": "📷 Gửi ảnh cho shop xem",
+      "gui_ghi_chu_nhan": "Mô tả thêm (không bắt buộc)",
+      "gui_rieng_tu": "🔒 Ảnh chỉ shop xem để tư vấn, tự xóa sau 30 ngày ạ.",
+      "gui_nut_xong": "📤 Gửi cho shop",
+      "gui_huy": "Hủy",
+      "gui_dang_gui": "Dạ, đang gửi ảnh…",
+      "gui_da_gui": "Dạ, shop đã nhận ảnh rồi, sẽ xem và trả lời mình trong app nha ạ 🌿",
+      "gui_cho_tra_loi": "⏳ Đang chờ shop xem ảnh",
+      "gui_da_tra_loi": "💬 Shop đã trả lời:",
+      "gui_qua_nhieu": "Dạ hôm nay anh/chị gửi ảnh khá nhiều rồi, anh/chị nhắn trực tiếp Messenger giúp shop xem nhanh hơn nha ạ.",
+      "gui_khong_phai_cay": "Dạ mã cây này shop chưa thấy trong máy mình, anh/chị nhắn Messenger giúp shop xem ảnh nha ạ.",
+      "gui_loi_anh": "Dạ, ảnh này chưa đọc được, anh/chị thử ảnh khác giúp shop nha ạ."
     }
   },
   "dau_hieu": [
