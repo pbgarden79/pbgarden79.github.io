@@ -97,12 +97,76 @@ function manHinhVanDeTab(nd, ma, conHan) {
     the.append(khoi('nn', cc.nguyen_nhan, d.nguyen_nhan), khoi('nl', cc.nen_lam, d.nen_lam),
       d.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...d.nguon.flatMap((n, i) => [
         i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : '');
-    // BƯỚC 5 (CHƯA LÀM): chỗ này sẽ có nút "📷 Gửi ảnh cho shop xem" – khách chụp ảnh → Supabase lưu tạm (xóa sau 30 ngày)
-    // → hệ thống chẩn đoán soạn nháp → anh duyệt trên Telegram → khách nhận trả lời trong app (DE_XUAT_GIAO_DIEN_CHUYEN_NGHIEP.md mục 3).
-    // Gắn vào phần tử <div class="vdt-gui-anh"> bên dưới, đặt TRƯỚC câu hoi_shop. Khi đó sửa câu hoi_shop cho hợp (anh duyệt).
-    const guiAnh = h('div', { class: 'vdt-gui-anh', hidden: '' });
+    // BƯỚC 5 (28/11): khách chụp ảnh → lưu Supabase Storage (bucket hoi-anh, riêng tư, 30 ngày) → Apps Script báo Telegram
+    // kèm ảnh → anh tự gõ /hoianh <số> <câu trả lời> → khách nhận trong app (napDs() đọc lại). c.ngoai (xem thử/chủ shop xem
+    // loại chưa mua) → không phải cây của khách này, ẩn hẳn khung gửi ảnh.
+    const guiAnh = c.ngoai ? '' : veGuiAnh(c, d);
     the.append(guiAnh, h('p', { class: 'vd-hoi' }, cc.hoi_shop), nutLienHe(nd.lienHe, c.ma, c.cay), h('p', { class: 'nho' }, cc.ghi_chu));
     return [lui, the];
+  }
+
+  // ───── Bước 5: gửi ảnh cho shop (khách tự chụp, anh tự gõ trả lời trên Telegram) ─────
+  function veGuiAnh(c, d) {
+    const T = vd.cau_chu.tab, LOI = { qua_nhieu: T.gui_qua_nhieu, khong_phai_cay_cua_ban: T.gui_khong_phai_cay, thieu_anh: T.gui_loi_anh };
+    const vungGa = h('div', { class: 'vdt-ga' });
+    const dsHop = h('div', { class: 'vdt-ga-ds' });
+    const chon = h('input', { type: 'file', accept: 'image/*', hidden: '' });
+    const ghiChu = h('textarea', { class: 'vdt-ga-ghichu', placeholder: T.gui_ghi_chu_nhan, maxlength: '300', rows: '2', hidden: '' });
+    const xemAnh = h('img', { class: 'vdt-ga-xem', alt: '', hidden: '' });
+    const bao = h('p', { class: 'nho' });
+    const nutMo = h('button', { class: 'nut phu', type: 'button' }, T.nut_gui_anh);
+    const nutGui = h('button', { class: 'nut', type: 'button', hidden: '' }, T.gui_nut_xong);
+    const nutHuy = h('button', { class: 'nut phu', type: 'button', hidden: '' }, T.gui_huy);
+    let dangChon = null; // Blob ảnh đã thu nhỏ, chờ bấm Gửi
+
+    const resetForm = () => {
+      dangChon = null; chon.value = '';
+      ghiChu.hidden = true; ghiChu.value = '';
+      if (xemAnh.src) URL.revokeObjectURL(xemAnh.src);
+      xemAnh.src = ''; xemAnh.hidden = true;
+      nutGui.hidden = true; nutHuy.hidden = true; nutMo.hidden = false;
+      bao.className = 'nho'; bao.textContent = '';
+    };
+    nutMo.onclick = () => chon.click();
+    nutHuy.onclick = resetForm;
+    chon.onchange = async () => {
+      const tep = chon.files && chon.files[0];
+      if (!tep) return;
+      try {
+        dangChon = await nkaThuNho(tep); // dùng chung hàm thu nhỏ ảnh của man-hinh/nhat-ky-anh.js
+        xemAnh.src = URL.createObjectURL(dangChon); xemAnh.hidden = false;
+        ghiChu.hidden = false; nutGui.hidden = false; nutHuy.hidden = false; nutMo.hidden = true;
+        bao.className = 'nho'; bao.textContent = '';
+      } catch (e) { bao.className = 'bao'; bao.textContent = T.gui_loi_anh; }
+    };
+    nutGui.onclick = async () => {
+      if (!dangChon) return;
+      nutGui.disabled = true; nutHuy.disabled = true; bao.className = 'nho'; bao.textContent = T.gui_dang_gui;
+      const duongDan = c.ma + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+      const len = await taiAnhLenKho('hoi-anh', duongDan, dangChon);
+      if (!len.ok) {
+        bao.className = 'bao'; bao.textContent = nd.loiNhan.loi_mang; nutGui.disabled = false; nutHuy.disabled = false; return;
+      }
+      const r = await goiHam('gui_hoi_anh', { p_ma: c.ma, p_dau_hieu: d.ma, p_ghi_chu: ghiChu.value.trim(), p_duong_dan: duongDan }, false);
+      nutGui.disabled = false; nutHuy.disabled = false;
+      const rd = r.data || {};
+      if (!r.ok || !rd.ok) { bao.className = 'bao'; bao.textContent = nd.loiNhan[rd.loi] || LOI[rd.loi] || nd.loiNhan.loi_mang; return; }
+      resetForm();
+      bao.className = 'bao xanh'; bao.textContent = T.gui_da_gui;
+      napDs();
+    };
+
+    const napDs = () => goiHam('hoi_anh_cua_toi', { p_ma: c.ma }, false).then(r => {
+      const ds = (r.ok && Array.isArray(r.data)) ? r.data : [];
+      dsHop.replaceChildren(...ds.map(x => h('div', { class: 'vdt-ga-o' },
+        h('p', { class: 'nho' }, (x.trang_thai === 'da_tra_loi' ? '✅ ' : '⏳ ') + x.gui_luc + (x.ghi_chu ? ' · ' + x.ghi_chu : '')),
+        x.trang_thai === 'da_tra_loi' ? h('p', { class: 'vdt-ga-tl' }, h('b', {}, T.gui_da_tra_loi), ' ', x.tra_loi)
+          : h('p', { class: 'nho' }, T.gui_cho_tra_loi))));
+    }).catch(() => {});
+
+    vungGa.append(dsHop, h('p', { class: 'nho vdt-ga-rt' }, T.gui_rieng_tu), nutMo, chon, ghiChu, xemAnh, nutGui, nutHuy, bao);
+    napDs();
+    return vungGa;
   }
 
   return vung;
@@ -133,6 +197,12 @@ function vdtKieu() {
     + '.vdt-kq-dau .vl-anh>span:first-child{font-size:28px}.vdt-kq-dau>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:3px}'
     + '.vdt-kq h2{margin:12px 0 4px;color:var(--xanh-dam)}'
     + '.vdt-khoi{border-radius:14px;padding:2px 12px 4px;margin-top:10px}.vdt-khoi h3{margin:10px 0 4px}'
-    + '.vdt-khoi.nn{background:#fdf6e9}.vdt-khoi.nl{background:var(--ok-nen)}';
+    + '.vdt-khoi.nn{background:#fdf6e9}.vdt-khoi.nl{background:var(--ok-nen)}'
+    + '.vdt-ga{margin:14px 0;padding-top:12px;border-top:1px dashed var(--vien)}'
+    + '.vdt-ga-o{background:#f7f8f6;border-radius:12px;padding:8px 10px;margin-bottom:6px}'
+    + '.vdt-ga-tl{margin:4px 0 0;padding:6px 8px;background:var(--ok-nen);border-radius:10px}'
+    + '.vdt-ga-xem{max-width:160px;max-height:160px;border-radius:12px;display:block;margin:8px 0;object-fit:cover}'
+    + '.vdt-ga-ghichu{width:100%;border:1.5px solid var(--vien);border-radius:10px;padding:8px;font:inherit;margin:8px 0;box-sizing:border-box}'
+    + '.vdt-ga button{margin:4px 8px 4px 0}.vdt-ga-rt{margin:2px 0 8px}';
   document.head.append(s);
 }
