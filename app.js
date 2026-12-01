@@ -34,7 +34,8 @@ async function khoiDong() {
   const goc = document.getElementById('app');
   const nd = await napNoiDung();
   const ts = new URLSearchParams(location.search);
-  let ma = (ts.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (ts.get('game') === '1' && typeof manHinhGame === 'function') return manHinhGame(goc, nd);
+  let ma =(ts.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const cayXem = ts.get('cay'); // chủ shop xem thử từng loại cây đang bán (ket-noi/chu-shop.js) → mã ảo XEM-<loại cây>
   if (!ma && cayXem && (docPhienGoc() || {}).chu && nd.cay[cayXem] && nd.cay[cayXem].ten) {
     ma = 'XEM-' + cayXem;
