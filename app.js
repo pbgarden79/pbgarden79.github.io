@@ -107,7 +107,30 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
   if (typeof theThuVien === 'function') t.them.append(theThuVien(conHan));
   t.them.append(h('section', { class: 'the' }, h('h3', {}, '💬 Hỏi shop'), nutLienHe(nd.lienHe, ma, ma && nd.combo[ma].cay)),
     theNhapMa(nd, '🔎 Xem cây khác'),
-    h('section', { class: 'the' }, h('details', { class: 'gon' }, h('summary', {}, '🔒 Quyền riêng tư'), h('p', { class: 'nho' }, nd.dongY))));
+    h('section', { class: 'the' }, h('details', { class: 'gon' }, h('summary', {}, '🔒 Quyền riêng tư'),
+      h('p', { class: 'nho' }, nd.dongY), theXoaDuLieu(nd))));
+}
+
+/** Nút "Xóa dữ liệu của tôi" (mục Quyền riêng tư, 01/12/2026): xóa tên, đồng ý lưu, nhật ký chăm, đánh giá,
+ * ảnh đã hỏi shop, yêu cầu gia hạn (xoa_du_lieu_cua_toi, supabase/20). Giữ mã cây + gói đang dùng. */
+function theXoaDuLieu(nd) {
+  const bao = h('p', { class: 'bao' });
+  const nut = h('button', { class: 'nut phu', type: 'button' }, nd.loiNhan.xoa_nut);
+  nut.onclick = async () => {
+    if (!confirm(nd.loiNhan.xoa_canh_bao)) return;
+    nut.disabled = true; bao.className = 'bao xanh'; bao.textContent = nd.loiNhan.xoa_dang_xoa;
+    const r = await goiHam('xoa_du_lieu_cua_toi', {}, false);
+    if (r.ok && r.data && r.data.ok) {
+      bao.textContent = nd.loiNhan.xoa_xong;
+      nut.remove();
+      setTimeout(() => location.reload(), 1800);
+    } else {
+      bao.className = 'bao';
+      bao.textContent = (r.data && nd.loiNhan[r.data.loi]) || nd.loiNhan.loi_mang;
+      nut.disabled = false;
+    }
+  };
+  return h('div', { class: 'xoa-du-lieu' }, nut, bao);
 }
 
 /** Máy CHƯA kích hoạt: giữ nguyên trang cũ (cách chăm cơ bản + nút mở phần nâng cao). */
