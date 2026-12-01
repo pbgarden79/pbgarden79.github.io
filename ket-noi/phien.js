@@ -50,3 +50,11 @@ async function goiHam(ten, thamSo, taoMoi) {
   if (!token) return { ok: false, data: { loi: taoMoi ? 'chua_dang_nhap' : 'chua_co_phien' } };
   return sbFetch('/rest/v1/rpc/' + ten, { method: 'POST', body: thamSo || {}, token });
 }
+
+/** Tải ảnh lên Storage bằng phiên của khách (bước 5 "Gửi ảnh cho shop"). Giống goiHam nhưng gửi file, không gọi RPC. */
+async function taiAnhLenKho(bucket, duongDan, blob) {
+  if (xemNhuKhach()) return { ok: false, data: { loi: 'xem_thu' } };
+  const token = await layToken(false);
+  if (!token) return { ok: false, data: { loi: 'chua_co_phien' } };
+  return sbTaiAnhLen(bucket, duongDan, blob, token);
+}
