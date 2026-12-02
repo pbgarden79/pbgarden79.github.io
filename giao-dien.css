@@ -32,7 +32,7 @@ label.tich input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
 .goi .gia { font-size: 17px; font-weight: 700; margin: 4px 0; }
 .goi .nhan { position: absolute; top: -10px; right: 10px; background: var(--xanh); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 10px; }
 .anh-cay { margin: 8px 0 10px; }
-.anh-cay img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #e5f4e4; border: 1.5px solid var(--vien); }
+.anh-cay img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: #e5f4e4; border: 1.5px solid var(--vien); }
 .anh-cay figcaption { margin-top: 4px; font-size: 11px; line-height: 1.4; }
 .lien-he { margin-top: 12px; }
 .sau-ban { border-left: 4px solid var(--xanh); }
