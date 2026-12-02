@@ -6,12 +6,17 @@ function layVuon(moi) {
   return _vuon;
 }
 
-const ngayCong = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+// 02/12/2026: ngày rỗng/không hợp lệ → tính từ hôm nay (trước đây ném "Invalid time value" khi cây chưa kiểm tra lần nào và thiếu kich_hoat)
+const ngayCong = (iso, n) => {
+  let goc = Date.parse(String(iso || '').slice(0, 10) + 'T12:00:00Z');
+  if (isNaN(goc)) goc = Date.parse(homNay() + 'T12:00:00Z');
+  return new Date(goc + (+n || 0) * 864e5).toISOString().slice(0, 10);
+};
 
 /** Trạng thái chăm của 1 combo: lần cuối, lần tới, đến hạn chưa. */
 function trangThaiCham(c, cay) {
   const ds = (c.ngay_cham || []).slice().sort(), cuoi = ds[ds.length - 1] || null;
-  const toi = ngayCong(cuoi || c.kich_hoat, cay.kiem_tra_ngay);
+  const toi = ngayCong(cuoi || c.kich_hoat || homNay(), cay.kiem_tra_ngay);
   return { ds, cuoi, toi, denHan: homNay() >= toi };
 }
 

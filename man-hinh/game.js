@@ -198,6 +198,7 @@ async function manHinhGame(goc, nd) {
       h('p', { class: 'nho' }, gd.mo_phong),
       h('p', { class: 'nho' }, gd.kien_thuc),
       h('ul', { class: 'nho' }, (cay.nguon || []).map(s => h('li', {}, h('a', { href: s.link, target: '_blank', rel: 'noopener' }, s.ten)))),
+      typeof gcNut === 'function' ? gcNut(nd) : '', // Bước 3 "Góc cây của tôi" (goc-cay.js)
       h('a', { class: 'nut phu', href: '/' }, gd.ve_trang_chu)));
   };
 

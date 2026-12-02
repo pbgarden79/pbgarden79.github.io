@@ -77,7 +77,8 @@ function gsGanHomNay(tab, nd, conHan) {
       gsThanh(C, D),
       tenMoi ? h('p', { class: 'gs-moi' }, gsThay(C.the.huy_hieu_moi, { ten: tenMoi })) : '',
       D.mau ? h('p', { class: 'nho' }, C.man.mau) : '',
-      h('button', { class: 'nut', type: 'button', onclick: () => { location.hash = 'hom-nay/nhiem-vu'; } }, C.the.nut)));
+      h('button', { class: 'nut', type: 'button', onclick: () => { location.hash = 'hom-nay/nhiem-vu'; } }, C.the.nut),
+      typeof gcNut === 'function' ? gcNut(nd) : '')); // Bước 3 "Góc cây của tôi" (goc-cay.js)
   };
 
   const veMan = async () => {
@@ -87,6 +88,7 @@ function gsGanHomNay(tab, nd, conHan) {
       h('section', { class: 'the gs-the' }, h('div', { class: 'gs-dau' }, h('img', { class: 'gs-binh-nho', src: gsBinh(D.cap), alt: '' }),
         h('div', {}, h('b', { class: 'gs-cap' }, gsThay(C.the.cap, { n: D.cap })), h('p', { class: 'nho' }, D.tong + ' ⭐'))), gsThanh(C, D))];
     if (D.mau) phan.push(h('p', { class: 'bao xanh' }, C.man.mau));
+    if (typeof gcNut === 'function') phan.push(gcNut(nd)); // Bước 3 "Góc cây của tôi"
 
     // Việc hôm nay: cây tới hạn / ngày mai / trễ
     const viec = h('section', { class: 'the' }, h('h3', {}, C.man.viec));
