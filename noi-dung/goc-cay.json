@@ -1,10 +1,10 @@
 {
-  "_ghi_chu": "Game Vườn Pb – Bước 3 'Góc cây của tôi' (thiết kế DE_XUAT_GAME_BUOC3.md, anh duyệt 02/12/2026). Góc nhà + ô đặt đồ (x = tâm ngang %, y = đường sàn % từ trên xuống, rong_cm = bề ngang khung cảnh tính bằng cm ở độ sâu của ô – đo theo phối cảnh 03/12/2026; ô den.ban = chỗ đặt đèn bàn trên bậu cửa/bàn/gờ tường). Món: cao_cm = chiều cao thật, hinh_cao = phần có vật trong khung hình (đo bằng máy) → mọi món đúng cỡ thật so với nhau + món + mốc sao + câu chữ. Món 'shop: true' = nhãn 'Có ở shop' và vào tin báo giá. 'sao' = số sao (tổng, Bước 2) cần để mở. 'day'/'dinh' = mép dưới/trên thật của hình (phần còn lại trong suốt). Ánh sáng: 1 ít sáng, 2 sáng dịu, 3 sáng nhiều, 4 nắng chiếu thẳng; đèn nâng 1 bậc khi mức ≤ 2 (nguồn: Illinois Extension).",
-  "trang_thai": "Chủ shop DUYỆT nguyên văn toàn bộ câu chữ + tên món 02/12/2026",
+  "_ghi_chu": "Game Vườn Pb – Bước 3 'Góc cây của tôi' (thiết kế DE_XUAT_GAME_BUOC3.md, anh duyệt 02/12/2026). Góc nhà + ô đặt đồ (x = tâm ngang %, y = đường sàn % từ trên xuống, rong_cm = bề ngang khung cảnh tính bằng cm ở độ sâu của ô – đo theo phối cảnh 03/12/2026; ô den.ban = chỗ đặt đèn bàn trên bậu cửa/bàn/gờ tường). Món: cao_cm = chiều cao thật, hinh_cao = phần có vật trong khung hình (đo bằng máy) → mọi món đúng cỡ thật so với nhau. phoi_canh (từng góc): chan_troi = đường chân trời (% dọc), k → bề ngang khung ở đường sàn y = k / (y − chan_troi) cm, san_tu = mép sàn xa nhất (%); dùng khi khách GIỮ RỒI KÉO món trên sàn (to/nhỏ theo xa gần) + món + mốc sao + câu chữ. Món 'shop: true' = nhãn 'Có ở shop' và vào tin báo giá. 'sao' = số sao (tổng, Bước 2) cần để mở. 'day'/'dinh' = mép dưới/trên thật của hình (phần còn lại trong suốt). Ánh sáng: 1 ít sáng, 2 sáng dịu, 3 sáng nhiều, 4 nắng chiếu thẳng; đèn nâng 1 bậc khi mức ≤ 2 (nguồn: Illinois Extension).",
+  "trang_thai": "Chủ shop DUYỆT nguyên văn toàn bộ câu chữ + tên món 02/12/2026; thêm huong_dan_keo + xep_lai (giữ rồi kéo) DUYỆT 02/12/2026 tối",
   "bao_gia_bat": false,
   "muc_sang": { "1": "ít sáng, bóng râm", "2": "sáng dịu", "3": "sáng nhiều, không nắng chiếu thẳng", "4": "có nắng chiếu thẳng" },
   "goc": [
-    { "ma": "cua-so", "ten": "🪟 Cửa sổ", "hinh": "goc-cua-so.webp", "sang": 3, "canh_mua": true,
+    { "ma": "cua-so", "ten": "🪟 Cửa sổ", "hinh": "goc-cua-so.webp", "sang": 3, "canh_mua": true, "phoi_canh": { "chan_troi": 41.8, "k": 9703, "san_tu": 74 },
       "o": [
         { "id": "c1", "loai": "cay", "x": 25, "y": 94, "rong_cm": 186 },
         { "id": "c2", "loai": "cay", "x": 66, "y": 58.5, "rong_cm": 292 },
@@ -13,7 +13,7 @@
         { "id": "tb", "loai": "tb", "x": 52, "y": 98, "rong_cm": 173 },
         { "id": "pk", "loai": "pk", "x": 9, "y": 99, "rong_cm": 170 }
       ] },
-    { "ma": "phong-khach", "ten": "🛋️ Phòng khách", "hinh": "goc-phong-khach.webp", "sang": 2,
+    { "ma": "phong-khach", "ten": "🛋️ Phòng khách", "hinh": "goc-phong-khach.webp", "sang": 2, "phoi_canh": { "chan_troi": 44, "k": 9703, "san_tu": 66 },
       "o": [
         { "id": "c1", "loai": "cay", "x": 48, "y": 92, "rong_cm": 202 },
         { "id": "c2", "loai": "cay", "x": 90, "y": 66, "rong_cm": 299 },
@@ -22,7 +22,7 @@
         { "id": "tb", "loai": "tb", "x": 74, "y": 98, "rong_cm": 180 },
         { "id": "pk", "loai": "pk", "x": 14, "y": 99, "rong_cm": 177 }
       ] },
-    { "ma": "ban-lam-viec", "ten": "💻 Bàn làm việc", "hinh": "goc-ban-lam-viec.webp", "sang": 1,
+    { "ma": "ban-lam-viec", "ten": "💻 Bàn làm việc", "hinh": "goc-ban-lam-viec.webp", "sang": 1, "phoi_canh": { "chan_troi": 31.2, "k": 9703, "san_tu": 68 },
       "o": [
         { "id": "c1", "loai": "cay", "x": 52, "y": 46, "rong_cm": 277 },
         { "id": "c2", "loai": "cay", "x": 46, "y": 91, "rong_cm": 162 },
@@ -31,7 +31,7 @@
         { "id": "tb", "loai": "tb", "x": 66, "y": 46, "rong_cm": 277 },
         { "id": "pk", "loai": "pk", "x": 72, "y": 98, "rong_cm": 145 }
       ] },
-    { "ma": "ban-cong", "ten": "🌇 Ban công", "hinh": "goc-ban-cong.webp", "sang": 4,
+    { "ma": "ban-cong", "ten": "🌇 Ban công", "hinh": "goc-ban-cong.webp", "sang": 4, "phoi_canh": { "chan_troi": 25.2, "k": 10673, "san_tu": 70 },
       "o": [
         { "id": "c1", "loai": "cay", "x": 28, "y": 92, "rong_cm": 160 },
         { "id": "c2", "loai": "cay", "x": 74, "y": 90, "rong_cm": 165 },
@@ -69,7 +69,7 @@
     { "ma": "dong-ho-do-am", "loai": "tb", "ten": "Đồng hồ đo ẩm, nhiệt", "hinh": "thiet-bi-dong-ho-do-am.webp", "shop": true, "cao_cm": 10, "hinh_cao": 0.93, "day": 0.96 },
     { "ma": "may-phun-suong", "loai": "tb", "ten": "Máy phun sương mini", "hinh": "thiet-bi-may-phun-suong.webp", "shop": true, "cao_cm": 20, "hinh_cao": 0.93, "day": 0.96 },
     { "ma": "quat-tan-nhiet", "loai": "tb", "ten": "Quạt tản nhiệt", "hinh": "thiet-bi-quat-tan-nhiet.webp", "shop": true, "cao_cm": 25, "hinh_cao": 0.799, "day": 0.9 },
-    { "ma": "quat-hoi-nuoc", "loai": "tb", "ten": "Quạt hơi nước", "hinh": "thiet-bi-quat-hoi-nuoc.webp", "shop": true, "cao_cm": 32, "hinh_cao": 0.93, "day": 0.96 },
+    { "ma": "quat-hoi-nuoc", "loai": "tb", "ten": "Quạt hơi nước", "hinh": "thiet-bi-quat-hoi-nuoc.webp", "shop": true, "cao_cm": 60, "hinh_cao": 0.93, "day": 0.96 },
     { "ma": "o-cam-thong-minh", "loai": "tb", "ten": "Ổ cắm thông minh", "hinh": "thiet-bi-o-cam-thong-minh.webp", "shop": true, "cao_cm": 8, "hinh_cao": 0.85, "day": 0.92 },
     { "ma": "bo-dieu-khien", "loai": "tb", "ten": "Bộ điều khiển trung tâm", "hinh": "thiet-bi-bo-dieu-khien.webp", "shop": true, "cao_cm": 15, "hinh_cao": 0.926, "day": 0.96 },
     { "ma": "chau-tu-tuoi", "loai": "tb", "ten": "Chậu tự tưới", "hinh": "thiet-bi-chau-tu-tuoi.webp", "shop": true, "cao_cm": 25, "hinh_cao": 0.93, "day": 0.96 },
@@ -88,6 +88,8 @@
     "ve": "← Quay lại",
     "tieu_de": "🛋️ Góc cây của tôi",
     "huong_dan": "Dạ anh/chị chọn một góc trong nhà, rồi chạm vào dấu ＋ để đặt cây và đồ trang trí nhé ạ.",
+    "huong_dan_keo": "Dạ muốn đổi chỗ, anh/chị giữ ngón tay trên cây hoặc món đồ chừng nửa giây rồi kéo tới chỗ mình thích nhé ạ.",
+    "xep_lai": "↺ Xếp lại như ban đầu",
     "muc_sang": "Góc này: {sang}",
     "den_nang": "💡 Có đèn trồng cây nên góc sáng hơn một bậc ạ. Đèn nên bật 14–16 giờ mỗi ngày, không quá 16 giờ để cây được nghỉ ạ.",
     "hop": "Dạ chỗ này hợp với {ten} rồi ạ 🌿",
