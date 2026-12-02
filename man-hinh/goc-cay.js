@@ -78,12 +78,34 @@ async function gcMo(nd) {
     g.o.forEach(s => {
       ra.push(Object.assign({ z: Math.round(s.y * 10) }, s));
       if (s.loai === 'ke' && o.ke && MON[o.ke.ma]) {
-        const k = MON[o.ke.ma], w = rongPhanTram(k, s), imgH = w / GC_TL;
-        const yDay = s.y + (1 - (k.day || 1)) * imgH; // mép dưới hình kệ
-        (k.tren || []).forEach((t, i) => ra.push({ id: 'k' + i, loai: 'cay', x: s.x - w / 2 + t.x * w, y: yDay - (1 - t.y) * imgH, rong_cm: s.rong_cm, z: Math.round(s.y * 10) + 2 + i, trenKe: true }));
+        const k = MON[o.ke.ma], pk = viTri(g, s, o.ke, k), w = rongPhanTram(k, pk), imgH = w / GC_TL;
+        const yDay = pk.y + (1 - (k.day || 1)) * imgH; // mép dưới hình kệ (kệ đã kéo thì theo chỗ mới)
+        (k.tren || []).forEach((t, i) => ra.push({ id: 'k' + i, loai: 'cay', x: pk.x - w / 2 + t.x * w, y: yDay - (1 - t.y) * imgH, rong_cm: pk.rong_cm, z: pk.z + 2 + i, trenKe: true }));
       }
     });
     return ra;
+  };
+
+  // ── Vị trí thật của món trong ô (03/12/2026): đèn bàn lên ô den.ban, đèn thả treo trên ô c1; khách đã GIỮ RỒI KÉO
+  // thì dùng chỗ mới v.vt {x, y}. Món đứng trên SÀN (ô có rong_cm khớp phối cảnh sàn) kéo xa/gần thì nhỏ/to theo
+  // phoi_canh của góc; món trên bậu/bàn/kệ giữ nguyên cỡ. Đèn thả chỉ kéo ngang. ──
+  const rongSan = (g, y) => g.phoi_canh ? g.phoi_canh.k / Math.max(1, y - g.phoi_canh.chan_troi) : 0;
+  const viTri = (g, s, v, m) => {
+    const c1 = g.o.find(q => q.id === 'c1');
+    const p = Object.assign({ z: Math.round(s.y * 10) }, s,
+      m && m.dat === 'ban' && s.ban ? s.ban : m && m.treo && c1 ? { x: c1.x, rong_cm: c1.rong_cm } : {});
+    const rs = rongSan(g, p.y);
+    p.san = !!rs && !s.trenKe && !(m && m.treo) && Math.abs(rs - p.rong_cm) / p.rong_cm < 0.1;
+    p.treo = !!(m && m.treo);
+    if (v && v.vt) {
+      p.x = v.vt.x;
+      if (!p.treo) {
+        p.y = v.vt.y;
+        if (p.san) p.rong_cm = rongSan(g, p.y);
+        p.z = Math.round(p.y * 10) + (s.trenKe ? 2 : 0);
+      }
+    }
+    return p;
   };
 
   const anh = (src, x, y, w, day, z, lop) => {
@@ -91,6 +113,48 @@ async function gcMo(nd) {
     const el = h('img', { class: 'gc-mon ' + (lop || ''), src, alt: '', decoding: 'async', draggable: 'false' });
     el.style.cssText = 'left:' + (x - w / 2) + '%;width:' + w + '%;bottom:' + (100 - y - (1 - (day || 1)) * imgH) + '%;z-index:' + z;
     return el;
+  };
+
+  // ── GIỮ RỒI KÉO (03/12/2026, anh yêu cầu): giữ ~0,4 giây trên cây/món → nhấc lên, kéo tới đâu cũng được trong khung.
+  // Chạm nhanh vẫn mở khay chọn món như cũ. Kéo xong lưu v.vt (trên máy khách) rồi vẽ lại. ──
+  let dangKeo = null, boClick = false;
+  const ganKeo = (canh, g, nhom, v, p) => {
+    const pc = g.phoi_canh || {};
+    nhom.forEach(el => el.addEventListener('pointerdown', e => {
+      if (e.button > 0 || dangKeo) return;
+      const x0 = e.clientX, y0 = e.clientY, id = e.pointerId;
+      let hen = setTimeout(batDau, 380);
+      const thoiCho = () => { clearTimeout(hen); window.removeEventListener('pointermove', thu); window.removeEventListener('pointerup', thoiCho); window.removeEventListener('pointercancel', thoiCho); };
+      const thu = ev => { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 10) thoiCho(); };
+      window.addEventListener('pointermove', thu); window.addEventListener('pointerup', thoiCho); window.addEventListener('pointercancel', thoiCho);
+      function batDau() {
+        thoiCho();
+        const r = canh.getBoundingClientRect();
+        const fx = r.left + p.x / 100 * r.width, fy = r.top + p.y / 100 * r.height;
+        nhom.forEach(n => { const b = n.getBoundingClientRect(); n.style.transformOrigin = (fx - b.left) + 'px ' + (fy - b.top) + 'px'; n.classList.add('gc-keo'); });
+        try { el.setPointerCapture(id); } catch (er) { /* bỏ qua */ }
+        dangKeo = { nx: p.x, ny: p.y };
+        if (navigator.vibrate) navigator.vibrate(15);
+        const keo = ev => {
+          if (ev.pointerId !== id) return;
+          const nx = Math.min(97, Math.max(3, p.x + (ev.clientX - x0) / r.width * 100));
+          let ny = p.treo ? p.y : p.y + (ev.clientY - y0) / r.height * 100;
+          ny = Math.min(100, Math.max(p.san ? (pc.san_tu || 0) : 8, ny));
+          const k = p.san && pc.chan_troi !== undefined ? (ny - pc.chan_troi) / (p.y - pc.chan_troi) : 1;
+          const dx = (nx - p.x) / 100 * r.width, dy = (ny - p.y) / 100 * r.height;
+          nhom.forEach(n => { n.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')'; });
+          dangKeo = { nx, ny };
+        };
+        const tha = ev => {
+          if (ev.pointerId !== id) return;
+          window.removeEventListener('pointermove', keo); window.removeEventListener('pointerup', tha); window.removeEventListener('pointercancel', tha);
+          v.vt = { x: Math.round(dangKeo.nx * 10) / 10, y: Math.round(dangKeo.ny * 10) / 10 };
+          dangKeo = null; boClick = true; setTimeout(() => { boClick = false; }, 450);
+          ve();
+        };
+        window.addEventListener('pointermove', keo); window.addEventListener('pointerup', tha); window.addEventListener('pointercancel', tha);
+      }
+    }));
   };
 
   // ── Vẽ toàn màn ──
@@ -114,29 +178,31 @@ async function gcMo(nd) {
       }
       if (s.loai === 'cay') {
         if (!nd.cay[v.ma]) return;
-        const nhom = [], kc = kichCay(v.ma), wc = rongPhanTram(kc, s);
-        if (v.dia) nhom.push(anh('/hinh/game/' + J.dia_lot.hinh, s.x, s.y + wc * 0.012, wc * J.dia_lot.w, J.dia_lot.day, s.z));
-        nhom.push(anh(hinhCay(v.ma), s.x, s.y, wc, kc.day || 0.96, s.z + 1));
+        const p = viTri(g, s, v);
+        const nhom = [], kc = kichCay(v.ma), wc = rongPhanTram(kc, p);
+        if (v.dia) nhom.push(anh('/hinh/game/' + J.dia_lot.hinh, p.x, p.y + wc * 0.012, wc * J.dia_lot.w, J.dia_lot.day, p.z));
+        nhom.push(anh(hinhCay(v.ma), p.x, p.y, wc, kc.day || 0.96, p.z + 1));
         const ch = J.chau.find(c => c.ma === v.chau);
-        if (ch && ch.phu) nhom.push(anh('/hinh/game/' + ch.phu, s.x, s.y, wc * ch.phu_w, ch.phu_day, s.z + 1, 'gc-phu'));
+        if (ch && ch.phu) nhom.push(anh('/hinh/game/' + ch.phu, p.x, p.y, wc * ch.phu_w, ch.phu_day, p.z + 1, 'gc-phu'));
         const tt = (J.cay_hop[v.ma] || [])[ms - 1];
         const dau = h('span', { class: 'gc-dau ' + tt }, tt === 'hop' ? '✓' : tt === 'tam' ? '!' : '⚠️');
-        dau.style.cssText = 'left:' + (s.x + wc * 0.2) + '%;bottom:' + (100 - s.y + wc / GC_TL * 0.32) + '%;z-index:' + (s.z + 3);
+        dau.style.cssText = 'left:' + (p.x + wc * 0.2) + '%;bottom:' + (100 - p.y + wc / GC_TL * 0.32) + '%;z-index:' + (p.z + 3);
         nhom.push(dau);
-        nhom.forEach(el => { el.onclick = mo; canh.append(el); });
+        nhom.forEach(el => { el.onclick = () => { if (!boClick) mo(); }; canh.append(el); });
+        ganKeo(canh, g, nhom, v, p);
         return;
       }
       const m = MON[v.ma]; if (!m) return;
-      // Đèn bàn (dat: "ban") đứng trên bậu cửa / bàn / gờ tường của góc (ô den.ban), không đứng dưới sàn
-      // Đèn thả treo phía trên cây chính (ô c1) – gần mắt nhìn nên cỡ thật, dây đi lên khỏi khung như từ trần
-      const c1 = g.o.find(q => q.id === 'c1');
-      const p = m.dat === 'ban' && s.ban ? Object.assign({}, s, s.ban) : m.treo && c1 ? Object.assign({}, s, { x: c1.x, rong_cm: c1.rong_cm }) : s;
+      const p = viTri(g, s, v, m);
       const w = rongPhanTram(m, p);
       const el = m.treo ? h('img', { class: 'gc-mon', src: '/hinh/game/' + m.hinh, alt: '', draggable: 'false' }) : anh('/hinh/game/' + m.hinh, p.x, p.y, w, m.day, p.z);
       if (m.treo) el.style.cssText = 'left:' + (p.x - w / 2) + '%;width:' + w + '%;top:' + (-(m.dinh || 0) * w / GC_TL) + '%;z-index:' + p.z;
-      el.onclick = mo;
+      el.onclick = () => { if (!boClick) mo(); };
       canh.append(el);
+      ganKeo(canh, g, [el], v, p);
     });
+    canh.addEventListener('touchmove', e => { if (dangKeo) e.preventDefault(); }, { passive: false });
+    canh.addEventListener('contextmenu', e => e.preventDefault());
 
     // Nhắc ánh sáng cho từng cây trong góc (nguyên văn dòng ☀️ của cay.json + nguồn)
     const nhac = h('div', { class: 'gc-nhac' });
@@ -163,7 +229,10 @@ async function gcMo(nd) {
       h('p', { class: 'nho' }, C.huong_dan), chips,
       h('p', { class: 'gc-sang' }, gcThay(C.muc_sang, { sang: J.muc_sang[ms] })),
       o.den && g.sang <= 2 ? h('p', { class: 'nho gc-den' }, C.den_nang, ' ', h('a', { href: J.nguon_den.link, target: '_blank', rel: 'noopener' }, J.nguon_den.ten)) : '',
-      canh, nhac];
+      canh];
+    if (Object.keys(o).length) phan.push(h('p', { class: 'nho gc-keo-hd' }, C.huong_dan_keo));
+    if (Object.keys(o).some(k => o[k] && o[k].vt)) phan.push(h('button', { class: 'nut phu gc-xep-lai', type: 'button', onclick: () => { Object.keys(o).forEach(k => { if (o[k]) delete o[k].vt; }); ve(); } }, C.xep_lai));
+    phan.push(nhac);
 
     if (g.canh_mua) phan.push(veMua());
     phan.push(h('button', { class: 'nut', type: 'button', onclick: luuAnh }, C.luu_anh));
@@ -371,6 +440,10 @@ html.gc-mo, html.gc-mo body { overflow: hidden; }
 .gc-den { margin: 2px 0 6px; }
 .gc-canh { position: relative; width: 100%; aspect-ratio: 768 / 1029; border-radius: 18px; overflow: hidden; background-color: #eef6ea; margin: 8px 0; user-select: none; -webkit-user-select: none; }
 .gc-mon { position: absolute; height: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gc-canh img, .gc-canh span { -webkit-touch-callout: none; -webkit-user-drag: none; }
+.gc-keo { z-index: 900 !important; filter: drop-shadow(0 10px 10px rgba(0,0,0,.28)); cursor: grabbing; transition: none; }
+.gc-keo-hd { margin: 0 0 6px; }
+.gc-xep-lai { width: auto; padding: 6px 12px; margin: 0 0 8px; }
 .gc-cong { position: absolute; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; border: 2px dashed #fff; background: rgba(46, 139, 87, .78); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.2); animation: gc-nhip 1.8s ease-in-out infinite; font-family: inherit; padding: 0; }
 @keyframes gc-nhip { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.12); } }
 .gc-dau { position: absolute; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 99px; font-size: 13px; font-weight: 800; display: grid; place-items: center; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); pointer-events: none; }
