@@ -55,6 +55,8 @@
   /** Ghi 1 lỗi về shop. Mỗi lần mở trang tối đa 5 lỗi, cùng lỗi chỉ gửi 1 lần (máy chủ còn giới hạn thêm). */
   function baoLoi(ma, chiTiet) {
     try {
+      // 02/12/2026: bỏ qua lỗi do trình duyệt trong Zalo tự chèn (ReferenceError "Can't find variable: zaloJSV2"), không phải lỗi app
+      if (/zaloJSV2/.test(String(chiTiet))) return;
       const ct = sach(chiTiet), khoa = ma + '|' + ct.slice(0, 80);
       console.warn('[Pb báo lỗi]', ma, ct);
       if (daGui[khoa] || soLan >= 5) return;
