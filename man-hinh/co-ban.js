@@ -22,7 +22,7 @@ function anhCay(cay) {
     h('img', { src: a.link, alt: 'Ảnh minh họa ' + cay.ten, loading: 'lazy', decoding: 'async' }),
     h('figcaption', { class: 'nho' }, 'Ảnh: ',
       a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' },
-        [a.tac_gia, a.giay_phep, 'Wikimedia Commons'].filter(Boolean).join(', '))
+        [a.tac_gia, a.giay_phep, /wikimedia/.test(a.trang) ? 'Wikimedia Commons' : ''].filter(Boolean).join(', '))
         : [a.tac_gia, a.giay_phep].filter(Boolean).join(', ')));
   khung.querySelector('img').onerror = () => khung.remove();
   return khung;
