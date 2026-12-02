@@ -86,6 +86,8 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
     if (coHomNay) t['hom-nay'].append(phan.firstChild, manHinhCoBan(nd, ma), phan); // sau bán lên trước trang cây
     else t['hom-nay'].append(manHinhCoBan(nd, ma), phan);
   } else if (!coHomNay) t['hom-nay'].append(manHinhVuon(nd, ''), theNhapMa(nd));
+  // GAME VƯỜN PB bước 2 (man-hinh/game-sao.js): thẻ cấp/sao ở đầu Hôm nay + màn Nhiệm vụ (#hom-nay/nhiem-vu). Thiếu file thì bỏ qua.
+  if (typeof gsGanHomNay === 'function') gsGanHomNay(t['hom-nay'], nd, conHan);
 
   // VƯỜN (man-hinh/vuon-luoi.js: lưới thẻ cây + Chi tiết cây, cần hom-nay.js; thiếu file thì dùng kệ cũ ở vuon.js)
   t.vuon.append(typeof manHinhVuonLuoi === 'function' && typeof hnTrangThai === 'function' ? manHinhVuonLuoi(nd, ma, conHan) : manHinhVuon(nd, ma));
