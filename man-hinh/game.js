@@ -52,6 +52,8 @@ async function manHinhGame(goc, nd) {
   };
 
   const anhCayGame = () => {
+    // Bước 2 vườn 2D (man-hinh/game-sao.js): hình vẽ cây trên nền mùa + ô đổi mùa + ghi nguồn hình vẽ
+    if (typeof gsCanh === 'function') return h('div', {}, gsCanh(gd.cay, '3/4', 1, 25), gsChonMua(), gsDongNguon());
     if (!cay.anh) return h('div', { class: 'gm-anh gm-anh-trong' }, cay.bieu_tuong || '🪴');
     return h('div', {},
       h('img', { class: 'gm-anh', src: cay.anh.link, alt: cay.ten }),
