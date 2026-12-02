@@ -28,6 +28,63 @@ function gmQuaNgay(st, homNaySo, gd) {
 
 function gmSoLa(st) { return 3 + Math.floor(st.la / 30); }
 
+/** Hiệu ứng chăm cây trên cảnh 2D (anh duyệt 02/12/2026, CSS thuần, không thêm chữ):
+ * màu cây theo sức khỏe · Sờ thử đất: ngón tay chạm chậu + bong bóng 💧 (ẩm) / 🏜️ (khô) ·
+ * Tưới đẫm: bình tưới nghiêng rót nước xuống chậu · chăm đúng: lá lấp lánh + "+10 🍃" (+ cây nảy, 🌿 khi ra lá mới) ·
+ * chăm sai: cây rũ, nhạt màu một lúc + ☁️. Vị trí theo hình/nền (hinh/game/NGUON.md): cây rộng 57%, mép dưới ở 66,5% nền. */
+function gmTrangTri(canh, st, hu) {
+  const nen = canh.querySelector('.gs-canh-nen'), cay = canh.querySelector('.gs-canh-cay');
+  if (!nen) return;
+  gmKieuHieuUng();
+  if (cay && st) cay.classList.add('gm-sk-' + (st.sk >= 70 ? 'khoe' : st.sk >= 40 ? 'met' : 'yeu'));
+  if (!hu || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  const them = (lop, noi, kieu) => nen.append(h('span', { class: 'gm-hu ' + lop, style: kieu || '' }, noi || ''));
+  if (hu.kiem) { them('gm-ngon', '👆'); them('gm-bong', hu.kho ? '🏜️' : '💧'); return; }
+  let tre = 0;
+  if (hu.tuoi) {
+    nen.append(h('img', { class: 'gm-hu gm-binh-tuoi', src: '/hinh/game/binh-vang.webp', alt: '' }));
+    [0, 1, 2, 3, 4].forEach(i => them('gm-giot', '', 'left:' + (53 + i * 2.2) + '%;animation-delay:' + (0.55 + i * 0.12).toFixed(2) + 's'));
+    tre = 1.6;
+  }
+  if (hu.dung) {
+    [[32, 40], [64, 38], [46, 33], [68, 48], [29, 50]].forEach(([x, y], i) =>
+      them('gm-lap-lanh', '✨', 'left:' + x + '%;top:' + y + '%;animation-delay:' + (tre + i * 0.12).toFixed(2) + 's'));
+    them('gm-cong', '+10 🍃', 'animation-delay:' + tre + 's');
+    if (hu.laMoi && cay) { cay.style.setProperty('--tre', (tre + 0.4) + 's'); cay.classList.add('gm-nay'); them('gm-la-moi', '🌿', 'animation-delay:' + (tre + 0.5) + 's'); }
+  } else if (cay) {
+    cay.style.setProperty('--tre', tre + 's'); cay.classList.add('gm-ru');
+    them('gm-may', '☁️', 'animation-delay:' + tre + 's');
+  }
+}
+
+let _gmKieuHU = false;
+function gmKieuHieuUng() {
+  if (_gmKieuHU) return; _gmKieuHU = true;
+  document.head.append(h('style', {}, `
+.gm-hu { position: absolute; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; }
+.gs-canh .gs-canh-nen img.gs-canh-cay.gm-sk-met { filter: saturate(.8) brightness(.97); }
+.gs-canh .gs-canh-nen img.gs-canh-cay.gm-sk-yeu { filter: saturate(.55) brightness(.93); }
+.gm-ngon { left: 50%; top: 54%; font-size: 34px; animation: gm-cham 1.3s ease-in-out both; }
+.gm-bong { left: 68%; top: 47%; width: 48px; height: 48px; font-size: 28px; display: grid; place-items: center; background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0,0,0,.18); animation: gm-hien 2.6s .9s both; }
+.gs-canh .gs-canh-nen img.gm-binh-tuoi { left: 70%; top: 30%; width: 32%; height: auto; transform-origin: 50% 60%; animation: gm-rot 1.9s ease-in-out both; }
+.gm-giot { top: 31%; width: 6px; height: 10px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #4aa8e8; opacity: 0; animation: gm-roi .7s ease-in 2 both; }
+.gm-lap-lanh { font-size: 20px; opacity: 0; animation: gm-lap 1.2s both; }
+.gm-cong { left: 50%; top: 30%; font-size: 20px; font-weight: 800; color: #2e7d32; background: rgba(255,255,255,.9); border-radius: 99px; padding: 4px 12px; white-space: nowrap; opacity: 0; animation: gm-bay 1.9s both; }
+.gm-la-moi { left: 50%; top: 36%; font-size: 36px; opacity: 0; animation: gm-lap 1.5s both; }
+.gm-may { left: 50%; top: 27%; font-size: 38px; opacity: 0; animation: gm-hien 2s both; }
+.gs-canh .gs-canh-nen img.gs-canh-cay.gm-nay { animation: gm-nay-cay .8s var(--tre, 0s) backwards; }
+.gs-canh .gs-canh-nen img.gs-canh-cay.gm-ru { transform-origin: 50% 100%; animation: gm-ru-cay 1.9s var(--tre, 0s) backwards; }
+@keyframes gm-cham { 0% { opacity: 0; transform: translate(-50%, -130%); } 25% { opacity: 1; transform: translate(-50%, -50%); } 40% { transform: translate(-50%, -75%); } 55% { transform: translate(-50%, -50%); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -80%); } }
+@keyframes gm-hien { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } 28% { transform: translate(-50%, -50%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%); } }
+@keyframes gm-rot { 0% { opacity: 0; transform: translate(-30%, -90%) scaleX(-1); } 15% { opacity: 1; transform: translate(-50%, -50%) scaleX(-1); } 32% { transform: translate(-50%, -50%) scaleX(-1) rotate(28deg); } 80% { opacity: 1; transform: translate(-50%, -50%) scaleX(-1) rotate(28deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scaleX(-1); } }
+@keyframes gm-roi { 0% { top: 31%; opacity: 0; } 20% { opacity: .9; } 100% { top: 54%; opacity: 0; } }
+@keyframes gm-lap { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); } 40% { opacity: 1; transform: translate(-50%, -50%) scale(1.25) rotate(20deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(45deg); } }
+@keyframes gm-bay { 0% { opacity: 0; transform: translate(-50%, 0); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -170%); } }
+@keyframes gm-nay-cay { 0%, 100% { transform: none; } 40% { transform: translateY(-6%) scale(1.05); } 70% { transform: scale(.98); } }
+@keyframes gm-ru-cay { 0%, 100% { transform: none; filter: none; } 30%, 70% { transform: rotate(-4deg) scaleY(.95); filter: saturate(.45) brightness(.9); } }
+`));
+}
+
 async function manHinhGame(goc, nd) {
   const gd = await fetch('noi-dung/game.json', { cache: 'no-cache' }).then(r => r.json());
   const cay = nd.cay[gd.cay];
@@ -41,6 +98,7 @@ async function manHinhGame(goc, nd) {
   const homNaySo = () => gmNgaySo(homNay()) + ((st && st.lech) || 0);
   let baoNgay = st ? gmQuaNgay(st, homNaySo(), gd) : [];
   let baoLaMoi = false;
+  let hieu = null; // hiệu ứng chạy 1 lần ở lần vẽ kế tiếp: { kiem, kho } hoặc { tuoi, dung, laMoi }
   if (st) gmGhi(st);
 
   const ve = () => {
@@ -53,7 +111,13 @@ async function manHinhGame(goc, nd) {
 
   const anhCayGame = () => {
     // Bước 2 vườn 2D (man-hinh/game-sao.js): hình vẽ cây trên nền mùa + ô đổi mùa + ghi nguồn hình vẽ
-    if (typeof gsCanh === 'function') return h('div', {}, gsCanh(gd.cay, '3/4', 1, 25), gsChonMua(), gsDongNguon());
+    if (typeof gsCanh === 'function') {
+      const canh = gsCanh(gd.cay, '3/4', 1, 25);
+      const hu = hieu; hieu = null;
+      gmTrangTri(canh, st, hu);
+      if (hu) setTimeout(() => canh.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30); // đang ở nút bên dưới → kéo lên cho thấy cây
+      return h('div', {}, canh, gsChonMua(), gsDongNguon());
+    }
     if (!cay.anh) return h('div', { class: 'gm-anh gm-anh-trong' }, cay.bieu_tuong || '🪴');
     return h('div', {},
       h('img', { class: 'gm-anh', src: cay.anh.link, alt: cay.ten }),
@@ -90,7 +154,7 @@ async function manHinhGame(goc, nd) {
       ...baoNgay.map(t => h('p', { class: 'gm-nhac' }, t))));
   };
 
-  const xongViec = (dung, loi) => {
+  const xongViec = (dung, loi, tuoi) => {
     const n = homNaySo();
     const truocLa = gmSoLa(st);
     if (dung) { st.la += 10; st.sk = Math.min(100, st.sk + 10); } else st.sk = Math.max(10, st.sk - 15);
@@ -98,6 +162,7 @@ async function manHinhGame(goc, nd) {
     st.ngayCham = n;
     st.hn.xong = true; st.hn.kq = loi; st.hn.dung = dung;
     baoLaMoi = gmSoLa(st) > truocLa;
+    hieu = { tuoi, dung, laMoi: baoLaMoi };
     baoNgay = [];
     gmGhi(st); ve();
   };
@@ -109,12 +174,12 @@ async function manHinhGame(goc, nd) {
     if (st.hn.xong) {
       the.append(h('p', { class: st.hn.dung ? 'gm-dung' : 'gm-sai' }, st.hn.kq), h('p', { class: 'bao xanh' }, gd.xong_hom_nay));
     } else if (!st.hn.kiem) {
-      the.append(h('button', { class: 'nut', onclick: () => { st.hn.kiem = true; gmGhi(st); ve(); } }, gd.nut_kiem_dat));
+      the.append(h('button', { class: 'nut', onclick: () => { st.hn.kiem = true; hieu = { kiem: true, kho }; gmGhi(st); ve(); } }, gd.nut_kiem_dat));
     } else {
       the.append(h('p', { class: 'gm-dat ' + (kho ? 'gm-dat-kho' : 'gm-dat-am') }, kho ? gd.dat_kho : gd.dat_am), h('p', {}, gd.hoi_tuoi),
         h('div', { class: 'gm-hai-nut' },
-          h('button', { class: 'nut', onclick: () => { st.tuoiNgay = n; xongViec(kho, kho ? gd.dung_tuoi : gd.sai_tuoi); } }, gd.nut_tuoi),
-          h('button', { class: 'nut phu', onclick: () => xongViec(!kho, kho ? gd.sai_chua_tuoi : gd.dung_chua_tuoi) }, gd.nut_chua_tuoi)));
+          h('button', { class: 'nut', onclick: () => { st.tuoiNgay = n; xongViec(kho, kho ? gd.dung_tuoi : gd.sai_tuoi, true); } }, gd.nut_tuoi),
+          h('button', { class: 'nut phu', onclick: () => xongViec(!kho, kho ? gd.sai_chua_tuoi : gd.dung_chua_tuoi, false) }, gd.nut_chua_tuoi)));
     }
     khung.append(the);
   };
