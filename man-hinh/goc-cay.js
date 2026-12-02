@@ -48,6 +48,13 @@ async function gcMo(nd) {
   const MON = {}; J.mon.forEach(m => { MON[m.ma] = m; });
   const CAY = Object.keys(J.cay_hop).filter(k => k[0] !== '_' && nd.cay[k]);
   const hinhCay = k => '/hinh/game/cay-' + k.replace(/^philodendron-/, '') + '.webp';
+  // ── Kích thước THẬT (03/12/2026): mỗi món có cao_cm (chiều cao thật) + hinh_cao (phần hình có vật / cả khung).
+  // Mỗi ô có rong_cm = bề ngang khung cảnh tính bằng cm ở đúng độ sâu của ô → bề ngang hình (%) = khung cm / rong_cm.
+  // Nhờ vậy cùng một món luôn cùng cỡ thật, chỉ nhỏ dần khi đặt xa (phối cảnh), không theo cỡ ô nữa.
+  const khungCm = m => (m.cao_cm || 30) / (m.hinh_cao || 0.93);
+  const rongPhanTram = (m, s) => khungCm(m) / (s.rong_cm || 200) * 100;
+  const CAY_KICH = J.cay_kich || { cao_cm: 45, hinh_cao: 0.93 };
+  const kichCay = k => Object.assign({}, CAY_KICH, (J.cay_kich_rieng || {})[k] || {});
 
   const nen = h('div', { class: 'gc-lop', role: 'dialog', 'aria-modal': 'true' });
   const than = h('div', { class: 'gc-than' });
@@ -71,9 +78,9 @@ async function gcMo(nd) {
     g.o.forEach(s => {
       ra.push(Object.assign({ z: Math.round(s.y * 10) }, s));
       if (s.loai === 'ke' && o.ke && MON[o.ke.ma]) {
-        const k = MON[o.ke.ma], w = s.w * (k.w_nhan || 1), imgH = w / GC_TL;
+        const k = MON[o.ke.ma], w = rongPhanTram(k, s), imgH = w / GC_TL;
         const yDay = s.y + (1 - (k.day || 1)) * imgH; // mép dưới hình kệ
-        (k.tren || []).forEach((t, i) => ra.push({ id: 'k' + i, loai: 'cay', x: s.x - w / 2 + t.x * w, y: yDay - (1 - t.y) * imgH, w: t.w * w, z: Math.round(s.y * 10) + 2 + i, trenKe: true }));
+        (k.tren || []).forEach((t, i) => ra.push({ id: 'k' + i, loai: 'cay', x: s.x - w / 2 + t.x * w, y: yDay - (1 - t.y) * imgH, rong_cm: s.rong_cm, z: Math.round(s.y * 10) + 2 + i, trenKe: true }));
       }
     });
     return ra;
@@ -107,22 +114,26 @@ async function gcMo(nd) {
       }
       if (s.loai === 'cay') {
         if (!nd.cay[v.ma]) return;
-        const nhom = [];
-        if (v.dia) nhom.push(anh('/hinh/game/' + J.dia_lot.hinh, s.x, s.y + s.w * 0.012, s.w * J.dia_lot.w, J.dia_lot.day, s.z));
-        nhom.push(anh(hinhCay(v.ma), s.x, s.y, s.w, 0.96, s.z + 1));
+        const nhom = [], kc = kichCay(v.ma), wc = rongPhanTram(kc, s);
+        if (v.dia) nhom.push(anh('/hinh/game/' + J.dia_lot.hinh, s.x, s.y + wc * 0.012, wc * J.dia_lot.w, J.dia_lot.day, s.z));
+        nhom.push(anh(hinhCay(v.ma), s.x, s.y, wc, kc.day || 0.96, s.z + 1));
         const ch = J.chau.find(c => c.ma === v.chau);
-        if (ch && ch.phu) nhom.push(anh('/hinh/game/' + ch.phu, s.x, s.y, s.w * ch.phu_w, ch.phu_day, s.z + 1, 'gc-phu'));
+        if (ch && ch.phu) nhom.push(anh('/hinh/game/' + ch.phu, s.x, s.y, wc * ch.phu_w, ch.phu_day, s.z + 1, 'gc-phu'));
         const tt = (J.cay_hop[v.ma] || [])[ms - 1];
         const dau = h('span', { class: 'gc-dau ' + tt }, tt === 'hop' ? '✓' : tt === 'tam' ? '!' : '⚠️');
-        dau.style.cssText = 'left:' + (s.x + s.w * 0.2) + '%;bottom:' + (100 - s.y + s.w / GC_TL * 0.32) + '%;z-index:' + (s.z + 3);
+        dau.style.cssText = 'left:' + (s.x + wc * 0.2) + '%;bottom:' + (100 - s.y + wc / GC_TL * 0.32) + '%;z-index:' + (s.z + 3);
         nhom.push(dau);
         nhom.forEach(el => { el.onclick = mo; canh.append(el); });
         return;
       }
       const m = MON[v.ma]; if (!m) return;
-      const w = s.w * (m.w_nhan || 1);
-      const el = m.treo ? h('img', { class: 'gc-mon', src: '/hinh/game/' + m.hinh, alt: '', draggable: 'false' }) : anh('/hinh/game/' + m.hinh, s.x, s.y, w, m.day, s.z);
-      if (m.treo) el.style.cssText = 'left:' + (s.x - w / 2) + '%;width:' + w + '%;top:' + (-(m.dinh || 0) * w / GC_TL) + '%;z-index:' + s.z;
+      // Đèn bàn (dat: "ban") đứng trên bậu cửa / bàn / gờ tường của góc (ô den.ban), không đứng dưới sàn
+      // Đèn thả treo phía trên cây chính (ô c1) – gần mắt nhìn nên cỡ thật, dây đi lên khỏi khung như từ trần
+      const c1 = g.o.find(q => q.id === 'c1');
+      const p = m.dat === 'ban' && s.ban ? Object.assign({}, s, s.ban) : m.treo && c1 ? Object.assign({}, s, { x: c1.x, rong_cm: c1.rong_cm }) : s;
+      const w = rongPhanTram(m, p);
+      const el = m.treo ? h('img', { class: 'gc-mon', src: '/hinh/game/' + m.hinh, alt: '', draggable: 'false' }) : anh('/hinh/game/' + m.hinh, p.x, p.y, w, m.day, p.z);
+      if (m.treo) el.style.cssText = 'left:' + (p.x - w / 2) + '%;width:' + w + '%;top:' + (-(m.dinh || 0) * w / GC_TL) + '%;z-index:' + p.z;
       el.onclick = mo;
       canh.append(el);
     });
