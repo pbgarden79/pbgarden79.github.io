@@ -1,4 +1,3 @@
 {
-  "_ghi_chu": "Mã combo trên QR → loại cây (khóa trong cay.json). Chỉ là mã công khai; mã kích hoạt bí mật nằm ở Supabase dạng mã hóa.",
-  "C001": { "cay": "philodendron-ring-of-fire", "goi": "A – Cơ bản", "chau": "Chậu tự tưới", "gia_the": "Giá thể thoáng trộn sẵn" }
+  "_ghi_chu": "Mã combo trên QR → loại cây (khóa trong cay.json). Chỉ là mã công khai; mã kích hoạt bí mật nằm ở Supabase dạng mã hóa. 02/12/2026: đã xóa C001 thử — mọi combo thật tạo bằng /combo trên Telegram, trang tự hỏi Supabase (combo_cong_khai). KHÔNG ghi cứng mã vào đây kẻo đè lên combo thật cùng mã."
 }
