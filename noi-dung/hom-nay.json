@@ -19,7 +19,7 @@
     "tieu_de": "✅ Việc hôm nay",
     "co_viec": "Dạ có {so} cây cần kiểm tra nước ạ.",
     "khong_viec": "Dạ hôm nay chưa có cây nào cần kiểm tra nước ạ 🙂",
-    "huong_dan": "Nhìn mực nước bể chậu, cạn mới đổ. Kiểm tra xong bấm nút để ghi lại.",
+    "huong_dan": "Dạ cây trồng chậu tự tưới nên anh/chị xem bể nước trước, bể gần cạn mới châm ạ. Sờ thử mặt đất: còn ướt sũng thì để bể cạn vài ngày rồi mới châm. Kiểm tra xong anh/chị bấm nút để ghi lại nhé ạ.",
     "nut": "💧 Đã kiểm tra nước",
     "da_ghi": "✅ Đã ghi, cảm ơn anh/chị ạ.",
     "loi": "Chưa ghi được, anh/chị thử lại sau ít phút.",
@@ -31,6 +31,7 @@
   "tien_do": {
     "tieu_de": "🏡 Cây về nhà",
     "dong": "Cây về nhà {n} ngày",
+    "dong_moi": "Dạ cây mới về nhà hôm nay ạ 🌱",
     "toi_nay": "Hôm nay kiểm tra nước",
     "toi_con": "Lần kiểm tra nước tới: {n} ngày nữa",
     "toi_tre": "Đã trễ kiểm tra nước {n} ngày",

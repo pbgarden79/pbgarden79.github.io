@@ -1,8 +1,8 @@
 {
   "_ghi_chu": "Giá gói chủ shop chốt 19/11/2026. mien_phi_ngay = thời gian bảo hành. Đổi giá phải sửa CẢ so_tien ở đây VÀ hàm gia_goi trong supabase/14_gia_han_goi.sql.",
   "mien_phi_ngay": 7,
-  "thang": { "ten": "Gói tháng", "gia": "29.000đ/tháng", "moi_ngay": "chỉ khoảng 0,97 nghìn/ngày", "so_tien": 29000 },
-  "nam": { "ten": "Gói năm", "gia": "249.000đ/năm", "moi_ngay": "chỉ khoảng 0,68 nghìn/ngày", "nhan": "Tiết kiệm nhất", "so_tien": 249000 },
+  "thang": { "ten": "Gói tháng", "gia": "29.000đ/tháng", "moi_ngay": "chưa tới 1.000đ mỗi ngày", "so_tien": 29000 },
+  "nam": { "ten": "Gói năm", "gia": "249.000đ/năm", "moi_ngay": "chưa tới 700đ mỗi ngày", "nhan": "Tiết kiệm nhất", "so_tien": 249000 },
   "thanh_toan": "Dạ shop đang hoàn thiện thanh toán bằng mã QR. Anh/chị nhắn shop để đăng ký gói giúp shop nhé ạ.",
 
   "_ghi_chu_chuyen_khoan": "ANH TỰ ĐIỀN 3 ô dưới (Claude không gõ số tài khoản). ngan_hang = mã ngân hàng theo VietQR, ví dụ VCB, MB, TCB, ACB, BIDV, ICB (VietinBank), VBA (Agribank), TPB, VPB… so_tai_khoan = chỉ chữ số. chu_tai_khoan = tên in hoa không dấu đúng như trên thẻ. Còn trống ô nào thì app tự hiện câu 'nhắn shop' như cũ. File này công khai trên GitHub — số tài khoản nhận tiền vốn để khách thấy nên không sao, nhưng KHÔNG ghi gì khác.",
