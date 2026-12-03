@@ -1,0 +1,146 @@
+// GAME "VƯỜN PB" – BƯỚC 4: màn "🌿 Vườn cây của tôi" + cây "Có ở shop" có VƯƠNG MIỆN (03/12/2026, DE_XUAT_GAME_BUOC4.md).
+// • Cây nhà mình = loại cây các combo đã kích hoạt (tai_khoan_cua_toi) + cây khách tự thêm "đang có ở nhà" (localStorage 'pb_cay_nha',
+//   đồng bộ lên tài khoản qua tkDanhDau('cay_nha') ở ket-noi/tai-khoan.js).
+// • Cây shop bán (7 loại trong cay.json) mà khách chưa có → hình mờ + 👑. Bấm → cách chăm NGUYÊN VĂN cay.json + nguồn,
+//   nút "Hỏi mua combo" mở Messenger kèm ref=MUA_<mã loại cây> (Edge Function messenger ghi tên cây cho Telegram). KHÔNG hiện giá.
+// Mở bằng vpMo(nd) (lớp phủ toàn màn, nút Quay lại của điện thoại đóng). Nút vào: vpNut(nd) ở tai-khoan.js, game.js, game-sao.js.
+
+const VP_KHOA = 'pb_cay_nha';
+let _vpC = null;
+function vpChu() {
+  if (!_vpC) _vpC = fetch('/noi-dung/vuon-pb.json', { cache: 'no-cache' }).then(r => r.json());
+  return _vpC;
+}
+const vpThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));
+function vpDocCayNha() { try { const a = JSON.parse(localStorage.getItem(VP_KHOA)); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function vpGhiCayNha(a) {
+  try { localStorage.setItem(VP_KHOA, JSON.stringify(a)); } catch (e) { /* chế độ riêng tư: dùng tạm */ }
+  if (typeof tkDanhDau === 'function') tkDanhDau('cay_nha');
+}
+const vpTenNgan = c => String(c.ten || '').replace(/\s*\(.*\)$/, '');
+const vpHinh = k => '/hinh/game/cay-' + k.replace(/^philodendron-/, '') + '.webp';
+
+/** Nút "🌿 Vườn cây của tôi". */
+function vpNut(nd, kieu) {
+  const b = h('button', { class: kieu || 'nut phu', type: 'button', onclick: () => vpMo(nd) }, '🌿 Vườn cây của tôi');
+  vpChu().then(C => { b.textContent = C.tieu_de; }).catch(() => {});
+  return b;
+}
+
+async function vpMo(nd) {
+  const C = await vpChu();
+  vpKieu();
+  const tt = typeof tkTrangThai === 'function' ? await tkTrangThai(false) : { co: false };
+  const DS = Object.keys(nd.cay).filter(k => k[0] !== '_' && nd.cay[k] && nd.cay[k].ten);
+  const combo = (tt.cay || []).filter(k => nd.cay[k]);
+
+  const nen = h('div', { class: 'vp-lop', role: 'dialog', 'aria-modal': 'true' });
+  const than = h('div', { class: 'vp-than' });
+  nen.append(than);
+  document.body.append(nen);
+  document.documentElement.classList.add('vp-mo');
+  let dong = false;
+  const tat = () => { if (dong) return; dong = true; window.removeEventListener('popstate', tat); nen.remove(); document.documentElement.classList.remove('vp-mo'); };
+  try { history.pushState({ vp: 1 }, ''); } catch (e) { /* bỏ qua */ }
+  window.addEventListener('popstate', tat);
+  const quayLai = () => { if (history.state && history.state.vp) history.back(); else tat(); };
+
+  const dau = () => h('div', { class: 'vp-dau' }, h('h2', {}, C.tieu_de), h('button', { class: 'vp-dong', type: 'button', onclick: quayLai }, C.dong));
+
+  const the = (k, co, nhan) => {
+    const c = nd.cay[k];
+    return h('button', { class: 'vp-the' + (co ? '' : ' vp-chua'), type: 'button', onclick: () => veChiTiet(k) },
+      h('span', { class: 'vp-khung' }, h('img', { src: vpHinh(k), alt: '', loading: 'lazy', decoding: 'async' }), co ? '' : h('span', { class: 'vp-vuong-mien', 'aria-label': 'Có ở shop' }, '👑')),
+      h('b', {}, vpTenNgan(c)),
+      h('span', { class: 'vp-nhan' + (co ? '' : ' shop') }, nhan));
+  };
+
+  const veLuoi = () => {
+    const nha = vpDocCayNha().map(x => x.cay).filter(k => nd.cay[k]);
+    const co = DS.filter(k => combo.includes(k) || nha.includes(k));
+    const chua = DS.filter(k => !co.includes(k));
+    const phan = [dau(), h('p', { class: 'nho' }, C.gioi_thieu)];
+    if (!tt.co && !tt.chu_shop && typeof tkMoForm === 'function') {
+      const nutTao = h('button', { class: 'vp-link', type: 'button', onclick: () => { quayLai(); tkMoForm(nd, 'tao'); } }, 'Tạo tài khoản');
+      tkChu().then(T => { nutTao.textContent = T.nut_tao; }).catch(() => {});
+      phan.push(h('div', { class: 'bao' }, C.luu_tren_may, ' ', nutTao));
+    }
+    phan.push(h('h3', {}, C.nhom_co));
+    phan.push(co.length ? h('div', { class: 'vp-luoi' }, co.map(k => the(k, true, combo.includes(k) ? C.nhan_combo : C.nhan_nha)))
+      : h('p', { class: 'nho' }, C.vuon_trong));
+    if (chua.length) phan.push(h('h3', {}, C.nhom_shop), h('div', { class: 'vp-luoi' }, chua.map(k => the(k, false, C.nhom_shop.replace(/^👑\s*/, '')))));
+    if (typeof gsDongNguon === 'function') phan.push(gsDongNguon());
+    than.replaceChildren(...phan);
+  };
+
+  const veChiTiet = k => {
+    const c = nd.cay[k], ten = vpTenNgan(c);
+    const nha = vpDocCayNha();
+    const laCombo = combo.includes(k), laNha = nha.some(x => x.cay === k);
+    const bao = h('p', { class: 'bao xanh', hidden: '' });
+    const phan = [h('button', { class: 'nut phu vp-ve', type: 'button', onclick: veLuoi }, C.ve_vuon),
+      h('div', { class: 'vp-anh-lon' + (laCombo || laNha ? '' : ' vp-chua') }, h('img', { src: vpHinh(k), alt: ten }),
+        laCombo || laNha ? '' : h('span', { class: 'vp-vuong-mien' }, '👑')),
+      h('h2', {}, (c.bieu_tuong || '🌿') + ' ' + c.ten),
+      h('p', {}, h('span', { class: 'vp-nhan' + (laCombo || laNha ? '' : ' shop') }, laCombo ? C.nhan_combo : laNha ? C.nhan_nha : C.nhom_shop)),
+      h('h3', {}, C.cach_cham),
+      h('ul', { class: 'cham' }, (c.cham || []).map(d => h('li', {}, d))),
+      c.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...c.nguon.flatMap((n, i) => [i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : ''];
+    if (!laCombo && !laNha) {
+      const m = (nd.lienHe || {}).messenger || '';
+      const ref = ('MUA_' + k).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200);
+      phan.push(h('section', { class: 'the vp-mua' },
+        h('a', { class: 'nut', href: m + (m.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(ref), target: '_blank', rel: 'noopener' }, vpThay(C.nut_mua, { ten })),
+        h('p', { class: 'nho' }, vpThay(C.goi_y_mua, { ten })),
+        h('button', { class: 'nut phu', type: 'button', onclick: () => {
+          const a = vpDocCayNha().filter(x => x.cay !== k);
+          a.push({ cay: k, ngay: homNay() });
+          vpGhiCayNha(a);
+          veChiTiet(k);
+          const b = than.querySelector('.vp-bao-them'); if (b) { b.hidden = false; b.textContent = vpThay(C.da_them, { ten }); }
+        } }, C.nut_co_o_nha)));
+    } else if (laNha && !laCombo) {
+      phan.push(h('button', { class: 'nut phu', type: 'button', onclick: () => {
+        if (!confirm(vpThay(C.hoi_bo, { ten }))) return;
+        vpGhiCayNha(vpDocCayNha().filter(x => x.cay !== k));
+        veLuoi();
+      } }, C.nut_bo));
+    }
+    bao.classList.add('vp-bao-them');
+    phan.splice(1, 0, bao);
+    if (typeof gsDongNguon === 'function') phan.push(gsDongNguon());
+    than.replaceChildren(...phan.filter(Boolean));
+    nen.scrollTop = 0;
+  };
+
+  veLuoi();
+}
+
+let _vpKieu = false;
+function vpKieu() {
+  if (_vpKieu) return; _vpKieu = true;
+  document.head.append(h('style', {}, `
+html.vp-mo, html.vp-mo body { overflow: hidden; }
+.vp-lop { position: fixed; inset: 0; z-index: 70; background: var(--nen, #f6f8f3); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.vp-than { max-width: 520px; margin: 0 auto; padding: 12px 14px 40px; }
+.vp-dau { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.vp-dau h2 { margin: 6px 0; color: var(--xanh-dam); }
+.vp-dong { background: none; border: 1px solid var(--vien, #ddd); border-radius: 99px; padding: 6px 14px; font: inherit; color: var(--xanh-dam); cursor: pointer; }
+.vp-luoi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 440px) { .vp-luoi { grid-template-columns: repeat(3, 1fr); } }
+.vp-the { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 1px solid var(--vien, #e3e8de); border-radius: 18px; padding: 10px 8px 12px; font: inherit; cursor: pointer; text-align: center; }
+.vp-the b { font-size: 14px; line-height: 1.25; }
+.vp-khung, .vp-anh-lon { position: relative; display: block; width: 100%; }
+.vp-khung img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.vp-chua img { filter: grayscale(.85); opacity: .5; }
+.vp-vuong-mien { position: absolute; top: 2px; right: 4px; font-size: 26px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+.vp-anh-lon { max-width: 300px; margin: 6px auto 0; }
+.vp-anh-lon img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.vp-anh-lon .vp-vuong-mien { font-size: 40px; }
+.vp-nhan { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 2px 10px; background: var(--ok-nen, #e6f4ea); color: var(--xanh-dam); }
+.vp-nhan.shop { background: #fff4d6; color: #7a5600; }
+.vp-ve { margin: 4px 0 6px; }
+.vp-mua { display: grid; gap: 8px; }
+.vp-link { background: none; border: 0; font: inherit; font-weight: 700; color: var(--xanh-dam); text-decoration: underline; cursor: pointer; padding: 0; }
+`));
+}

@@ -15,7 +15,10 @@ function gcJson() {
 }
 const gcThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));
 function gcDoc() { try { return JSON.parse(localStorage.getItem(GC_KHOA)) || {}; } catch (e) { return {}; } }
-function gcGhi(st) { try { localStorage.setItem(GC_KHOA, JSON.stringify(st)); } catch (e) { /* chế độ riêng tư: chơi tạm, không lưu */ } }
+function gcGhi(st) {
+  try { localStorage.setItem(GC_KHOA, JSON.stringify(st)); } catch (e) { /* chế độ riêng tư: chơi tạm, không lưu */ }
+  if (typeof tkDanhDau === 'function') tkDanhDau('goc'); // Bước 4: đồng bộ lên tài khoản (ket-noi/tai-khoan.js)
+}
 const gcChuShop = () => { try { return !!((typeof docPhienGoc === 'function' && docPhienGoc()) || {}).chu && !(typeof xemNhuKhach === 'function' && xemNhuKhach()); } catch (e) { return false; } };
 const gcThu = () => new URLSearchParams(location.search).get('thu') === '1';
 const gcTenCay = (nd, k) => ((nd.cay[k] || {}).ten || k).replace(/\s*\(.*\)$/, '');

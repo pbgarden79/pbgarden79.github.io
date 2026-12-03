@@ -78,6 +78,7 @@ function gsGanHomNay(tab, nd, conHan) {
       tenMoi ? h('p', { class: 'gs-moi' }, gsThay(C.the.huy_hieu_moi, { ten: tenMoi })) : '',
       D.mau ? h('p', { class: 'nho' }, C.man.mau) : '',
       h('button', { class: 'nut', type: 'button', onclick: () => { location.hash = 'hom-nay/nhiem-vu'; } }, C.the.nut),
+      typeof vpNut === 'function' ? vpNut(nd) : '', // Bước 4 "Vườn cây của tôi" (vuon-pb.js)
       typeof gcNut === 'function' ? gcNut(nd) : '')); // Bước 3 "Góc cây của tôi" (goc-cay.js)
   };
 
@@ -88,6 +89,7 @@ function gsGanHomNay(tab, nd, conHan) {
       h('section', { class: 'the gs-the' }, h('div', { class: 'gs-dau' }, h('img', { class: 'gs-binh-nho', src: gsBinh(D.cap), alt: '' }),
         h('div', {}, h('b', { class: 'gs-cap' }, gsThay(C.the.cap, { n: D.cap })), h('p', { class: 'nho' }, D.tong + ' ⭐'))), gsThanh(C, D))];
     if (D.mau) phan.push(h('p', { class: 'bao xanh' }, C.man.mau));
+    if (typeof vpNut === 'function') phan.push(vpNut(nd)); // Bước 4 "Vườn cây của tôi"
     if (typeof gcNut === 'function') phan.push(gcNut(nd)); // Bước 3 "Góc cây của tôi"
 
     // Việc hôm nay: cây tới hạn / ngày mai / trễ
@@ -137,6 +139,7 @@ function gsGanHomNay(tab, nd, conHan) {
   document.addEventListener('game-doi', capNhat);
   veThe(false);
   dinhTuyen();
+  if (typeof tkSanSang === 'function') tkSanSang(); // Bước 4: khách đã kích hoạt cũng đồng bộ góc cây / cây ở nhà với tài khoản
 }
 
 // ───── VƯỜN 2D (gộp vào Bước 2, anh duyệt 02/12/2026): hình cây vẽ đặt trên nền mùa ─────
@@ -177,6 +180,7 @@ function gsChonMua() {
       const b = h('button', { type: 'button', class: 'gs-chip' + (gsMuaChon() === ma ? ' dang' : '') }, ten);
       b.onclick = () => {
         try { if (ma === 'tu-dong') localStorage.removeItem('pb_mua'); else localStorage.setItem('pb_mua', ma); } catch (e) { /* chế độ riêng tư: đổi tạm */ }
+        if (typeof tkDanhDau === 'function') tkDanhDau('mua'); // Bước 4: đồng bộ lên tài khoản
         document.documentElement.style.setProperty('--gs-nen', 'url("/hinh/game/nen-' + (ma === 'tu-dong' ? gsMuaTheoThang(+homNay().slice(5, 7)) : ma) + '.webp")');
         document.querySelectorAll('.gs-mua .gs-chip').forEach(x => x.classList.remove('dang'));
         document.querySelectorAll('.gs-mua').forEach(d => d.querySelectorAll('.gs-chip')[['tu-dong', ...GS_MUA].indexOf(ma)].classList.add('dang'));

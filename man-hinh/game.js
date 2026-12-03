@@ -7,7 +7,10 @@ const GM_KHOA = 'pb_game';
 function gmNgaySo(s) { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
 function gmChu(t, n) { return String(t || '').replace('{n}', n); }
 function gmDoc() { try { return JSON.parse(localStorage.getItem(GM_KHOA)) || null; } catch (e) { return null; } }
-function gmGhi(st) { try { localStorage.setItem(GM_KHOA, JSON.stringify(st)); } catch (e) { /* hết chỗ/chế độ riêng tư: chơi tiếp, không lưu */ } }
+function gmGhi(st) {
+  try { localStorage.setItem(GM_KHOA, JSON.stringify(st)); } catch (e) { /* hết chỗ/chế độ riêng tư: chơi tiếp, không lưu */ }
+  if (typeof tkDanhDau === 'function') tkDanhDau('game'); // Bước 4: đồng bộ lên tài khoản (ket-noi/tai-khoan.js)
+}
 
 /** Áp các ngày đã trôi qua kể từ lần mở trước: vắng mặt, đặt sai chỗ → trừ sức khỏe; vắng quá 1 ngày → mất chuỗi. */
 function gmQuaNgay(st, homNaySo, gd) {
@@ -89,8 +92,11 @@ async function manHinhGame(goc, nd) {
   const gd = await fetch('noi-dung/game.json', { cache: 'no-cache' }).then(r => r.json());
   const cay = nd.cay[gd.cay];
   const thu = new URLSearchParams(location.search).get('thu') === '1';
+  // Bước 4: có tài khoản → kéo tiến trình mới hơn từ tài khoản về trước khi đọc (tối đa 4 giây) + thẻ "🔐 Lưu tiến trình chơi"
+  if (typeof tkSanSang === 'function') await tkSanSang();
   goc.textContent = '';
   goc.append(h('style', {}, GM_CSS));
+  if (typeof tkThe === 'function') goc.append(h('h2', { class: 'gm-tieu-de' }, gd.tieu_de), tkThe(nd));
   const khung = h('div', { class: 'gm' });
   goc.append(khung);
 
@@ -103,7 +109,7 @@ async function manHinhGame(goc, nd) {
 
   const ve = () => {
     khung.textContent = '';
-    khung.append(h('h2', { class: 'gm-tieu-de' }, gd.tieu_de));
+    if (typeof tkThe !== 'function') khung.append(h('h2', { class: 'gm-tieu-de' }, gd.tieu_de)); // có tài khoản (Bước 4): tiêu đề nằm trên thẻ tài khoản
     if (!st) return veBatDau();
     if (!st.cho) return veChonCho();
     veCay(); veViec(); veCho(); veKienThuc(); veThu();
@@ -198,6 +204,7 @@ async function manHinhGame(goc, nd) {
       h('p', { class: 'nho' }, gd.mo_phong),
       h('p', { class: 'nho' }, gd.kien_thuc),
       h('ul', { class: 'nho' }, (cay.nguon || []).map(s => h('li', {}, h('a', { href: s.link, target: '_blank', rel: 'noopener' }, s.ten)))),
+      typeof vpNut === 'function' ? vpNut(nd) : '', // Bước 4 "Vườn cây của tôi" + vương miện (vuon-pb.js)
       typeof gcNut === 'function' ? gcNut(nd) : '', // Bước 3 "Góc cây của tôi" (goc-cay.js)
       h('a', { class: 'nut phu', href: '/' }, gd.ve_trang_chu)));
   };
@@ -206,7 +213,12 @@ async function manHinhGame(goc, nd) {
     if (!thu) return;
     khung.append(h('section', { class: 'the gm-thu' },
       h('button', { class: 'nut phu', onclick: () => { st.lech = (st.lech || 0) + 1; baoNgay = gmQuaNgay(st, homNaySo(), gd); baoLaMoi = false; gmGhi(st); ve(); } }, gd.thu_sang_ngay),
-      h('button', { class: 'nut phu', onclick: () => { localStorage.removeItem(GM_KHOA); st = null; baoNgay = []; baoLaMoi = false; ve(); } }, gd.thu_xoa)));
+      h('button', { class: 'nut phu', onclick: () => { localStorage.removeItem(GM_KHOA); st = null; baoNgay = []; baoLaMoi = false; ve(); } }, gd.thu_xoa),
+      // Bước 4 (chỉ ?thu=1): giả "Safari xóa dữ liệu" – xóa tiến trình + phiên trên máy, để thử vào lại bằng PIN
+      typeof tkThe === 'function' ? h('button', { class: 'nut phu', onclick: () => {
+        try { ['pb_game', 'pb_goc', 'pb_mua', 'pb_cay_nha', 'pb_dong_bo', 'pb_phien'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
+        location.reload();
+      } }, '🧪 Thử: xóa dữ liệu trình duyệt') : ''));
   };
 
   ve();
