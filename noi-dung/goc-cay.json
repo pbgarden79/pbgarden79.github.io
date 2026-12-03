@@ -58,7 +58,8 @@
   },
   "chau": [
     { "ma": "chau-gom", "ten": "Chậu gốm", "shop": true },
-    { "ma": "chau-nhua", "ten": "Chậu nhựa", "shop": true, "phu": "do-chau-nhua.webp", "phu_w": 0.47, "phu_day": 0.985 }
+    { "ma": "chau-nhua", "ten": "Chậu nhựa", "shop": true, "phu": "do-chau-nhua.webp", "phu_w": 0.5, "phu_h": 0.38, "phu_day": 0.979,
+      "_ghi_chu": "03/12/2026 (anh báo chậu nhựa che mất cây): hình chậu nhựa phủ đúng chậu gốm của hình cây – rộng phu_w, cao phu_h (tỉ lệ cạnh hình cây) → miệng chậu ở ~60% chiều cao hình cây, ngang miệng chậu gốm, không che gốc lá." }
   ],
   "dia_lot": { "ma": "dia-lot", "ten": "Dĩa lót", "shop": true, "hinh": "do-dia-lot.webp", "w": 0.6, "day": 0.8, "long": 0.58, "vien_truoc": 0.6,
     "_ghi_chu": "03/12/2026: chậu LỒNG vào dĩa – đáy chậu nằm ở độ cao 'long' của hình dĩa (lòng dĩa), phần hình dĩa từ 'vien_truoc' trở xuống (thành dĩa phía trước) vẽ đè lên chân chậu." },
