@@ -76,6 +76,7 @@ function gsGanHomNay(tab, nd, conHan) {
         h('div', {}, h('h3', {}, C.the.tieu_de), h('b', { class: 'gs-cap' }, gsThay(C.the.cap, { n: D.cap })))),
       gsThanh(C, D),
       tenMoi ? h('p', { class: 'gs-moi' }, gsThay(C.the.huy_hieu_moi, { ten: tenMoi })) : '',
+      typeof qtCoQua === 'function' ? qtCoQua() : '', // Bước 5: "🎁 Có quà chờ nhận" (qua-thuong.js)
       D.mau ? h('p', { class: 'nho' }, C.man.mau) : '',
       h('button', { class: 'nut', type: 'button', onclick: () => { location.hash = 'hom-nay/nhiem-vu'; } }, C.the.nut),
       typeof vpNut === 'function' ? vpNut(nd) : '', // Bước 4 "Vườn cây của tôi" (vuon-pb.js)
@@ -107,6 +108,8 @@ function gsGanHomNay(tab, nd, conHan) {
           h('a', { class: 'nut phu', href: '#vuon/' + x.c.ma }, C.man.nut_di))));
       }
     }
+
+    if (typeof qtGanNhiemVu === 'function') phan.push(qtGanNhiemVu(nd, conHan)); // Bước 5: quà thật (qua-thuong.js)
 
     // Huy hiệu
     const co = {}; D.huy_hieu.forEach(x => { co[x.ma] = x.ngay; });

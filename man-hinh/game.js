@@ -252,6 +252,7 @@ async function manHinhGame(goc, nd) {
     theGoc.replaceChildren(...phan);
   };
   await veGoc();
+  if (typeof qtKhoa === 'function') goc.append(qtKhoa(nd)); // Bước 5: quà bị khóa + mời kích hoạt (qua-thuong.js)
 
   if (thu) goc.append(h('section', { class: 'the gm-thu' },
     h('button', { class: 'nut phu', onclick: () => { const st = gmDoc(); if (!st) return; st.lech = (st.lech || 0) + 1; gmGhi(st); veGoc(); } }, gd.thu_sang_ngay),
