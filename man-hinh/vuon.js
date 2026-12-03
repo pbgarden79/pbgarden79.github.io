@@ -57,14 +57,15 @@ function manHinhCham(nd, ma) {
       const r = await goiHam('ghi_cham', { p_ma: ma }, false);
       if (r.ok && r.data && r.data.chu_shop) { bao.className = 'bao xanh'; bao.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof gsSauCham === 'function') gsSauCham(r.data); return; }
       if (r.ok && r.data && r.data.ok) { if (typeof gsSauCham === 'function') gsSauCham(r.data); ve(await layVuon(true)); document.dispatchEvent(new Event('vuon-doi')); } // màn Hôm nay vẽ lại
-      else { nut.disabled = false; bao.textContent = 'Chưa ghi được, anh/chị thử lại sau ít phút.'; }
+      else { nut.disabled = false; bao.textContent = 'Dạ shop chưa ghi được ạ, anh/chị thử lại sau ít phút giúp shop nhé.'; }
     };
     vung.append(h('section', { class: 'the' },
       h('h3', {}, '💧 Kiểm tra nước'),
       h('p', { class: 'han' + (t.denHan ? ' den-han' : '') }, t.denHan ? '💧 Đến hạn kiểm tra nước' : '🙂 Đã chăm'),
       h('p', { class: 'nho' }, (t.cuoi ? 'Lần cuối: ' + ngayVN(t.cuoi) : 'Chưa ghi lần kiểm tra nào') + ' · ' + (t.toi < homNay()
         ? 'trễ ' + Math.round((Date.parse(homNay()) - Date.parse(t.toi)) / 864e5) + ' ngày' : 'Lần tới: ' + ngayVN(t.toi))),
-      h('p', { class: 'nho' }, 'Nhìn mực nước bể chậu, cạn mới đổ. Kiểm tra xong bấm nút để ghi lại.'),
+      // 03/12/2026 (lỗi 6, anh duyệt): cùng câu với hom-nay.json → viec.huong_dan, theo bài "Châm nước bể chậu tự tưới" (có nguồn)
+      h('p', { class: 'nho' }, 'Dạ cây trồng chậu tự tưới nên anh/chị xem bể nước trước, bể gần cạn mới châm ạ. Sờ thử mặt đất: còn ướt sũng thì để bể cạn vài ngày rồi mới châm. Kiểm tra xong anh/chị bấm nút để ghi lại nhé ạ.'),
       t.cuoi === homNay() ? h('p', { class: 'bao xanh' }, '✅ Hôm nay đã ghi.') : nut, bao,
       lichCham(t)));
   };

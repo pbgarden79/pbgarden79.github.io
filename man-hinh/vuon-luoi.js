@@ -126,7 +126,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       h('h2', {}, (cay.bieu_tuong || '🌿') + ' ' + cay.ten),
       h('p', { class: 'vl-ma' }, h('span', { class: 'vl-chip' }, 'Mã ' + c.ma),
         h('span', { class: 'nhan-tt ' + s.mau }, h('span', { class: 'cham-sk ' + s.mau }), ' ', C['tt_' + s.mau])),
-      h('p', { class: 'nho' }, hnThay(C.ve_nha, { n: s.veNha, ngay: ngayVN(c.kich_hoat) })));
+      h('p', { class: 'nho' }, hnThay(s.veNha === 0 && C.ve_nha_moi ? C.ve_nha_moi : C.ve_nha, { n: s.veNha, ngay: ngayVN(c.kich_hoat) }))); // ngày đầu (lỗi 9)
 
     // Ô đếm ngày: chỉ những mục có dữ liệu thật (nước = nhật ký chăm; ảnh = nhật ký ảnh trên máy)
     const oAnh = h('div', { class: 'vl-o', hidden: '' }, h('b', {}, '0'), h('span', {}, C.o_anh));

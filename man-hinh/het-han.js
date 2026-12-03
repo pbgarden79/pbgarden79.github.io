@@ -104,9 +104,10 @@ function manHinhHetHan(nd, han, moKichHoat) {
 
   return h('section', { class: 'the' },
     h('h3', {}, '⏳ Phần nâng cao đã hết hạn' + (han ? ' (' + ngayVN(han) + ')' : '')),
-    h('p', {}, 'Cách chăm cơ bản ở trên vẫn dùng miễn phí. Muốn dùng tiếp phần nâng cao, anh/chị chọn:'),
+    // 03/12/2026 (lỗi 7, anh duyệt): bỏ "ở trên" vì mở app từ biểu tượng thì phía trên không có cách chăm
+    h('p', {}, 'Dạ cách chăm cơ bản của từng cây anh/chị vẫn xem miễn phí ạ. Muốn dùng tiếp phần nâng cao, anh/chị chọn một trong hai cách dưới đây ạ:'),
     h('h3', {}, '🪴 Mua cây mới'),
-    h('p', {}, 'Mỗi cây mới kèm mã kích hoạt mới, thêm ' + g.mien_phi_ngay + ' ngày miễn phí.'),
+    h('p', {}, 'Dạ mỗi cây mới có kèm mã kích hoạt, dùng thêm ' + g.mien_phi_ngay + ' ngày miễn phí ạ.'),
     h('button', { class: 'nut phu', onclick: moKichHoat }, 'Nhập mã của cây mới'),
     h('h3', {}, '⭐ Đăng ký gói'),
     vung, bao);

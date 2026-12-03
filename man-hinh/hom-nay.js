@@ -95,7 +95,7 @@ function theTienDo(nd, chu, ds, tatCa) {
     const thanh = h('div', { class: 'hn-thanh ' + s.mau, role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(phan) }, h('i', {}));
     thanh.firstChild.style.width = phan + '%';
     the.append(h('div', { class: 'hn-td' },
-      h('div', { class: 'hn-td-dau' }, h('b', {}, (tatCa ? (cay.bieu_tuong || '🌿') + ' ' + c.ma + ' · ' : '') + hnThay(td.dong, { n: s.veNha })),
+      h('div', { class: 'hn-td-dau' }, h('b', {}, (tatCa ? (cay.bieu_tuong || '🌿') + ' ' + c.ma + ' · ' : '') + hnThay(s.veNha === 0 && td.dong_moi ? td.dong_moi : td.dong, { n: s.veNha })), // ngày đầu: "mới về nhà hôm nay" (lỗi 9)
         h('span', { class: 'cham-sk ' + s.mau })),
       thanh,
       h('p', { class: 'nho' }, s.con === 0 ? td.toi_nay : s.con < 0 ? hnThay(td.toi_tre, { n: -s.con }) : hnThay(td.toi_con, { n: s.con }))));

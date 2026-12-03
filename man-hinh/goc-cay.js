@@ -402,12 +402,14 @@ async function gcMo(nd) {
       x.fillStyle = '#1f5a36'; x.textBaseline = 'middle'; x.fillText(chu, W - rw - 2, H - 34);
       const blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
       const tep = new File([blob], 'goc-cay-pb-garden-79.png', { type: 'image/png' });
+      // 03/12/2026 (lỗi 4 BAO_CAO_LOI_0312): chỉ báo "đã lưu" khi thật sự lưu/chia sẻ được. Khách bấm Hủy → im lặng;
+      // máy chặn bảng chia sẻ (vd Safari hết "lượt bấm" vì chờ tải hình) → tự tải file ảnh về máy.
+      const taiVe = () => { const a = h('a', { href: URL.createObjectURL(blob), download: tep.name }); document.body.append(a); a.click(); a.remove(); };
+      let daLuu = false;
       if (navigator.canShare && navigator.canShare({ files: [tep] })) {
-        await navigator.share({ files: [tep] }).catch(() => {});
-      } else {
-        const a = h('a', { href: URL.createObjectURL(blob), download: tep.name });
-        document.body.append(a); a.click(); a.remove();
-      }
+        try { await navigator.share({ files: [tep] }); daLuu = true; } catch (e) { if (!e || e.name !== 'AbortError') { taiVe(); daLuu = true; } }
+      } else { taiVe(); daLuu = true; }
+      if (!daLuu) return;
       const p = than.querySelector('.gc-luu-xong') || h('p', { class: 'bao xanh gc-luu-xong' }, C.luu_xong);
       canh.after(p);
     } catch (e) { /* lỗi tải hình: bỏ qua */ }

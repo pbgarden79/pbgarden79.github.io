@@ -10,7 +10,8 @@ function manHinhKichHoat(nd, khiXong) {
   const bao = h('p', { class: 'bao', role: 'alert' });
   const nut = h('button', { class: 'nut' }, 'Mở phần nâng cao');
   const tieuDe = h('h3', {}, '🔓 Mở phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày');
-  const moTa = h('p', { class: 'nho' }, 'Nhắc lịch kiểm tra nước, nhật ký cây, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên.');
+  const MO_TA = 'Dạ phần nâng cao có: nhắc lịch kiểm tra nước, nhật ký cây, gửi ảnh nhờ shop xem bệnh, ưu đãi thành viên ạ.'; // anh duyệt 03/12/2026
+  const moTa = h('p', { class: 'nho' }, MO_TA);
   const oDongY = h('label', { class: 'tich' }, dongY, h('span', {}, nd.dongY));
   const oUuDai = h('label', { class: 'tich' }, uuDai, h('span', {}, 'Nhận ưu đãi và tin chăm cây từ Pb Garden 79 (không bắt buộc).'));
   // nút dạng chữ gạch chân (kiểu nằm luôn ở đây để không phải sửa giao-dien.css)
@@ -26,7 +27,7 @@ function manHinhKichHoat(nd, khiXong) {
     tieuDe.textContent = khoiPhuc ? '🔁 Khôi phục trên máy này' : '🔓 Mở phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày';
     moTa.textContent = khoiPhuc
       ? 'Dạ nếu anh/chị đã kích hoạt rồi mà đổi máy, đổi trình duyệt hoặc lâu ngày không mở nên trang hỏi lại, anh/chị nhập đúng số điện thoại và mã trên thẻ để mở lại ạ. Hạn dùng vẫn giữ nguyên.'
-      : 'Nhắc lịch kiểm tra nước, nhật ký cây, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên.';
+      : MO_TA;
     oDongY.style.display = oUuDai.style.display = khoiPhuc ? 'none' : ''; // đã đồng ý lúc kích hoạt lần đầu
     nut.textContent = chuNut();
     doiChe.textContent = khoiPhuc ? '← Kích hoạt thẻ mới' : 'Đã kích hoạt trước đây? Khôi phục trên máy này';

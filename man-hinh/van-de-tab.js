@@ -89,7 +89,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     const the = h('section', { class: 'the vdt-kq' }, dau, h('h2', {}, d.bieu_tuong + ' ' + d.ten));
     if (!conHan && !d.mien_phi) { // dấu hiệu khóa → lời mời gia hạn như hiện nay
       the.append(h('p', { class: 'vd-khoa' }, '🔒 ' + cc.khoa.replace('{n}', vd.dau_hieu.filter(x => !x.mien_phi).length)),
-        ma ? h('a', { class: 'nut', href: '#hom-nay' }, T.gia_han) : nutLienHe(nd.lienHe, c.ma, c.cay));
+        c.ngoai ? nutLienHe(nd.lienHe, c.ma, c.cay) : h('a', { class: 'nut', href: '#hom-nay/gia-han' }, T.gia_han)); // 03/12: có cả khi mở app không kèm ?c= (lỗi 1)
       return [lui, the];
     }
     const khoi = (lop, tieuDe, mang) => mang && mang.length

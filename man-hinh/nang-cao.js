@@ -6,12 +6,13 @@ function manHinhNangCao(nd, ma, han) {
     h('h3', {}, '⭐ Phần nâng cao'),
     h('p', { class: 'han' }, 'Còn ' + conLai + ' ngày · dùng đến hết ' + ngayVN(han)),
     h('h3', {}, '📅 Nhắc kiểm tra nước'),
-    h('p', {}, 'Thêm lịch nhắc ' + cay.kiem_tra_ngay + ' ngày một lần vào điện thoại. Lịch nằm trên máy của anh/chị.'),
+    h('p', {}, 'Dạ anh/chị thêm lịch nhắc ' + cay.kiem_tra_ngay + ' ngày một lần vào điện thoại nhé ạ. Lịch chỉ nằm trên máy của anh/chị ạ.'),
     h('button', { class: 'nut', onclick: () => taiLichNhac(cay, ma) }, '📅 Thêm vào lịch điện thoại'),
     h('a', { class: 'nut phu', href: linkGoogleLich(cay, ma), target: '_blank', rel: 'noopener' }, 'Hoặc thêm vào Google Lịch'),
     h('h3', {}, '🩺 Nhờ shop khám cây'),
-    h('p', {}, 'Chụp 3 ảnh: cả cây, cận chỗ lạ, mặt dưới lá. Gửi cho shop kèm mã ' + ma + '.'),
-    h('a', { class: 'nut phu', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, '💬 Gửi ảnh cho shop'));
+    // 03/12/2026 (lỗi 10, anh duyệt): dẫn sang tab "Cây có vấn đề?" (gửi ảnh ngay trong app) thay vì Messenger
+    h('p', {}, 'Dạ anh/chị chụp 3 ảnh (cả cây, cận chỗ lạ, mặt dưới lá), vào mục Cây có vấn đề? chọn dấu hiệu rồi gửi shop ngay trong app ạ.'),
+    h('a', { class: 'nut phu', href: '#van-de/' + encodeURIComponent(ma) }, '🩺 Mở mục Cây có vấn đề?'));
 }
 
 function soNgayConLai(han) {
@@ -22,7 +23,7 @@ function ngayVN(iso) { const [y, m, d] = String(iso).split('-'); return d + '/' 
 
 function nhacText(cay, ma) {
   return { tieuDe: '🌿 Kiểm tra nước bể – ' + cay.ten,
-    moTa: 'Nhìn mực nước bể chậu, cạn mới đổ. Mùa mưa chỉ đổ nửa bể. ' + location.origin + '/c/' + ma };
+    moTa: 'Dạ xem bể nước chậu tự tưới: bể gần cạn mới châm; đất mặt ướt sũng thì chờ vài ngày ạ. ' + location.origin + '/c/' + ma }; // lỗi 6: bỏ câu không có nguồn
 }
 
 // Ngày mai theo giờ VN, dạng yyyymmdd (tính trên mốc 12:00 UTC để không lệch ngày)
@@ -30,7 +31,10 @@ function ngayMai() { return new Date(Date.parse(homNay() + 'T12:00:00Z') + 864e5
 
 function taiLichNhac(cay, ma) {
   const t = nhacText(cay, ma), ngay = ngayMai();
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pb Garden 79//App cham cay//VI', 'BEGIN:VEVENT',
+  // 03/12/2026 (lỗi 10): khai báo múi giờ VN (+7, không đổi giờ) để app lịch nào cũng đặt đúng 8 giờ sáng
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pb Garden 79//App cham cay//VI',
+    'BEGIN:VTIMEZONE', 'TZID:Asia/Ho_Chi_Minh', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0700', 'TZOFFSETTO:+0700', 'TZNAME:ICT', 'END:STANDARD', 'END:VTIMEZONE',
+    'BEGIN:VEVENT',
     'UID:' + ma + '-' + Date.now() + '@pbgarden79', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
     'DTSTART;TZID=Asia/Ho_Chi_Minh:' + ngay + 'T080000', 'DURATION:PT10M', 'RRULE:FREQ=DAILY;INTERVAL=' + cay.kiem_tra_ngay,
     'SUMMARY:' + t.tieuDe.replace(/[,;]/g, ' '), 'DESCRIPTION:' + t.moTa.replace(/,/g, '\\,'),
