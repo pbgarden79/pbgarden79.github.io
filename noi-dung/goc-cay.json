@@ -59,7 +59,9 @@
   "chau": [
     { "ma": "chau-gom", "ten": "Chậu gốm", "shop": true },
     { "ma": "chau-nhua", "ten": "Chậu nhựa", "shop": true, "phu": "do-chau-nhua.webp", "phu_w": 0.5, "phu_h": 0.38, "phu_day": 0.979,
-      "_ghi_chu": "03/12/2026 (anh báo chậu nhựa che mất cây): hình chậu nhựa phủ đúng chậu gốm của hình cây – rộng phu_w, cao phu_h (tỉ lệ cạnh hình cây) → miệng chậu ở ~60% chiều cao hình cây, ngang miệng chậu gốm, không che gốc lá." }
+      "_ghi_chu": "03/12/2026 (anh báo chậu nhựa che mất cây): hình chậu nhựa phủ đúng chậu gốm của hình cây – rộng phu_w, cao phu_h (tỉ lệ cạnh hình cây) → miệng chậu ở ~60% chiều cao hình cây, ngang miệng chậu gốm, không che gốc lá." },
+    { "ma": "chau-tu-tuoi", "ten": "Chậu tự tưới", "shop": true, "phu": "do-chau-tu-tuoi.webp", "phu_w": 0.605, "phu_day": 0.98, "nang": 0.18,
+      "_ghi_chu": "03/12/2026 (anh duyệt đưa chậu tự tưới vào lựa chọn Chậu): hình do-chau-tu-tuoi.webp = chậu tự tưới TRỐNG (tách từ thiet-bi-chau-tu-tuoi.webp, bỏ cây nhỏ, vẽ lại vành). Chậu cao hơn chậu gốm (có bể nước) nên cây được NÂNG lên 'nang' (tỉ lệ cạnh hình cây) để mặt đất ngang miệng chậu." }
   ],
   "dia_lot": { "ma": "dia-lot", "ten": "Dĩa lót", "shop": true, "hinh": "do-dia-lot.webp", "w": 0.6, "day": 0.8, "long": 0.58, "vien_truoc": 0.6,
     "_ghi_chu": "03/12/2026: chậu LỒNG vào dĩa – đáy chậu nằm ở độ cao 'long' của hình dĩa (lòng dĩa), phần hình dĩa từ 'vien_truoc' trở xuống (thành dĩa phía trước) vẽ đè lên chân chậu." },
@@ -77,7 +79,7 @@
     { "ma": "quat-hoi-nuoc", "loai": "tb", "ten": "Quạt hơi nước", "hinh": "thiet-bi-quat-hoi-nuoc.webp", "shop": true, "cao_cm": 60, "hinh_cao": 0.93, "day": 0.96 },
     { "ma": "o-cam-thong-minh", "loai": "tb", "ten": "Ổ cắm thông minh", "hinh": "thiet-bi-o-cam-thong-minh.webp", "shop": true, "cao_cm": 8, "hinh_cao": 0.85, "day": 0.92 },
     { "ma": "bo-dieu-khien", "loai": "tb", "ten": "Bộ điều khiển trung tâm", "hinh": "thiet-bi-bo-dieu-khien.webp", "shop": true, "cao_cm": 15, "hinh_cao": 0.926, "day": 0.96 },
-    { "ma": "chau-tu-tuoi", "loai": "tb", "ten": "Chậu tự tưới", "hinh": "thiet-bi-chau-tu-tuoi.webp", "shop": true, "cao_cm": 25, "hinh_cao": 0.93, "day": 0.96 },
+    { "ma": "chau-tu-tuoi", "loai": "pk", "ten": "Chậu tự tưới", "hinh": "do-chau-tu-tuoi.webp", "shop": true, "cao_cm": 22, "hinh_cao": 0.935, "day": 0.98, "_ghi_chu": "03/12/2026 anh chuyển từ Thiết bị sang Phụ kiện, dùng hình chậu trống" },
     { "ma": "tui-gia-the", "loai": "pk", "ten": "Giá thể trồng cây", "hinh": "do-tui-gia-the.webp", "shop": true, "cao_cm": 30, "hinh_cao": 0.965, "day": 0.98 },
     { "ma": "chau-gom-trong", "loai": "pk", "ten": "Chậu gốm (trống)", "hinh": "do-chau-gom.webp", "shop": true, "cao_cm": 15, "hinh_cao": 0.882, "day": 0.94 },
     { "ma": "chau-nhua-trong", "loai": "pk", "ten": "Chậu nhựa (trống)", "hinh": "do-chau-nhua.webp", "shop": true, "cao_cm": 15, "hinh_cao": 0.957, "day": 0.98 },
@@ -116,6 +118,7 @@
     "cay-gloriosum.webp": [0.158, 0.035, 0.842, 0.965, 0.355, 0.645],
     "cay-mamei.webp": [0.156, 0.035, 0.844, 0.965, 0.354, 0.645],
     "cay-monstera-albo.webp": [0.156, 0.035, 0.844, 0.965, 0.361, 0.648],
+    "do-chau-tu-tuoi.webp": [0.086, 0.045, 0.912, 0.98, 0.254, 0.744],
     "do-dia-lot.webp": [0.02, 0.203, 0.98, 0.797, 0.305, 0.688]
   },
   "sao_doi_mua": 9,
