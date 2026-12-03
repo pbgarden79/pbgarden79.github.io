@@ -51,6 +51,31 @@ function _thanhChu() {
   };
   thanh.insertBefore(nutCay, thanh.children[1]);
   thanh.append(ds);
+  // "🔑 Đặt lại PIN" (Game Bước 4, 03/12/2026): khách quên PIN tài khoản Vườn Pb → máy chủ tạo PIN TẠM ngẫu nhiên (hiện 1 lần,
+  // hết hạn 24 giờ, đăng xuất mọi máy của khách đó); khách vào bằng PIN tạm thì bắt buộc đặt PIN mới (supabase/25, chu_dat_lai_pin).
+  if (!xem) {
+    const khungPin = h('div', { class: 'ds-cay-chu', hidden: '' });
+    const nutPin = h('button', { type: 'button', 'aria-expanded': 'false' }, '🔑 Đặt lại PIN');
+    const oSdt = h('input', { type: 'tel', inputmode: 'numeric', placeholder: 'SĐT khách', maxlength: '13', style: 'max-width:150px' });
+    const kq = h('span', {});
+    const LOI = { khong_co: 'Số này chưa có tài khoản Vườn Pb.', da_kich_hoat: 'Số này đã kích hoạt combo → khách vào bằng mã trên thẻ ("Khôi phục trên máy này").',
+      sdt_sai: 'SĐT chưa đúng (10 số, bắt đầu bằng 0).', khong_quyen: 'Phiên chủ shop hết hạn – đăng nhập lại.' };
+    const tao = h('button', { type: 'button' }, 'Tạo PIN tạm');
+    tao.onclick = async () => {
+      let s = oSdt.value.replace(/[^0-9]/g, '').replace(/^00/, ''); if (/^84\d{9}$/.test(s)) s = '0' + s.slice(2);
+      if (!confirm('Tạo PIN tạm cho số ' + s + '? Mọi máy đang vào tài khoản này sẽ bị đăng xuất.')) return;
+      tao.disabled = true; kq.textContent = '…';
+      const r = await goiHam('chu_dat_lai_pin', { p_sdt: s }, false).catch(() => null);
+      tao.disabled = false;
+      const d = r && r.data;
+      kq.textContent = d && d.ok ? 'PIN tạm: ' + d.pin + ' · hết hạn sau 24 giờ · khách vào xong phải đổi PIN. Mã chỉ hiện 1 lần.'
+        : (d && LOI[d.loi]) || 'Lỗi mạng, thử lại.';
+    };
+    khungPin.append(oSdt, tao, kq);
+    nutPin.onclick = () => { const mo = khungPin.hidden; khungPin.hidden = !mo; nutPin.setAttribute('aria-expanded', String(mo)); if (!mo) kq.textContent = ''; };
+    thanh.insertBefore(nutPin, thanh.children[2]);
+    thanh.append(khungPin);
+  }
   document.querySelector('header').after(thanh);
 }
 
