@@ -282,7 +282,25 @@ async function gcMo(nd, opts) {
   // ── GIỮ RỒI KÉO (03/12/2026, anh yêu cầu): giữ ~0,4 giây trên cây/món → nhấc lên, kéo tới đâu cũng được trong khung.
   // Chạm nhanh vẫn mở khay chọn món như cũ. Kéo xong lưu v.vt (trên máy khách) rồi vẽ lại. ──
   let dangKeo = null, boClick = false;
-  const ganKeo = (canh, g, nhom, v, p) => {
+  // 03/12/2026 (anh: "ghế đẩu, kệ dùng để chậu cây hoặc phụ kiện"): thả cây/thiết bị/phụ kiện GẦN mặt kệ → tự ngồi lên ô trống
+  // của kệ (hết chỗ thì đứng yên như kéo thường). Nhấc món đang ở trên kệ ra chỗ khác → xuống sàn, vào ô trống cùng loại.
+  const thaLenKe = (g, s, v, nx, ny) => {
+    const o = bay().o, m = MON[v.ma];
+    if (s.loai === 'ke' || s.loai === 'den' || (m && (m.treo || m.loai === 'ke' || m.loai === 'den'))) return false;
+    const gan = dsO(g).filter(q => q.trenKe && (!o[q.id] || q.id === s.id))
+      .map(q => ({ q, d: Math.hypot(q.x - nx, (q.y - ny) * 1.3) })).filter(t => t.d < 10).sort((a, b) => a.d - b.d)[0];
+    if (gan) {
+      if (gan.q.id === s.id) { delete v.vt; return true; }
+      const v2 = Object.assign({}, v); delete v2.vt; delete o[s.id]; o[gan.q.id] = v2; chon = null; return true;
+    }
+    if (s.trenKe) { // nhấc từ kệ xuống sàn
+      const loai = nd.cay[v.ma] ? 'cay' : m && m.loai, dich = g.o.find(q => q.loai === loai && !o[q.id]);
+      if (dich) { const v2 = Object.assign({}, v, { vt: { x: Math.round(nx * 10) / 10, y: Math.round(ny * 10) / 10 } }); delete o[s.id]; o[dich.id] = v2; chon = null; }
+      return true; // hết ô trống cùng loại → giữ nguyên trên kệ
+    }
+    return false;
+  };
+  const ganKeo = (canh, g, nhom, v, p, s) => {
     const pc = g.phoi_canh || {};
     nhom.forEach(el => el.addEventListener('pointerdown', e => {
       if (e.button > 0 || dangKeo) return;
@@ -303,16 +321,17 @@ async function gcMo(nd, opts) {
           if (ev.pointerId !== id) return;
           const nx = Math.min(97, Math.max(3, p.x + (ev.clientX - x0) / r.width * 100));
           let ny = p.treo ? p.y : p.y + (ev.clientY - y0) / r.height * 100;
+          const ry = ny; // chỗ ngón tay thật (chưa chặn theo mép sàn) – để nhận ra đang thả lên tầng kệ cao
           ny = Math.min(100, Math.max(p.san ? (pc.san_tu || 0) : 8, ny));
           const k = p.san && pc.chan_troi !== undefined ? (ny - pc.chan_troi) / (p.y - pc.chan_troi) : 1;
           const dx = (nx - p.x) / 100 * r.width, dy = (ny - p.y) / 100 * r.height;
           nhom.forEach(n => { n.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' + (n.classList.contains('gc-lat') ? ' scaleX(-1)' : ''); });
-          dangKeo = { nx, ny };
+          dangKeo = { nx, ny, ry };
         };
         const tha = ev => {
           if (ev.pointerId !== id) return;
           window.removeEventListener('pointermove', keo); window.removeEventListener('pointerup', tha); window.removeEventListener('pointercancel', tha);
-          v.vt = { x: Math.round(dangKeo.nx * 10) / 10, y: Math.round(dangKeo.ny * 10) / 10 };
+          if (!(s && thaLenKe(g, s, v, dangKeo.nx, dangKeo.ry !== undefined ? dangKeo.ry : dangKeo.ny))) v.vt = { x: Math.round(dangKeo.nx * 10) / 10, y: Math.round(dangKeo.ny * 10) / 10 };
           dangKeo = null; boClick = true; setTimeout(() => { boClick = false; }, 450);
           ve();
         };
@@ -337,8 +356,7 @@ async function gcMo(nd, opts) {
       const v = o[s.id];
       if (!v) { oTrong.push(s); return; }
       const lat = v.lat ? ' gc-lat' : '', co = coV(v);
-      if (s.loai === 'cay') {
-        if (!nd.cay[v.ma]) return;
+      if (nd.cay[v.ma]) { // cây (ở ô cây hoặc trên kệ); món khác (thiết bị/phụ kiện, kể cả đặt trên kệ) vẽ ở nhánh dưới
         const p = viTri(g, s, v);
         const nhom = [], kc = kichCay(v.ma), wc = rongPhanTram(kc, p) * co;
         // bóng dưới chân chậu (có dĩa lót thì bóng theo dĩa)
@@ -350,7 +368,12 @@ async function gcMo(nd, opts) {
         nhom.push(anh(hinhCay(v.ma), p.x, p.y, wc, kc.day || 0.96, p.z + 1, lat));
         hopMon[s.id] = hopVat(hinhCay(v.ma), v.lat, p.x, p.y, wc, kc.day || 0.96);
         const ch = J.chau.find(c => c.ma === v.chau);
-        if (ch && ch.phu) nhom.push(anh('/hinh/game/' + ch.phu, p.x, p.y, wc * ch.phu_w, ch.phu_day, p.z + 1, 'gc-phu' + lat));
+        if (ch && ch.phu) { // chậu nhựa phủ đúng chậu gốm (rộng phu_w, cao phu_h theo cạnh hình cây)
+          const pw = wc * ch.phu_w, ph = (ch.phu_h ? wc * ch.phu_h : pw) / GC_TL;
+          const el = h('img', { class: 'gc-mon gc-phu' + lat, src: '/hinh/game/' + ch.phu, alt: '', decoding: 'async', draggable: 'false' });
+          el.style.cssText = 'left:' + (p.x - pw / 2) + '%;width:' + pw + '%;height:' + ph + '%;bottom:' + (100 - p.y - (1 - (ch.phu_day || 1)) * ph) + '%;z-index:' + (p.z + 1);
+          nhom.push(el);
+        }
         if (v.dia) { // thành dĩa phía trước
           const cat = DL.vien_truoc || 0.6, vt = anh('/hinh/game/' + DL.hinh, p.x, dy, dw, DL.day, p.z + 2, 'gc-dia-truoc' + lat);
           vt.style.clipPath = 'inset(' + (cat * 100) + '% 0 0 0)'; vt.dataset.cat = cat;
@@ -376,7 +399,7 @@ async function gcMo(nd, opts) {
           }
         }
         nhom.forEach(el => { el.onclick = chonMon(s, ao); el.dataset.o = s.id; canh.append(el); });
-        ganKeo(canh, g, nhom, v, p);
+        ganKeo(canh, g, nhom, v, p, s);
         return;
       }
       const m = MON[v.ma]; if (!m) return;
@@ -394,7 +417,7 @@ async function gcMo(nd, opts) {
       }
       hopMon[s.id] = hopVat(f, v.lat, p.x, p.y, w, m.day, m.treo ? tren : undefined);
       nhom.forEach(x => { x.onclick = chonMon(s); x.dataset.o = s.id; canh.append(x); });
-      ganKeo(canh, g, nhom, v, p);
+      ganKeo(canh, g, nhom, v, p, s);
     });
     // Dấu ＋ của ô trống: nằm đè lên món đã đặt thì dời sang bên cạnh cho dễ thấy, dễ bấm
     const trungMon = (x, y) => Object.values(hopMon).some(b => x > b.l - 2 && x < b.r + 2 && y > b.t - 2 && y < b.b + 2);
@@ -551,7 +574,7 @@ async function gcMo(nd, opts) {
           }, m.mo_phong));
       }
       const phan = [h('h3', {}, C.o[s.loai]), ds];
-      if (s.loai === 'cay' && v2) {
+      if (s.loai === 'cay' && v2 && nd.cay[v2.ma]) { // chậu/dĩa chỉ cho cây (ô trên kệ có thể đang đặt phụ kiện)
         const hang = (nhan, lua) => h('div', { class: 'gc-hang' }, h('b', {}, nhan), h('div', { class: 'gc-chips' }, lua));
         phan.push(hang(C.chau, J.chau.map(c => {
           const b = h('button', { type: 'button', class: 'gc-chip' + (v2.chau === c.ma ? ' dang' : '') }, c.ten);
