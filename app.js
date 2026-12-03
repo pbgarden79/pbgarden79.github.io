@@ -53,7 +53,13 @@ async function khoiDong() {
   }
   // Đã có phiên trên máy này → hỏi hạn dùng. Có hạn (còn hoặc hết) = đã kích hoạt → khung 4 tab; chưa → trang cũ.
   const r = docPhien() ? await goiHam('han_su_dung', {}, false) : null;
-  const han = r && r.ok ? r.data : null;
+  let han = r && r.ok ? r.data : null;
+  // CÔNG TẮC THỬ (03/12/2026, anh yêu cầu): chủ shop đã đăng nhập mở /?thu=het-han → xem app như máy khách ĐÃ HẾT HẠN
+  // (hạn = hôm qua) để thử thẻ gia hạn. Chỉ đổi cách hiển thị trên máy chủ shop; chọn gói/báo chuyển khoản bị chặn (het-han.js).
+  if (han && ts.get('thu') === 'het-han' && (docPhienGoc() || {}).chu && !xemNhuKhach()) {
+    han = new Date(Date.parse(homNay() + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+    window.pbThuHetHan = true;
+  }
   if (han && typeof khungTab === 'function') return veTrangTab(goc, nd, ma, han);
   veTrangCu(goc, nd, ma, han);
   // Supabase chậm/hỏng khi hỏi hạn dùng → vẫn hiện trang cũ, kèm 1 dòng báo phần nâng cao tạm chưa hiện (Dự phòng 2)
