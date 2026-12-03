@@ -144,6 +144,7 @@ function theXoaDuLieu(nd) {
     nut.disabled = true; bao.className = 'bao xanh'; bao.textContent = nd.loiNhan.xoa_dang_xoa;
     const r = await goiHam('xoa_du_lieu_cua_toi', {}, false);
     if (r.ok && r.data && r.data.ok) {
+      if (typeof _tkXoaMay === 'function') _tkXoaMay(); // Game Bước 4: xóa luôn tiến trình chơi trên máy, kẻo lần sau tự đẩy lại lên
       bao.textContent = nd.loiNhan.xoa_xong;
       nut.remove();
       setTimeout(() => location.reload(), 1800);
