@@ -40,11 +40,21 @@ async function gcSao() {
   return D && D.tong ? D.tong : 0;
 }
 
-async function gcMo(nd) {
+/** Bỏ cây ảo khỏi mọi góc (trang game bấm "Chơi lại" ở chế độ thử). */
+function gcBoCayAo() {
+  const st = gcDoc();
+  Object.values(st.ds || {}).forEach(b => { const o = (b && b.o) || {}; Object.keys(o).forEach(id => { if (o[id] && o[id].ao) delete o[id]; }); });
+  gcGhi(st);
+}
+
+/** opts (03/12/2026): cham = mở luôn bảng chăm cây ảo · khiDong = gọi khi đóng Góc cây (trang game vẽ lại tình trạng). */
+async function gcMo(nd, opts) {
+  opts = opts || {};
   const J = await gcJson();
   gcKieu();
   const C = J.cau_chu;
   const sao = await gcSao();
+  const gd = typeof gmGd === 'function' ? await gmGd().catch(() => null) : null; // câu chữ cây ảo (game.json)
   const st = gcDoc();
   if (!st.goc || !J.goc.find(g => g.ma === st.goc)) st.goc = J.goc[0].ma;
   st.ds = st.ds || {};
@@ -65,7 +75,11 @@ async function gcMo(nd) {
   document.body.append(nen);
   document.documentElement.classList.add('gc-mo');
   let dong = false;
-  const tat = () => { if (dong) return; dong = true; window.removeEventListener('popstate', tat); nen.remove(); document.documentElement.classList.remove('gc-mo'); };
+  const tat = () => {
+    if (dong) return; dong = true; window.removeEventListener('popstate', tat); nen.remove(); document.documentElement.classList.remove('gc-mo');
+    document.querySelectorAll('.gm-bang-nen').forEach(x => x.remove());
+    if (opts.khiDong) opts.khiDong();
+  };
   try { history.pushState({ gc: 1 }, ''); } catch (e) { /* bỏ qua */ }
   window.addEventListener('popstate', tat);
   const quayLai = () => { if (history.state && history.state.gc) history.back(); else tat(); };
@@ -73,6 +87,61 @@ async function gcMo(nd) {
   const gocHien = () => J.goc.find(g => g.ma === st.goc);
   const bay = () => (st.ds[st.goc] = st.ds[st.goc] || { o: {} });
   const mucSang = g => { let m = g.sang; const o = bay().o; if (o.den && MON[o.den.ma] && m <= 2) m += 1; return m; };
+
+  // ── CÂY ẢO trong góc (03/12/2026, DE_XUAT_GOP_CAY_AO.md): 1 mục trong ô cây có ao: true. Sức khỏe/lá/chuỗi ở pb_game (game.js).
+  const coGame = !!(gd && typeof gmDoc === 'function' && typeof gmMoBangCham === 'function');
+  const timAo = () => { for (const g of J.goc) { const o = (st.ds[g.ma] || {}).o || {}; for (const id of Object.keys(o)) if (o[id] && o[id].ao) return { gma: g.ma, id }; } return null; };
+  const mucSangGoc = gma => { const g = J.goc.find(x => x.ma === gma); const o = (st.ds[gma] || {}).o || {}; let m = g.sang; if (o.den && MON[o.den.ma] && m <= 2) m += 1; return m; };
+  const datAo = (gma, cu) => { // đặt cây ảo vào ô cây trống (c1 rồi c2) của góc gma; kín chỗ → false
+    const o = (st.ds[gma] = st.ds[gma] || { o: {} }).o;
+    const id = ['c1', 'c2'].find(k => !o[k]);
+    if (!id) return false;
+    o[id] = Object.assign({ chau: 'chau-gom', dia: false }, cu || {}, { ma: gd.cay, ao: true });
+    delete o[id].vt;
+    return true;
+  };
+  // Cây ảo đã nuôi mà chưa có chỗ trong góc (cây nuôi trước 03/12, hoặc Góc cây bị xóa) → đặt vào góc theo chỗ cũ / góc đang xem
+  const damBaoAo = () => {
+    if (!coGame || !gmDoc() || timAo()) return;
+    const cu = (gd.goc_cu || {})[gmDoc().cho];
+    const dich = cu && J.goc.find(g => g.ma === cu) ? cu : st.goc;
+    if (!datAo(dich)) { const o = st.ds[dich].o; o.c2 = { ma: gd.cay, chau: 'chau-gom', dia: false, ao: true }; } // kín chỗ: thay cây trang trí ở ô 2
+    st.goc = dich;
+  };
+  // Ghi cây ảo đúng/sai góc cho game (gmQuaNgay trừ sức khỏe khi sai): hợp hoặc tạm được = đúng
+  const capNhatChoDung = () => {
+    const a = coGame && gmDoc() && timAo(); if (!a) return;
+    const dung = ((J.cay_hop[gd.cay] || [])[mucSangGoc(a.gma) - 1] || 'hop') !== 'chua';
+    const s = gmDoc(); if (s.choDung !== dung) { s.choDung = dung; gmGhi(s); }
+  };
+  const theAnhSangAo = () => {
+    const a = timAo(); if (!a) return '';
+    const ms = mucSangGoc(a.gma), tt = (J.cay_hop[gd.cay] || [])[ms - 1] || 'hop';
+    const ten = gcTenCay(nd, gd.cay), dong = gcBoBieuTuong(gcDong(nd, gd.cay, '☀️'));
+    const g = J.goc.find(x => x.ma === a.gma);
+    return h('div', { class: 'gc-the ' + tt }, h('p', {}, h('b', {}, g.ten + ' · ' + J.muc_sang[ms])), h('p', {}, gcThay(C[tt], { ten, dong, sang: J.muc_sang[ms] })),
+      tt !== 'hop' && gd.sai_cho && tt === 'chua' ? h('p', { class: 'nho' }, gd.sai_cho) : '',
+      h('p', { class: 'nho' }, C.nguon + ' ', ...(nd.cay[gd.cay].nguon || []).map((n, i) => [i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])));
+  };
+  const moBangAo = () => {
+    const a = timAo(); if (!a) return;
+    if (st.goc !== a.gma) { st.goc = a.gma; ve(); }
+    gmMoBangCham(nd, {
+      theAnhSang: theAnhSangAo,
+      cacGoc: () => J.goc.map(g => ({ ma: g.ma, ten: g.ten, dang: (timAo() || {}).gma === g.ma })),
+      doiGoc: gma => {
+        const cu = timAo(); if (!cu || cu.gma === gma) return '';
+        const v = st.ds[cu.gma].o[cu.id];
+        delete st.ds[cu.gma].o[cu.id];
+        if (!datAo(gma, v)) { st.ds[cu.gma].o[cu.id] = v; return gd.het_cho; }
+        st.goc = gma;
+        return '';
+      },
+      lamMoi: () => ve(),
+      khiDong: () => ve(),
+    });
+  };
+  damBaoAo();
   const muaTheoThang = () => (typeof gsMuaTheoThang === 'function' ? gsMuaTheoThang(+homNay().slice(5, 7)) : 'xuan');
 
   // ── Tính các ô (kể cả ô trên kệ) với vị trí tuyệt đối trong khung (% ngang, % dọc) ──
@@ -191,7 +260,22 @@ async function gcMo(nd) {
         const dau = h('span', { class: 'gc-dau ' + tt }, tt === 'hop' ? '✓' : tt === 'tam' ? '!' : '⚠️');
         dau.style.cssText = 'left:' + (p.x + wc * 0.2) + '%;bottom:' + (100 - p.y + wc / GC_TL * 0.32) + '%;z-index:' + (p.z + 3);
         nhom.push(dau);
-        nhom.forEach(el => { el.onclick = () => { if (!boClick) mo(); }; canh.append(el); });
+        // Cây ảo: nhãn "Cây ảo của bạn", màu theo sức khỏe, bong bóng 💧 khi hôm nay chưa chăm; chạm → bảng chăm (không mở khay, không bỏ ra)
+        const ao = v.ao && coGame && gmDoc();
+        if (ao) {
+          const anhCay = nhom.find(el => el.tagName === 'IMG' && el.src.includes('/cay-'));
+          if (anhCay) anhCay.classList.add('gc-ao', 'gm-sk-' + gmMucSk(ao));
+          const cao = wc / GC_TL * 0.9;
+          const nhan = h('span', { class: 'gc-nhan-ao' }, gd.nhan_cay_ao);
+          nhan.style.cssText = 'left:' + p.x + '%;bottom:' + Math.min(96, 100 - p.y + cao) + '%;z-index:' + (p.z + 4);
+          nhom.push(nhan);
+          if (!ao.hn.xong) {
+            const giot = h('span', { class: 'gc-giot-ao' }, '💧');
+            giot.style.cssText = 'left:' + (p.x - wc * 0.22) + '%;bottom:' + (100 - p.y + cao * 0.7) + '%;z-index:' + (p.z + 4);
+            nhom.push(giot);
+          }
+        }
+        nhom.forEach(el => { el.onclick = () => { if (boClick) return; if (ao) moBangAo(); else mo(); }; canh.append(el); });
         ganKeo(canh, g, nhom, v, p);
         return;
       }
@@ -233,6 +317,21 @@ async function gcMo(nd) {
       h('p', { class: 'gc-sang' }, gcThay(C.muc_sang, { sang: J.muc_sang[ms] })),
       o.den && g.sang <= 2 ? h('p', { class: 'nho gc-den' }, C.den_nang, ' ', h('a', { href: J.nguon_den.link, target: '_blank', rel: 'noopener' }, J.nguon_den.ten)) : '',
       canh];
+    // Cây ảo (03/12/2026): chưa nuôi → dải mời nhận nuôi (đặt vào ô cây trống của góc đang xem); đã nuôi → nút "Chăm cây ảo"
+    if (coGame) {
+      capNhatChoDung();
+      const sAo = gmDoc();
+      if (!sAo) {
+        const tbAo = h('p', { class: 'gc-tb', hidden: '' });
+        phan.splice(phan.length - 1, 0, h('section', { class: 'gc-ao-moi' }, h('p', {}, gd.gioi_thieu),
+          h('button', { class: 'nut', type: 'button', onclick: () => {
+            if (!datAo(st.goc)) { tbAo.textContent = gd.het_cho; tbAo.hidden = false; return; }
+            gmNhanNuoi(gd); ve(); moBangAo();
+          } }, gd.nut_bat_dau), tbAo));
+      } else if (timAo()) {
+        phan.push(h('button', { class: 'nut gc-cham-ao' + (sAo.hn.xong ? ' phu' : ''), type: 'button', onclick: moBangAo }, gd.nut_cham_cay));
+      }
+    }
     if (Object.keys(o).length) phan.push(h('p', { class: 'nho gc-keo-hd' }, C.huong_dan_keo));
     if (Object.keys(o).some(k => o[k] && o[k].vt)) phan.push(h('button', { class: 'nut phu gc-xep-lai', type: 'button', onclick: () => { Object.keys(o).forEach(k => { if (o[k]) delete o[k].vt; }); ve(); } }, C.xep_lai));
     phan.push(nhac);
@@ -335,7 +434,7 @@ async function gcMo(nd) {
     const o = bay().o, dem = {};
     const them = ma => { dem[ma] = (dem[ma] || 0) + 1; };
     Object.keys(o).forEach(id => {
-      const v = o[id]; if (!v) return;
+      const v = o[id]; if (!v || v.ao) return; // cây ảo không vào báo giá
       if (nd.cay[v.ma]) {
         if (/^k\d$/.test(id) && !(o.ke && MON[o.ke.ma])) return;
         them(v.ma);
@@ -426,6 +525,7 @@ async function gcMo(nd) {
     } }, n + ' ⭐'))));
 
   ve();
+  if (opts.cham && coGame && gmDoc() && timAo()) moBangAo(); // trang game bấm "Chăm cây ảo" → mở luôn bảng chăm
 }
 
 let _gcKieu = false;
@@ -433,6 +533,15 @@ function gcKieu() {
   if (_gcKieu) return; _gcKieu = true;
   document.head.append(h('style', {}, `
 html.gc-mo, html.gc-mo body { overflow: hidden; }
+.gc-ao-moi { background: #fff; border: 2px solid var(--ok, #2e7d32); border-radius: 16px; padding: 10px 12px; margin: 8px 0; display: grid; gap: 8px; }
+.gc-ao-moi p { margin: 0; }
+.gc-nhan-ao { position: absolute; transform: translateX(-50%); background: rgba(255,255,255,.92); color: var(--xanh-dam, #1f5a36); font-size: 11.5px; font-weight: 800; border-radius: 99px; padding: 2px 8px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.2); cursor: pointer; }
+.gc-giot-ao { position: absolute; transform: translateX(-50%); font-size: 22px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); animation: gc-giot-nhun 1.4s ease-in-out infinite; cursor: pointer; }
+@keyframes gc-giot-nhun { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -6px); } }
+.gc-mon.gc-ao.gm-sk-met { filter: saturate(.8) brightness(.97); }
+.gc-mon.gc-ao.gm-sk-yeu { filter: saturate(.55) brightness(.93); }
+.gc-cham-ao { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .gc-giot-ao { animation: none; } }
 .gc-lop { position: fixed; inset: 0; z-index: 70; background: var(--nen, #f6f8f3); overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .gc-than { max-width: 520px; margin: 0 auto; padding: 12px 14px 40px; }
 .gc-dau-trang { display: flex; align-items: center; gap: 10px; }

@@ -1,4 +1,5 @@
 // GAME "VƯỜN PB" – Bước 0: 1 cây ảo, lưu trên máy khách (localStorage), không gọi máy chủ, không dữ liệu cá nhân.
+// 03/12/2026: cây ảo đứng trong "Góc cây của tôi" (goc-cay.js) – xem khối "CÂY ẢO NẰM TRONG GÓC CÂY" bên dưới.
 // Lối vào ẩn: /?game=1 (thêm &thu=1 để hiện nút thử "Sang ngày mới"). Câu chữ + thông số: noi-dung/game.json.
 // Kiến thức chăm lấy từ cay.json của loại cây ở game.json → "cay".
 
@@ -18,7 +19,8 @@ function gmQuaNgay(st, homNaySo, gd) {
   if (st.ngay >= homNaySo) return bao;
   const troi = homNaySo - st.ngay;
   const vang = Math.max(0, homNaySo - st.ngayCham - 1);
-  const choDung = (gd.cho_dat.find(c => c.ma === st.cho) || {}).dung;
+  // 03/12: chỗ đặt = góc nhà trong Góc cây (goc-cay.js ghi st.choDung); cây cũ chưa vào góc thì dùng chỗ đặt cũ
+  const choDung = st.choDung !== undefined ? st.choDung : (gd.cho_dat.find(c => c.ma === st.cho) || {}).dung;
   let tru = 10 * Math.min(vang, 5) + (choDung ? 0 : 10 * Math.min(troi, 5));
   if (vang > 0) bao.push(gd.vang_mat);
   if (!choDung) bao.push(gd.sai_cho);
@@ -88,69 +90,74 @@ function gmKieuHieuUng() {
 `));
 }
 
-async function manHinhGame(goc, nd) {
-  const gd = await fetch('noi-dung/game.json', { cache: 'no-cache' }).then(r => r.json());
+// ───── 03/12/2026: CÂY ẢO NẰM TRONG "GÓC CÂY CỦA TÔI" (DE_XUAT_GOP_CAY_AO.md, anh duyệt) ─────
+// Trang /?game=1 chỉ còn: thẻ tài khoản (Bước 4) · thẻ Góc cây (tình trạng cây ảo + nút vào) · nút thử (?thu=1).
+// Nhận nuôi, chăm, dời góc đều làm trong Góc cây (goc-cay.js gọi gmNhanNuoi + gmMoBangCham).
+// Chỗ đặt = góc nhà: goc-cay.js tính cây hợp góc (cay_hop + đèn) rồi ghi st.choDung → gmQuaNgay trừ sức khỏe khi sai góc.
+let _gmGd = null;
+function gmGd() {
+  if (!_gmGd) _gmGd = fetch('/noi-dung/game.json', { cache: 'no-cache' }).then(r => r.json());
+  return _gmGd;
+}
+const gmHomNaySo = st => gmNgaySo(homNay()) + ((st && st.lech) || 0);
+const gmMucSk = st => (st.sk >= 70 ? 'khoe' : st.sk >= 40 ? 'met' : 'yeu');
+
+/** Đọc cây ảo + áp các ngày đã trôi qua (chỉ ghi lại khi có đổi). Trả { st, bao } (st = null nếu chưa nhận nuôi). */
+function gmDocQuaNgay(gd) {
+  const st = gmDoc();
+  if (!st) return { st: null, bao: [] };
+  const truoc = JSON.stringify(st);
+  const bao = gmQuaNgay(st, gmHomNaySo(st), gd);
+  if (JSON.stringify(st) !== truoc) gmGhi(st);
+  return { st, bao };
+}
+
+/** Nhận nuôi cây ảo (gọi từ Góc cây). Chỗ đặt do Góc cây quyết định. */
+function gmNhanNuoi(gd) {
+  const n = gmNgaySo(homNay());
+  const st = { v: 2, cay: gd.cay, batDau: n, ngay: n, ngayCham: n - 1, tuoiNgay: n - 1, cho: '', sk: 80, la: 0, chuoi: 0, lech: 0, hn: { kiem: false, xong: false, kq: '' } };
+  gmGhi(st);
+  return st;
+}
+
+/** Bảng chăm cây ảo (lớp phủ trượt lên). ctx (do Góc cây đưa): theAnhSang = thẻ hợp/chưa hợp ánh sáng,
+ *  cacGoc = [{ ma, ten, dang }], doiGoc(ma) → '' nếu dời được / câu báo nếu không, khiDong() để Góc cây vẽ lại. */
+async function gmMoBangCham(nd, ctx) {
+  const gd = await gmGd();
   const cay = nd.cay[gd.cay];
   const thu = new URLSearchParams(location.search).get('thu') === '1';
-  // Bước 4: có tài khoản → kéo tiến trình mới hơn từ tài khoản về trước khi đọc (tối đa 4 giây) + thẻ "🔐 Lưu tiến trình chơi"
-  if (typeof tkSanSang === 'function') await tkSanSang();
-  goc.textContent = '';
-  goc.append(h('style', {}, GM_CSS));
-  if (typeof tkThe === 'function') goc.append(h('h2', { class: 'gm-tieu-de' }, gd.tieu_de), tkThe(nd));
-  const khung = h('div', { class: 'gm' });
-  goc.append(khung);
-
-  let st = gmDoc();
-  const homNaySo = () => gmNgaySo(homNay()) + ((st && st.lech) || 0);
-  let baoNgay = st ? gmQuaNgay(st, homNaySo(), gd) : [];
-  let baoLaMoi = false;
-  let hieu = null; // hiệu ứng chạy 1 lần ở lần vẽ kế tiếp: { kiem, kho } hoặc { tuoi, dung, laMoi }
-  if (st) gmGhi(st);
+  let { st, bao: baoNgay } = gmDocQuaNgay(gd);
+  if (!st || !cay) return;
+  let baoLaMoi = false, hieu = null; // hiệu ứng chạy 1 lần ở lần vẽ kế tiếp: { kiem, kho } hoặc { tuoi, dung, laMoi }
+  if (!document.getElementById('gm-css')) document.head.append(h('style', { id: 'gm-css' }, GM_CSS));
+  const nen = h('div', { class: 'gm-bang-nen', role: 'dialog', 'aria-modal': 'true' });
+  const bang = h('div', { class: 'gm-bang gm' });
+  nen.append(bang);
+  document.body.append(nen);
+  let daDong = false;
+  const dong = () => { if (daDong) return; daDong = true; nen.remove(); if (ctx && ctx.khiDong) ctx.khiDong(); };
+  nen.onclick = e => { if (e.target === nen) dong(); };
 
   const ve = () => {
-    khung.textContent = '';
-    if (typeof tkThe !== 'function') khung.append(h('h2', { class: 'gm-tieu-de' }, gd.tieu_de)); // có tài khoản (Bước 4): tiêu đề nằm trên thẻ tài khoản
-    if (!st) return veBatDau();
-    if (!st.cho) return veChonCho();
-    veCay(); veViec(); veCho(); veKienThuc(); veThu();
+    bang.textContent = '';
+    bang.append(h('div', { class: 'gm-bang-dau' }, h('h3', {}, gd.nut_cham_cay), h('button', { class: 'gm-dong', type: 'button', onclick: dong }, '✕')));
+    veCay(); veViec(); veAnhSang(); veKienThuc(); veThu();
   };
 
   const anhCayGame = () => {
-    // Bước 2 vườn 2D (man-hinh/game-sao.js): hình vẽ cây trên nền mùa + ô đổi mùa + ghi nguồn hình vẽ
-    if (typeof gsCanh === 'function') {
+    if (typeof gsCanh === 'function') { // hình vẽ cây trên nền mùa + hiệu ứng (Bước 2)
       const canh = gsCanh(gd.cay, '3/4', 1, 25);
       const hu = hieu; hieu = null;
       gmTrangTri(canh, st, hu);
-      if (hu) setTimeout(() => canh.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30); // đang ở nút bên dưới → kéo lên cho thấy cây
-      return h('div', {}, canh, gsChonMua(), gsDongNguon());
+      if (hu) setTimeout(() => canh.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30);
+      return h('div', {}, canh, gsDongNguon());
     }
-    if (!cay.anh) return h('div', { class: 'gm-anh gm-anh-trong' }, cay.bieu_tuong || '🪴');
-    return h('div', {},
-      h('img', { class: 'gm-anh', src: cay.anh.link, alt: cay.ten }),
-      h('p', { class: 'nho gm-ghi-cong' }, 'Ảnh: ', h('a', { href: cay.anh.trang, target: '_blank', rel: 'noopener' }, cay.anh.tac_gia), ' · ' + cay.anh.giay_phep));
-  };
-
-  const veBatDau = () => {
-    khung.append(h('section', { class: 'the' }, anhCayGame(), h('h3', {}, cay.ten), h('p', {}, gd.gioi_thieu),
-      h('button', { class: 'nut', onclick: () => {
-        const n = homNaySo();
-        st = { v: 1, cay: gd.cay, batDau: n, ngay: n, ngayCham: n - 1, tuoiNgay: n - 1, cho: '', sk: 80, la: 0, chuoi: 0, lech: 0, hn: { kiem: false, xong: false, kq: '' } };
-        gmGhi(st); ve();
-      } }, gd.nut_bat_dau)));
-  };
-
-  const nutCho = (sauKhiChon) => gd.cho_dat.map(c => h('button', { class: 'nut phu gm-cho' + (st.cho === c.ma ? ' dang-chon' : ''), onclick: () => {
-    st.cho = c.ma; st.choLoi = c.loi; gmGhi(st); sauKhiChon();
-  } }, c.ten));
-
-  const veChonCho = () => {
-    khung.append(h('section', { class: 'the' }, h('h3', {}, gd.hoi_cho_dat), nutCho(ve)));
+    return cay.anh ? h('img', { class: 'gm-anh', src: cay.anh.link, alt: cay.ten }) : h('div', { class: 'gm-anh gm-anh-trong' }, cay.bieu_tuong || '🪴');
   };
 
   const veCay = () => {
-    const sk = st.sk >= 70 ? 'khoe' : st.sk >= 40 ? 'met' : 'yeu';
-    const soLa = gmSoLa(st);
-    khung.append(h('section', { class: 'the gm-cay' },
+    const sk = gmMucSk(st), soLa = gmSoLa(st);
+    bang.append(h('section', { class: 'the gm-cay' },
       anhCayGame(),
       h('div', { class: 'gm-ten' }, h('b', {}, cay.ten), h('span', { class: 'gm-sk gm-' + sk }, gd.suc_khoe[sk])),
       h('div', { class: 'gm-thanh' }, h('span', { class: 'gm-' + sk, style: 'width:' + st.sk + '%' })),
@@ -161,8 +168,7 @@ async function manHinhGame(goc, nd) {
   };
 
   const xongViec = (dung, loi, tuoi) => {
-    const n = homNaySo();
-    const truocLa = gmSoLa(st);
+    const n = gmHomNaySo(st), truocLa = gmSoLa(st);
     if (dung) { st.la += 10; st.sk = Math.min(100, st.sk + 10); } else st.sk = Math.max(10, st.sk - 15);
     st.chuoi = st.ngayCham === n - 1 ? st.chuoi + 1 : 1;
     st.ngayCham = n;
@@ -174,54 +180,92 @@ async function manHinhGame(goc, nd) {
   };
 
   const veViec = () => {
-    const n = homNaySo();
-    const kho = n - st.tuoiNgay >= gd.ngay_dat_kho;
+    const n = gmHomNaySo(st), kho = n - st.tuoiNgay >= gd.ngay_dat_kho;
     const the = h('section', { class: 'the' }, h('h3', {}, gd.tieu_de_viec));
-    if (st.hn.xong) {
-      the.append(h('p', { class: st.hn.dung ? 'gm-dung' : 'gm-sai' }, st.hn.kq), h('p', { class: 'bao xanh' }, gd.xong_hom_nay));
-    } else if (!st.hn.kiem) {
-      the.append(h('button', { class: 'nut', onclick: () => { st.hn.kiem = true; hieu = { kiem: true, kho }; gmGhi(st); ve(); } }, gd.nut_kiem_dat));
-    } else {
-      the.append(h('p', { class: 'gm-dat ' + (kho ? 'gm-dat-kho' : 'gm-dat-am') }, kho ? gd.dat_kho : gd.dat_am), h('p', {}, gd.hoi_tuoi),
-        h('div', { class: 'gm-hai-nut' },
-          h('button', { class: 'nut', onclick: () => { st.tuoiNgay = n; xongViec(kho, kho ? gd.dung_tuoi : gd.sai_tuoi, true); } }, gd.nut_tuoi),
-          h('button', { class: 'nut phu', onclick: () => xongViec(!kho, kho ? gd.sai_chua_tuoi : gd.dung_chua_tuoi, false) }, gd.nut_chua_tuoi)));
-    }
-    khung.append(the);
+    if (st.hn.xong) the.append(h('p', { class: st.hn.dung ? 'gm-dung' : 'gm-sai' }, st.hn.kq), h('p', { class: 'bao xanh' }, gd.xong_hom_nay));
+    else if (!st.hn.kiem) the.append(h('button', { class: 'nut', onclick: () => { st.hn.kiem = true; hieu = { kiem: true, kho }; gmGhi(st); ve(); } }, gd.nut_kiem_dat));
+    else the.append(h('p', { class: 'gm-dat ' + (kho ? 'gm-dat-kho' : 'gm-dat-am') }, kho ? gd.dat_kho : gd.dat_am), h('p', {}, gd.hoi_tuoi),
+      h('div', { class: 'gm-hai-nut' },
+        h('button', { class: 'nut', onclick: () => { st.tuoiNgay = n; xongViec(kho, kho ? gd.dung_tuoi : gd.sai_tuoi, true); } }, gd.nut_tuoi),
+        h('button', { class: 'nut phu', onclick: () => xongViec(!kho, kho ? gd.sai_chua_tuoi : gd.dung_chua_tuoi, false) }, gd.nut_chua_tuoi)));
+    bang.append(the);
   };
 
-  const veCho = () => {
-    const c = gd.cho_dat.find(x => x.ma === st.cho) || {};
-    const the = h('section', { class: 'the' }, h('h3', {}, gd.tieu_de_cho), h('p', {}, c.ten || ''),
-      h('p', { class: c.dung ? 'gm-dung' : 'gm-sai' }, c.loi || ''));
-    const doi = h('details', {}, h('summary', {}, gd.nut_doi_cho), ...nutCho(ve));
-    the.append(doi);
-    khung.append(the);
+  // Ánh sáng của góc đang đặt cây (câu hợp/chưa hợp của Góc cây) + dời sang góc khác
+  const veAnhSang = () => {
+    if (!ctx) return;
+    const tb = h('p', { class: 'gm-sai', hidden: '' });
+    const doi = h('details', {}, h('summary', {}, gd.nut_doi_goc), h('p', {}, gd.hoi_cho_dat),
+      h('div', { class: 'gm-hai-nut' }, (typeof ctx.cacGoc === 'function' ? ctx.cacGoc() : ctx.cacGoc || []).map(g => h('button', { class: 'nut phu gm-cho' + (g.dang ? ' dang-chon' : ''), type: 'button', onclick: () => {
+        const loi = ctx.doiGoc(g.ma);
+        if (loi) { tb.textContent = loi; tb.hidden = false; return; }
+        if (ctx.lamMoi) ctx.lamMoi(); // Góc cây vẽ lại + đưa thẻ ánh sáng mới
+        ve();
+      } }, g.ten))), tb);
+    bang.append(h('section', { class: 'the' }, ctx.theAnhSang ? ctx.theAnhSang() : '', doi));
   };
 
   const veKienThuc = () => {
-    khung.append(h('section', { class: 'the' },
+    bang.append(h('section', { class: 'the' },
       h('p', { class: 'nho' }, gd.mo_phong),
       h('p', { class: 'nho' }, gd.kien_thuc),
-      h('ul', { class: 'nho' }, (cay.nguon || []).map(s => h('li', {}, h('a', { href: s.link, target: '_blank', rel: 'noopener' }, s.ten)))),
-      typeof vpNut === 'function' ? vpNut(nd) : '', // Bước 4 "Vườn cây của tôi" + vương miện (vuon-pb.js)
-      typeof gcNut === 'function' ? gcNut(nd) : '', // Bước 3 "Góc cây của tôi" (goc-cay.js)
-      h('a', { class: 'nut phu', href: '/' }, gd.ve_trang_chu)));
+      h('ul', { class: 'nho' }, (cay.nguon || []).map(s => h('li', {}, h('a', { href: s.link, target: '_blank', rel: 'noopener' }, s.ten))))));
   };
 
   const veThu = () => {
     if (!thu) return;
-    khung.append(h('section', { class: 'the gm-thu' },
-      h('button', { class: 'nut phu', onclick: () => { st.lech = (st.lech || 0) + 1; baoNgay = gmQuaNgay(st, homNaySo(), gd); baoLaMoi = false; gmGhi(st); ve(); } }, gd.thu_sang_ngay),
-      h('button', { class: 'nut phu', onclick: () => { localStorage.removeItem(GM_KHOA); st = null; baoNgay = []; baoLaMoi = false; ve(); } }, gd.thu_xoa),
-      // Bước 4 (chỉ ?thu=1): giả "Safari xóa dữ liệu" – xóa tiến trình + phiên trên máy, để thử vào lại bằng PIN
-      typeof tkThe === 'function' ? h('button', { class: 'nut phu', onclick: () => {
-        try { ['pb_game', 'pb_goc', 'pb_mua', 'pb_cay_nha', 'pb_dong_bo', 'pb_phien'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
-        location.reload();
-      } }, '🧪 Thử: xóa dữ liệu trình duyệt') : ''));
+    bang.append(h('section', { class: 'the gm-thu' },
+      h('button', { class: 'nut phu', onclick: () => { st.lech = (st.lech || 0) + 1; baoNgay = gmQuaNgay(st, gmHomNaySo(st), gd); baoLaMoi = false; gmGhi(st); ve(); } }, gd.thu_sang_ngay)));
   };
 
   ve();
+}
+
+/** Trang /?game=1 (gọn): thẻ tài khoản · thẻ Góc cây có tình trạng cây ảo · nút thử. */
+async function manHinhGame(goc, nd) {
+  const gd = await gmGd();
+  const thu = new URLSearchParams(location.search).get('thu') === '1';
+  // Bước 4: có tài khoản → kéo tiến trình mới hơn từ tài khoản về trước khi đọc (tối đa 4 giây)
+  if (typeof tkSanSang === 'function') await tkSanSang();
+  goc.textContent = '';
+  if (!document.getElementById('gm-css')) document.head.append(h('style', { id: 'gm-css' }, GM_CSS));
+  goc.append(h('h2', { class: 'gm-tieu-de' }, gd.tieu_de));
+  if (typeof tkThe === 'function') goc.append(tkThe(nd));
+  const theGoc = h('section', { class: 'the gm-goc' });
+  goc.append(theGoc);
+
+  const veGoc = async () => {
+    const J = typeof gcJson === 'function' ? await gcJson().catch(() => null) : null;
+    const { st, bao } = gmDocQuaNgay(gd);
+    const phan = [h('h3', {}, J ? J.cau_chu.tieu_de : '🛋️ Góc cây của tôi')];
+    if (st) {
+      phan.push(h('p', { class: 'gm-tinh-trang' }, h('b', {}, gd.tinh_trang.replace('{sk}', gd.suc_khoe[gmMucSk(st)]))),
+        h('p', { class: st.hn.xong ? 'bao xanh' : 'gm-nhac' }, st.hn.xong ? gd.xong_hom_nay : gd.chua_cham),
+        ...bao.map(t => h('p', { class: 'gm-nhac' }, t)));
+      if (!st.hn.xong && typeof gcMo === 'function') phan.push(h('button', { class: 'nut', type: 'button', onclick: () => gcMo(nd, { cham: true, khiDong: veGoc }) }, gd.nut_cham_cay));
+    } else phan.push(h('p', {}, gd.chua_nuoi));
+    if (typeof gcMo === 'function') {
+      const b = gcNut(nd, st && !st.hn.xong ? 'nut phu' : 'nut');
+      b.onclick = () => gcMo(nd, { khiDong: veGoc });
+      phan.push(b);
+    }
+    theGoc.replaceChildren(...phan);
+  };
+  await veGoc();
+
+  if (thu) goc.append(h('section', { class: 'the gm-thu' },
+    h('button', { class: 'nut phu', onclick: () => { const st = gmDoc(); if (!st) return; st.lech = (st.lech || 0) + 1; gmGhi(st); veGoc(); } }, gd.thu_sang_ngay),
+    h('button', { class: 'nut phu', onclick: () => { // chơi lại: bỏ cây ảo + chỗ của nó trong Góc cây
+      try { localStorage.removeItem(GM_KHOA); } catch (e) { /* bỏ qua */ }
+      if (typeof gcBoCayAo === 'function') gcBoCayAo();
+      veGoc();
+    } }, gd.thu_xoa),
+    // Bước 4 (chỉ ?thu=1): giả "Safari xóa dữ liệu" – xóa tiến trình + phiên trên máy, để thử vào lại bằng PIN
+    typeof tkThe === 'function' ? h('button', { class: 'nut phu', onclick: () => {
+      try { ['pb_game', 'pb_goc', 'pb_mua', 'pb_cay_nha', 'pb_dong_bo', 'pb_phien'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
+      location.reload();
+    } }, '🧪 Thử: xóa dữ liệu trình duyệt') : ''));
+  goc.append(h('p', {}, h('a', { class: 'nut phu', href: '/' }, gd.ve_trang_chu)));
 }
 
 const GM_CSS = `
@@ -251,4 +295,14 @@ const GM_CSS = `
 .gm-cho.dang-chon { background: var(--ok-nen); }
 .gm details summary { cursor: pointer; color: var(--xanh-dam); font-weight: 600; margin-top: 6px; }
 .gm-thu { border: 1.5px dashed var(--sap); display: grid; gap: 8px; }
+.gm-goc { display: grid; gap: 8px; }
+.gm-goc h3, .gm-goc p { margin: 0; }
+.gm-tinh-trang { color: var(--xanh-dam); }
+.gm-bang-nen { position: fixed; inset: 0; z-index: 85; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
+.gm-bang { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--nen, #f6f8f3); border-radius: 18px 18px 0 0; padding: 10px 12px 28px; }
+.gm-bang .the { margin: 10px 0; }
+.gm-bang-dau { display: flex; justify-content: space-between; align-items: center; position: sticky; top: -10px; background: var(--nen, #f6f8f3); padding: 6px 2px; z-index: 2; }
+.gm-bang-dau h3 { margin: 0; color: var(--xanh-dam); }
+.gm-dong { background: #fff; border: 1px solid var(--vien, #ddd); border-radius: 99px; width: 36px; height: 36px; font-size: 16px; cursor: pointer; }
+@media (min-width: 560px) { .gm-bang-nen { align-items: center; } .gm-bang { border-radius: 18px; } }
 `;
