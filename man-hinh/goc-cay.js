@@ -189,6 +189,17 @@ async function gcMo(nd, opts) {
       }
     }
     if (lech[s.id]) p.x += lech[s.id]; // tự tránh đè chồng (tinhLech)
+    // 03/12/2026 (anh báo ghế đẩu + cây đè lên sofa): món đứng trên SÀN có chân rơi vào đồ vẽ sẵn của hình nền (g.cam: sofa,
+    // bàn tròn, gầm bàn) → bật ra mép trái/phải hoặc lên phía trước, chọn chỗ gần nhất (kéo thả cũng vậy).
+    if (p.san && g.cam) g.cam.forEach(c => {
+      if (!(p.x > c[0] - 2 && p.x < c[2] + 2 && p.y > c[1] && p.y < c[3])) return;
+      const ra = [{ x: c[0] - 3, y: p.y }, { x: c[2] + 3, y: p.y }, { x: p.x, y: c[3] + 2 }]
+        .filter(q => q.x > 2 && q.x < 98 && q.y <= 100)
+        .sort((a, b) => Math.hypot(a.x - p.x, (a.y - p.y) * 1.5) - Math.hypot(b.x - p.x, (b.y - p.y) * 1.5));
+      if (!ra[0]) return;
+      p.x = ra[0].x;
+      if (ra[0].y !== p.y) { p.y = ra[0].y; p.rong_cm = rongSan(g, p.y); p.z = Math.round(p.y * 10); }
+    });
     return p;
   };
 
@@ -331,12 +342,20 @@ async function gcMo(nd, opts) {
         const p = viTri(g, s, v);
         const nhom = [], kc = kichCay(v.ma), wc = rongPhanTram(kc, p) * co;
         // bóng dưới chân chậu (có dĩa lót thì bóng theo dĩa)
-        nhom.push(v.dia ? veBong(J.dia_lot.hinh, v.lat, p.x, p.y + wc * 0.012, wc * J.dia_lot.w, p.z - 1) : veBong(hinhCay(v.ma), v.lat, p.x, p.y, wc, p.z - 1));
-        if (v.dia) nhom.push(anh('/hinh/game/' + J.dia_lot.hinh, p.x, p.y + wc * 0.012, wc * J.dia_lot.w, J.dia_lot.day, p.z, lat));
+        // 03/12/2026 (anh báo chậu không lồng vào dĩa): dĩa hạ xuống để đáy chậu nằm ở lòng dĩa (độ cao 'long' của hình dĩa),
+        // rồi vẽ lại thành dĩa phía trước (từ 'vien_truoc' trở xuống) đè lên chân chậu → chậu ngồi TRONG dĩa.
+        const DL = J.dia_lot, dw = wc * DL.w, dy = p.y + ((DL.day || 0.8) - (DL.long || 0.58)) * dw / GC_TL;
+        nhom.push(v.dia ? veBong(DL.hinh, v.lat, p.x, dy, dw, p.z - 1) : veBong(hinhCay(v.ma), v.lat, p.x, p.y, wc, p.z - 1));
+        if (v.dia) nhom.push(anh('/hinh/game/' + DL.hinh, p.x, dy, dw, DL.day, p.z, lat));
         nhom.push(anh(hinhCay(v.ma), p.x, p.y, wc, kc.day || 0.96, p.z + 1, lat));
         hopMon[s.id] = hopVat(hinhCay(v.ma), v.lat, p.x, p.y, wc, kc.day || 0.96);
         const ch = J.chau.find(c => c.ma === v.chau);
         if (ch && ch.phu) nhom.push(anh('/hinh/game/' + ch.phu, p.x, p.y, wc * ch.phu_w, ch.phu_day, p.z + 1, 'gc-phu' + lat));
+        if (v.dia) { // thành dĩa phía trước
+          const cat = DL.vien_truoc || 0.6, vt = anh('/hinh/game/' + DL.hinh, p.x, dy, dw, DL.day, p.z + 2, 'gc-dia-truoc' + lat);
+          vt.style.clipPath = 'inset(' + (cat * 100) + '% 0 0 0)'; vt.dataset.cat = cat;
+          nhom.push(vt);
+        }
         const tt = (J.cay_hop[v.ma] || [])[ms - 1];
         const dau = h('span', { class: 'gc-dau ' + tt }, tt === 'hop' ? '✓' : tt === 'tam' ? '!' : '⚠️');
         dau.style.cssText = 'left:' + (p.x + wc * 0.2) + '%;bottom:' + (100 - p.y + wc / GC_TL * 0.32) + '%;z-index:' + (p.z + 3);
@@ -650,8 +669,10 @@ async function gcMo(nd, opts) {
           continue;
         }
         const im = await tai(el.getAttribute('src')), L = (r.left - goc.left) * k, T = (r.top - goc.top) * k;
-        if (el.classList.contains('gc-lat')) { x.save(); x.translate(L + r.width * k, T); x.scale(-1, 1); x.drawImage(im, 0, 0, r.width * k, r.height * k); x.restore(); }
-        else x.drawImage(im, L, T, r.width * k, r.height * k);
+        const cat = +el.dataset.cat || 0, rw = r.width * k, rh = r.height * k; // cat: phần trên bị cắt (thành dĩa phía trước)
+        const ve1 = (X, Y) => x.drawImage(im, 0, im.height * cat, im.width, im.height * (1 - cat), X, Y + rh * cat, rw, rh * (1 - cat));
+        if (el.classList.contains('gc-lat')) { x.save(); x.translate(L + rw, T); x.scale(-1, 1); ve1(0, 0); x.restore(); }
+        else ve1(L, T);
       }
       const chu = C.dong_anh;
       x.font = '600 22px system-ui, -apple-system, "Segoe UI", sans-serif';
