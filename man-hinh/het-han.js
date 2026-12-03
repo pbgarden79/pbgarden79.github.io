@@ -31,7 +31,9 @@ function manHinhHetHan(nd, han, moKichHoat) {
   // Bước 2: mã QR + nút "Tôi đã chuyển khoản"
   const chonGoi = async (loai) => {
     bao.textContent = '';
-    const r = await goiHam('tao_yeu_cau_gia_han', { p_loai: loai, p_ma: maCay }, false);
+    // Công tắc thử /?thu=het-han (chủ shop, app.js): hiện màn mã QR bằng số liệu giả, KHÔNG tạo yêu cầu gia hạn thật
+    const r = window.pbThuHetHan ? { ok: true, data: { ok: true, id: 0, ma_ck: 'PBTHU', so_tien: g[loai].so_tien, loai, trang_thai: 'cho_ck' } }
+      : await goiHam('tao_yeu_cau_gia_han', { p_loai: loai, p_ma: maCay }, false);
     const d = r.data || {};
     if (!r.ok || !d.ok) { bao.textContent = d.loi === 'qua_nhieu' ? c.qua_nhieu : c.loi_mang; return; }
     if (d.trang_thai === 'da_ck') return veDangCho(d);
@@ -45,6 +47,7 @@ function manHinhHetHan(nd, han, moKichHoat) {
           .then(() => { n.textContent = 'Đã chép'; }, () => { /* máy chặn chép → khách tự gõ */ }); } }, 'Chép') : '');
     const nutDaCk = h('button', { class: 'nut' }, c.nut_da_ck);
     nutDaCk.onclick = async () => {
+      if (window.pbThuHetHan) { bao.className = 'bao xanh'; bao.textContent = '👑 Chế độ thử: không gửi báo chuyển khoản thật, khách sẽ thấy dòng chờ shop duyệt ở bước này.'; return; }
       nutDaCk.disabled = true;
       const k = await goiHam('bao_da_chuyen_khoan', { p_id: d.id }, false);
       if (!k.ok || !k.data || !k.data.ok) { nutDaCk.disabled = false; bao.textContent = c.loi_mang; return; }
@@ -95,7 +98,7 @@ function manHinhHetHan(nd, han, moKichHoat) {
 
   veChonGoi();
   // Vào lại trang: có yêu cầu đang chờ / bị từ chối gần đây → hiện luôn trạng thái
-  if (coQR) goiHam('gia_han_cua_toi', {}, false).then(y => {
+  if (coQR && !window.pbThuHetHan) goiHam('gia_han_cua_toi', {}, false).then(y => {
     if (!y.ok || !y.data) return;
     if (y.data.trang_thai === 'da_ck') veDangCho(y.data);
     else if (y.data.trang_thai === 'tu_choi') veTuChoi(y.data);
