@@ -37,5 +37,15 @@
   "mo_phong": "Đây là cây ảo, đất khô nhanh hay chậm trong game chỉ là mô phỏng. Với cây thật, anh/chị luôn sờ đất trước khi tưới ạ.",
   "ve_trang_chu": "← Về trang chủ",
   "thu_sang_ngay": "⏩ (Thử) Sang ngày mới",
-  "thu_xoa": "🗑️ (Thử) Chơi lại từ đầu"
+  "thu_xoa": "🗑️ (Thử) Chơi lại từ đầu",
+  "_gop_goc_cay": "03/12/2026: cây ảo nằm trong Góc cây của tôi (DE_XUAT_GOP_CAY_AO.md, chủ shop DUYỆT nguyên văn 03/12). Chỗ đặt = góc nhà; cho_dat chỉ còn dùng để chuyển cây cũ sang góc (sang-diu → Phòng khách, nang-gat → Ban công, goc-toi → Bàn làm việc). {sk} = chữ sức khỏe.",
+  "tinh_trang": "🌱 Cây Monstera Albo ảo: {sk}",
+  "chua_cham": "Hôm nay anh/chị chưa ghé chăm cây ạ.",
+  "chua_nuoi": "Dạ anh/chị vào Góc cây để nhận nuôi một cây Monstera Albo ảo nhé ạ.",
+  "nhan_cay_ao": "🌱 Cây ảo của bạn",
+  "nut_cham_cay": "🌱 Chăm cây ảo",
+  "nut_doi_goc": "🏠 Dời cây sang góc khác",
+  "het_cho": "Dạ góc này đã kín chỗ đặt cây ạ. Anh/chị bỏ bớt một cây hoặc chọn góc khác rồi nhận nuôi nhé.",
+  "khong_bo": "Dạ đây là cây anh/chị đang nuôi nên không bỏ ra được ạ, mình chỉ dời sang góc khác thôi nhé.",
+  "goc_cu": { "sang-diu": "phong-khach", "nang-gat": "ban-cong", "goc-toi": "ban-lam-viec" }
 }
