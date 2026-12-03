@@ -13,8 +13,24 @@ function h(tag, attrs, ...con) {
 
 function homNay() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date()); }
 
+// Tải 1 file nội dung. Đứt mạng (TypeError, "Load failed" trên Safari) hoặc máy chủ 5xx → tự thử lại tối đa 2 lần, cách ~1 giây.
+// 404 hoặc JSON hỏng → báo ngay, không thử lại. Lỗi luôn ghi kèm tên file để biết file nào đứt.
+async function layNoiDungMotFile(f) {
+  for (let lan = 0; ; lan++) {
+    try {
+      const r = await fetch('noi-dung/' + f, { cache: 'no-cache' });
+      if (!r.ok) { const e = new Error('HTTP ' + r.status); e.thuLai = r.status >= 500; throw e; }
+      return f.endsWith('.json') ? await r.json() : await r.text();
+    } catch (e) {
+      const dut = e instanceof TypeError || e.thuLai === true;
+      if (!dut || lan >= 2) { try { e.message = f + ': ' + e.message; } catch (_) {} throw e; }
+      await new Promise(xong => setTimeout(xong, 1000));
+    }
+  }
+}
+
 async function napNoiDung() {
-  const lay = f => fetch('noi-dung/' + f, { cache: 'no-cache' }).then(r => (f.endsWith('.json') ? r.json() : r.text()));
+  const lay = layNoiDungMotFile;
   const [cay, combo, goi, loiNhan, lienHe, dongY, sauBan] = await Promise.all(
     ['cay.json', 'combo.json', 'goi.json', 'loi-nhan.json', 'lien-he.json', 'dong-y.md', 'sau-ban.json'].map(lay));
   return { cay, combo, goi, loiNhan, lienHe, dongY: dongY.trim(), sauBan };
