@@ -375,6 +375,9 @@ async function gcMo(nd, opts) {
           const el = h('img', { class: 'gc-mon gc-phu' + lat, src: '/hinh/game/' + ch.phu, alt: '', decoding: 'async', draggable: 'false' });
           el.style.cssText = 'left:' + (p.x - pw / 2) + '%;width:' + pw + '%;height:' + ph + '%;bottom:' + (100 - p.y - (1 - (ch.phu_day || 1)) * ph) + '%;z-index:' + (p.z + 1);
           nhom.push(el);
+          // 03/12/2026 (anh báo chậu đè lên cây): vẽ lại LỚP LÁ (hình cây đã bỏ chậu gốm + đất: hinh/game/la-*.webp) đè lên vỏ chậu mới
+          // → lá rủ phía trước chậu vẫn hiện, chỉ chậu gốm cũ bị che.
+          nhom.push(anh(hinhCay(v.ma).replace('/cay-', '/la-'), p.x, yCay, wc, kc.day || 0.96, p.z + 3, 'gc-la' + lat));
         }
         if (v.dia) { // thành dĩa phía trước
           const cat = DL.vien_truoc || 0.6, vt = anh('/hinh/game/' + DL.hinh, p.x, dy, dw, DL.day, p.z + 2, 'gc-dia-truoc' + lat);
@@ -383,13 +386,12 @@ async function gcMo(nd, opts) {
         }
         const tt = (J.cay_hop[v.ma] || [])[ms - 1];
         const dau = h('span', { class: 'gc-dau ' + tt }, tt === 'hop' ? '✓' : tt === 'tam' ? '!' : '⚠️');
-        dau.style.cssText = 'left:' + (p.x + wc * 0.2) + '%;bottom:' + (100 - yCay + wc / GC_TL * 0.32) + '%;z-index:' + (p.z + 3);
+        dau.style.cssText = 'left:' + (p.x + wc * 0.2) + '%;bottom:' + (100 - yCay + wc / GC_TL * 0.32) + '%;z-index:' + (p.z + 4);
         nhom.push(dau);
         // Cây ảo: nhãn "Cây ảo của bạn", màu theo sức khỏe, bong bóng 💧 khi hôm nay chưa chăm; chạm → bảng chăm (không mở khay, không bỏ ra)
         const ao = v.ao && coGame && gmDoc();
         if (ao) {
-          const anhCay = nhom.find(el => el.tagName === 'IMG' && el.src.includes('/cay-'));
-          if (anhCay) anhCay.classList.add('gc-ao', 'gm-sk-' + gmMucSk(ao));
+          nhom.filter(el => el.tagName === 'IMG' && /\/(cay|la)-/.test(el.src)).forEach(x => x.classList.add('gc-ao', 'gm-sk-' + gmMucSk(ao))); // cả lớp lá
           const cao = wc / GC_TL * 0.9;
           const nhan = h('span', { class: 'gc-nhan-ao' }, gd.nhan_cay_ao);
           nhan.style.cssText = 'left:' + p.x + '%;bottom:' + Math.min(96, 100 - yCay + cao) + '%;z-index:' + (p.z + 4);
