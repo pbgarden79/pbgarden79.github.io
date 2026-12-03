@@ -1,0 +1,47 @@
+{
+  "_ghi_chu": "Game Vườn Pb Bước 5 – quà thật. Câu chữ anh DUYỆT nguyên văn 03/12/2026 (DE_XUAT_GAME_BUOC5.md mục 8). Điều kiện + mức trần nằm trên máy chủ (supabase/27_qua_thuong.sql).",
+  "tieu_de": "🎁 Quà Vườn Pb",
+  "gioi_thieu": "Dạ chăm cây đều tay là có quà thật từ shop ạ. Mỗi mốc anh/chị nhận được 1 lần.",
+  "moc": {
+    "tuan_dau": { "ten": "🌱 Tuần chăm đầu tiên", "dk": "Dạ kiểm tra nước lần thứ hai cho một cây, không trễ quá 2 ngày so với ngày hẹn ạ.", "qua": "Thêm 7 ngày phần nâng cao" },
+    "cham_4_tuan": { "ten": "🌿 Chăm đều 4 tuần", "dk": "Dạ chăm liên tục 4 lần cho một cây, mỗi lần không trễ quá 2 ngày ạ.", "qua": "1 tháng phần nâng cao hoặc mã giảm 10% đơn cây tiếp theo" },
+    "du_7_loai": { "ten": "👑 Sưu tập đủ 7 loại", "dk": "Dạ kích hoạt combo đủ 7 loại cây của shop ạ.", "qua": "Chậu mini hoặc gói phân bón nhỏ, nhận tại shop" }
+  },
+  "tien_do": "{a}/{b}",
+  "chua_dat": "Chưa đạt",
+  "nut_nhan": "🎁 Nhận quà",
+  "co_qua": "🎁 Có quà chờ nhận",
+
+  "hoi_chon": "Dạ anh/chị chọn 1 trong 2 quà nhé ạ:",
+  "chon": {
+    "30_ngay": "📅 1 tháng nâng cao",
+    "giam_10": "🎟️ Mã giảm 10%",
+    "chau_mini": "🪴 Chậu mini",
+    "phan_bon": "🌱 Gói phân bón nhỏ"
+  },
+  "ghi_chu_giam": "Dạ mã giảm 10% cho đơn cây tiếp theo (tối đa 100.000đ), dùng trong 60 ngày ạ.",
+  "nut_huy": "Để sau",
+
+  "da_cong": "🎉 Dạ shop đã cộng thêm {n} ngày phần nâng cao, anh/chị dùng đến {ngay} ạ!",
+  "cho_duyet": "Dạ shop đã nhận yêu cầu, sẽ duyệt quà trong ngày ạ. Anh/chị mở lại mục này để xem mã nhé.",
+  "ma_giam_tieu_de": "🎟️ Mã giảm giá của anh/chị",
+  "ma_giam_ghi_chu": "Dạ giảm 10% đơn cây tiếp theo (tối đa 100.000đ), dùng đến {ngay}. Mỗi mã dùng 1 lần ạ. Khi đặt cây, anh/chị gửi mã này cho shop qua Messenger hoặc đưa shop xem tại cửa hàng nhé.",
+  "hien_vat_tieu_de": "🎁 Mã nhận quà của anh/chị",
+  "hien_vat_ghi_chu": "Dạ anh/chị ghé shop hoặc nhắn shop để nhận {qua} trước ngày {ngay} ạ. Anh/chị đưa shop xem mã này giúp em nhé.",
+  "ten_hien_vat": { "chau_mini": "chậu mini", "phan_bon": "gói phân bón nhỏ" },
+  "phan_bon_ghi_chu": "Dạ cách bón phân an toàn cho cây, anh/chị xem bài \"Bón phân\" trong Thư viện hướng dẫn ạ.",
+  "nut_sao_chep": "📋 Sao chép mã",
+  "da_sao_chep": "Dạ đã sao chép mã ạ.",
+  "nut_nhan_shop": "💬 Nhắn shop",
+  "da_dung": "✅ Đã dùng ngày {ngay}",
+  "het_han_ma": "Dạ mã đã hết hạn ngày {ngay} ạ.",
+  "tu_choi": "Dạ quà lần này shop chưa duyệt được ạ. Anh/chị nhắn shop để được hỗ trợ, hoặc chọn lại quà nhé.",
+  "het_luot": "Dạ quà này tháng này shop đã trao hết rồi ạ. Mốc của anh/chị vẫn giữ nguyên, mình nhận từ ngày 1 tháng sau nhé ạ.",
+  "loi": "Dạ chưa nhận được quà, anh/chị thử lại sau giúp em ạ.",
+
+  "khoa_tieu_de": "🔒 Quà Vườn Pb",
+  "khoa_moi": "Dạ quà thật của Vườn Pb (thêm ngày nâng cao, mã giảm giá, quà tại shop) dành cho khách đã mua combo và kích hoạt ạ. Khi anh/chị kích hoạt bằng chính số điện thoại này, sao và quà bắt đầu tính ngay ạ. 🎁",
+  "khoa_nut": "🌿 Xem cây có ở shop",
+
+  "chu_shop": "👑 Chế độ chủ shop: bấm Nhận là gửi tin THỬ, không cộng ngày, không tính vào mức trần."
+}
