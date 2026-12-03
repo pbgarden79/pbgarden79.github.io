@@ -1,4 +1,5 @@
 {
+  "_ghi_chu_cam": "goc[].cam (03/12/2026): vùng đồ có sẵn trong hình nền (sofa, bàn tròn, gầm bàn) – [trái, trên, phải, dưới] theo % khung. Món đứng trên SÀN có chân rơi vào vùng này thì tự bật ra mép gần nhất (không đặt chồng lên sofa/bàn).",
   "_ghi_chu": "Game Vườn Pb – Bước 3 'Góc cây của tôi' (thiết kế DE_XUAT_GAME_BUOC3.md, anh duyệt 02/12/2026). Góc nhà + ô đặt đồ (x = tâm ngang %, y = đường sàn % từ trên xuống, rong_cm = bề ngang khung cảnh tính bằng cm ở độ sâu của ô – đo theo phối cảnh 03/12/2026; ô den.ban = chỗ đặt đèn bàn trên bậu cửa/bàn/gờ tường). Món: cao_cm = chiều cao thật, hinh_cao = phần có vật trong khung hình (đo bằng máy) → mọi món đúng cỡ thật so với nhau. phoi_canh (từng góc): chan_troi = đường chân trời (% dọc), k → bề ngang khung ở đường sàn y = k / (y − chan_troi) cm, san_tu = mép sàn xa nhất (%); dùng khi khách GIỮ RỒI KÉO món trên sàn (to/nhỏ theo xa gần) + món + mốc sao + câu chữ. Món 'shop: true' = nhãn 'Có ở shop' và vào tin báo giá. 'sao' = số sao (tổng, Bước 2) cần để mở. 'day'/'dinh' = mép dưới/trên thật của hình (phần còn lại trong suốt). Ánh sáng: 1 ít sáng, 2 sáng dịu, 3 sáng nhiều, 4 nắng chiếu thẳng; đèn nâng 1 bậc khi mức ≤ 2 (nguồn: Illinois Extension).",
   "trang_thai": "Chủ shop DUYỆT nguyên văn toàn bộ câu chữ + tên món 02/12/2026; thêm huong_dan_keo + xep_lai (giữ rồi kéo) DUYỆT 02/12/2026 tối; thêm huong_dan_chinh + cu_* (thanh chỉnh cỡ/xoay mặt/đổi món) DUYỆT 03/12/2026",
   "bao_gia_bat": false,
@@ -14,6 +15,7 @@
         { "id": "pk", "loai": "pk", "x": 9, "y": 99, "rong_cm": 170 }
       ] },
     { "ma": "phong-khach", "ten": "🛋️ Phòng khách", "hinh": "goc-phong-khach.webp", "sang": 2, "phoi_canh": { "chan_troi": 44, "k": 9703, "san_tu": 66 },
+      "cam": [[0, 56, 23, 81], [71, 60, 100, 78]],
       "o": [
         { "id": "c1", "loai": "cay", "x": 48, "y": 92, "rong_cm": 202 },
         { "id": "c2", "loai": "cay", "x": 90, "y": 66, "rong_cm": 299 },
@@ -23,6 +25,7 @@
         { "id": "pk", "loai": "pk", "x": 14, "y": 99, "rong_cm": 177 }
       ] },
     { "ma": "ban-lam-viec", "ten": "💻 Bàn làm việc", "hinh": "goc-ban-lam-viec.webp", "sang": 1, "phoi_canh": { "chan_troi": 31.2, "k": 9703, "san_tu": 68 },
+      "cam": [[23, 47, 100, 75]],
       "o": [
         { "id": "c1", "loai": "cay", "x": 52, "y": 46, "rong_cm": 277 },
         { "id": "c2", "loai": "cay", "x": 46, "y": 91, "rong_cm": 162 },
@@ -57,7 +60,8 @@
     { "ma": "chau-gom", "ten": "Chậu gốm", "shop": true },
     { "ma": "chau-nhua", "ten": "Chậu nhựa", "shop": true, "phu": "do-chau-nhua.webp", "phu_w": 0.47, "phu_day": 0.985 }
   ],
-  "dia_lot": { "ma": "dia-lot", "ten": "Dĩa lót", "shop": true, "hinh": "do-dia-lot.webp", "w": 0.6, "day": 0.8 },
+  "dia_lot": { "ma": "dia-lot", "ten": "Dĩa lót", "shop": true, "hinh": "do-dia-lot.webp", "w": 0.6, "day": 0.8, "long": 0.58, "vien_truoc": 0.6,
+    "_ghi_chu": "03/12/2026: chậu LỒNG vào dĩa – đáy chậu nằm ở độ cao 'long' của hình dĩa (lòng dĩa), phần hình dĩa từ 'vien_truoc' trở xuống (thành dĩa phía trước) vẽ đè lên chân chậu." },
   "mon": [
     { "ma": "ke-ghe-don", "loai": "ke", "ten": "Kệ ghế đòn gỗ", "hinh": "thiet-bi-ke-ghe-don.webp", "shop": true, "cao_cm": 40, "hinh_cao": 0.713, "day": 0.85, "tren": [{ "x": 0.5, "y": 0.33 }] },
     { "ma": "ke-3-tang", "loai": "ke", "ten": "Kệ 3 tầng", "hinh": "thiet-bi-ke-3-tang.webp", "shop": true, "cao_cm": 150, "hinh_cao": 0.926, "day": 0.96, "tren": [{ "x": 0.5, "y": 0.36 }, { "x": 0.5, "y": 0.83 }] },
