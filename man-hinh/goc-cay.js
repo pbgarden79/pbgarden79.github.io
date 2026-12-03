@@ -365,9 +365,11 @@ async function gcMo(nd, opts) {
         const DL = J.dia_lot, dw = wc * DL.w, dy = p.y + ((DL.day || 0.8) - (DL.long || 0.58)) * dw / GC_TL;
         nhom.push(v.dia ? veBong(DL.hinh, v.lat, p.x, dy, dw, p.z - 1) : veBong(hinhCay(v.ma), v.lat, p.x, p.y, wc, p.z - 1));
         if (v.dia) nhom.push(anh('/hinh/game/' + DL.hinh, p.x, dy, dw, DL.day, p.z, lat));
-        nhom.push(anh(hinhCay(v.ma), p.x, p.y, wc, kc.day || 0.96, p.z + 1, lat));
-        hopMon[s.id] = hopVat(hinhCay(v.ma), v.lat, p.x, p.y, wc, kc.day || 0.96);
         const ch = J.chau.find(c => c.ma === v.chau);
+        const yCay = p.y - (ch && ch.nang ? ch.nang * wc / GC_TL : 0); // chậu cao hơn (chậu tự tưới) → nâng cây cho mặt đất ngang miệng chậu
+        nhom.push(anh(hinhCay(v.ma), p.x, yCay, wc, kc.day || 0.96, p.z + 1, lat));
+        hopMon[s.id] = hopVat(hinhCay(v.ma), v.lat, p.x, yCay, wc, kc.day || 0.96);
+        hopMon[s.id].b = Math.max(hopMon[s.id].b, p.y);
         if (ch && ch.phu) { // chậu nhựa phủ đúng chậu gốm (rộng phu_w, cao phu_h theo cạnh hình cây)
           const pw = wc * ch.phu_w, ph = (ch.phu_h ? wc * ch.phu_h : pw) / GC_TL;
           const el = h('img', { class: 'gc-mon gc-phu' + lat, src: '/hinh/game/' + ch.phu, alt: '', decoding: 'async', draggable: 'false' });
@@ -381,7 +383,7 @@ async function gcMo(nd, opts) {
         }
         const tt = (J.cay_hop[v.ma] || [])[ms - 1];
         const dau = h('span', { class: 'gc-dau ' + tt }, tt === 'hop' ? '✓' : tt === 'tam' ? '!' : '⚠️');
-        dau.style.cssText = 'left:' + (p.x + wc * 0.2) + '%;bottom:' + (100 - p.y + wc / GC_TL * 0.32) + '%;z-index:' + (p.z + 3);
+        dau.style.cssText = 'left:' + (p.x + wc * 0.2) + '%;bottom:' + (100 - yCay + wc / GC_TL * 0.32) + '%;z-index:' + (p.z + 3);
         nhom.push(dau);
         // Cây ảo: nhãn "Cây ảo của bạn", màu theo sức khỏe, bong bóng 💧 khi hôm nay chưa chăm; chạm → bảng chăm (không mở khay, không bỏ ra)
         const ao = v.ao && coGame && gmDoc();
@@ -390,11 +392,11 @@ async function gcMo(nd, opts) {
           if (anhCay) anhCay.classList.add('gc-ao', 'gm-sk-' + gmMucSk(ao));
           const cao = wc / GC_TL * 0.9;
           const nhan = h('span', { class: 'gc-nhan-ao' }, gd.nhan_cay_ao);
-          nhan.style.cssText = 'left:' + p.x + '%;bottom:' + Math.min(96, 100 - p.y + cao) + '%;z-index:' + (p.z + 4);
+          nhan.style.cssText = 'left:' + p.x + '%;bottom:' + Math.min(96, 100 - yCay + cao) + '%;z-index:' + (p.z + 4);
           nhom.push(nhan);
           if (!ao.hn.xong) {
             const giot = h('span', { class: 'gc-giot-ao' }, '💧');
-            giot.style.cssText = 'left:' + (p.x - wc * 0.22) + '%;bottom:' + (100 - p.y + cao * 0.7) + '%;z-index:' + (p.z + 4);
+            giot.style.cssText = 'left:' + (p.x - wc * 0.22) + '%;bottom:' + (100 - yCay + cao * 0.7) + '%;z-index:' + (p.z + 4);
             nhom.push(giot);
           }
         }
