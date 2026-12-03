@@ -77,15 +77,35 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
   // HÔM NAY (man-hinh/hom-nay.js: chào + thời tiết + việc hôm nay + tiến độ), rồi nhắc sau bán + trang cây khi mở bằng mã (?c=)
   const coHomNay = typeof manHinhHomNay === 'function';
   if (coHomNay) t['hom-nay'].append(manHinhHomNay(nd, ma, conHan));
+  // Thẻ gia hạn (03/12/2026, sửa lỗi 1 BAO_CAO_LOI_0312): có id="gia-han" để nút "Xem cách gia hạn" (#hom-nay/gia-han) kéo tới.
+  // "Nhập mã của cây mới" → form kích hoạt hiện thay thẻ, có nút quay lại danh sách gói (lỗi 5).
+  const theGiaHan = () => {
+    const vungHH = h('div', { id: 'gia-han' });
+    const veGoi = () => { vungHH.replaceChildren(manHinhHetHan(nd, han, () => {
+      const lui = nd.loiNhan.xem_lai_goi ? h('button', { class: 'nut phu', type: 'button', onclick: veGoi }, nd.loiNhan.xem_lai_goi) : '';
+      vungHH.replaceChildren(manHinhKichHoat(nd, daKichHoat), lui);
+    })); };
+    veGoi();
+    return vungHH;
+  };
   if (ma) {
     const phan = h('div', {});
-    const hienKichHoat = () => { phan.textContent = ''; phan.append(manHinhKichHoat(nd, daKichHoat)); };
     phan.append(manHinhSauBan(nd, ma)); // mốc ngày 3/7 + chấm sao: hiện cả khi đã hết hạn
     if (conHan) phan.append(manHinhCham(nd, ma), manHinhNangCao(nd, ma, han));
-    else phan.append(manHinhHetHan(nd, han, hienKichHoat));
+    else phan.append(theGiaHan());
     if (coHomNay) t['hom-nay'].append(phan.firstChild, manHinhCoBan(nd, ma), phan); // sau bán lên trước trang cây
     else t['hom-nay'].append(manHinhCoBan(nd, ma), phan);
-  } else if (!coHomNay) t['hom-nay'].append(manHinhVuon(nd, ''), theNhapMa(nd));
+  } else {
+    if (!coHomNay) t['hom-nay'].append(manHinhVuon(nd, ''), theNhapMa(nd));
+    // Mở app từ biểu tượng ngoài màn hình (start_url "/", không có ?c=) mà đã hết hạn → vẫn có thẻ chọn gói (máy chủ tự lấy combo gần nhất)
+    if (!conHan) t['hom-nay'].append(theGiaHan());
+  }
+  // Bấm "Xem cách gia hạn" ở tab Thêm / Cây có vấn đề? → sang Hôm nay rồi kéo tới thẻ gia hạn
+  const keoGiaHan = () => { if (location.hash === '#hom-nay/gia-han') setTimeout(() => { const el = document.getElementById('gia-han'); if (el) el.scrollIntoView({ block: 'start' }); }, 80); };
+  window.removeEventListener('hashchange', window._pbKeoGiaHan || keoGiaHan);
+  window._pbKeoGiaHan = keoGiaHan;
+  window.addEventListener('hashchange', keoGiaHan);
+  keoGiaHan();
   // GAME VƯỜN PB bước 2 (man-hinh/game-sao.js): thẻ cấp/sao ở đầu Hôm nay + màn Nhiệm vụ (#hom-nay/nhiem-vu). Thiếu file thì bỏ qua.
   if (typeof gsGanHomNay === 'function') gsGanHomNay(t['hom-nay'], nd, conHan);
 
@@ -105,7 +125,7 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
     h('p', { class: 'han' + (conHan ? '' : ' den-han') }, conHan
       ? 'Còn ' + soNgayConLai(han) + ' ngày · dùng đến hết ' + ngayVN(han)
       : 'Đã hết hạn ngày ' + ngayVN(han)));
-  if (!conHan && ma) goi.append(h('a', { class: 'nut', href: '#hom-nay' }, 'Xem cách gia hạn'));
+  if (!conHan) goi.append(h('a', { class: 'nut', href: '#hom-nay/gia-han' }, 'Xem cách gia hạn'));
   t.them.append(goi);
   if (typeof theThuVien === 'function') t.them.append(theThuVien(conHan));
   t.them.append(h('section', { class: 'the' }, h('h3', {}, '💬 Hỏi shop'), nutLienHe(nd.lienHe, ma, ma && nd.combo[ma].cay)),
@@ -179,5 +199,5 @@ function veTrangCu(goc, nd, ma, han) {
 // Dự phòng 2 (27/11): xong → báo bao-loi.js trang đã hiện; hỏng → màn dự phòng (cách chăm cơ bản / Hỏi shop / Tải lại) + báo lỗi về shop
 khoiDong().then(() => { if (window.pbDaVe) pbDaVe(); }, e => {
   if (window.pbDuPhong) return pbDuPhong('khoi_dong', e && (e.message || String(e)));
-  document.getElementById('app').textContent = 'Không tải được trang. Anh/chị kiểm tra mạng rồi tải lại.';
+  document.getElementById('app').textContent = 'Dạ trang chưa tải được ạ. Anh/chị kiểm tra mạng rồi tải lại giúp shop nhé ạ.';
 });

@@ -1,6 +1,8 @@
 /* Giao diện chung – màu thương hiệu xanh lá. Sửa màu/chữ ở đây. */
 :root { --xanh-dam: #0f5a2e; --xanh: #4fa82e; --nen: #f3f6f1; --chu: #1d2b1f; --nhat: #5b6b5d; --vien: #e3eadf; }
 * { box-sizing: border-box; }
+/* 03/12/2026 (lỗi 2 BAO_CAO_LOI_0312): phần đánh dấu "hidden" luôn ẩn, kể cả nút .nut / textarea có display:block bên dưới */
+[hidden] { display: none !important; }
 body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--nen); color: var(--chu); }
 header { background: var(--xanh-dam); color: #fff; padding: 14px 16px; }
 header strong { font-size: 18px; display: block; }
