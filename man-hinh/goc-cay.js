@@ -191,10 +191,16 @@ async function gcMo(nd, opts) {
     if (lech[s.id]) p.x += lech[s.id]; // tự tránh đè chồng (tinhLech)
     // 03/12/2026 (anh báo ghế đẩu + cây đè lên sofa): món đứng trên SÀN có chân rơi vào đồ vẽ sẵn của hình nền (g.cam: sofa,
     // bàn tròn, gầm bàn) → bật ra mép trái/phải hoặc lên phía trước, chọn chỗ gần nhất (kéo thả cũng vậy).
+    // 04/12/2026 (anh báo ghế đẩu vẫn đè lên sofa): món khác cây (ghế đẩu, kệ, thiết bị…) rộng nên tính cả BỀ NGANG hình
+    // (rl/rr = mép trái/phải so với tâm), không chỉ điểm tâm; cây vẫn tính điểm tâm như cũ.
+    let rl = 0, rr = 0;
+    if (m && p.san) { const w = rongPhanTram(m, p) * coV(v), d = doHinh(m.hinh, v && v.lat); rl = (d[0] - 0.5) * w; rr = (d[2] - 0.5) * w; }
     if (p.san && g.cam) g.cam.forEach(c => {
-      if (!(p.x > c[0] - 2 && p.x < c[2] + 2 && p.y > c[1] && p.y < c[3])) return;
-      const ra = [{ x: c[0] - 3, y: p.y }, { x: c[2] + 3, y: p.y }, { x: p.x, y: c[3] + 2 }]
-        .filter(q => q.x > 2 && q.x < 98 && q.y <= 100)
+      const trai = p.x + rl, phai = p.x + rr;
+      const trongVung = p.y > c[1] && p.y < c[3] && (rr > rl ? phai > c[0] && trai < c[2] : p.x > c[0] - 2 && p.x < c[2] + 2);
+      if (!trongVung) return;
+      const ra = [{ x: c[0] - 3 - rr, y: p.y }, { x: c[2] + 3 - rl, y: p.y }, { x: p.x, y: c[3] + 2 }]
+        .filter(q => q.x + rl > 1 && q.x + rr < 99 && q.x > 2 && q.x < 98 && q.y <= 100)
         .sort((a, b) => Math.hypot(a.x - p.x, (a.y - p.y) * 1.5) - Math.hypot(b.x - p.x, (b.y - p.y) * 1.5));
       if (!ra[0]) return;
       p.x = ra[0].x;
