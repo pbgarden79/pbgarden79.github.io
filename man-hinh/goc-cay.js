@@ -76,7 +76,7 @@ async function gcMo(nd, opts) {
   // v.goc = 0,45,…,315 (lưu trên máy). Góc 225° và 270° lấy hình 135° và 90° rồi lật ngang; mọi góc khác cần hình riêng.
   // Cây chưa có hình nhiều góc → vẫn 🔄 lật 2 mặt như cũ (v.lat). v.lat cũ của cây nhiều góc vẫn hiểu là góc 0° lật ngang.
   const GOC_LAT = { 225: 135, 270: 90 };
-  const gocCoHinh = k => (J.goc_hinh || {})[k] || null;
+  const gocCoHinh = k => (J.goc_hinh || {})[k] || (J.goc_mon || {})[k] || null;
   const gocHopLe = (k, g) => { const co = gocCoHinh(k); return g === 0 || !!co && (co.includes(g) || (GOC_LAT[g] && co.includes(GOC_LAT[g]))); };
   const gocCay = v => { const g = ((Math.round((+v.goc || 0) / 45) * 45) % 360 + 360) % 360; return gocHopLe(v.ma, g) ? g : 0; };
   // hình + chiều lật của cây v: { f: hình cây, lat: có lật ngang không }
@@ -85,6 +85,16 @@ async function gcMo(nd, opts) {
     const g = gocCay(v);
     if (g === 0) return { f: hinhCay(v.ma), lat: !!v.lat };
     return GOC_LAT[g] && !gocCoHinh(v.ma).includes(g) ? { f: hinhCay(v.ma, GOC_LAT[g]), lat: true } : { f: hinhCay(v.ma, g), lat: false };
+  };
+  // ── 05/12/2026: món KHÔNG phải cây (thiết bị…) cũng xoay 45° khi có hình nhiều góc: J.goc_mon[mã món] = các góc đã vẽ;
+  // hình góc g = <m.hinh bỏ .webp>-<góc 3 số>.webp (vd thiet-bi-quat-hoi-nuoc-045.webp). Món chưa có thì vẫn 🔄 lật 2 mặt.
+  const hinhMonGoc = (m, v) => {
+    const tep = g => m.hinh.replace(/\.webp$/, '') + (g ? '-' + String(g).padStart(3, '0') : '') + '.webp';
+    if (!(J.goc_mon || {})[m.ma]) return { f: '/hinh/game/' + m.hinh, tep: m.hinh, lat: !!(v && v.lat), g: 0 };
+    const g = gocCay(v || { ma: m.ma });
+    if (g === 0) return { f: '/hinh/game/' + m.hinh, tep: m.hinh, lat: !!(v && v.lat), g: 0 };
+    const gg = GOC_LAT[g] && !gocCoHinh(m.ma).includes(g) ? GOC_LAT[g] : g, lat = gg !== g;
+    return { f: '/hinh/game/' + tep(gg), tep: tep(gg), lat, g: gg }; // g = góc của hình thật dùng (225/270 → 135/90, lật ngang)
   };
   const gocKe = v => { let g = gocCay(v); for (let i = 0; i < 8; i++) { g = (g + 45) % 360; if (gocHopLe(v.ma, g)) return g; } return 0; };
   // nhớ trước hình góc kế tiếp để bấm 🔄 không bị chớp
@@ -223,7 +233,7 @@ async function gcMo(nd, opts) {
     // 04/12/2026 (anh báo ghế đẩu vẫn đè lên sofa): món khác cây (ghế đẩu, kệ, thiết bị…) rộng nên tính cả BỀ NGANG hình
     // (rl/rr = mép trái/phải so với tâm), không chỉ điểm tâm; cây vẫn tính điểm tâm như cũ.
     let rl = 0, rr = 0;
-    if (m && p.san) { const w = rongPhanTram(m, p) * coV(v), d = doHinh(m.hinh, v && v.lat); rl = (d[0] - 0.5) * w; rr = (d[2] - 0.5) * w; }
+    if (m && p.san) { const w = rongPhanTram(m, p) * coV(v), hm = hinhMonGoc(m, v), d = doHinh(hm.tep, hm.lat); rl = (d[0] - 0.5) * w; rr = (d[2] - 0.5) * w; }
     if (p.san && g.cam) g.cam.forEach(c => {
       const trai = p.x + rl, phai = p.x + rr;
       const trongVung = p.y > c[1] && p.y < c[3] && (rr > rl ? phai > c[0] && trai < c[2] : p.x > c[0] - 2 && p.x < c[2] + 2);
@@ -261,8 +271,8 @@ async function gcMo(nd, opts) {
   };
   // Vùng sáng VÀNG của đèn: nón sáng từ bóng đèn chiếu xuống + quầng sáng trên mặt đặt (sàn/bàn/bậu) + loé ở bóng đèn.
   // m.bong_den = { x, y: tâm miệng chao đèn (tỉ lệ hình), rong: bề ngang miệng chao, lech: lệch quầng sáng }.
-  const veAnhSang = (m, lat, x, tren, w, yNen, z) => {
-    const bd = m.bong_den; if (!bd) return [];
+  const veAnhSang = (m, lat, x, tren, w, yNen, z, bdGoc) => {
+    const bd = bdGoc || m.bong_den; if (!bd) return []; // bdGoc: vị trí bóng đèn riêng của góc xoay (m.bong_goc[góc])
     const ih = w / GC_TL, bx = x - w / 2 + (lat ? 1 - bd.x : bd.x) * w, by = tren + bd.y * ih;
     if (yNen <= by + 2) return [];
     const tw = bd.rong * w, cao = yNen - by, pw = tw + cao * GC_TL * 0.62, px = bx + (lat ? -1 : 1) * (bd.lech || 0) * w;
@@ -291,7 +301,7 @@ async function gcMo(nd, opts) {
       const m = s.loai === 'cay' ? null : MON[v.ma];
       if (s.loai === 'cay' ? !nd.cay[v.ma] : (!m || m.treo)) return;
       const p = viTri(g, s, v, m), k = m || kichCay(v.ma), w = rongPhanTram(k, p) * coV(v);
-      const hg = m ? null : hinhGoc(v), f = m ? m.hinh : hg.f, lt = m ? v.lat : hg.lat, hv = hopVat(f, lt, p.x, p.y, w, m ? m.day : (k.day || 0.96));
+      const hg = m ? hinhMonGoc(m, v) : hinhGoc(v), f = m ? hg.tep : hg.f, lt = hg.lat, hv = hopVat(f, lt, p.x, p.y, w, m ? m.day : (k.day || 0.96));
       if (s.loai === 'den') { const dh = doHinh(f, lt), c = p.x - w / 2 + (dh[4] + dh[5]) / 2 * w, n = (dh[5] - dh[4]) * w * 1.3; hv.l = c - n / 2; hv.r = c + n / 2; } // đèn đứng: chỉ chân đèn chiếm chỗ, cần đèn vươn trên cao
       ds.push({ id: s.id, rong: p.rong_cm || 200, l: hv.l, r: hv.r, uu: UU[s.loai] || 0 });
     });
@@ -445,18 +455,19 @@ async function gcMo(nd, opts) {
       }
       const m = MON[v.ma]; if (!m) return;
       const p = viTri(g, s, v, m);
-      const w = rongPhanTram(m, p) * co, f = '/hinh/game/' + m.hinh;
+      const hm = hinhMonGoc(m, v), lt = hm.lat, latM = lt ? ' gc-lat' : ''; // hình + chiều lật theo góc xoay (món có goc_mon) hoặc v.lat
+      const w = rongPhanTram(m, p) * co, f = hm.f;
       const tren = m.treo ? -(m.dinh || 0) * w / GC_TL : p.y + (1 - (m.day || 1)) * w / GC_TL - w / GC_TL; // mép trên hình
-      const el = m.treo ? h('img', { class: 'gc-mon' + lat, src: f, alt: '', draggable: 'false' }) : anh(f, p.x, p.y, w, m.day, p.z, lat);
+      const el = m.treo ? h('img', { class: 'gc-mon' + latM, src: f, alt: '', draggable: 'false' }) : anh(f, p.x, p.y, w, m.day, p.z, latM);
       if (m.treo) el.style.cssText = 'left:' + (p.x - w / 2) + '%;width:' + w + '%;top:' + tren + '%;z-index:' + p.z;
       const nhom = [el];
-      if (!m.treo) nhom.unshift(veBong(f, v.lat, p.x, p.y, w, p.z - 1));
+      if (!m.treo) nhom.unshift(veBong(f, lt, p.x, p.y, w, p.z - 1));
       // đèn: nón sáng vàng xuống mặt đặt – đèn đứng/đèn bàn: chỗ đặt đèn; đèn thả: sàn dưới ô cây 1
       if (m.bong_den) {
         const c1 = g.o.find(q => q.id === 'c1');
-        veAnhSang(m, v.lat, p.x, tren, w, m.treo ? (c1 ? c1.y : 95) : p.y, p.z - 1).forEach(x => { x.dataset.o = s.id; canh.append(x); });
+        veAnhSang(m, lt, p.x, tren, w, m.treo ? (c1 ? c1.y : 95) : p.y, p.z - 1, (m.bong_goc || {})[hm.g]).forEach(x => { x.dataset.o = s.id; canh.append(x); });
       }
-      hopMon[s.id] = hopVat(f, v.lat, p.x, p.y, w, m.day, m.treo ? tren : undefined);
+      hopMon[s.id] = hopVat(f, lt, p.x, p.y, w, m.day, m.treo ? tren : undefined);
       nhom.forEach(x => { x.onclick = chonMon(s); x.dataset.o = s.id; canh.append(x); });
       ganKeo(canh, g, nhom, v, p, s);
     });
@@ -490,6 +501,10 @@ async function gcMo(nd, opts) {
           if (nd.cay[v.ma] && gocCoHinh(v.ma)) { // cây nhiều góc: xoay tiếp 45° (hết vòng 315° thì về 0°)
             v.goc = gocKe(v); if (!v.goc) delete v.goc; delete v.lat;
             const g2 = gocKe(v), h2 = hinhGoc(Object.assign({}, v, { goc: g2 })).f; nap(h2); nap(h2.replace('/cay-', '/la-'));
+            quayGoc = true;
+          } else if (MON[v.ma] && gocCoHinh(v.ma)) { // thiết bị nhiều góc: xoay tiếp 45°
+            v.goc = gocKe(v); if (!v.goc) delete v.goc; delete v.lat;
+            nap(hinhMonGoc(MON[v.ma], Object.assign({}, v, { goc: gocKe(v) })).f);
             quayGoc = true;
           } else { v.lat = !v.lat; if (!v.lat) delete v.lat; quayGoc = false; }
           quay = chon; ve();
