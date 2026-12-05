@@ -113,3 +113,137 @@ body.co-tab { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 .nut-tab[aria-selected="true"] { color: var(--xanh-dam); font-weight: 700; }
 .nut-tab[aria-selected="true"] svg { background: var(--ok-nen); }
 .nka-lop { z-index: 60; }
+
+/* ===== Bộ nhận diện 2026-12 (đợt 4, nhóm 1) – khối này đè lên các lớp cũ ở trên. Phông: Be Vietnam Pro (SIL OFL) nằm ngay trên trang /phong/, không gọi Google. ===== */
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url("/phong/BeVietnamPro-400-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url("/phong/BeVietnamPro-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 500; font-display: swap; src: url("/phong/BeVietnamPro-500-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 500; font-display: swap; src: url("/phong/BeVietnamPro-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 700; font-display: swap; src: url("/phong/BeVietnamPro-700-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 700; font-display: swap; src: url("/phong/BeVietnamPro-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 800; font-display: swap; src: url("/phong/BeVietnamPro-800-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 800; font-display: swap; src: url("/phong/BeVietnamPro-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  /* — Màu thương hiệu (từ bộ màu shop) — */
+  --pb-rung: #0e5a2c;      /* xanh rừng: đầu trang, tiêu đề, nút chính */
+  --pb-rung-dam: #0a4321;  /* nút chính khi bấm */
+  --pb-la: #4fa82e;        /* xanh lá: biểu tượng, thanh tiến độ, điểm nhấn nhỏ (không dùng làm nền chữ trắng: tương phản thấp) */
+  --pb-choi: #7ccb55;      /* xanh chồi: viền sáng, nền nhạt pha */
+  --pb-cam: #c8643b;       /* cam đất: điểm nhấn hiếm (nhãn nổi bật, giá, "Hỏi shop") */
+  --pb-cam-chu: #a54d29;   /* cam đậm cho chữ trên nền sáng (đủ tương phản) */
+  --pb-kem: #fbf8f1;       /* kem: nền trang */
+  /* — Màu trung tính (pha chút xanh/kem cho ấm) — */
+  --pb-mat: #ffffff;       /* mặt thẻ */
+  --pb-chu: #1c2a1f;       /* chữ chính */
+  --pb-chu-phu: #5a6a5c;   /* chữ phụ, chú thích */
+  --pb-vien: #e8e4d8;      /* viền thẻ, đường kẻ */
+  --pb-nen-xanh: #edf5e8;  /* nền nhạt: ô chọn, nhãn, hộp lời khuyên */
+  --pb-nen-cam: #fbeee6;   /* nền nhạt cam */
+  /* — Màu trạng thái (giữ ý nghĩa cũ) — */
+  --ok: #2e7d3c; --ok-nen: #e3f2e1; --sap: #b26200; --sap-nen: #fdf0d8; --tre: #c62828; --tre-nen: #fde7e6;
+  /* — Chữ: 5 cỡ, nhỏ nhất 12px — */
+  --pb-phong: "Be Vietnam Pro", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --c-nho: 12px;    /* nhãn, chú thích ảnh, chữ thanh tab */
+  --c-phu: 14px;    /* chữ phụ, mô tả */
+  --c-than: 16px;   /* chữ thân, nút */
+  --c-the: 18px;    /* tiêu đề thẻ */
+  --c-man: 24px;    /* tiêu đề màn, lời chào */
+  --c-so: 32px;     /* số lớn (nhiệt độ, ngày) */
+  /* — Khoảng cách: bậc 4 — */
+  --k1: 4px; --k2: 8px; --k3: 12px; --k4: 16px; --k5: 24px; --k6: 32px;
+  /* — Góc bo — */
+  --bo-nho: 8px;    /* nhãn, ô nhỏ */
+  --bo-vua: 12px;   /* nút, ô nhập, ảnh trong thẻ */
+  --bo-lon: 20px;   /* thẻ */
+  --bo-tron: 999px; /* chip, viên thuốc */
+  /* — Bóng: 2 mức — */
+  --bong-1: 0 1px 2px rgba(14, 90, 44, .06), 0 2px 8px rgba(14, 90, 44, .05);
+  --bong-2: 0 2px 6px rgba(14, 90, 44, .08), 0 10px 28px rgba(14, 90, 44, .10);
+  --bong: var(--bong-1);
+  /* biến cũ của giao-dien.css → trỏ về bộ mới */
+  --xanh-dam: var(--pb-rung); --xanh: var(--pb-la); --nen: var(--pb-kem); --chu: var(--pb-chu); --nhat: var(--pb-chu-phu); --vien: var(--pb-vien);
+}
+
+/* — Nền, chữ — */
+body { font-family: var(--pb-phong); font-size: var(--c-than); background: var(--pb-kem); color: var(--pb-chu); -webkit-font-smoothing: antialiased; }
+h2 { font-size: var(--c-man); font-weight: 800; line-height: 1.25; letter-spacing: -.01em; color: var(--pb-rung); }
+h3, .the h3 { font-size: var(--c-the); font-weight: 700; line-height: 1.3; color: var(--pb-rung); }
+p { line-height: 1.55; }
+.nho { font-size: var(--c-phu); color: var(--pb-chu-phu); }
+a { color: var(--pb-rung); text-underline-offset: 2px; }
+
+/* — Đầu trang: mảnh, dính trên cùng, dấu lá của icon app — */
+header { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top));
+  background: rgba(251, 248, 241, .92); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+  color: var(--pb-rung); border-bottom: 1px solid var(--pb-vien); }
+header::before { content: ""; grid-row: span 2; width: 34px; height: 34px; border-radius: 10px; background: var(--pb-rung)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19c0-8 5-13 14-14-1 9-6 14-14 14z' fill='%234fa82e'/%3E%3Cpath d='M5 19 15 9M9 15h3.5M9 15v-3.5M12 12h3M12 12V9' stroke='%23fff' stroke-width='1.3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / 24px no-repeat; }
+header strong { font-size: 17px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+header span { font-size: var(--c-nho); color: var(--pb-chu-phu); opacity: 1; }
+main { padding: var(--k2) var(--k4) var(--k5); }
+
+/* — Thẻ — */
+.the { background: var(--pb-mat); border: 1px solid var(--pb-vien); border-radius: var(--bo-lon); box-shadow: var(--bong-1); padding: var(--k4); margin: var(--k3) 0; }
+
+/* — Nút: 3 cấp — */
+.nut { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: var(--bo-vua);
+  background: var(--pb-rung); color: #fff; font-family: inherit; font-size: var(--c-than); font-weight: 700; letter-spacing: .005em;
+  box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 2px 6px rgba(14, 90, 44, .18); transition: background .15s, transform .1s; }
+.nut:active { background: var(--pb-rung-dam); transform: scale(.985); }
+.nut.phu { background: var(--pb-mat); color: var(--pb-rung); border: 1.5px solid #cfdcc6; box-shadow: none; }
+.nut.phu:active { background: var(--pb-nen-xanh); }
+.nut:focus-visible, .nut-tab:focus-visible, button:focus-visible { outline: 3px solid var(--pb-choi); outline-offset: 2px; }
+/* Cấp 2 nhỏ, xếp hàng ngang: bọc nhiều .nut.phu trong .hang-nut (đợt 4 thêm lớp này ở các chỗ có 2–3 nút liền) */
+.hang-nut { display: flex; flex-wrap: wrap; gap: var(--k2); margin-top: var(--k3); }
+.hang-nut > .nut { flex: 1 1 0; min-width: 0; width: auto; margin: 0; min-height: 40px; padding: 8px 12px; font-size: var(--c-phu); }
+/* Cấp 3 liên kết chữ có mũi tên (thay nút "← Về Hôm nay"…) */
+.nut-chu { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 8px 0; font: inherit; font-weight: 700; color: var(--pb-rung); text-decoration: none; cursor: pointer; }
+
+/* — Ô nhập — */
+input[type=tel], input[type=text], textarea { border: 1.5px solid #d9dfd0; border-radius: var(--bo-vua); background: var(--pb-mat); font-family: inherit; }
+input[type=tel]:focus, input[type=text]:focus, textarea:focus { outline: none; border-color: var(--pb-la); box-shadow: 0 0 0 4px rgba(79, 168, 46, .18); }
+label { font-size: var(--c-phu); font-weight: 500; color: var(--pb-chu-phu); }
+
+/* — Nhãn, chip — */
+.nhan-tt { font-size: var(--c-nho); font-weight: 600; padding: 2px 10px; border-radius: var(--bo-tron); }
+.vd-nut { border-radius: var(--bo-tron); font-family: inherit; }
+.vd-hoi, .nka-nhac { background: var(--pb-nen-xanh); border-radius: var(--bo-vua); }
+.goi { border-radius: var(--bo-vua); background: var(--pb-mat); }
+.cac-goi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.goi { padding: 12px 10px; }
+.goi .gia { font-size: var(--c-than); font-weight: 800; color: var(--pb-rung); letter-spacing: -.02em; white-space: nowrap; }
+.goi.noi-bat { border-color: var(--pb-cam); box-shadow: 0 0 0 3px var(--pb-nen-cam); }
+.goi .nhan { background: var(--pb-cam); font-size: var(--c-nho); font-weight: 700; }
+.han { color: var(--pb-rung); font-weight: 800; }
+.bao { font-size: var(--c-phu); }
+
+/* — Mở/đóng (details): thay tam giác mặc định bằng mũi tên tròn — */
+details:not(.bai) > summary { list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+details:not(.bai) > summary::-webkit-details-marker { display: none; }
+details:not(.bai) > summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; flex: none; }
+details[open]:not(.bai) > summary::after { transform: rotate(-135deg) translateY(-2px); }
+
+/* — Thanh tab dưới — */
+.thanh-tab { background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--pb-vien); }
+.nut-tab { font-size: var(--c-nho); font-family: inherit; color: #6f7d70; white-space: nowrap; letter-spacing: -.01em; }
+
+/* — Hôm nay: thanh tiến độ mảnh hơn, thẻ Vườn Pb về tông kem-xanh (bỏ nền vàng lạ) — */
+.hn-thanh { height: 6px; background: #eeece4; }
+.hn-thanh i { background: var(--pb-la); }
+.gs-the { background: linear-gradient(165deg, #ffffff 0%, #f3f8ee 100%) !important; border-color: #dfe9d6 !important; }
+.nut-tab[aria-selected="true"] { color: var(--pb-rung); }
+.nut-tab[aria-selected="true"] svg { background: var(--pb-nen-xanh); }
+
+/* — Ảnh — */
+.anh-cay img, .nka-o img { border-radius: var(--bo-vua); border-color: var(--pb-vien); background: var(--pb-nen-xanh); }
+
+/* — Chân trang — */
+footer { font-size: var(--c-nho); color: #8a968b; }
+
+/* — Ô biểu tượng (đợt 4 dùng thay emoji đầu tiêu đề): <span class="bt"><svg>…</svg></span> — */
+.bt { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--pb-nen-xanh); color: var(--pb-rung); flex: none; vertical-align: middle; }
+.bt svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bt.cam { background: var(--pb-nen-cam); color: var(--pb-cam-chu); }
+
+@media (prefers-reduced-motion: reduce) { .nut, details:not(.bai) > summary::after { transition: none; } }
