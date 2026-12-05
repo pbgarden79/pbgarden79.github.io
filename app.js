@@ -252,6 +252,8 @@ async function pbDem(man) {
   } catch (e) { /* đếm không được thì thôi, không ảnh hưởng app */ }
 }
 
+if (typeof pbPhieu === 'function') pbPhieu('vao_app'); // đo phễu ẩn danh (ket-noi/phieu-do.js): mở app bất kỳ trang nào, kèm ?nguon=
+
 // Dự phòng 2 (27/11): xong → báo bao-loi.js trang đã hiện; hỏng → màn dự phòng (cách chăm cơ bản / Hỏi shop / Tải lại) + báo lỗi về shop
 khoiDong().then(() => { if (window.pbDaVe) pbDaVe(); }, e => {
   if (window.pbDuPhong) return pbDuPhong('khoi_dong', e && (e.message || String(e)));
