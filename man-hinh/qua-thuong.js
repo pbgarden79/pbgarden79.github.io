@@ -1,6 +1,9 @@
-// GAME "VƯỜN PB" – BƯỚC 5: QUÀ THẬT (03/12/2026, thiết kế DE_XUAT_GAME_BUOC5.md – anh duyệt).
+// QUÀ CHĂM CÂY (trước là "Quà Vườn Pb", Game Bước 5 03/12/2026, thiết kế DE_XUAT_GAME_BUOC5.md – anh duyệt).
+// Bước 6 (05/12/2026, anh chọn hướng A): quà thật TÁCH khỏi game (NĐ 147/2024 Điều 57 khoản 3 cấm gắn khuyến mãi có thưởng vào
+// giao diện/tính năng trò chơi) → thẻ riêng "🎁 Quà chăm cây" ở tab Hôm nay (app.js → veTrangTab gọi qtThe), có Thể lệ.
+// KHÔNG gắn vào game.js / game-sao.js (màn Nhiệm vụ, thẻ Vườn Pb) nữa.
 // Điều kiện, mức trần, mã giảm giá đều nằm trên máy chủ (supabase/27_qua_thuong.sql: qua_cua_toi, nhan_qua) – app chỉ hiển thị.
-// Câu chữ: noi-dung/qua-thuong.json. Gắn vào: game-sao.js (màn Nhiệm vụ + thẻ Vườn Pb), game.js (khung khóa cho người chưa kích hoạt).
+// Câu chữ: noi-dung/qua-thuong.json.
 
 let _qtJ = null;
 const qtThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));
@@ -18,30 +21,29 @@ const QT_LOAI = { '7_ngay': 'them_ngay', '30_ngay': 'them_ngay', giam_10: 'ma_gi
 // Mốc còn bấm Nhận được: chưa nhận, bị từ chối; chủ shop thử lại được sau khi dòng thử đã xong
 const qtConNhan = (m, chu) => !m.qua || m.qua.trang_thai === 'tu_choi' || (chu && ['da_cong', 'da_dung', 'het_han'].includes(m.qua.trang_thai));
 
-/** Dòng "🎁 Có quà chờ nhận" cho thẻ Vườn Pb (ẩn nếu không có). */
-function qtCoQua() {
-  const p = h('p', { class: 'qt-co-qua', hidden: '' });
-  Promise.all([qtJson(), qtDuLieu()]).then(([J, D]) => {
-    if (!D || !D.da_kich_hoat || D.chu_shop) return p.remove();
-    const co = (D.moc || []).some(m => m.dat && !m.qua);
-    if (!co) return p.remove();
-    p.textContent = J.co_qua; p.hidden = false;
-    p.onclick = () => { location.hash = 'hom-nay/nhiem-vu'; };
-  }).catch(() => p.remove());
-  return p;
-}
-
-/** Mục "🎁 Quà Vườn Pb" trong màn Nhiệm vụ. conHan = đang còn hạn nâng cao (hết hạn mà nhận ngày gói → tải lại trang để mở lại). */
-function qtGanNhiemVu(nd, conHan) {
+/** Thẻ "🎁 Quà chăm cây" ở tab Hôm nay (thu gọn; tự mở khi có quà chờ nhận / đang chờ duyệt / có mã đang dùng được).
+ *  conHan = đang còn hạn nâng cao (hết hạn mà nhận ngày gói → tải lại trang để mở lại). Chưa kích hoạt / lỗi mạng → không hiện. */
+function qtThe(nd, conHan) {
   qtKieu();
-  const sec = h('section', { class: 'the qt-the' });
+  const sec = h('section', { class: 'the qt-the', hidden: '' });
+  let mo = null; // nhớ khách đã tự mở/đóng thẻ để vẽ lại (sau khi bấm Nhận) không bị gập lại
   const ve = async () => {
     const [J, D] = await Promise.all([qtJson(), qtDuLieu()]);
     if (!D || !D.da_kich_hoat) { sec.remove(); return; }
-    const phan = [h('h3', {}, J.tieu_de), h('p', { class: 'nho' }, J.gioi_thieu)];
+    const ds = D.moc || [];
+    const coQua = ds.some(m => m.dat && qtConNhan(m, D.chu_shop));
+    const dangMo = ds.some(m => m.qua && ['cho_duyet', 'da_duyet'].includes(m.qua.trang_thai));
+    const tom = h('summary', {}, h('h3', {}, J.tieu_de), coQua ? h('span', { class: 'qt-co-qua' }, J.co_qua) : '');
+    const phan = [tom, h('p', { class: 'nho' }, J.gioi_thieu)];
     if (D.chu_shop) phan.push(h('p', { class: 'bao xanh' }, J.chu_shop));
-    (D.moc || []).forEach(m => phan.push(veMoc(J, D, m)));
-    sec.replaceChildren(...phan);
+    ds.forEach(m => phan.push(veMoc(J, D, m)));
+    if (Array.isArray(J.the_le) && J.the_le.length) phan.push(h('details', { class: 'qt-the-le' },
+      h('summary', {}, J.the_le_tieu_de || '📜'), h('ul', {}, J.the_le.map(t => h('li', {}, t)))));
+    const k = h('details', { class: 'qt-gon' }, ...phan);
+    if (mo === null ? (coQua || dangMo) : mo) k.open = true;
+    k.addEventListener('toggle', () => { mo = k.open; });
+    sec.replaceChildren(k);
+    sec.hidden = false;
   };
 
   const veMoc = (J, D, m) => {
@@ -121,21 +123,6 @@ function qtGanNhiemVu(nd, conHan) {
   return sec;
 }
 
-/** Khung "🔒 Quà Vườn Pb" cho người chưa kích hoạt (trang /?game=1). Đã kích hoạt → không hiện gì (quà ở màn Nhiệm vụ). */
-function qtKhoa(nd) {
-  qtKieu();
-  const sec = h('section', { class: 'the qt-the qt-khoa', hidden: '' });
-  const tt = typeof tkTrangThai === 'function' ? tkTrangThai(false) : Promise.resolve({ co: false });
-  Promise.all([qtJson(), tt]).then(([J, t]) => {
-    if (t && (t.da_kich_hoat || t.chu_shop)) return sec.remove();
-    const ds = Object.values(J.moc).map(m => h('li', {}, m.ten + ' — ' + m.qua));
-    const nut = typeof vpMo === 'function' ? h('button', { class: 'nut phu', type: 'button', onclick: () => vpMo(nd) }, J.khoa_nut) : '';
-    sec.replaceChildren(h('h3', {}, J.khoa_tieu_de), h('ul', { class: 'qt-ds-khoa' }, ds), h('p', { class: 'nho' }, J.khoa_moi), nut);
-    sec.hidden = false;
-  }).catch(() => sec.remove());
-  return sec;
-}
-
 /** Sao chép mã (iPhone cũ không có clipboard API → chọn chữ trong ô tạm). */
 async function qtChep(ma) {
   try { await navigator.clipboard.writeText(ma); return true; } catch (e) { /* thử cách cũ */ }
@@ -171,7 +158,14 @@ function qtKieu() {
 .qt-nut { display: flex; gap: 8px; margin-top: 6px; }
 .qt-nut > * { flex: 1; }
 .qt-da-chep { display: block; margin-top: 4px; color: var(--ok); font-weight: 700; }
-.qt-co-qua { background: #fff4e0; color: #a86b00; border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
-.qt-khoa .qt-ds-khoa { margin: 6px 0; padding-left: 18px; line-height: 1.6; color: #777; }
+.qt-gon > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.qt-gon > summary::-webkit-details-marker { display: none; }
+.qt-gon > summary h3 { margin: 0; }
+.qt-gon > summary::after { content: '▾'; color: var(--xanh-dam); font-size: 18px; margin-left: auto; }
+.qt-gon[open] > summary::after { content: '▴'; }
+.qt-co-qua { background: #fff4e0; color: #a86b00; border-radius: 10px; padding: 4px 10px; font-weight: 700; font-size: 14px; }
+.qt-the-le { margin-top: 12px; }
+.qt-the-le > summary { cursor: pointer; font-weight: 700; color: var(--xanh-dam); }
+.qt-the-le ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.55; font-size: 14px; }
 `));
 }

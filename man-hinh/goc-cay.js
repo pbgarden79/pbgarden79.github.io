@@ -32,6 +32,15 @@ function gcNut(nd, kieu) {
   return b;
 }
 
+/** Thẻ "🛋️ Góc cây của tôi" ở trang chủ (Bước 6, 05/12/2026, anh duyệt câu chữ): công cụ bày cây, mở cho mọi người, KHÔNG có cây ảo. */
+function gcTheTrangChu(nd) {
+  const the = h('section', { class: 'the' }, h('h2', {}, '🛋️ Góc cây của tôi'));
+  const p = h('p', {});
+  the.append(p, gcNut(nd, 'nut'), typeof vpNut === 'function' ? vpNut(nd) : '');
+  gcJson().then(J => { the.firstChild.textContent = J.cau_chu.trang_chu_tieu_de; p.textContent = J.cau_chu.trang_chu_gioi_thieu; }).catch(() => {});
+  return the;
+}
+
 /** Số sao hiện có (Bước 2). Thử: ?thu=1 chọn số sao giả (chỉ trong tab đang mở). */
 async function gcSao() {
   try { const t = sessionStorage.getItem('pb_goc_sao_thu'); if (gcThu() && t !== null) return +t; } catch (e) { /* bỏ qua */ }
@@ -47,9 +56,11 @@ function gcBoCayAo() {
   gcGhi(st);
 }
 
-/** opts (03/12/2026): cham = mở luôn bảng chăm cây ảo · khiDong = gọi khi đóng Góc cây (trang game vẽ lại tình trạng). */
+/** opts (03/12/2026): cham = mở luôn bảng chăm cây ảo · khiDong = gọi khi đóng Góc cây (trang game vẽ lại tình trạng).
+ *  ao (05/12/2026, Bước 6): chỉ trang game ẩn /?game=1 truyền ao: true → có cây ảo; mở từ trang chủ / tab Hôm nay thì không. */
 async function gcMo(nd, opts) {
   opts = opts || {};
+  if (typeof pbDem === 'function') pbDem('goc'); // đếm quay lại (app.js), mỗi máy 1 lần/tuần
   const J = await gcJson();
   gcKieu();
   const C = J.cau_chu;
@@ -118,7 +129,7 @@ async function gcMo(nd, opts) {
   const mucSang = g => { let m = g.sang; const o = bay().o; if (o.den && MON[o.den.ma] && m <= 2) m += 1; return m; };
 
   // ── CÂY ẢO trong góc (03/12/2026, DE_XUAT_GOP_CAY_AO.md): 1 mục trong ô cây có ao: true. Sức khỏe/lá/chuỗi ở pb_game (game.js).
-  const coGame = !!(gd && typeof gmDoc === 'function' && typeof gmMoBangCham === 'function');
+  const coGame = !!(opts.ao && gd && typeof gmDoc === 'function' && typeof gmMoBangCham === 'function');
   const timAo = () => { for (const g of J.goc) { const o = (st.ds[g.ma] || {}).o || {}; for (const id of Object.keys(o)) if (o[id] && o[id].ao) return { gma: g.ma, id }; } return null; };
   const mucSangGoc = gma => { const g = J.goc.find(x => x.ma === gma); const o = (st.ds[gma] || {}).o || {}; let m = g.sang; if (o.den && MON[o.den.ma] && m <= 2) m += 1; return m; };
   const datAo = (gma, cu) => { // đặt cây ảo vào ô cây trống (c1 rồi c2) của góc gma; kín chỗ → false
@@ -379,6 +390,7 @@ async function gcMo(nd, opts) {
     dsO(g).forEach(s => {
       const v = o[s.id];
       if (!v) { oTrong.push(s); return; }
+      if (v.ao && !coGame) return; // cây ảo chỉ hiện khi mở từ trang game ẩn (Bước 6); ô vẫn giữ chỗ, không ghi đè
       const lat = v.lat ? ' gc-lat' : '', co = coV(v);
       if (nd.cay[v.ma]) { // cây (ở ô cây hoặc trên kệ); món khác (thiết bị/phụ kiện, kể cả đặt trên kệ) vẽ ở nhánh dưới
         const p = viTri(g, s, v);
@@ -759,7 +771,7 @@ async function gcMo(nd, opts) {
   const veThu = () => h('div', { class: 'the gc-thu' }, h('b', {}, '(Thử) Số sao: ' + sao), h('div', { class: 'gc-chips' },
     [0, 4, 9, 16, 25].map(n => h('button', { type: 'button', class: 'gc-chip', onclick: () => {
       try { sessionStorage.setItem('pb_goc_sao_thu', String(n)); } catch (e) { /* bỏ qua */ }
-      tat(); if (history.state && history.state.gc) history.back(); setTimeout(() => gcMo(nd), 50);
+      tat(); if (history.state && history.state.gc) history.back(); setTimeout(() => gcMo(nd, opts), 50);
     } }, n + ' ⭐'))));
 
   ve();

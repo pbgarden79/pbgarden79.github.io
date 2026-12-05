@@ -242,17 +242,17 @@ async function manHinhGame(goc, nd) {
       phan.push(h('p', { class: 'gm-tinh-trang' }, h('b', {}, gd.tinh_trang.replace('{sk}', gd.suc_khoe[gmMucSk(st)]))),
         h('p', { class: st.hn.xong ? 'bao xanh' : 'gm-nhac' }, st.hn.xong ? gd.xong_hom_nay : gd.chua_cham),
         ...bao.map(t => h('p', { class: 'gm-nhac' }, t)));
-      if (!st.hn.xong && typeof gcMo === 'function') phan.push(h('button', { class: 'nut', type: 'button', onclick: () => gcMo(nd, { cham: true, khiDong: veGoc }) }, gd.nut_cham_cay));
+      if (!st.hn.xong && typeof gcMo === 'function') phan.push(h('button', { class: 'nut', type: 'button', onclick: () => gcMo(nd, { ao: true, cham: true, khiDong: veGoc }) }, gd.nut_cham_cay));
     } else phan.push(h('p', {}, gd.chua_nuoi));
     if (typeof gcMo === 'function') {
       const b = gcNut(nd, st && !st.hn.xong ? 'nut phu' : 'nut');
-      b.onclick = () => gcMo(nd, { khiDong: veGoc });
+      b.onclick = () => gcMo(nd, { ao: true, khiDong: veGoc }); // ao: chỉ trang game ẩn mới có cây ảo (Bước 6)
       phan.push(b);
     }
     theGoc.replaceChildren(...phan);
   };
   await veGoc();
-  if (typeof qtKhoa === 'function') goc.append(qtKhoa(nd)); // Bước 5: quà bị khóa + mời kích hoạt (qua-thuong.js)
+  // Bước 6 (05/12/2026): KHÔNG hiện quà thật trong trang game (NĐ 147/2024 Điều 57 khoản 3) — quà ở tab Hôm nay (qua-thuong.js → qtThe)
 
   if (thu) goc.append(h('section', { class: 'the gm-thu' },
     h('button', { class: 'nut phu', onclick: () => { const st = gmDoc(); if (!st) return; st.lech = (st.lech || 0) + 1; gmGhi(st); veGoc(); } }, gd.thu_sang_ngay),
