@@ -152,7 +152,8 @@ async function tkMoForm(nd, che, batBuoc) {
       h('label', {}, C.nhan_sdt, h('span', { class: 'nho' }, ' (0… hoặc +84… đều được)'), sdt),
       h('label', {}, C.nhan_pin, pin1), h('label', {}, C.nhan_pin2, pin2),
       h('p', { class: 'nho' }, C.goi_y_pin),
-      h('label', { class: 'tich' }, dongY, h('span', {}, nd.dongY))); // câu thêm dưới lời đồng ý: anh hẹn duyệt sau → chưa hiện
+      h('label', { class: 'tich' }, dongY, h('span', {}, nd.dongY)), // lời đồng ý NGUYÊN VĂN dong-y.md (không sửa)
+      C.dong_y_them ? h('p', { class: 'nho' }, C.dong_y_them) : ''); // câu thêm, chỉ ở màn tạo tài khoản (anh duyệt 05/12/2026)
     lam = async () => {
       const p = pin1.value.trim();
       if (!/^\d{4}$/.test(p)) return C.pin_dang_sai;

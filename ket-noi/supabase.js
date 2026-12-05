@@ -6,9 +6,15 @@ const SB = {
   key: 'sb_publishable_FTv3P9BqWo1kcDoLWKFIdg_Gk5BXlsJ',
 };
 
+// 05/12/2026: iOS Safari cắt fetch khi khách chuyển sang app khác → "Load failed" bị báo nhầm (lỗi han_su_dung / vuon_cua_toi 14:38).
+// Trang đang ẩn (document.visibilityState = 'hidden') thì KHÔNG báo lỗi mạng. Hàm chỉ ĐỌC (không ghi gì) được thử lại 1 lần.
+const sbAn = () => typeof document !== 'undefined' && document.visibilityState === 'hidden';
+const SB_DOC = /\/rpc\/(han_su_dung|combo_cong_khai|game_luu_doc|\w+_cua_toi)$/; // hàm chỉ đọc → thử lại an toàn, không sợ ghi 2 lần
+
 /** Gọi API Supabase. token = phiên của khách (nếu có). Trả { ok, status, data }.
  *  Dự phòng 2 (27/11): chờ tối đa 12 giây (Supabase treo → trả lỗi thay vì trang đứng mãi); lỗi máy chủ báo về shop (bao-loi.js). */
-async function sbFetch(path, { method = 'GET', body, token } = {}) {
+async function sbFetch(path, opts = {}, lan = 0) {
+  const { method = 'GET', body, token } = opts;
   const ac = typeof AbortController === 'function' ? new AbortController() : null;
   const hen = ac && setTimeout(() => ac.abort(), 12000);
   const ten = path.replace(/\?.*$/, ''); // chỉ tên hàm, không tham số
@@ -26,7 +32,13 @@ async function sbFetch(path, { method = 'GET', body, token } = {}) {
     return { ok: r.ok, status: r.status, data };
   } catch (e) {
     const hetGio = e && e.name === 'AbortError';
-    if (window.pbBaoLoi && navigator.onLine !== false) pbBaoLoi(hetGio ? 'supabase_het_gio' : 'supabase_mang', ten);
+    if (hen) clearTimeout(hen);
+    // đứt mạng (không phải hết giờ) ở hàm chỉ đọc → chờ 0,8 giây rồi thử lại 1 lần
+    if (!hetGio && lan === 0 && (method === 'GET' || SB_DOC.test(ten))) {
+      await new Promise(xong => setTimeout(xong, 800));
+      return sbFetch(path, opts, 1);
+    }
+    if (window.pbBaoLoi && navigator.onLine !== false && !sbAn()) pbBaoLoi(hetGio ? 'supabase_het_gio' : 'supabase_mang', ten);
     return { ok: false, status: 0, data: { loi: hetGio ? 'het_gio' : 'loi_mang' } };
   } finally { if (hen) clearTimeout(hen); }
 }
@@ -50,7 +62,7 @@ async function sbTaiAnhLen(bucket, duongDan, blob, token) {
     return { ok: r.ok, status: r.status, data };
   } catch (e) {
     const hetGio = e && e.name === 'AbortError';
-    if (window.pbBaoLoi && navigator.onLine !== false) pbBaoLoi(hetGio ? 'supabase_het_gio' : 'supabase_mang', 'tai_anh');
+    if (window.pbBaoLoi && navigator.onLine !== false && !sbAn()) pbBaoLoi(hetGio ? 'supabase_het_gio' : 'supabase_mang', 'tai_anh'); // trang ẩn → không báo nhầm
     return { ok: false, status: 0, data: { loi: hetGio ? 'het_gio' : 'loi_mang' } };
   } finally { if (hen) clearTimeout(hen); }
 }
