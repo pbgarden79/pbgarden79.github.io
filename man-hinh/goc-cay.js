@@ -61,6 +61,7 @@ function gcBoCayAo() {
 async function gcMo(nd, opts) {
   opts = opts || {};
   if (typeof pbDem === 'function') pbDem('goc'); // đếm quay lại (app.js), mỗi máy 1 lần/tuần
+  if (typeof pbPhieu === 'function') pbPhieu('mo_goc_cay'); // đo phễu ẩn danh (ket-noi/phieu-do.js)
   const J = await gcJson();
   gcKieu();
   const C = J.cau_chu;
@@ -629,6 +630,7 @@ async function gcMo(nd, opts) {
       if (s.loai === 'cay') {
         CAY.forEach(k => oMon(k, gcTenCay(nd, k), hinhCay(k), true, 0, v2 && v2.ma === k, () => {
           o[s.id] = Object.assign({ chau: 'chau-gom', dia: false }, v2 || {}, { ma: k }); ve2();
+          if (typeof pbPhieu === 'function') pbPhieu('bay_cay'); // đo phễu: đặt ≥1 cây vào góc
         }));
       } else {
         J.mon.filter(m => m.loai === s.loai).forEach(m => oMon(m.ma, m.ten, '/hinh/game/' + m.hinh, m.shop, m.sao || 0, v2 && v2.ma === m.ma,
@@ -700,6 +702,7 @@ async function gcMo(nd, opts) {
     };
     const nut = h('button', { class: 'nut', type: 'button' }, C.bao_gia);
     nut.onclick = async () => {
+      if (typeof pbPhieu === 'function') pbPhieu('bam_bao_gia'); // đo phễu (nút này đang TẮT với khách; chủ shop không tính)
       const mon = monShop();
       tb.hidden = false;
       if (!mon.length) { tb.textContent = C.bao_gia_trong; return; }

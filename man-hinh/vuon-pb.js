@@ -90,7 +90,8 @@ async function vpMo(nd) {
       const m = (nd.lienHe || {}).messenger || '';
       const ref = ('MUA_' + k).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200);
       phan.push(h('section', { class: 'the vp-mua' },
-        h('a', { class: 'nut', href: m + (m.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(ref), target: '_blank', rel: 'noopener' }, vpThay(C.nut_mua, { ten })),
+        h('a', { class: 'nut', href: m + (m.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(ref), target: '_blank', rel: 'noopener',
+          onclick: () => { if (typeof pbPhieu === 'function') pbPhieu('bam_co_o_shop'); } }, vpThay(C.nut_mua, { ten })), // đo phễu ẩn danh
         h('p', { class: 'nho' }, vpThay(C.goi_y_mua, { ten })),
         h('button', { class: 'nut phu', type: 'button', onclick: () => {
           const a = vpDocCayNha().filter(x => x.cay !== k);
