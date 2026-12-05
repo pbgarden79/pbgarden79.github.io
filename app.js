@@ -76,8 +76,10 @@ async function khoiDong() {
     han = new Date(Date.parse(homNay() + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
     window.pbThuHetHan = true;
   }
-  if (han && typeof khungTab === 'function') return veTrangTab(goc, nd, ma, han);
+  if (han && typeof khungTab === 'function') { _pbNhom = 'da_kich_hoat'; veTrangTab(goc, nd, ma, han); pbDem('app'); return; }
+  _pbNhom = r && !r.ok ? null : 'chua'; // hỏi hạn dùng lỗi → không biết nhóm → không đếm
   veTrangCu(goc, nd, ma, han);
+  pbDem('app');
   // Supabase chậm/hỏng khi hỏi hạn dùng → vẫn hiện trang cũ, kèm 1 dòng báo phần nâng cao tạm chưa hiện (Dự phòng 2)
   if (r && !r.ok && (r.status === 0 || r.status >= 500) && nd.loiNhan.he_thong_cham) goc.prepend(h('p', { class: 'bao' }, nd.loiNhan.he_thong_cham));
 }
@@ -99,6 +101,8 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
   // HÔM NAY (man-hinh/hom-nay.js: chào + thời tiết + việc hôm nay + tiến độ), rồi nhắc sau bán + trang cây khi mở bằng mã (?c=)
   const coHomNay = typeof manHinhHomNay === 'function';
   if (coHomNay) t['hom-nay'].append(manHinhHomNay(nd, ma, conHan));
+  // QUÀ CHĂM CÂY (Bước 6, 05/12/2026): thẻ riêng ngay dưới "Việc hôm nay", KHÔNG nằm trong game (man-hinh/qua-thuong.js)
+  if (typeof qtThe === 'function') t['hom-nay'].append(qtThe(nd, conHan));
   // Thẻ gia hạn (03/12/2026, sửa lỗi 1 BAO_CAO_LOI_0312): có id="gia-han" để nút "Xem cách gia hạn" (#hom-nay/gia-han) kéo tới.
   // "Nhập mã của cây mới" → form kích hoạt hiện thay thẻ, có nút quay lại danh sách gói (lỗi 5).
   const theGiaHan = () => {
@@ -185,6 +189,7 @@ function veTrangCu(goc, nd, ma, han) {
   if (!ma) { // vào thẳng trang chủ (không quét QR) → cho nhập mã cây in trên thẻ
     if (docPhien()) goc.append(manHinhVuon(nd, '')); // có phiên: hiện vườn trước ô nhập mã
     goc.append(theNhapMa(nd));
+    if (typeof gcTheTrangChu === 'function') goc.append(gcTheTrangChu(nd)); // Bước 6: thẻ Góc cây cho mọi người (man-hinh/goc-cay.js)
     if (typeof theThuVien === 'function') goc.append(theThuVien()); // thư viện hướng dẫn (man-hinh/thu-vien.js)
     return;
   }
@@ -217,6 +222,34 @@ function veTrangCu(goc, nd, ma, han) {
     goc.append(tv);
     vung.addEventListener('kich-hoat-xong', () => { const moi = theThuVien(true); tv.replaceWith(moi); tv = moi; });
   }
+}
+
+// ĐẾM KHÁCH QUAY LẠI 4 TUẦN (Bước 6, 05/12/2026, anh duyệt): mỗi máy, mỗi tuần, mỗi chỗ ('app' = mở app, 'goc' = mở Góc cây)
+// gửi 1 lần: tuần đầu của máy (thứ Hai, máy tự nhớ theo từng nhóm) + chỗ + nhóm (đã / chưa kích hoạt).
+// KHÔNG gửi mã máy, tên, SĐT → máy chủ chỉ cộng số đếm (supabase/29_dem_quay_lai.sql). Chủ shop không tính. Lỗi thì bỏ qua im lặng.
+const PB_DEM_KHOA = 'pb_dem';
+let _pbNhom = null; // 'da_kich_hoat' | 'chua'; null = chưa biết (vd trang game ẩn) → không đếm
+function pbThuHai(iso) { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); }
+async function pbDem(man) {
+  try {
+    const nhom = _pbNhom;
+    if (!nhom || (docPhienGoc() || {}).chu || typeof SB === 'undefined') return;
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem(PB_DEM_KHOA) || '{}') || {}; } catch (e) { st = {}; }
+    st.dau = st.dau || {}; st.gui = st.gui || {};
+    const tuan = pbThuHai(homNay()), khoa = nhom + '|' + man;
+    if (!st.dau[nhom]) st.dau[nhom] = tuan;
+    if (st.gui[khoa] === tuan) return;
+    st.gui[khoa] = tuan; // đánh dấu trước để bấm nhiều lần không gửi trùng
+    try { localStorage.setItem(PB_DEM_KHOA, JSON.stringify(st)); } catch (e) { return; } // không lưu được trên máy → không đếm (tránh đếm trùng)
+    const token = nhom === 'da_kich_hoat' && typeof layToken === 'function' ? await layToken(false).catch(() => null) : null;
+    const r = await fetch(SB.url + '/rest/v1/rpc/ghi_quay_lai', {
+      method: 'POST', keepalive: true,
+      headers: { apikey: SB.key, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (token || SB.key) },
+      body: JSON.stringify({ p_tuan_dau: st.dau[nhom], p_nhom: nhom, p_man: man }),
+    });
+    if (!r.ok) { delete st.gui[khoa]; localStorage.setItem(PB_DEM_KHOA, JSON.stringify(st)); } // lần mở sau gửi lại
+  } catch (e) { /* đếm không được thì thôi, không ảnh hưởng app */ }
 }
 
 // Dự phòng 2 (27/11): xong → báo bao-loi.js trang đã hiện; hỏng → màn dự phòng (cách chăm cơ bản / Hỏi shop / Tải lại) + báo lỗi về shop
