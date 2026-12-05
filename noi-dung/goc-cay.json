@@ -71,7 +71,7 @@
     { "ma": "ke-vuong", "loai": "ke", "ten": "Kệ vuông 4 ô", "hinh": "thiet-bi-ke-vuong.webp", "shop": true, "cao_cm": 70, "hinh_cao": 0.93, "day": 0.96, "tren": [{ "x": 0.31, "y": 0.5 }, { "x": 0.69, "y": 0.87 }] },
     { "ma": "ke-luc-giac", "loai": "ke", "ten": "Kệ tổ ong", "hinh": "thiet-bi-ke-luc-giac.webp", "shop": true, "cao_cm": 60, "hinh_cao": 0.861, "day": 0.93, "tren": [{ "x": 0.5, "y": 0.47 }, { "x": 0.29, "y": 0.89 }] },
     { "ma": "den-can-cau", "loai": "den", "ten": "Đèn cần câu", "hinh": "thiet-bi-den-can-cau.webp", "shop": true, "cao_cm": 160, "hinh_cao": 0.926, "day": 0.96, "bong_den": { "x": 0.665, "y": 0.32, "rong": 0.24 }, "bong_goc": { "45": { "x": 0.80, "y": 0.32, "rong": 0.26 }, "90": { "x": 0.456, "y": 0.33, "rong": 0.24 }, "135": { "x": 0.11, "y": 0.33, "rong": 0.22 }, "180": { "x": 0.13, "y": 0.34, "rong": 0.22 }, "315": { "x": 0.46, "y": 0.29, "rong": 0.2 } } },
-    { "ma": "den-pixar", "loai": "den", "ten": "Đèn bàn tay gập", "hinh": "thiet-bi-den-pixar.webp", "shop": true, "cao_cm": 45, "hinh_cao": 0.924, "dat": "ban", "day": 0.96, "bong_den": { "x": 0.42, "y": 0.235, "rong": 0.15, "lech": -0.06 } },
+    { "ma": "den-pixar", "loai": "den", "ten": "Đèn bàn tay gập", "hinh": "thiet-bi-den-pixar.webp", "shop": true, "cao_cm": 45, "hinh_cao": 0.924, "dat": "ban", "day": 0.96, "bong_den": { "x": 0.42, "y": 0.235, "rong": 0.15, "lech": -0.06 }, "bong_goc": { "90": { "x": 0.5, "y": 0.24, "rong": 0.16 }, "180": { "x": 0.58, "y": 0.235, "rong": 0.15, "lech": 0.06 } } },
     { "ma": "den-tha", "loai": "den", "ten": "Đèn thả", "hinh": "thiet-bi-den-tha.webp", "shop": true, "cao_cm": 55, "hinh_cao": 0.916, "treo": true, "dinh": 0.04, "bong_den": { "x": 0.5, "y": 0.74, "rong": 0.27 } },
     { "ma": "dong-ho-do-am", "loai": "tb", "ten": "Đồng hồ đo ẩm, nhiệt", "hinh": "thiet-bi-dong-ho-do-am.webp", "shop": true, "cao_cm": 10, "hinh_cao": 0.93, "day": 0.96 },
     { "ma": "may-phun-suong", "loai": "tb", "ten": "Máy phun sương mini", "hinh": "thiet-bi-may-phun-suong.webp", "shop": true, "cao_cm": 20, "hinh_cao": 0.93, "day": 0.96 },
@@ -164,10 +164,12 @@
     "thiet-bi-den-can-cau-135.webp": [0.002, 0.094, 0.578, 0.961, 0.338, 0.576],
     "thiet-bi-den-can-cau-180.webp": [0.02, 0.096, 0.578, 0.963, 0.338, 0.576],
     "thiet-bi-den-can-cau-315.webp": [0.33, 0.037, 0.584, 0.963, 0.332, 0.582],
+    "thiet-bi-den-pixar-090.webp": [0.459, 0.037, 0.73, 0.963, 0.467, 0.723],
+    "thiet-bi-den-pixar-180.webp": [0.424, 0.039, 0.828, 0.961, 0.465, 0.727],
     "do-dia-lot.webp": [0.02, 0.203, 0.98, 0.797, 0.305, 0.688]
   },
   "goc_hinh": { "_ghi_chu": "05/12/2026: các góc xoay đã vẽ (ngoài góc 0°) của từng cây: hình cay-<tên>-<góc 3 số>.webp + la-<tên>-<góc>.webp. 225° và 270° tự lấy hình 135° và 90° lật ngang; 315° cần hình riêng (cây thiếu 315° thì bỏ qua góc đó khi xoay).", "philodendron-ring-of-fire": [45, 90, 135, 180, 315], "philodendron-pink-princess": [45, 90, 135, 180, 315], "philodendron-white-knight": [45, 90, 135, 180, 315], "philodendron-paraiso-verde": [45, 90, 135, 180, 315], "philodendron-gloriosum": [45, 90, 135, 180, 315], "philodendron-mamei": [45, 90, 135, 180, 315], "monstera-albo": [45, 90, 135, 180, 315] },
-  "goc_mon": { "_ghi_chu": "05/12/2026: thiết bị/phụ kiện có hình nhiều góc (xoay 45°): mã món → các góc đã vẽ; hình thiet-bi-<tên>-<góc 3 số>.webp (cùng quy tắc goc_hinh: 225/270 lật từ 135/90). Món chưa có ở đây vẫn 🔄 lật 2 mặt.", "quat-hoi-nuoc": [45, 90, 135, 180, 315], "den-can-cau": [45, 90, 135, 180, 315] },
+  "goc_mon": { "_ghi_chu": "05/12/2026: thiết bị/phụ kiện có hình nhiều góc (xoay 45°): mã món → các góc đã vẽ; hình thiet-bi-<tên>-<góc 3 số>.webp (cùng quy tắc goc_hinh: 225/270 lật từ 135/90). Món chưa có ở đây vẫn 🔄 lật 2 mặt.", "quat-hoi-nuoc": [45, 90, 135, 180, 315], "den-can-cau": [45, 90, 135, 180, 315], "den-pixar": [90, 180] },
   "sao_doi_mua": 9,
   "nguon_den": { "ten": "ĐH Illinois (Illinois Extension) – Lighting", "link": "https://extension.illinois.edu/houseplants/lighting" },
   "cau_chu": {
