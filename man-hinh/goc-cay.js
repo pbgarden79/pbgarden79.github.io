@@ -202,7 +202,8 @@ async function gcMo(nd, opts) {
       if (s.loai === 'ke' && o.ke && MON[o.ke.ma]) {
         const k = MON[o.ke.ma], pk = viTri(g, s, o.ke, k), w = rongPhanTram(k, pk) * coV(o.ke), imgH = w / GC_TL;
         const yDay = pk.y + (1 - (k.day || 1)) * imgH; // mép dưới hình kệ (kệ đã kéo thì theo chỗ mới; kệ phóng to/nhỏ, xoay mặt thì ô trên kệ theo)
-        (k.tren || []).forEach((t, i) => ra.push({ id: 'k' + i, loai: 'cay', x: pk.x - w / 2 + (o.ke.lat ? 1 - t.x : t.x) * w, y: yDay - (1 - t.y) * imgH, rong_cm: pk.rong_cm, z: pk.z + 2 + i, trenKe: true }));
+        const hmk = hinhMonGoc(k, o.ke), tr = ((k.tren_goc || {})[hmk.g]) || k.tren || []; // ô cây trên kệ theo góc xoay của kệ (k.tren_goc[góc]), 225/270 lật ngang
+        tr.forEach((t, i) => ra.push({ id: 'k' + i, loai: 'cay', x: pk.x - w / 2 + (hmk.lat ? 1 - t.x : t.x) * w, y: yDay - (1 - t.y) * imgH, rong_cm: pk.rong_cm, z: pk.z + 2 + i, trenKe: true }));
       }
     });
     return ra;
