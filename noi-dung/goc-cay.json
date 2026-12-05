@@ -66,8 +66,8 @@
   "dia_lot": { "ma": "dia-lot", "ten": "Dĩa lót", "shop": true, "hinh": "do-dia-lot.webp", "w": 0.6, "day": 0.8, "long": 0.58, "vien_truoc": 0.6,
     "_ghi_chu": "03/12/2026: chậu LỒNG vào dĩa – đáy chậu nằm ở độ cao 'long' của hình dĩa (lòng dĩa), phần hình dĩa từ 'vien_truoc' trở xuống (thành dĩa phía trước) vẽ đè lên chân chậu." },
   "mon": [
-    { "ma": "ke-ghe-don", "loai": "ke", "ten": "Kệ ghế đòn gỗ", "hinh": "thiet-bi-ke-ghe-don.webp", "shop": true, "cao_cm": 40, "hinh_cao": 0.713, "day": 0.85, "tren": [{ "x": 0.5, "y": 0.33 }] },
-    { "ma": "ke-3-tang", "loai": "ke", "ten": "Kệ 3 tầng", "hinh": "thiet-bi-ke-3-tang.webp", "shop": true, "cao_cm": 150, "hinh_cao": 0.926, "day": 0.96, "tren": [{ "x": 0.5, "y": 0.36 }, { "x": 0.5, "y": 0.83 }] },
+    { "ma": "ke-ghe-don", "loai": "ke", "ten": "Kệ ghế đòn gỗ", "hinh": "thiet-bi-ke-ghe-don.webp", "shop": true, "cao_cm": 40, "hinh_cao": 0.713, "day": 0.85, "tren": [{ "x": 0.5, "y": 0.33 }], "tren_goc": { "90": [{ "x": 0.5, "y": 0.26 }], "180": [{ "x": 0.5, "y": 0.31 }] } },
+    { "ma": "ke-3-tang", "loai": "ke", "ten": "Kệ 3 tầng", "hinh": "thiet-bi-ke-3-tang.webp", "shop": true, "cao_cm": 150, "hinh_cao": 0.926, "day": 0.96, "tren": [{ "x": 0.5, "y": 0.36 }, { "x": 0.5, "y": 0.83 }], "tren_goc": { "90": [{ "x": 0.445, "y": 0.35 }, { "x": 0.445, "y": 0.82 }], "180": [{ "x": 0.39, "y": 0.35 }, { "x": 0.39, "y": 0.82 }] } },
     { "ma": "ke-vuong", "loai": "ke", "ten": "Kệ vuông 4 ô", "hinh": "thiet-bi-ke-vuong.webp", "shop": true, "cao_cm": 70, "hinh_cao": 0.93, "day": 0.96, "tren": [{ "x": 0.31, "y": 0.5 }, { "x": 0.69, "y": 0.87 }] },
     { "ma": "ke-luc-giac", "loai": "ke", "ten": "Kệ tổ ong", "hinh": "thiet-bi-ke-luc-giac.webp", "shop": true, "cao_cm": 60, "hinh_cao": 0.861, "day": 0.93, "tren": [{ "x": 0.5, "y": 0.47 }, { "x": 0.29, "y": 0.89 }] },
     { "ma": "den-can-cau", "loai": "den", "ten": "Đèn cần câu", "hinh": "thiet-bi-den-can-cau.webp", "shop": true, "cao_cm": 160, "hinh_cao": 0.926, "day": 0.96, "bong_den": { "x": 0.665, "y": 0.32, "rong": 0.24 }, "bong_goc": { "45": { "x": 0.80, "y": 0.32, "rong": 0.26 }, "90": { "x": 0.456, "y": 0.33, "rong": 0.24 }, "135": { "x": 0.11, "y": 0.33, "rong": 0.22 }, "180": { "x": 0.13, "y": 0.34, "rong": 0.22 }, "315": { "x": 0.46, "y": 0.29, "rong": 0.2 } } },
@@ -166,10 +166,14 @@
     "thiet-bi-den-can-cau-315.webp": [0.33, 0.037, 0.584, 0.963, 0.332, 0.582],
     "thiet-bi-den-pixar-090.webp": [0.459, 0.037, 0.73, 0.963, 0.467, 0.723],
     "thiet-bi-den-pixar-180.webp": [0.424, 0.039, 0.828, 0.961, 0.465, 0.727],
+    "thiet-bi-ke-3-tang-090.webp": [0.35, 0.039, 0.539, 0.965, 0.354, 0.537],
+    "thiet-bi-ke-3-tang-180.webp": [0.211, 0.033, 0.562, 0.965, 0.428, 0.461],
+    "thiet-bi-ke-ghe-don-090.webp": [0.201, 0.166, 0.801, 0.855, 0.209, 0.789],
+    "thiet-bi-ke-ghe-don-180.webp": [0.023, 0.121, 0.977, 0.855, 0.254, 0.35],
     "do-dia-lot.webp": [0.02, 0.203, 0.98, 0.797, 0.305, 0.688]
   },
   "goc_hinh": { "_ghi_chu": "05/12/2026: các góc xoay đã vẽ (ngoài góc 0°) của từng cây: hình cay-<tên>-<góc 3 số>.webp + la-<tên>-<góc>.webp. 225° và 270° tự lấy hình 135° và 90° lật ngang; 315° cần hình riêng (cây thiếu 315° thì bỏ qua góc đó khi xoay).", "philodendron-ring-of-fire": [45, 90, 135, 180, 315], "philodendron-pink-princess": [45, 90, 135, 180, 315], "philodendron-white-knight": [45, 90, 135, 180, 315], "philodendron-paraiso-verde": [45, 90, 135, 180, 315], "philodendron-gloriosum": [45, 90, 135, 180, 315], "philodendron-mamei": [45, 90, 135, 180, 315], "monstera-albo": [45, 90, 135, 180, 315] },
-  "goc_mon": { "_ghi_chu": "05/12/2026: thiết bị/phụ kiện có hình nhiều góc (xoay 45°): mã món → các góc đã vẽ; hình thiet-bi-<tên>-<góc 3 số>.webp (cùng quy tắc goc_hinh: 225/270 lật từ 135/90). Món chưa có ở đây vẫn 🔄 lật 2 mặt.", "quat-hoi-nuoc": [45, 90, 135, 180, 315], "den-can-cau": [45, 90, 135, 180, 315], "den-pixar": [90, 180] },
+  "goc_mon": { "_ghi_chu": "05/12/2026: thiết bị/phụ kiện có hình nhiều góc (xoay 45°): mã món → các góc đã vẽ; hình thiet-bi-<tên>-<góc 3 số>.webp (cùng quy tắc goc_hinh: 225/270 lật từ 135/90). Món chưa có ở đây vẫn 🔄 lật 2 mặt.", "quat-hoi-nuoc": [45, 90, 135, 180, 315], "den-can-cau": [45, 90, 135, 180, 315], "den-pixar": [90, 180], "ke-3-tang": [90, 180], "ke-ghe-don": [90, 180] },
   "sao_doi_mua": 9,
   "nguon_den": { "ten": "ĐH Illinois (Illinois Extension) – Lighting", "link": "https://extension.illinois.edu/houseplants/lighting" },
   "cau_chu": {
