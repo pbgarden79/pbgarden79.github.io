@@ -57,12 +57,25 @@ function gsThanh(C, D) {
   return h('div', {}, thanh, h('p', { class: 'nho' }, toiDa ? C.the.toi_da : gsThay(C.the.tien_do, { a: dang, b: can, c: D.cap + 1 })));
 }
 
+/** Hàng 2 nút phụ nhỏ: Vườn cây của tôi (vuon-pb.js) + Góc cây của tôi (goc-cay.js). Chữ 2 nút do 2 file đó nạp từ json → đợi xong rồi mới thay emoji đầu chữ bằng biểu tượng nét (không sửa 2 file đó). */
+function gsHangNut(nd) {
+  const hang = h('div', { class: 'hang-nut' }, typeof vpNut === 'function' ? vpNut(nd) : '', typeof gcNut === 'function' ? gcNut(nd) : '');
+  if (typeof bt !== 'function') return hang;
+  const doi = () => Array.from(hang.querySelectorAll('button')).forEach((b, i) => {
+    if (b.querySelector('.bt-t')) return;
+    const chu = b.textContent.replace(/^\S+\s*/, ''), o = h('span', { class: 'bt-t' }, bt(i === 0 ? 'chau' : 'goc', false, 'bt-nut'), h('span', {}, chu));
+    if (chu) b.replaceChildren(o);
+  });
+  Promise.all([typeof vpChu === 'function' ? vpChu() : 0, typeof gcJson === 'function' ? gcJson() : 0]).catch(() => {}).then(() => setTimeout(doi, 0));
+  return hang;
+}
+
 /** Thẻ "🌟 Vườn Pb" ở đầu tab Hôm nay + màn Nhiệm vụ ở #hom-nay/nhiem-vu. tab = vùng tab Hôm nay (khung-tab.js). */
 function gsGanHomNay(tab, nd, conHan) {
   gsKieu();
   const the = h('div', { class: 'gs-goc' }), man = h('div', { class: 'gs-man', hidden: '' });
-  const chao = tab.querySelector('.hn-chao');
-  if (chao) chao.after(the); else tab.prepend(the);
+  const than = tab.querySelector('.hn-than'), chao = tab.querySelector('.hn-chao');
+  if (than) than.prepend(the); else if (chao) chao.after(the); else tab.prepend(the); // kiểu B: thẻ Vườn Pb nằm đầu .hn-than (nổi trên mảng xanh)
   tab.append(man);
   const moNV = () => location.hash.startsWith('#hom-nay/nhiem-vu');
 
@@ -73,13 +86,12 @@ function gsGanHomNay(tab, nd, conHan) {
     const tenMoi = hhMoi && hhMoi.ngay === homNay() ? (C.huy_hieu.find(x => x.ma === hhMoi.ma) || {}).ten : '';
     the.replaceChildren(h('section', { class: 'the gs-the' },
       h('div', { class: 'gs-dau' }, h('img', { class: 'gs-binh-nho', src: gsBinh(D.cap), alt: '' }),
-        h('div', {}, h('h3', {}, BTT(C.the.tieu_de)), h('b', { class: 'gs-cap' }, gsThay(C.the.cap, { n: D.cap })))),
+        h('div', {}, h('h3', {}, String(C.the.tieu_de).replace(/^\p{Extended_Pictographic}️?\s*/u, '')), h('b', { class: 'gs-cap' }, gsThay(C.the.cap, { n: D.cap })))),
       gsThanh(C, D),
       tenMoi ? h('p', { class: 'gs-moi' }, gsThay(C.the.huy_hieu_moi, { ten: tenMoi })) : '',
       D.mau ? h('p', { class: 'nho' }, C.man.mau) : '',
       h('button', { class: 'nut', type: 'button', onclick: () => { location.hash = 'hom-nay/nhiem-vu'; } }, BTT(C.the.nut, 'nut')),
-      typeof vpNut === 'function' ? vpNut(nd) : '', // Bước 4 "Vườn cây của tôi" (vuon-pb.js)
-      typeof gcNut === 'function' ? gcNut(nd) : '')); // Bước 3 "Góc cây của tôi" (goc-cay.js)
+      gsHangNut(nd))); // Kiểu B: "Vườn cây của tôi" + "Góc cây của tôi" thành 2 nút phụ nhỏ cạnh nhau
   };
 
   const veMan = async () => {
@@ -210,6 +222,11 @@ function gsKieu() {
 .gs-dau h3 { margin: 0 0 2px; }
 .gs-binh-nho { width: 56px; height: 56px; object-fit: contain; flex: none; }
 .gs-cap { color: var(--xanh-dam); font-size: 17px; }
+.hn-than .gs-the { background: #fff !important; border-color: var(--pb-vien, #e8e4d8) !important; margin-top: 0; }
+.hn-than .gs-dau h3 { font-size: 14px; font-weight: 600; color: var(--pb-chu-phu, #5a6a5c); }
+.hn-than .gs-cap { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; }
+.hn-than .gs-the .nut { margin-top: 12px; }
+.hn-than .gs-the .hang-nut { margin-top: 8px; }
 .gs-thanh { height: 12px; border-radius: 99px; background: var(--vien); overflow: hidden; margin: 10px 0 4px; }
 .gs-thanh span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f4b400, #7bc043); transition: width .5s; }
 .gs-moi { background: var(--ok-nen); color: var(--xanh-dam); border-radius: 10px; padding: 6px 10px; font-weight: 600; font-size: 14px; }
