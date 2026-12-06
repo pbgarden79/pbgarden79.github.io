@@ -185,7 +185,7 @@ function gsAnhVuon(k, mau) {
 
 /** Ô "Đổi mùa cho vườn": Tự động + 4 mùa. Đổi xong mọi cảnh trên trang đổi nền ngay (biến CSS --gs-nen). */
 function gsChonMua() {
-  const khung = h('details', { class: 'gs-mua' });
+  const khung = h('details', { class: 'gs-mua', open: '' }); // đợt 4 nhóm 8: mở sẵn, hiện sẵn chip (CSS .man-xanh .gs-mua thu gọn như mẫu)
   gsChu().then(C => {
     const M = C.mua; if (!M) return khung.remove();
     const chips = h('div', { class: 'gs-chips' });

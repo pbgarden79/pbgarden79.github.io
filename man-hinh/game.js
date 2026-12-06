@@ -99,6 +99,32 @@ function gmGd() {
   if (!_gmGd) _gmGd = fetch('/noi-dung/game.json', { cache: 'no-cache' }).then(r => r.json());
   return _gmGd;
 }
+// Đợt 4 nhóm 8 (07/12/2026): emoji đầu tiêu đề/nút của khung game → biểu tượng nét (chỉ phần nhìn, chữ giữ nguyên).
+// Dùng bt() của bieu-tuong.js; thiếu file đó thì giữ emoji.
+const GM_BT = { '🌱': 'la', '🏠': 'nha', '🛋': 'goc' };
+function gmBTT(chu, kieu) {
+  if (typeof chu !== 'string' || typeof bt !== 'function') return chu;
+  const dau = Array.from(chu)[0], ten = GM_BT[dau];
+  if (!ten) return chu;
+  const t = document.createElement('span');
+  t.textContent = chu.slice(dau.length).replace(/^️?\s*/, '');
+  const o = document.createElement('span');
+  o.className = 'bt-t';
+  o.append(bt(ten, false, kieu === 'nut' ? 'bt-nut' : ''), t);
+  return o;
+}
+/** Nút "Vườn cây của tôi" (vuon-pb.js) + "Góc cây của tôi" (goc-cay.js) tự nạp chữ từ json → đợi xong rồi thay emoji đầu chữ bằng biểu tượng nét (không sửa 2 file đó). */
+function gmDoiNut(vung) {
+  if (typeof bt !== 'function') return;
+  const doi = () => Array.from(vung.querySelectorAll('button')).forEach(b => {
+    if (b.querySelector('.bt-t')) return;
+    const dau = Array.from(b.textContent)[0], ten = { '🌿': 'chau', '🛋': 'goc', '🌱': 'la' }[dau];
+    if (!ten) return;
+    const chu = b.textContent.slice(dau.length).replace(/^️?\s*/, '');
+    if (chu) b.replaceChildren(h('span', { class: 'bt-t' }, bt(ten, false, 'bt-nut'), h('span', {}, chu)));
+  });
+  Promise.all([typeof vpChu === 'function' ? vpChu() : 0, typeof gcJson === 'function' ? gcJson() : 0]).catch(() => {}).then(() => setTimeout(doi, 0));
+}
 const gmHomNaySo = st => gmNgaySo(homNay()) + ((st && st.lech) || 0);
 const gmMucSk = st => (st.sk >= 70 ? 'khoe' : st.sk >= 40 ? 'met' : 'yeu');
 
@@ -140,7 +166,7 @@ async function gmMoBangCham(nd, ctx) {
 
   const ve = () => {
     bang.textContent = '';
-    bang.append(h('div', { class: 'gm-bang-dau' }, h('h3', {}, gd.nut_cham_cay), h('button', { class: 'gm-dong', type: 'button', onclick: dong }, '✕')));
+    bang.append(h('div', { class: 'gm-bang-dau' }, h('h3', {}, gmBTT(gd.nut_cham_cay)), h('button', { class: 'gm-dong', type: 'button', onclick: dong }, '✕')));
     veCay(); veViec(); veAnhSang(); veKienThuc(); veThu();
   };
 
@@ -195,7 +221,7 @@ async function gmMoBangCham(nd, ctx) {
   const veAnhSang = () => {
     if (!ctx) return;
     const tb = h('p', { class: 'gm-sai', hidden: '' });
-    const doi = h('details', {}, h('summary', {}, gd.nut_doi_goc), h('p', {}, gd.hoi_cho_dat),
+    const doi = h('details', {}, h('summary', {}, gmBTT(gd.nut_doi_goc, 'nut')), h('p', {}, gd.hoi_cho_dat),
       h('div', { class: 'gm-hai-nut' }, (typeof ctx.cacGoc === 'function' ? ctx.cacGoc() : ctx.cacGoc || []).map(g => h('button', { class: 'nut phu gm-cho' + (g.dang ? ' dang-chon' : ''), type: 'button', onclick: () => {
         const loi = ctx.doiGoc(g.ma);
         if (loi) { tb.textContent = loi; tb.hidden = false; return; }
@@ -229,15 +255,18 @@ async function manHinhGame(goc, nd) {
   if (typeof tkSanSang === 'function') await tkSanSang();
   goc.textContent = '';
   if (!document.getElementById('gm-css')) document.head.append(h('style', { id: 'gm-css' }, GM_CSS));
-  goc.append(h('h2', { class: 'gm-tieu-de' }, gd.tieu_de));
-  if (typeof tkThe === 'function') goc.append(tkThe(nd));
+  // Kiểu B "Xanh vườn": tiêu đề trong mảng xanh rừng, thẻ trắng nổi lên trên (.man-xanh / .man-than như tab Vườn)
+  const xanh = h('div', { class: 'man-xanh' }, h('h2', {}, String(gd.tieu_de).replace(/^\p{Extended_Pictographic}️?\s*/u, '')));
+  const than = h('div', { class: 'man-than' });
+  goc.append(xanh, than);
+  if (typeof tkThe === 'function') than.append(tkThe(nd));
   const theGoc = h('section', { class: 'the gm-goc' });
-  goc.append(theGoc);
+  than.append(theGoc);
 
   const veGoc = async () => {
     const J = typeof gcJson === 'function' ? await gcJson().catch(() => null) : null;
     const { st, bao } = gmDocQuaNgay(gd);
-    const phan = [h('h3', {}, J ? J.cau_chu.tieu_de : '🛋️ Góc cây của tôi')];
+    const phan = [h('h3', {}, gmBTT(J ? J.cau_chu.tieu_de : '🛋️ Góc cây của tôi'))];
     if (st) {
       phan.push(h('p', { class: 'gm-tinh-trang' }, h('b', {}, gd.tinh_trang.replace('{sk}', gd.suc_khoe[gmMucSk(st)]))),
         h('p', { class: st.hn.xong ? 'bao xanh' : 'gm-nhac' }, st.hn.xong ? gd.xong_hom_nay : gd.chua_cham),
@@ -250,11 +279,12 @@ async function manHinhGame(goc, nd) {
       phan.push(b);
     }
     theGoc.replaceChildren(...phan);
+    gmDoiNut(than);
   };
   await veGoc();
   // Bước 6 (05/12/2026): KHÔNG hiện quà thật trong trang game (NĐ 147/2024 Điều 57 khoản 3) — quà ở tab Hôm nay (qua-thuong.js → qtThe)
 
-  if (thu) goc.append(h('section', { class: 'the gm-thu' },
+  if (thu) than.append(h('section', { class: 'the gm-thu' },
     h('button', { class: 'nut phu', onclick: () => { const st = gmDoc(); if (!st) return; st.lech = (st.lech || 0) + 1; gmGhi(st); veGoc(); } }, gd.thu_sang_ngay),
     h('button', { class: 'nut phu', onclick: () => { // chơi lại: bỏ cây ảo + chỗ của nó trong Góc cây
       try { localStorage.removeItem(GM_KHOA); } catch (e) { /* bỏ qua */ }
@@ -266,11 +296,12 @@ async function manHinhGame(goc, nd) {
       try { ['pb_game', 'pb_goc', 'pb_mua', 'pb_cay_nha', 'pb_dong_bo', 'pb_phien'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ }
       location.reload();
     } }, '🧪 Thử: xóa dữ liệu trình duyệt') : ''));
-  goc.append(h('p', {}, h('a', { class: 'nut phu', href: '/' }, gd.ve_trang_chu)));
+  than.append(h('p', {}, h('a', { class: 'nut phu', href: '/' }, gd.ve_trang_chu)));
 }
 
 const GM_CSS = `
-.gm-tieu-de { color: var(--xanh-dam); margin: 8px 0 0; }
+.gm-goc h3, .gm-bang-dau h3 { display: flex; align-items: center; }
+.gm details summary .bt-t { vertical-align: baseline; }
 .gm-anh { display: block; width: 100%; max-height: 300px; object-fit: cover; border-radius: 14px; background: var(--nen); }
 .gm-anh-trong { height: 160px; display: grid; place-items: center; font-size: 72px; }
 .gm-ghi-cong { margin: 4px 0 0; font-size: 11.5px; }
