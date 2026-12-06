@@ -254,3 +254,15 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .nut .bt-t, summary .bt-t { gap: 8px; }
 .bt.bt-nut, .bt.cam.bt-nut { width: 20px; height: 20px; background: none; border-radius: 0; color: currentColor; }
 .bt.bt-nut svg { width: 20px; height: 20px; }
+
+/* Đợt 4 nhóm 3: kiểu B "Xanh vườn" – mảng xanh rừng mở đầu màn, thẻ trắng nổi lên (dùng ở Hôm nay; các màn sau dùng lại) */
+.man-xanh { position: relative; overflow: hidden; margin: calc(-1 * var(--k2)) calc(-1 * var(--k4)) 0; padding: 12px var(--k4) 70px; color: #fff;
+  background: radial-gradient(120% 90% at 85% 0%, #2f8a3e 0%, #0e5a2c 55%, #0b4a24 100%); }
+.man-xanh::after { content: ""; position: absolute; right: -34px; bottom: 18px; width: 150px; height: 150px; opacity: .10; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 19c0-8 5-13 14-14-1 9-6 14-14 14z' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat; }
+.man-than { position: relative; z-index: 1; margin-top: -54px; }
+.man-than > .the:first-child { margin-top: 0; }
+.hn-viec .bao:empty { display: none; }
+.hn-than .hang-nut > .nut { font-size: 13px; padding: 8px 6px; white-space: nowrap; }
+.hn-than .hang-nut .bt-t { gap: 6px; }
+.hn-than .hang-nut .bt-nut, .hn-than .hang-nut .bt-nut svg { width: 18px; height: 18px; }
