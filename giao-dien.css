@@ -247,3 +247,10 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .bt.cam { background: var(--pb-nen-cam); color: var(--pb-cam-chu); }
 
 @media (prefers-reduced-motion: reduce) { .nut, details:not(.bai) > summary::after { transition: none; } }
+
+/* Đợt 4 nhóm 2: biểu tượng nét thay emoji đầu tiêu đề/nút (bieu-tuong.js) */
+.bt-t { display: inline-flex; align-items: center; gap: 10px; min-width: 0; vertical-align: middle; }
+.bt-t > span:last-child { min-width: 0; }
+.nut .bt-t, summary .bt-t { gap: 8px; }
+.bt.bt-nut, .bt.cam.bt-nut { width: 20px; height: 20px; background: none; border-radius: 0; color: currentColor; }
+.bt.bt-nut svg { width: 20px; height: 20px; }

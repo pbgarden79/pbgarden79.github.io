@@ -11,6 +11,9 @@ function h(tag, attrs, ...con) {
   return el;
 }
 
+// Biểu tượng nét thay emoji đầu tiêu đề/nút (bieu-tuong.js). Thiếu file → giữ nguyên chuỗi có emoji.
+function BTT(chu, kieu) { return typeof btT === 'function' ? btT(chu, kieu) : chu; }
+
 function homNay() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date()); }
 
 // Tải 1 file nội dung. Đứt mạng (TypeError, "Load failed" trên Safari) hoặc máy chủ 5xx → tự thử lại tối đa 2 lần, cách ~1 giây.
@@ -41,7 +44,7 @@ function theNhapMa(nd, tieuDe) {
   const o = h('input', { type: 'text', placeholder: 'Ví dụ: C001', maxlength: '10', autocapitalize: 'characters' });
   const di = () => { const v = o.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v) location.href = '/?c=' + v; };
   o.onkeydown = e => { if (e.key === 'Enter') di(); };
-  return h('section', { class: 'the' }, h('h2', {}, tieuDe || '🌿 Cây của bạn'),
+  return h('section', { class: 'the' }, h('h2', {}, BTT(tieuDe || '🌿 Cây của bạn')),
     h('p', {}, 'Quét mã QR trên thẻ chăm, hoặc nhập mã cây in trên thẻ:'),
     h('label', {}, 'Mã cây', o), h('button', { class: 'nut', onclick: di }, 'Xem cách chăm'), tieuDe ? '' : nutLienHe(nd.lienHe));
 }
@@ -143,20 +146,20 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
   if (typeof manHinhVanDeTab === 'function' && typeof vlAnhNho === 'function' && typeof hnTrangThai === 'function')
     t['van-de'].append(manHinhVanDeTab(nd, ma, conHan));
   else if (ma && typeof manHinhVanDe === 'function') t['van-de'].append(manHinhVanDe(nd, ma, conHan));
-  else t['van-de'].append(h('section', { class: 'the' }, h('h3', {}, '🩺 Cây có vấn đề?'),
+  else t['van-de'].append(h('section', { class: 'the' }, h('h3', {}, BTT('🩺 Cây có vấn đề?')),
     h('p', { class: 'nho' }, 'Dạ anh/chị chọn cây đang gặp vấn đề trong vườn bên dưới để xem dấu hiệu và cách xử lý ạ.')), manHinhVuon(nd, ''));
 
   // THÊM: gói của tôi, thư viện, hỏi shop, xem cây khác, quyền riêng tư
-  const goi = h('section', { class: 'the' }, h('h3', {}, '⭐ Gói của tôi'),
+  const goi = h('section', { class: 'the' }, h('h3', {}, BTT('⭐ Gói của tôi')),
     h('p', { class: 'han' + (conHan ? '' : ' den-han') }, conHan
       ? 'Còn ' + soNgayConLai(han) + ' ngày · dùng đến hết ' + ngayVN(han)
       : 'Đã hết hạn ngày ' + ngayVN(han)));
   if (!conHan) goi.append(h('a', { class: 'nut', href: '#hom-nay/gia-han' }, 'Xem cách gia hạn'));
   t.them.append(goi);
   if (typeof theThuVien === 'function') t.them.append(theThuVien(conHan));
-  t.them.append(h('section', { class: 'the' }, h('h3', {}, '💬 Hỏi shop'), nutLienHe(nd.lienHe, ma, ma && nd.combo[ma].cay)),
+  t.them.append(h('section', { class: 'the' }, h('h3', {}, BTT('💬 Hỏi shop')), nutLienHe(nd.lienHe, ma, ma && nd.combo[ma].cay)),
     theNhapMa(nd, '🔎 Xem cây khác'),
-    h('section', { class: 'the' }, h('details', { class: 'gon' }, h('summary', {}, '🔒 Quyền riêng tư'),
+    h('section', { class: 'the' }, h('details', { class: 'gon' }, h('summary', {}, BTT('🔒 Quyền riêng tư')),
       h('p', { class: 'nho' }, nd.dongY), theXoaDuLieu(nd))));
 }
 
@@ -209,7 +212,7 @@ function veTrangCu(goc, nd, ma, han) {
   if (han && han >= homNay()) vung.append(manHinhCham(nd, ma), manHinhNangCao(nd, ma, han));
   else if (han) vung.append(manHinhHetHan(nd, han, hienKichHoat));
   else vung.append(h('section', { class: 'the' },
-    h('h3', {}, '⭐ Phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày'),
+    h('h3', {}, BTT('⭐ Phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày')),
     h('p', {}, 'Nhắc lịch kiểm tra nước, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên.'),
     h('button', { class: 'nut', onclick: hienKichHoat }, '🔓 Kích hoạt bằng mã trên thẻ')));
   if (typeof manHinhVanDe === 'function') { // "Cây có vấn đề?" ngay dưới cách chăm (man-hinh/van-de.js); vừa kích hoạt xong thì hiện đủ
