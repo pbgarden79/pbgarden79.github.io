@@ -96,13 +96,12 @@ function gsGanHomNay(tab, nd, conHan) {
 
   const veMan = async () => {
     const [C, D] = await Promise.all([gsChu(), gsDuLieu(true)]);
-    if (!D) { man.replaceChildren(h('a', { class: 'nut phu', href: '#hom-nay' }, C.man.ve)); return; }
-    const phan = [h('a', { class: 'nut phu', href: '#hom-nay' }, C.man.ve), h('h2', {}, BTT(C.man.tieu_de)),
+    if (!D) { man.replaceChildren(h('a', { class: 'nut-chu', href: '#hom-nay' }, C.man.ve)); return; }
+    const phan = [h('a', { class: 'nut-chu', href: '#hom-nay' }, C.man.ve), h('h2', {}, BTT(C.man.tieu_de)),
       h('section', { class: 'the gs-the' }, h('div', { class: 'gs-dau' }, h('img', { class: 'gs-binh-nho', src: gsBinh(D.cap), alt: '' }),
         h('div', {}, h('b', { class: 'gs-cap' }, gsThay(C.the.cap, { n: D.cap })), h('p', { class: 'nho' }, D.tong + ' ⭐'))), gsThanh(C, D))];
     if (D.mau) phan.push(h('p', { class: 'bao xanh' }, C.man.mau));
-    if (typeof vpNut === 'function') phan.push(vpNut(nd)); // Bước 4 "Vườn cây của tôi"
-    if (typeof gcNut === 'function') phan.push(gcNut(nd)); // Bước 3 "Góc cây của tôi"
+    phan.push(gsHangNut(nd)); // "Vườn cây của tôi" + "Góc cây của tôi" thành 2 nút phụ nhỏ cạnh nhau (như thẻ Vườn Pb ở Hôm nay)
 
     // Việc hôm nay: cây tới hạn / ngày mai / trễ
     const viec = h('section', { class: 'the' }, h('h3', {}, BTT(C.man.viec)));
