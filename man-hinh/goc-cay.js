@@ -41,15 +41,7 @@ function gcTheTrangChu(nd) {
   return the;
 }
 
-/** Số sao hiện có (Bước 2). Thử: ?thu=1 chọn số sao giả (chỉ trong tab đang mở). */
-async function gcSao() {
-  try { const t = sessionStorage.getItem('pb_goc_sao_thu'); if (gcThu() && t !== null) return +t; } catch (e) { /* bỏ qua */ }
-  if (typeof gsDuLieu !== 'function') return 0;
-  const D = await gsDuLieu(false);
-  return D && D.tong ? D.tong : 0;
-}
-
-/** Bỏ cây ảo khỏi mọi góc (trang game bấm "Chơi lại" ở chế độ thử). */
+/** Bỏ cây ảo cũ khỏi mọi góc (hướng B, 06/12/2026: không còn cây ảo; dọn khỏi góc đã lưu trên máy). */
 function gcBoCayAo() {
   const st = gcDoc();
   Object.values(st.ds || {}).forEach(b => { const o = (b && b.o) || {}; Object.keys(o).forEach(id => { if (o[id] && o[id].ao) delete o[id]; }); });
@@ -65,8 +57,9 @@ async function gcMo(nd, opts) {
   const J = await gcJson();
   gcKieu();
   const C = J.cau_chu;
-  const sao = await gcSao();
-  const gd = typeof gmGd === 'function' ? await gmGd().catch(() => null) : null; // câu chữ cây ảo (game.json)
+  const sao = Infinity; // hướng B (06/12/2026): mọi món và Đổi mùa mở sẵn cho mọi người, không còn khóa bằng sao
+  const gd = null; // không còn cây ảo
+  gcBoCayAo(); // dọn cây ảo cũ còn trong góc đã lưu trên máy
   const st = gcDoc();
   if (!st.goc || !J.goc.find(g => g.ma === st.goc)) st.goc = J.goc[0].ma;
   st.ds = st.ds || {};
@@ -568,7 +561,6 @@ async function gcMo(nd, opts) {
     if (g.canh_mua) phan.push(veMua());
     phan.push(h('button', { class: 'nut', type: 'button', onclick: luuAnh }, C.luu_anh));
     if (J.bao_gia_bat || gcChuShop()) phan.push(veBaoGia());
-    if (gcThu()) phan.push(veThu());
     phan.push(h('p', { class: 'nho gc-nguon' }, C.nguon_hinh));
     than.replaceChildren(...phan);
     gcGhi(st);
@@ -785,13 +777,6 @@ async function gcMo(nd, opts) {
       canh.after(p);
     } catch (e) { /* lỗi tải hình: bỏ qua */ }
   };
-
-  // ── Nút thử (?thu=1): đặt số sao giả trong tab đang mở ──
-  const veThu = () => h('div', { class: 'the gc-thu' }, h('b', {}, '(Thử) Số sao: ' + sao), h('div', { class: 'gc-chips' },
-    [0, 4, 9, 16, 25].map(n => h('button', { type: 'button', class: 'gc-chip', onclick: () => {
-      try { sessionStorage.setItem('pb_goc_sao_thu', String(n)); } catch (e) { /* bỏ qua */ }
-      tat(); if (history.state && history.state.gc) history.back(); setTimeout(() => gcMo(nd, opts), 50);
-    } }, n + ' ⭐'))));
 
   ve();
   if (opts.cham && coGame && gmDoc() && timAo()) moBangAo(); // trang game bấm "Chăm cây ảo" → mở luôn bảng chăm
