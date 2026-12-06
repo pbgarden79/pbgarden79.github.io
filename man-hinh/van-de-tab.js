@@ -101,7 +101,9 @@ function manHinhVanDeTab(nd, ma, conHan) {
       ? h('div', { class: 'vdt-khoi ' + lop }, h('h3', {}, tieuDe), h('ul', { class: 'cham' }, ...mang.map(x => h('li', {}, x)))) : '';
     the.append(khoi('nn', cc.nguyen_nhan, d.nguyen_nhan), khoi('nl', cc.nen_lam, d.nen_lam),
       d.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...d.nguon.flatMap((n, i) => [
-        i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : '');
+        i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : '',
+      // 07/12/2026: dấu hiệu Có côn trùng / Lá có đốm → nút mở nội dung sâu bệnh cụ thể (man-hinh/thu-vien.js → nutSauBenh)
+      (d.ma === 'con-trung' || d.ma === 'dom-la') && typeof nutSauBenh === 'function' ? nutSauBenh(conHan) : '');
     // BƯỚC 5 (28/11): khách chụp ảnh → lưu Supabase Storage (bucket hoi-anh, riêng tư, 30 ngày) → Apps Script báo Telegram
     // kèm ảnh → anh tự gõ /hoianh <số> <câu trả lời> → khách nhận trong app (napDs() đọc lại). c.ngoai (xem thử/chủ shop xem
     // loại chưa mua) → không phải cây của khách này, ẩn hẳn khung gửi ảnh.

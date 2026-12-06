@@ -27,6 +27,7 @@ function veVanDe(khung, vd, nd, ma, du) {
       ...danhSach(cc.nen_lam, d.nen_lam),
       d.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...d.nguon.flatMap((n, i) => [
         i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : '',
+      (d.ma === 'con-trung' || d.ma === 'dom-la') && typeof nutSauBenh === 'function' ? nutSauBenh(du) : '', // 07/12/2026: mở nội dung sâu bệnh cụ thể
       h('p', { class: 'vd-hoi' }, cc.hoi_shop),
       nutLienHe(nd.lienHe, ma, nd.combo[ma].cay));
     chiTiet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

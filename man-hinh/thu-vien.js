@@ -11,11 +11,12 @@ function theThuVien(conHan) {
     : Promise.resolve(false);
   // kien-thuc.json (07/12/2026): dữ liệu cho các bài có "du_lieu" (kiểu sống, bảng họ…). Tải lỗi thì chỉ các bài đó thiếu phần ấy, thư viện vẫn chạy.
   const hoiKT = fetch('/noi-dung/kien-thuc.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
-  Promise.all([fetch('/noi-dung/huong-dan.json', { cache: 'no-cache' }).then(r => r.json()), hoiHan, hoiKT]).then(([hd, mo, kt]) => {
+  const hoiSB = tvSauBenhJson();
+  Promise.all([fetch('/noi-dung/huong-dan.json', { cache: 'no-cache' }).then(r => r.json()), hoiHan, hoiKT, hoiSB]).then(([hd, mo, kt, sb]) => {
     const cc = hd.cau_chu || {};
     the.textContent = '';
     the.append(h('h3', {}, BTT(cc.tieu_de || '📚 Thư viện hướng dẫn')), cc.gioi_thieu ? h('p', { class: 'nho' }, cc.gioi_thieu) : '',
-      ...(hd.bai || []).map(b => baiHuongDan(b, mo || b.mien_phi, cc, kt)));
+      ...(hd.bai || []).map(b => baiHuongDan(b, mo || b.mien_phi, cc, kt, sb, mo)));
   }).catch(() => the.remove());
   return the;
 }
@@ -35,11 +36,72 @@ function tvDanhSach(ds) {
 function tvBang(cot, hang) {
   return h('div', { class: 'tv-bang' }, h('table', {},
     h('thead', {}, h('tr', {}, ...cot.map(c => h('th', {}, ...tvChu(c))))),
-    h('tbody', {}, ...hang.map(r => h('tr', {}, ...r.map(o => h('td', {}, ...tvChu(o))))))));
+    h('tbody', {}, ...hang.map(r => h('tr', {}, ...r.map(o => h('td', {}, ...(o instanceof Node ? [o] : tvChu(o)))))))));
+}
+
+/** Dãy link nguồn ngắn (ví dụ "UC IPM; Clemson"), dùng trong ô bảng. */
+function tvLinkNgan(ds) {
+  const mot = ds.filter((n, i) => ds.findIndex(m => (m.ngan || m.ten) === (n.ngan || n.ten)) === i); // trùng tên tổ chức chỉ hiện một lần
+  return h('span', {}, ...mot.flatMap((n, i) => [i ? '; ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ngan || n.ten)]));
+}
+
+let _tvSB = null;
+/** sau-benh.json tải một lần; lỗi → {} (bài sâu bệnh chỉ thiếu phần nội dung, thư viện vẫn chạy). */
+function tvSauBenhJson() {
+  if (!_tvSB) _tvSB = fetch('/noi-dung/sau-benh.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
+  return _tvSB;
+}
+
+/** Bài sâu bệnh. mo = còn hạn nâng cao / có gói: phần thuốc chỉ mở khi mo; câu cảnh báo LUÔN hiện đầu phần thuốc. */
+function tvSauBenh(sb, mo, khoa) {
+  if (!sb || !sb.benh) return [];
+  const nguonDong = ds => h('p', { class: 'nho tv-nguon' }, 'Nguồn: ', ...ds.flatMap((n, i) => [i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)]));
+  const dong = (nhan, chu) => chu ? h('li', {}, h('strong', {}, nhan + ': '), ...tvChu(chu)) : '';
+  const ra = [h('h4', { class: 'tv-h4' }, sb.benh_tieu_de || 'Bệnh')];
+  sb.benh.forEach(b => ra.push(h('div', { class: 'tv-khoi' }, h('h5', {}, b.bieu_tuong + ' ' + b.ten),
+    h('ul', { class: 'tv-ds' }, dong('Nhận biết', b.nhan_biet), dong('Vì sao', b.vi_sao), dong('Xử lý', b.xu_ly), ...(b.ghi_them || []).map(g => h('li', {}, ...tvChu(g)))),
+    b.nguon ? nguonDong(b.nguon) : '')));
+  ra.push(h('h4', { class: 'tv-h4' }, sb.sau_tieu_de || 'Sâu hại'),
+    tvBang(sb.sau_cot, sb.sau.map(s => [s.bieu_tuong + ' **' + s.ten + '**', s.nhan_biet, s.xu_ly, tvLinkNgan(s.nguon)])),
+    tvDanhSach(sb.sau_chung));
+  const t = sb.thuoc;
+  if (t) {
+    const thanThuoc = mo ? [tvBang(t.cot, t.hang.map(r => [r.van_de,
+      '**' + r.hoat_chat.map(x => x.ten).join(', ') + '**' + (r.chu_thich ? ' ' + r.chu_thich : ''),
+      r.hoat_chat.map(x => 'STT ' + x.stt + ', trang ' + x.trang).join('; '),
+      tvLinkNgan(r.nguon)])),
+      t.nguon_tt ? nguonDong(t.nguon_tt) : '']
+      : [h('p', { class: 'nho' }, sb.khoa_thuoc || khoa || '')];
+    // câu cảnh báo nằm TRONG nút gập, luôn ở đầu khi mở (anh duyệt 07/12/2026); khách chưa có gói mở ra thấy cảnh báo + câu khóa
+    ra.push(h('div', { class: 'tv-thuoc' },
+      h('details', { class: 'tv-gap' }, h('summary', {}, (mo ? '' : '🔒 ') + (t.tieu_de || 'Khi nào cần thuốc?')),
+        h('p', { class: 'tv-canhbao' }, ...tvChu(sb.canh_bao)), ...thanThuoc)));
+  }
+  return ra;
+}
+
+/** Nút "Xem tên sâu/bệnh cụ thể" cho màn "Cây có vấn đề?" (dấu hiệu Có côn trùng, Lá có đốm): bấm để mở / đóng nội dung sâu bệnh ngay tại chỗ. */
+function nutSauBenh(conHan) {
+  thuVienKieu();
+  const nd = h('div', { class: 'tv-sb-nd', hidden: '' });
+  const nut = h('button', { type: 'button', class: 'nut phu', 'aria-expanded': 'false' }, 'Xem tên sâu/bệnh cụ thể');
+  let daVe = false;
+  nut.onclick = () => {
+    const mo = nut.getAttribute('aria-expanded') !== 'true';
+    nut.setAttribute('aria-expanded', String(mo));
+    nd.hidden = !mo;
+    if (mo && !daVe) {
+      daVe = true;
+      nd.append(h('p', { class: 'nho' }, 'Đang tải…'));
+      Promise.all([tvSauBenhJson(), fetch('/noi-dung/huong-dan.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}))])
+        .then(([sb, hd]) => { nd.textContent = ''; nd.append(...tvSauBenh(sb, !!conHan, (hd.cau_chu || {}).khoa)); });
+    }
+  };
+  return h('div', { class: 'thu-vien tv-sb' }, nut, nd);
 }
 
 /** Một phần của bài: tiêu đề nhỏ, danh sách ý, hoặc khối dữ liệu lấy từ kien-thuc.json. */
-function tvPhan(p, kt) {
+function tvPhan(p, kt, sb, mo, khoa) {
   const ra = [];
   if (p.tieu_de) ra.push(h('h4', { class: 'tv-h4' }, p.tieu_de));
   if (p.y) ra.push(tvDanhSach(p.y));
@@ -52,6 +114,7 @@ function tvPhan(p, kt) {
   } else if (p.du_lieu === 'ho' && kt && kt.ho) ra.push(tvBang(kt.ho.cot, kt.ho.hang));
   else if (p.du_lieu === 'hinh_4_tang') ra.push(tvHinhTang(ks));
   else if (p.du_lieu === 'vung' && kt && kt.vung) ra.push(tvVung(kt.vung));
+  else if (p.du_lieu === 'sau_benh') ra.push(...tvSauBenh(sb, mo, khoa));
   else if (p.du_lieu === 'nang_nong' && kt && kt.nang_nong) ra.push(h('div', { class: 'tv-khoi' },
     h('h5', {}, kt.nang_nong.bieu_tuong + ' ' + kt.nang_nong.ten), tvDanhSach(kt.nang_nong.y)));
   return ra;
@@ -100,13 +163,13 @@ function tvHinhTang(ks) {
 }
 
 /** Một bài: bấm tên để mở/đóng. Bài khóa chỉ hiện dòng nhắc nhẹ. */
-function baiHuongDan(b, duocDoc, cc, kt) {
+function baiHuongDan(b, duocDoc, cc, kt, sb, mo) {
   const ten = h('summary', {}, (b.bieu_tuong ? b.bieu_tuong + ' ' : '') + b.tieu_de, duocDoc ? '' : h('span', { class: 'khoa', 'aria-label': 'Phần nâng cao' }, '🔒'));
   if (!duocDoc) return h('details', { class: 'bai bi-khoa' }, ten, h('p', { class: 'nho' }, cc.khoa || ''));
   return h('details', { class: 'bai' }, ten,
     b.gioi_thieu ? h('p', {}, ...tvChu(b.gioi_thieu)) : '',
     b.buoc ? h('ol', { class: 'buoc-hd' }, ...b.buoc.map(s => h('li', {}, s))) : '',
-    ...(b.phan || []).flatMap(p => tvPhan(p, kt)),
+    ...(b.phan || []).flatMap(p => tvPhan(p, kt, sb, mo, cc.khoa)),
     b.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...b.nguon.flatMap((n, i) => [
       i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : '');
 }
@@ -155,6 +218,12 @@ function thuVienKieu() {
     + '.thu-vien .tv-hinh .s-chu circle{fill:#fff;stroke:var(--xanh-dam);stroke-width:2}'
     + '.thu-vien .tv-hinh .s-chu text{fill:var(--xanh-dam);font-size:13px;font-weight:700;text-anchor:middle}'
     + '.thu-vien ul.tv-chuthich{list-style:none;margin:6px 0 0;padding:0;line-height:1.45;font-size:14px}'
-    + '.thu-vien ul.tv-chuthich li{margin:3px 0}';
+    + '.thu-vien ul.tv-chuthich li{margin:3px 0}'
+    + '.thu-vien .tv-nguon{margin:2px 0 8px}'
+    + '.thu-vien .tv-canhbao{margin:12px 0 8px;padding:10px 12px;border-left:4px solid #d9a21b;background:#fff7e0;border-radius:8px;line-height:1.5}'
+    + '.thu-vien details.tv-gap{margin:6px 0}'
+    + '.thu-vien details.tv-gap>summary{border:1.5px solid var(--xanh);border-radius:12px;padding:10px 12px;color:var(--xanh-dam)}'
+    + '.thu-vien .tv-sb-nd{margin-top:8px}'
+    + '.thu-vien.tv-sb{margin-top:10px}';
   document.head.append(s);
 }
