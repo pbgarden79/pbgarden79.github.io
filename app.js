@@ -192,14 +192,21 @@ function veTrangCu(goc, nd, ma, han) {
   if (!ma) { // vào thẳng trang chủ (không quét QR) → cho nhập mã cây in trên thẻ
     if (docPhien()) goc.append(manHinhVuon(nd, '')); // có phiên: hiện vườn trước ô nhập mã
     goc.append(theNhapMa(nd));
-    if (typeof gcTheTrangChu === 'function') goc.append(gcTheTrangChu(nd)); // Bước 6: thẻ Góc cây cho mọi người (man-hinh/goc-cay.js)
+    if (typeof gcTheTrangChu === 'function') { // Bước 6: thẻ Góc cây cho mọi người (man-hinh/goc-cay.js)
+      const g = gcTheTrangChu(nd), nutG = Array.from(g.querySelectorAll('button')); // kiểu B: chỉ "Xem cách chăm" là nút chính → 2 nút này thành nút phụ cạnh nhau
+      nutG.forEach(b => b.classList.add('phu'));
+      if (nutG.length) { const hang = h('div', { class: 'hang-nut' }); nutG[0].before(hang); hang.append(...nutG); }
+      goc.append(g);
+    }
     if (typeof theThuVien === 'function') goc.append(theThuVien()); // thư viện hướng dẫn (man-hinh/thu-vien.js)
     return;
   }
   if (docPhien()) goc.append(manHinhVuon(nd, ma));
-  goc.append(manHinhCoBan(nd, ma));
+  // Kiểu B: ảnh + tên → thẻ "Phần nâng cao" (khe .cb-khe) → cách chăm + nguồn + Hỏi shop → Cây có vấn đề? → Thư viện
+  const cb = manHinhCoBan(nd, ma, true), thanCb = cb.querySelector('.cb-than');
+  goc.append(cb);
   const vung = h('div', {});
-  goc.append(vung);
+  cb.querySelector('.cb-khe').append(vung);
 
   const hienKichHoat = () => { vung.textContent = ''; vung.append(manHinhKichHoat(nd, (hanMoi, khoiPhuc) => {
     layVuon(true); // vừa kích hoạt → đọc lại vườn (bản cũ chưa có cây này)
@@ -211,13 +218,16 @@ function veTrangCu(goc, nd, ma, han) {
   if (han) vung.append(manHinhSauBan(nd, ma)); // mốc ngày 3/7 + chấm sao: hiện cả khi đã hết hạn
   if (han && han >= homNay()) vung.append(manHinhCham(nd, ma), manHinhNangCao(nd, ma, han));
   else if (han) vung.append(manHinhHetHan(nd, han, hienKichHoat));
-  else vung.append(h('section', { class: 'the' },
-    h('h3', {}, BTT('⭐ Phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày')),
+  else vung.append(h('section', { class: 'the mo-khoa' },
+    // anh chốt 05/12: không thêm nhãn; chỉ tô cam đoạn "miễn phí N ngày" có sẵn trong tiêu đề (N vẫn lấy từ goi.json)
+    h('h3', {}, typeof bt === 'function'
+      ? h('span', { class: 'bt-t' }, bt('sao'), h('span', {}, 'Phần nâng cao – ', h('span', { class: 'cam-chu' }, 'miễn phí ' + nd.goi.mien_phi_ngay + ' ngày')))
+      : '⭐ Phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày'),
     h('p', {}, 'Nhắc lịch kiểm tra nước, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên.'),
-    h('button', { class: 'nut', onclick: hienKichHoat }, '🔓 Kích hoạt bằng mã trên thẻ')));
+    h('button', { class: 'nut', onclick: hienKichHoat }, BTT('🔓 Kích hoạt bằng mã trên thẻ', 'nut'))));
   if (typeof manHinhVanDe === 'function') { // "Cây có vấn đề?" ngay dưới cách chăm (man-hinh/van-de.js); vừa kích hoạt xong thì hiện đủ
     let vd = manHinhVanDe(nd, ma, !!(han && han >= homNay()));
-    vung.before(vd);
+    thanCb.append(vd);
     vung.addEventListener('kich-hoat-xong', () => { const moi = manHinhVanDe(nd, ma, true); vd.replaceWith(moi); vd = moi; });
   }
   if (typeof theThuVien === 'function') { // thư viện hướng dẫn: bài khóa mở khi còn hạn; vừa kích hoạt xong thì vẽ lại

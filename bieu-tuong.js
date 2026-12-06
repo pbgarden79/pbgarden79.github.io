@@ -1,6 +1,7 @@
 // BIỂU TƯỢNG NÉT thay emoji đầu tiêu đề thẻ / nút (đợt 4 nhóm 2, 06/12/2026). Chỉ đổi phần nhìn: chữ giữ nguyên.
 // Thiếu file này thì app.js dùng BTT() trả nguyên chuỗi (giữ emoji). 20 nét vẽ từ thiet-ke/bo-nhan-dien.html.
 const BT_NET = {
+  mo: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2M12 14.5v2"/>',
   la: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 14 10"/>',
   nuoc: '<path d="M12 3.5s-6 6.6-6 10.6a6 6 0 0 0 12 0c0-4-6-10.6-6-10.6z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/>',
   nang: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
@@ -28,7 +29,7 @@ const BT_NET = {
 const BT_EMOJI = {
   '🌿': ['la'], '🌟': ['sao'], '💧': ['nuoc'], '☀': ['nang'], '🌧': ['mua'], '📍': ['ghim'], '✅': ['viec'], '🏡': ['nha'],
   '🛋': ['goc'], '🪴': ['chau'], '🎯': ['co'], '⭐': ['sao'], '🎁': ['qua', 1], '📚': ['sach'], '💬': ['nhan', 1],
-  '🔎': ['tim'], '🔒': ['khoa'], '📸': ['anh'], '📷': ['anh'], '🩺': ['kham'], '📅': ['lich'], '⏳': ['han']
+  '🔎': ['tim'], '🔒': ['khoa'], '🔓': ['mo'], '📸': ['anh'], '📷': ['anh'], '🩺': ['kham'], '📅': ['lich'], '⏳': ['han']
 };
 /** Ô biểu tượng: bt('la') hoặc bt('nhan', true) (cam). */
 function bt(ten, cam, kieu) {

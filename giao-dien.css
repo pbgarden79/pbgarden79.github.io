@@ -277,3 +277,14 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .man-xanh .gs-chips::-webkit-scrollbar { display: none; }
 .man-xanh .gs-chip { flex: none; background: rgba(255,255,255,.12); border-color: transparent; color: #eaf5e4; font-weight: 600; }
 .man-xanh .gs-chip.dang { background: #fff; color: var(--pb-rung, #0e5a2c); }
+
+/* Đợt 4 nhóm 6: trang khách vừa quét QR – ảnh lớn nổi lên, thẻ "Phần nâng cao" nền trắng→xanh nhạt, nút Hỏi shop cam nhạt */
+.cb-than .anh-cay { margin: 0 0 4px; }
+.cb-than .anh-cay img { border: 0; border-radius: 22px; box-shadow: var(--bong-2); aspect-ratio: 1 / 1; }
+.cb-than .anh-cay figcaption { margin: 8px 4px 12px; }
+.cb-khe:empty, .cb-khe > div:empty { display: none; }
+.mo-khoa { background: linear-gradient(160deg, #ffffff 0%, #f1f8ec 100%); border: 1.5px solid #cfe3c3; }
+.cam-chu { color: var(--pb-cam-chu); }
+.nut.cam, .nut.phu.cam { background: var(--pb-nen-cam); color: var(--pb-cam-chu); border: 0; box-shadow: none; }
+.nut.cam:active { background: #f6dccd; }
+.hang-nut > .nut { font-size: 13px; padding: 8px 6px; white-space: nowrap; }
