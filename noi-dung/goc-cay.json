@@ -85,8 +85,8 @@
     { "ma": "chau-nhua-trong", "loai": "pk", "ten": "Chậu nhựa (trống)", "hinh": "do-chau-nhua.webp", "shop": true, "cao_cm": 15, "hinh_cao": 0.957, "day": 0.98 },
     { "ma": "tui-phan", "loai": "pk", "ten": "Phân tan chậm", "hinh": "do-tui-phan.webp", "shop": false, "mo_phong": true, "cao_cm": 22, "hinh_cao": 0.965, "day": 0.98 },
     { "ma": "binh-vang", "loai": "pk", "ten": "Bình tưới vàng", "hinh": "binh-vang.webp", "shop": false, "sao": 0, "cao_cm": 25, "hinh_cao": 0.703, "day": 0.85 },
-    { "ma": "binh-cau-vong", "loai": "pk", "ten": "Bình tưới cầu vồng", "hinh": "binh-cau-vong.webp", "shop": false, "sao": 9, "cao_cm": 25, "hinh_cao": 0.742, "day": 0.87 },
-    { "ma": "binh-pha-le", "loai": "pk", "ten": "Bình tưới pha lê", "hinh": "binh-pha-le.webp", "shop": false, "sao": 25, "cao_cm": 25, "hinh_cao": 0.617, "day": 0.81 }
+    { "ma": "binh-cau-vong", "loai": "pk", "ten": "Bình tưới cầu vồng", "hinh": "binh-cau-vong.webp", "shop": false, "sao": 0, "cao_cm": 25, "hinh_cao": 0.742, "day": 0.87 },
+    { "ma": "binh-pha-le", "loai": "pk", "ten": "Bình tưới pha lê", "hinh": "binh-pha-le.webp", "shop": false, "sao": 0, "cao_cm": 25, "hinh_cao": 0.617, "day": 0.81 }
   ],
   "do_hinh": {
     "_ghi_chu": "Đo bằng máy 03/12/2026 (tỉ lệ theo cạnh hình): [trái, trên, phải, dưới] của phần có vật + [trái, phải] của chân đế (4% cuối). Dùng để đặt bóng đổ, vùng sáng đèn và tránh đè chồng.",
@@ -174,7 +174,7 @@
   },
   "goc_hinh": { "_ghi_chu": "05/12/2026: các góc xoay đã vẽ (ngoài góc 0°) của từng cây: hình cay-<tên>-<góc 3 số>.webp + la-<tên>-<góc>.webp. 225° và 270° tự lấy hình 135° và 90° lật ngang; 315° cần hình riêng (cây thiếu 315° thì bỏ qua góc đó khi xoay).", "philodendron-ring-of-fire": [45, 90, 135, 180, 315], "philodendron-pink-princess": [45, 90, 135, 180, 315], "philodendron-white-knight": [45, 90, 135, 180, 315], "philodendron-paraiso-verde": [45, 90, 135, 180, 315], "philodendron-gloriosum": [45, 90, 135, 180, 315], "philodendron-mamei": [45, 90, 135, 180, 315], "monstera-albo": [45, 90, 135, 180, 315] },
   "goc_mon": { "_ghi_chu": "05/12/2026: thiết bị/phụ kiện có hình nhiều góc (xoay 45°): mã món → các góc đã vẽ; hình thiet-bi-<tên>-<góc 3 số>.webp (cùng quy tắc goc_hinh: 225/270 lật từ 135/90). Món chưa có ở đây vẫn 🔄 lật 2 mặt.", "quat-hoi-nuoc": [45, 90, 135, 180, 315], "den-can-cau": [45, 90, 135, 180, 315], "den-pixar": [90, 180], "ke-3-tang": [90, 180], "ke-ghe-don": [90, 180] },
-  "sao_doi_mua": 9,
+  "sao_doi_mua": 0,
   "nguon_den": { "ten": "ĐH Illinois (Illinois Extension) – Lighting", "link": "https://extension.illinois.edu/houseplants/lighting" },
   "cau_chu": {
     "nut_vao": "🛋️ Góc cây của tôi",
@@ -207,12 +207,9 @@
     "bo_ra": "🗑️ Bỏ ra",
     "xong": "Xong",
     "nhan_shop": "🏷️ Có ở shop",
-    "khoa": "🔒 Cần {n} ⭐",
-    "khoa_giai_thich": "Dạ chăm cây thật đúng hạn để nhận sao, đủ sao là mở món này ạ. Anh/chị đang có {n} ⭐",
     "phan_bon": "Dạ đây là món mô phỏng thôi ạ. Cách bón cho {ten}: {dong}",
     "phan_bon_chung": "Dạ đây là món mô phỏng thôi ạ. Cách bón phân có trong phần cách chăm của từng cây ạ.",
     "canh_mua": "🌤️ Cảnh ngoài cửa sổ",
-    "mua_khoa": "🔒 Đổi mùa cần {n} ⭐ – hiện là cảnh theo tháng này ạ.",
     "luu_anh": "📸 Lưu ảnh góc cây",
     "luu_xong": "Dạ ảnh góc cây đã lưu rồi ạ. Anh/chị khoe với bạn bè nhé! 🌿",
     "dong_anh": "Pb Garden 79 · pbgarden79.github.io",
