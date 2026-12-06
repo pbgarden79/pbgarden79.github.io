@@ -20,13 +20,13 @@ function veSauBan(nd, ma, d) {
   const cay = nd.cay[nd.combo[ma].cay];
   const the = h('section', { class: 'the sau-ban' },
     h('h3', {}, moc.tieu_de.replace('{ngay}', ngay)), h('p', {}, moc.loi));
-  if (moc.nut === 'kham') the.append(h('a', { class: 'nut phu', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, '💬 Gửi ảnh cho shop'));
+  if (moc.nut === 'kham') the.append(h('a', { class: 'nut phu', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 Gửi ảnh cho shop', 'nut')));
   if (moc.nut === 'danh_gia') {
     the.append(oDanhGia(sb.danh_gia, ma, d));
     if (cay.di_kem_duyet && (cay.di_kem || []).length) {
       the.append(h('h3', {}, sb.di_kem_tieu_de),
         h('ul', { class: 'cham' }, cay.di_kem.map(x => h('li', {}, h('strong', {}, x.ten), h('br', {}), h('span', { class: 'nho' }, x.vi_sao)))),
-        h('a', { class: 'nut phu', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, '💬 Hỏi shop giá'));
+        h('a', { class: 'nut phu', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 Hỏi shop giá', 'nut')));
     }
   }
   return the;

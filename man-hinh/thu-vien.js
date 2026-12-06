@@ -5,14 +5,14 @@
 //   conHan = true/false nếu đã biết hạn; bỏ trống = tự hỏi máy chủ (chỉ khi máy đã có phiên).
 function theThuVien(conHan) {
   thuVienKieu();
-  const the = h('section', { class: 'the thu-vien' }, h('h3', {}, '📚 Thư viện hướng dẫn'), h('p', { class: 'nho' }, 'Đang tải…'));
+  const the = h('section', { class: 'the thu-vien' }, h('h3', {}, BTT('📚 Thư viện hướng dẫn')), h('p', { class: 'nho' }, 'Đang tải…'));
   const hoiHan = conHan !== undefined ? Promise.resolve(!!conHan)
     : docPhien() ? goiHam('han_su_dung', {}, false).then(r => !!(r.ok && r.data && r.data >= homNay())).catch(() => false)
     : Promise.resolve(false);
   Promise.all([fetch('/noi-dung/huong-dan.json', { cache: 'no-cache' }).then(r => r.json()), hoiHan]).then(([hd, mo]) => {
     const cc = hd.cau_chu || {};
     the.textContent = '';
-    the.append(h('h3', {}, cc.tieu_de || '📚 Thư viện hướng dẫn'), cc.gioi_thieu ? h('p', { class: 'nho' }, cc.gioi_thieu) : '',
+    the.append(h('h3', {}, BTT(cc.tieu_de || '📚 Thư viện hướng dẫn')), cc.gioi_thieu ? h('p', { class: 'nho' }, cc.gioi_thieu) : '',
       ...(hd.bai || []).map(b => baiHuongDan(b, mo || b.mien_phi, cc)));
   }).catch(() => the.remove());
   return the;

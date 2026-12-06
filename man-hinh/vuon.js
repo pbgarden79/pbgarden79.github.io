@@ -33,7 +33,7 @@ function manHinhVuon(nd, maDangXem) {
         h('span', { class: 'nho' }, c.ma), h('span', { class: 'nhan-tt' + (t.denHan ? ' han' : '') }, t.denHan ? '💧 Đến hạn' : '🙂 Đã chăm'));
     };
     const soHan = ds.filter(c => trangThaiCham(c, nd.cay[c.cay]).denHan).length;
-    vung.append(h('section', { class: 'the' }, h('h3', {}, '🪴 Vườn của tôi'),
+    vung.append(h('section', { class: 'the' }, h('h3', {}, BTT('🪴 Vườn của tôi')),
       h('p', { class: 'nho' }, soHan ? soHan + ' cây đến hạn kiểm tra nước' : 'Mọi cây đều đã được chăm 🙂'),
       h('div', { class: 'ke-cay' }, ds.map(the),
         h('a', { class: 'the-cay them', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' },
@@ -51,7 +51,7 @@ function manHinhCham(nd, ma) {
     vung.textContent = '';
     if (!c) return;
     const cay = nd.cay[c.cay], t = trangThaiCham(c, cay);
-    const bao = h('p', { class: 'bao' }), nut = h('button', { class: 'nut' }, '💧 Đã kiểm tra nước');
+    const bao = h('p', { class: 'bao' }), nut = h('button', { class: 'nut' }, BTT('💧 Đã kiểm tra nước', 'nut'));
     nut.onclick = async () => {
       nut.disabled = true;
       const r = await goiHam('ghi_cham', { p_ma: ma }, false);
@@ -60,7 +60,7 @@ function manHinhCham(nd, ma) {
       else { nut.disabled = false; bao.textContent = 'Dạ shop chưa ghi được ạ, anh/chị thử lại sau ít phút giúp shop nhé.'; }
     };
     vung.append(h('section', { class: 'the' },
-      h('h3', {}, '💧 Kiểm tra nước'),
+      h('h3', {}, BTT('💧 Kiểm tra nước')),
       h('p', { class: 'han' + (t.denHan ? ' den-han' : '') }, t.denHan ? '💧 Đến hạn kiểm tra nước' : '🙂 Đã chăm'),
       h('p', { class: 'nho' }, (t.cuoi ? 'Lần cuối: ' + ngayVN(t.cuoi) : 'Chưa ghi lần kiểm tra nào') + ' · ' + (t.toi < homNay()
         ? 'trễ ' + Math.round((Date.parse(homNay()) - Date.parse(t.toi)) / 864e5) + ' ngày' : 'Lần tới: ' + ngayVN(t.toi))),

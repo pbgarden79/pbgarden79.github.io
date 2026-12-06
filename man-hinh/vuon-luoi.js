@@ -57,7 +57,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const L = chu.luoi;
     const muc = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) }));
     const soCan = muc.filter(x => x.s.con <= 0 && x.s.t.cuoi !== homNay()).length;
-    const the = h('section', { class: 'the' }, h('h3', {}, L.tieu_de));
+    const the = h('section', { class: 'the' }, h('h3', {}, BTT(L.tieu_de)));
     if (!muc.length) {
       the.append(h('p', { class: 'nho' }, L.trong), h('div', { class: 'vl-luoi' }, theThem()));
       return the;
@@ -144,7 +144,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     if (conHan) {
       if (t.cuoi === homNay()) nuoc.append(h('p', { class: 'bao xanh' }, C.da_hom_nay));
       else {
-        const nut = h('button', { class: 'nut', type: 'button' }, v.nut);
+        const nut = h('button', { class: 'nut', type: 'button' }, BTT(v.nut, 'nut'));
         nut.onclick = async () => {
           nut.disabled = true; bao.className = 'bao'; bao.textContent = '';
           const r = await goiHam('ghi_cham', { p_ma: c.ma }, false);
@@ -154,7 +154,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
         };
         nuoc.append(h('p', { class: 'nho' }, v.huong_dan), nut, bao);
       }
-      if (typeof lichCham === 'function') nuoc.append(h('details', { class: 'gon vl-lich' }, h('summary', {}, C.lich), lichCham(t)));
+      if (typeof lichCham === 'function') nuoc.append(h('details', { class: 'gon vl-lich' }, h('summary', {}, BTT(C.lich)), lichCham(t)));
     } else nuoc.append(h('p', { class: 'vd-khoa' }, v.het_han));
     dau.append(nuoc);
     vo.append(dau);
@@ -188,7 +188,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     if (moPanel) { const b = cacNut.find(x => x._ten === moPanel); if (b) panel.append(b._ve()); else moPanel = ''; }
 
     // Cách chăm + nguồn (cay.json, chủ shop đã duyệt)
-    vo.append(h('section', { class: 'the' }, h('h3', {}, C.cach_cham),
+    vo.append(h('section', { class: 'the' }, h('h3', {}, BTT(C.cach_cham)),
       h('ul', { class: 'cham' }, ...cay.cham.map(d => h('li', {}, d))),
       cay.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...cay.nguon.flatMap((n, i) => [
         i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : ''));

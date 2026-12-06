@@ -73,11 +73,11 @@ function gsGanHomNay(tab, nd, conHan) {
     const tenMoi = hhMoi && hhMoi.ngay === homNay() ? (C.huy_hieu.find(x => x.ma === hhMoi.ma) || {}).ten : '';
     the.replaceChildren(h('section', { class: 'the gs-the' },
       h('div', { class: 'gs-dau' }, h('img', { class: 'gs-binh-nho', src: gsBinh(D.cap), alt: '' }),
-        h('div', {}, h('h3', {}, C.the.tieu_de), h('b', { class: 'gs-cap' }, gsThay(C.the.cap, { n: D.cap })))),
+        h('div', {}, h('h3', {}, BTT(C.the.tieu_de)), h('b', { class: 'gs-cap' }, gsThay(C.the.cap, { n: D.cap })))),
       gsThanh(C, D),
       tenMoi ? h('p', { class: 'gs-moi' }, gsThay(C.the.huy_hieu_moi, { ten: tenMoi })) : '',
       D.mau ? h('p', { class: 'nho' }, C.man.mau) : '',
-      h('button', { class: 'nut', type: 'button', onclick: () => { location.hash = 'hom-nay/nhiem-vu'; } }, C.the.nut),
+      h('button', { class: 'nut', type: 'button', onclick: () => { location.hash = 'hom-nay/nhiem-vu'; } }, BTT(C.the.nut, 'nut')),
       typeof vpNut === 'function' ? vpNut(nd) : '', // Bước 4 "Vườn cây của tôi" (vuon-pb.js)
       typeof gcNut === 'function' ? gcNut(nd) : '')); // Bước 3 "Góc cây của tôi" (goc-cay.js)
   };
@@ -85,7 +85,7 @@ function gsGanHomNay(tab, nd, conHan) {
   const veMan = async () => {
     const [C, D] = await Promise.all([gsChu(), gsDuLieu(true)]);
     if (!D) { man.replaceChildren(h('a', { class: 'nut phu', href: '#hom-nay' }, C.man.ve)); return; }
-    const phan = [h('a', { class: 'nut phu', href: '#hom-nay' }, C.man.ve), h('h2', {}, C.man.tieu_de),
+    const phan = [h('a', { class: 'nut phu', href: '#hom-nay' }, C.man.ve), h('h2', {}, BTT(C.man.tieu_de)),
       h('section', { class: 'the gs-the' }, h('div', { class: 'gs-dau' }, h('img', { class: 'gs-binh-nho', src: gsBinh(D.cap), alt: '' }),
         h('div', {}, h('b', { class: 'gs-cap' }, gsThay(C.the.cap, { n: D.cap })), h('p', { class: 'nho' }, D.tong + ' ⭐'))), gsThanh(C, D))];
     if (D.mau) phan.push(h('p', { class: 'bao xanh' }, C.man.mau));
@@ -93,7 +93,7 @@ function gsGanHomNay(tab, nd, conHan) {
     if (typeof gcNut === 'function') phan.push(gcNut(nd)); // Bước 3 "Góc cây của tôi"
 
     // Việc hôm nay: cây tới hạn / ngày mai / trễ
-    const viec = h('section', { class: 'the' }, h('h3', {}, C.man.viec));
+    const viec = h('section', { class: 'the' }, h('h3', {}, BTT(C.man.viec)));
     phan.push(viec);
     if (typeof layVuon === 'function' && typeof hnTrangThai === 'function') {
       const ds = (await layVuon()).filter(c => nd.cay[c.cay]);
@@ -119,10 +119,10 @@ function gsGanHomNay(tab, nd, conHan) {
         h('span', { class: 'nho' }, hh.dieu_kien),
         h('span', { class: 'gs-tt' }, mo ? gsThay(C.man.da_mo, { ngay: ngayVN(mo) }) : (tdo ? tdo + ' · ' : '') + C.man.chua_mo));
     }));
-    phan.push(h('section', { class: 'the' }, h('h3', {}, C.man.huy_hieu), luoi));
+    phan.push(h('section', { class: 'the' }, h('h3', {}, BTT(C.man.huy_hieu)), luoi));
 
     // Cách nhận sao + ghi nguồn hình
-    phan.push(h('section', { class: 'the' }, h('h3', {}, C.man.cach_nhan), h('ul', { class: 'gs-luat' }, C.cach_nhan.map(t => h('li', {}, t)))),
+    phan.push(h('section', { class: 'the' }, h('h3', {}, BTT(C.man.cach_nhan)), h('ul', { class: 'gs-luat' }, C.cach_nhan.map(t => h('li', {}, t)))),
       h('p', { class: 'nho gs-nguon' }, C.man.nguon));
     man.replaceChildren(...phan);
   };
@@ -189,7 +189,7 @@ function gsChonMua() {
       };
       chips.append(b);
     });
-    khung.append(h('summary', {}, M.tieu_de), h('p', { class: 'nho' }, M.hoi), chips, h('p', { class: 'nho' }, M.giai_thich));
+    khung.append(h('summary', {}, BTT(M.tieu_de)), h('p', { class: 'nho' }, M.hoi), chips, h('p', { class: 'nho' }, M.giai_thich));
   }).catch(() => khung.remove());
   return khung;
 }

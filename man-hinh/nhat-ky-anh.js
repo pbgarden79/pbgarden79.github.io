@@ -93,7 +93,7 @@ function manHinhNhatKyAnh(nd, ma) {
   const ve = async () => {
     let ds;
     try { ds = await nkaDanhSach(ma); } catch (e) {
-      vung.replaceChildren(h('h3', {}, CHU_NKA.tieu_de), h('p', { class: 'nho' }, CHU_NKA.loi_may));
+      vung.replaceChildren(h('h3', {}, BTT(CHU_NKA.tieu_de)), h('p', { class: 'nho' }, CHU_NKA.loi_may));
       return;
     }
     urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
@@ -106,7 +106,7 @@ function manHinhNhatKyAnh(nd, ma) {
       h('span', {}, ngayVN(a.ngay).replace(/\/\d{4}$/, '')), h('i', {}, a.id === dau.id ? CHU_NKA.moc_dau : CHU_NKA.sau_ngay(nkaSoNgay(dau.ngay, a.ngay))));
     const day = ds.length ? h('div', { class: 'nka-day' }, ds.map(o)) : '';
     vung.replaceChildren(
-      h('h3', {}, CHU_NKA.tieu_de),
+      h('h3', {}, BTT(CHU_NKA.tieu_de)),
       h('p', {}, CHU_NKA.gioi_thieu),
       ds.length >= 2 ? h('div', { class: 'nka-so-sanh' },
         h('p', { class: 'nho' }, CHU_NKA.so_sanh),
@@ -138,7 +138,7 @@ function manHinhNhatKyAnh(nd, ma) {
     nut.disabled = false;
   };
 
-  vung.append(h('h3', {}, CHU_NKA.tieu_de));
+  vung.append(h('h3', {}, BTT(CHU_NKA.tieu_de)));
   ve();
   return vung;
 }

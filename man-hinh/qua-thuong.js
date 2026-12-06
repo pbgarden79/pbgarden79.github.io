@@ -33,7 +33,7 @@ function qtThe(nd, conHan) {
     const ds = D.moc || [];
     const coQua = ds.some(m => m.dat && qtConNhan(m, D.chu_shop));
     const dangMo = ds.some(m => m.qua && ['cho_duyet', 'da_duyet'].includes(m.qua.trang_thai));
-    const tom = h('summary', {}, h('h3', {}, J.tieu_de), coQua ? h('span', { class: 'qt-co-qua' }, J.co_qua) : '');
+    const tom = h('summary', {}, h('h3', {}, BTT(J.tieu_de)), coQua ? h('span', { class: 'qt-co-qua' }, J.co_qua) : '');
     const phan = [tom, h('p', { class: 'nho' }, J.gioi_thieu)];
     if (D.chu_shop) phan.push(h('p', { class: 'bao xanh' }, J.chu_shop));
     ds.forEach(m => phan.push(veMoc(J, D, m)));

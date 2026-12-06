@@ -55,7 +55,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
   // ───── Bước 1 + 2: chọn cây, chọn dấu hiệu ─────
   function veChon(c) {
     const cc = vd.cau_chu, T = cc.tab || {};
-    const b1 = h('section', { class: 'the' }, h('h3', {}, cc.tieu_de));
+    const b1 = h('section', { class: 'the' }, h('h3', {}, BTT(cc.tieu_de)));
     if (!ds.length) { b1.append(h('p', { class: 'nho' }, T.vuon_trong), nutLienHe(nd.lienHe)); return [b1]; }
     if (ds.length > 1) {
       b1.append(h('p', { class: 'vdt-buoc' }, T.buoc_cay), !c ? h('p', { class: 'nho' }, T.buoc_cay_nho) : '');

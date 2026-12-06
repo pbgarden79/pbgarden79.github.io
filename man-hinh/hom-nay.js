@@ -58,7 +58,7 @@ function theViecHomNay(nd, chu, ds, conHan) {
   const can = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) }))
     .filter(x => x.s.con <= 1 && x.s.t.cuoi !== homNay()).sort((a, b) => a.s.con - b.s.con);
   const soCan = can.filter(x => x.s.con <= 0).length;
-  const the = h('section', { class: 'the' }, h('h3', {}, v.tieu_de),
+  const the = h('section', { class: 'the' }, h('h3', {}, BTT(v.tieu_de)),
     h('p', { class: 'nho' }, soCan ? hnThay(v.co_viec, { so: soCan }) : v.khong_viec));
   if (!can.length) return the;
   if (conHan) the.append(h('p', { class: 'nho' }, v.huong_dan));
@@ -68,7 +68,7 @@ function theViecHomNay(nd, chu, ds, conHan) {
       h('span', { class: 'nho' }, x.c.ma + (x.s.t.cuoi ? ' · lần cuối ' + ngayVN(x.s.t.cuoi) : '')));
     const dong = h('div', { class: 'hn-dong' }, oDemNgay(chu, x.s), ten);
     if (conHan) {
-      const nut = h('button', { class: 'nut hn-nut', type: 'button' }, v.nut);
+      const nut = h('button', { class: 'nut hn-nut', type: 'button' }, BTT(v.nut, 'nut'));
       nut.onclick = async () => {
         nut.disabled = true; bao.className = 'bao'; bao.textContent = '';
         const r = await goiHam('ghi_cham', { p_ma: x.c.ma }, false);
@@ -87,7 +87,7 @@ function theViecHomNay(nd, chu, ds, conHan) {
 /** Thanh tiến độ "Cây về nhà X ngày" + lần kiểm tra nước tới. tatCa = trang chủ (mọi cây, tối đa 6). */
 function theTienDo(nd, chu, ds, tatCa) {
   if (!ds.length) return '';
-  const td = chu.tien_do, the = h('section', { class: 'the' }, h('h3', {}, td.tieu_de));
+  const td = chu.tien_do, the = h('section', { class: 'the' }, h('h3', {}, BTT(td.tieu_de)));
   ds.slice(0, 6).forEach(c => {
     const cay = nd.cay[c.cay], s = hnTrangThai(c, cay);
     const daQua = cay.kiem_tra_ngay - Math.max(0, s.con); // số ngày đã qua trong chu kỳ kiểm tra nước
@@ -173,7 +173,7 @@ function theThoiTiet(chu, the) {
     if (!s) throw new Error('trong');
     const loi = s.nong ? hnThay(c.nong, { nhiet: s.nongMax }) : s.mua ? c.mua : c.binh_thuong;
     the.replaceChildren(
-      h('h3', {}, c.tieu_de),
+      h('h3', {}, BTT(c.tieu_de)),
       h('div', { class: 'hn-tt-dau' }, h('span', { class: 'hn-tt-bt' }, hnBieuTuong(s.bt)), h('b', { class: 'hn-tt-do' }, s.nhiet + '°'),
         h('span', { class: 'nho' }, (s.nongMax !== null ? 'Cao nhất ' + s.nongMax + '°C' : '') + ' · mưa ' + s.muaToi + ' mm (' + chu.nguong.gio_toi + ' giờ tới)')),
       h('p', { class: 'hn-nhac' + (s.nong ? ' nong' : s.mua ? ' mua' : '') }, loi),
@@ -183,7 +183,7 @@ function theThoiTiet(chu, the) {
         h('i', {}, hnBieuTuong(n.bt)), h('b', {}, Math.round(n.max) + '°'), h('span', { class: 'nho' }, Math.round(n.min) + '°'),
         h('span', { class: 'hn-mm' }, n.mua >= 0.5 ? Math.round(n.mua) + ' mm' : '')))),
       h('p', { class: 'hn-ghi-cong' }, c.ghi_cong));
-  }).catch(() => the.replaceChildren(h('h3', {}, c.tieu_de), h('p', { class: 'nho' }, c.loi)));
+  }).catch(() => the.replaceChildren(h('h3', {}, BTT(c.tieu_de)), h('p', { class: 'nho' }, c.loi)));
 }
 
 /** Kiểu riêng của màn Hôm nay (để ở đây cho khỏi sửa giao-dien.css). Dùng biến màu trạng thái --ok/--sap/--tre (bước 1). */

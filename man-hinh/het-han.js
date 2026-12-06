@@ -18,7 +18,7 @@ function manHinhHetHan(nd, han, moKichHoat) {
       x.nhan ? h('span', { class: 'nhan' }, x.nhan) : '',
       h('strong', {}, x.ten), h('div', { class: 'gia' }, x.gia), h('div', { class: 'nho' }, x.moi_ngay));
   };
-  const nutShop = () => h('a', { class: 'nut phu', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, '💬 Nhắn shop');
+  const nutShop = () => h('a', { class: 'nut phu', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 Nhắn shop', 'nut'));
 
   // Danh sách gói (bước đầu)
   const veChonGoi = () => {
@@ -106,12 +106,12 @@ function manHinhHetHan(nd, han, moKichHoat) {
   });
 
   return h('section', { class: 'the' },
-    h('h3', {}, '⏳ Phần nâng cao đã hết hạn' + (han ? ' (' + ngayVN(han) + ')' : '')),
+    h('h3', {}, BTT('⏳ Phần nâng cao đã hết hạn' + (han ? ' (' + ngayVN(han) + ')' : ''))),
     // 03/12/2026 (lỗi 7, anh duyệt): bỏ "ở trên" vì mở app từ biểu tượng thì phía trên không có cách chăm
     h('p', {}, 'Dạ cách chăm cơ bản của từng cây anh/chị vẫn xem miễn phí ạ. Muốn dùng tiếp phần nâng cao, anh/chị chọn một trong hai cách dưới đây ạ:'),
-    h('h3', {}, '🪴 Mua cây mới'),
+    h('h3', {}, BTT('🪴 Mua cây mới')),
     h('p', {}, 'Dạ mỗi cây mới có kèm mã kích hoạt, dùng thêm ' + g.mien_phi_ngay + ' ngày miễn phí ạ.'),
     h('button', { class: 'nut phu', onclick: moKichHoat }, 'Nhập mã của cây mới'),
-    h('h3', {}, '⭐ Đăng ký gói'),
+    h('h3', {}, BTT('⭐ Đăng ký gói')),
     vung, bao);
 }

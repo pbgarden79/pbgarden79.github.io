@@ -3,16 +3,16 @@ function manHinhNangCao(nd, ma, han) {
   const cay = nd.cay[nd.combo[ma].cay];
   const conLai = soNgayConLai(han);
   return h('section', { class: 'the nang-cao' },
-    h('h3', {}, '⭐ Phần nâng cao'),
+    h('h3', {}, BTT('⭐ Phần nâng cao')),
     h('p', { class: 'han' }, 'Còn ' + conLai + ' ngày · dùng đến hết ' + ngayVN(han)),
-    h('h3', {}, '📅 Nhắc kiểm tra nước'),
+    h('h3', {}, BTT('📅 Nhắc kiểm tra nước')),
     h('p', {}, 'Dạ anh/chị thêm lịch nhắc ' + cay.kiem_tra_ngay + ' ngày một lần vào điện thoại nhé ạ. Lịch chỉ nằm trên máy của anh/chị ạ.'),
-    h('button', { class: 'nut', onclick: () => taiLichNhac(cay, ma) }, '📅 Thêm vào lịch điện thoại'),
+    h('button', { class: 'nut', onclick: () => taiLichNhac(cay, ma) }, BTT('📅 Thêm vào lịch điện thoại', 'nut')),
     h('a', { class: 'nut phu', href: linkGoogleLich(cay, ma), target: '_blank', rel: 'noopener' }, 'Hoặc thêm vào Google Lịch'),
-    h('h3', {}, '🩺 Nhờ shop khám cây'),
+    h('h3', {}, BTT('🩺 Nhờ shop khám cây')),
     // 03/12/2026 (lỗi 10, anh duyệt): dẫn sang tab "Cây có vấn đề?" (gửi ảnh ngay trong app) thay vì Messenger
     h('p', {}, 'Dạ anh/chị chụp 3 ảnh (cả cây, cận chỗ lạ, mặt dưới lá), vào mục Cây có vấn đề? chọn dấu hiệu rồi gửi shop ngay trong app ạ.'),
-    h('a', { class: 'nut phu', href: '#van-de/' + encodeURIComponent(ma) }, '🩺 Mở mục Cây có vấn đề?'));
+    h('a', { class: 'nut phu', href: '#van-de/' + encodeURIComponent(ma) }, BTT('🩺 Mở mục Cây có vấn đề?', 'nut')));
 }
 
 function soNgayConLai(han) {

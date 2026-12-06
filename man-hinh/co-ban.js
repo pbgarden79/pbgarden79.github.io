@@ -34,7 +34,7 @@ function nutLienHe(lh, ma, maCay) {
   const ref = ma ? [ma, maCay].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200) : '';
   const link = ref ? lh.messenger + (lh.messenger.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(ref) : lh.messenger;
   return h('div', { class: 'lien-he' },
-    h('a', { class: 'nut phu', href: link, target: '_blank', rel: 'noopener' }, ma ? '💬 Hỏi shop về cây này' : '💬 Nhắn Pb Garden 79'),
+    h('a', { class: 'nut phu', href: link, target: '_blank', rel: 'noopener' }, BTT(ma ? '💬 Hỏi shop về cây này' : '💬 Nhắn Pb Garden 79', 'nut')),
     ma ? h('p', { class: 'nho' }, 'Dạ anh/chị nhắn kèm mã ' + ma + ' giúp shop để được hỗ trợ nhanh hơn ạ.') : '',
     h('p', { class: 'nho' },
       h('a', { href: lh.fanpage, target: '_blank', rel: 'noopener' }, 'Fanpage'), ' · ',
