@@ -48,7 +48,7 @@ function manHinhKichHoat(nd, khiXong) {
   };
 
   veChe();
-  return h('section', { class: 'the' },
+  return h('section', { class: 'the mo-khoa' },
     tieuDe, moTa,
     h('label', {}, 'Số điện thoại', h('span', { class: 'nho' }, ' (0… hoặc +84… đều được)'), sdt),
     h('label', {}, 'Mã kích hoạt', maKH),
