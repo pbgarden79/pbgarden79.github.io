@@ -135,8 +135,8 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
   window._pbKeoGiaHan = keoGiaHan;
   window.addEventListener('hashchange', keoGiaHan);
   keoGiaHan();
-  // GAME VƯỜN PB bước 2 (man-hinh/game-sao.js): thẻ cấp/sao ở đầu Hôm nay + màn Nhiệm vụ (#hom-nay/nhiem-vu). Thiếu file thì bỏ qua.
-  if (typeof gsGanHomNay === 'function') gsGanHomNay(t['hom-nay'], nd, conHan);
+  // NHẬT KÝ CHĂM CÂY (hướng B, man-hinh/nhat-ky-cham.js): thẻ nhật ký ở đầu Hôm nay + màn nhật ký (#hom-nay/nhat-ky). Thiếu file thì bỏ qua.
+  if (typeof nkGanHomNay === 'function') nkGanHomNay(t['hom-nay'], nd, conHan);
 
   // VƯỜN (man-hinh/vuon-luoi.js: lưới thẻ cây + Chi tiết cây, cần hom-nay.js; thiếu file thì dùng kệ cũ ở vuon.js)
   t.vuon.append(typeof manHinhVuonLuoi === 'function' && typeof hnTrangThai === 'function' ? manHinhVuonLuoi(nd, ma, conHan) : manHinhVuon(nd, ma));
