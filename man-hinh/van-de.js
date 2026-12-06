@@ -32,7 +32,7 @@ function veVanDe(khung, vd, nd, ma, du) {
     chiTiet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   khung.append(
-    h('h3', {}, cc.tieu_de),
+    h('h3', {}, BTT(cc.tieu_de)),
     h('p', { class: 'nho' }, cc.gioi_thieu),
     h('div', { class: 'vd-ds' }, ...nut),
     chiTiet,

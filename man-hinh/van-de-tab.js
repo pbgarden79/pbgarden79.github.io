@@ -47,6 +47,8 @@ function manHinhVanDeTab(nd, ma, conHan) {
 
   const theCayNho = (c, chon) => { // thẻ nhỏ: ảnh loại cây + chấm sức khỏe + tên + mã
     const cay = nd.cay[c.cay], anh = vlAnhNho(cay);
+    const im = anh.querySelector('img'); // lúc chờ ảnh: nền xanh nhạt, KHÔNG hiện emoji rồi mới nhảy sang ảnh
+    if (im && !(im.complete && im.naturalWidth)) { anh.classList.add('cho'); const xong = () => anh.classList.remove('cho'); im.addEventListener('load', xong); im.addEventListener('error', xong); }
     if (!c.ngoai && c.kich_hoat) anh.append(h('span', { class: 'cham-sk ' + hnTrangThai(c, cay).mau, 'aria-hidden': 'true' }));
     return h('a', { class: 'vdt-cay' + (chon ? ' chon' : ''), href: '#van-de/' + encodeURIComponent(c.ma), 'aria-current': chon ? 'true' : null },
       anh, h('b', {}, vlTen(cay)), h('span', { class: 'nho' }, c.ma));
@@ -55,17 +57,20 @@ function manHinhVanDeTab(nd, ma, conHan) {
   // ───── Bước 1 + 2: chọn cây, chọn dấu hiệu ─────
   function veChon(c) {
     const cc = vd.cau_chu, T = cc.tab || {};
-    const b1 = h('section', { class: 'the' }, h('h3', {}, BTT(cc.tieu_de)));
-    if (!ds.length) { b1.append(h('p', { class: 'nho' }, T.vuon_trong), nutLienHe(nd.lienHe)); return [b1]; }
+    // Kiểu B (đợt 4 nhóm 5): tiêu đề + lời giới thiệu trong mảng xanh; 2 bước nằm trong thẻ nổi lên
+    const xanh = h('div', { class: 'man-xanh' }, h('h2', {}, String(cc.tieu_de).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '')), h('p', {}, cc.gioi_thieu));
+    const khung = (...the) => [xanh, h('div', { class: 'man-than' }, ...the)];
+    const b1 = h('section', { class: 'the' });
+    if (!ds.length) { b1.append(h('p', { class: 'nho' }, T.vuon_trong), nutLienHe(nd.lienHe)); return khung(b1); }
     if (ds.length > 1) {
       b1.append(h('p', { class: 'vdt-buoc' }, T.buoc_cay), !c ? h('p', { class: 'nho' }, T.buoc_cay_nho) : '');
       const hang = h('div', { class: 'vdt-hang' }, ...ds.map(x => theCayNho(x, c && x.ma === c.ma)));
       b1.append(hang);
       if (c) requestAnimationFrame(() => { const el = hang.querySelector('.chon'); if (el) hang.scrollLeft = el.offsetLeft - 12; });
     } else b1.append(h('div', { class: 'vdt-hang mot' }, theCayNho(ds[0], true)));
-    if (!c) return [b1];
+    if (!c) return khung(b1);
 
-    const b2 = h('section', { class: 'the' }, h('p', { class: 'vdt-buoc' }, T.buoc_dau_hieu), h('p', { class: 'nho' }, cc.gioi_thieu));
+    const b2 = h('section', { class: 'the' }, h('p', { class: 'vdt-buoc' }, T.buoc_dau_hieu));
     const luoi = h('div', { class: 'vdt-luoi' });
     let soKhoa = 0;
     vd.dau_hieu.forEach(d => {
@@ -77,7 +82,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     b2.append(luoi);
     if (soKhoa) b2.append(h('p', { class: 'nho vd-khoa' }, cc.khoa.replace('{n}', soKhoa)));
     b2.append(h('p', { class: 'nho' }, cc.ghi_chu));
-    return [b1, b2];
+    return khung(b1, b2);
   }
 
   // ───── Bước 3: kết quả ─────
@@ -114,7 +119,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     const ghiChu = h('textarea', { class: 'vdt-ga-ghichu', placeholder: T.gui_ghi_chu_nhan, maxlength: '300', rows: '2', hidden: '' });
     const xemAnh = h('img', { class: 'vdt-ga-xem', alt: '', hidden: '' });
     const bao = h('p', { class: 'nho' });
-    const nutMo = h('button', { class: 'nut phu', type: 'button' }, T.nut_gui_anh);
+    const nutMo = h('button', { class: 'nut phu', type: 'button' }, BTT(T.nut_gui_anh, 'nut'));
     const nutGui = h('button', { class: 'nut', type: 'button', hidden: '' }, T.gui_nut_xong);
     const nutHuy = h('button', { class: 'nut phu', type: 'button', hidden: '' }, T.gui_huy);
     let dangChon = null; // Blob ảnh đã thu nhỏ, chờ bấm Gửi
@@ -177,21 +182,24 @@ function vdtKieu() {
   if (document.getElementById('kieu-van-de-tab')) return;
   const s = document.createElement('style');
   s.id = 'kieu-van-de-tab';
-  s.textContent = '.vdt-buoc{font-weight:700;color:var(--xanh-dam);margin:8px 0 2px}'
-    + '.vdt-hang{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 8px;margin:4px -2px 0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}'
-    + '.vdt-cay{flex:none;width:96px;display:flex;flex-direction:column;gap:1px;padding:6px 6px 8px;border:1.5px solid #edf2ea;border-radius:14px;background:#fff;'
+  s.textContent = '.vdt-buoc{margin:0 0 4px;font-size:var(--c-the,18px);font-weight:700;line-height:1.3;color:var(--pb-rung,#0e5a2c)}'
+    + '.vdt-hang{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 8px;margin:4px -2px 0;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}'
+    + '.vdt-hang::-webkit-scrollbar{display:none}'
+    + '.vdt-cay{flex:none;width:96px;display:flex;flex-direction:column;gap:1px;padding:6px;border:1.5px solid var(--vien);border-radius:16px;background:#fff;'
     + 'text-decoration:none;color:var(--chu);font-size:12px;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}'
-    + '.vdt-cay b{font-size:13px;line-height:1.2;margin-top:4px}.vdt-cay .vl-anh>span:first-child{font-size:34px}'
+    + '.vdt-cay b{font-size:13px;line-height:1.25;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vdt-cay .vl-anh{border-radius:11px}.vdt-cay .vl-anh>span:first-child{font-size:34px}'
+    + '.vdt-cay .vl-anh.cho>span:first-child{visibility:hidden}'
     + '.vdt-cay .cham-sk{top:6px;right:6px;width:12px;height:12px}'
-    + '.vdt-cay.chon{border-color:var(--xanh);box-shadow:0 0 0 2px var(--ok-nen);background:#f6fbf3}'
+    + '.vdt-cay.chon{border-color:var(--pb-rung,#0e5a2c);box-shadow:0 0 0 3px var(--pb-nen-xanh,#edf5e8);background:#fff}'
     + '.vdt-hang.mot .vdt-cay{width:120px}'
-    + '.vdt-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}'
-    + '.vdt-dh{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:12px 8px;'
-    + 'border:1.5px solid var(--vien);border-radius:16px;background:#fff;box-shadow:var(--bong);text-align:center;text-decoration:none;color:var(--chu);'
-    + 'font-size:14px;font-weight:600;line-height:1.25;-webkit-tap-highlight-color:transparent}'
-    + '.vdt-dh:active{transform:scale(.98);border-color:var(--xanh)}'
-    + '.vdt-dh i{font-style:normal;font-size:32px;line-height:1}'
-    + '.vdt-dh.khoa{background:#f7f8f6;color:var(--nhat);box-shadow:none}.vdt-dh.khoa i{filter:grayscale(1);opacity:.55}'
+    + '.vdt-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}'
+    + '.vdt-dh{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:60px;padding:10px;'
+    + 'border:1.5px solid transparent;border-radius:16px;background:#f4f7f2;text-align:left;text-decoration:none;color:var(--chu);'
+    + 'font-size:14px;font-weight:600;line-height:1.3;-webkit-tap-highlight-color:transparent}'
+    + '.vdt-dh:active{transform:scale(.98);border-color:var(--pb-rung,#0e5a2c)}'
+    + '.vdt-dh i{font-style:normal;font-size:22px;line-height:1;width:36px;height:36px;display:grid;place-items:center;background:#fff;border-radius:11px;flex:none}'
+    + '.vdt-dh span{min-width:0}'
+    + '.vdt-dh.khoa{background:#f7f8f6;color:var(--nhat);padding-right:26px}.vdt-dh.khoa i{filter:grayscale(1);opacity:.55}'
     + '.vdt-dh em{position:absolute;top:6px;right:8px;font-style:normal;font-size:14px}'
     + '.vdt-kq-dau{display:flex;align-items:center;gap:10px}.vdt-kq-dau .vl-anh{width:56px;flex:none;border-radius:12px}'
     + '.vdt-kq-dau .vl-anh>span:first-child{font-size:28px}.vdt-kq-dau>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:3px}'
