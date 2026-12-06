@@ -761,6 +761,71 @@
           "link": "https://edis.ifas.ufl.edu/publication/EP103"
         }
       ]
+    },
+    {
+      "ma": "sau-benh-hay-gap",
+      "bieu_tuong": "🐛",
+      "tieu_de": "Nhận biết sâu bệnh hay gặp",
+      "mien_phi": true,
+      "phan": [
+        {
+          "du_lieu": "sau_benh"
+        }
+      ],
+      "nguon": [
+        {
+          "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+          "link": "https://edis.ifas.ufl.edu/publication/PP286"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+          "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Phalaenopsis (Lan hồ điệp)",
+          "link": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Guzmania (Dứa cảnh)",
+          "link": "https://plants.ces.ncsu.edu/plants/guzmania/"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+          "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Mealybugs – Pest Notes 74174",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/mealybugs/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Spider Mites – Pest Notes 7405",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/spider-mites/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Scales – Pest Notes 7408",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/scales/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Thrips – Pest Notes 7429",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/thrips/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Fungus Gnats – Pest Notes 7448",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/fungus-gnats/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Plant Toolbox – Philodendron",
+          "link": "https://plants.ces.ncsu.edu/plants/philodendron/"
+        },
+        {
+          "ten": "Bộ Nông nghiệp và Môi trường: Thông tư 75/2025/TT-BNNMT (trang văn bản)",
+          "link": "https://vanban.chinhphu.vn/?docid=216337&pageid=27160"
+        },
+        {
+          "ten": "Bộ Nông nghiệp và Môi trường: Phụ lục I – Danh mục thuốc BVTV được phép sử dụng",
+          "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/12/75-bnnmt-pl1.pdf"
+        }
+      ]
     }
   ],
   "trang_thai": "Chủ shop duyệt nguyên văn 27/11/2026"

@@ -1,0 +1,443 @@
+{
+  "trang_thai": "Anh Duy duyệt nguyên văn 06/12/2026",
+  "canh_bao": "Dạ phần lớn bệnh và sâu trên cây trong nhà xử lý được bằng cách ở trên ạ. Chỉ khi đã làm 1–2 tuần mà không đỡ, anh/chị mới cần tới thuốc. Shop chỉ ghi **tên hoạt chất** có trong Danh mục thuốc BVTV được phép sử dụng tại Việt Nam (Thông tư 75/2025/TT-BNNMT). **Anh/chị đọc kỹ nhãn, làm đúng hướng dẫn trên bao bì, và nhắn shop trước khi dùng ạ.** Phun ngoài trời, chỗ râm, để khô rồi mới đem cây vào nhà; tránh xa trẻ nhỏ, thú cưng ạ.",
+  "khoa_thuoc": "Phần này nằm trong gói đăng kí thành viên ạ",
+  "benh_tieu_de": "Bệnh",
+  "benh": [
+    {
+      "ma": "thoi-nhun",
+      "bieu_tuong": "🦠",
+      "ten": "Thối nhũn do vi khuẩn (Erwinia/Pectobacterium)",
+      "nhan_biet": "Dạ chỗ bệnh mềm nhũn, úng nước, có **mùi hôi tanh**; đốm lan nhanh, giữa đốm có thể rụng thủng ạ.",
+      "vi_sao": "Dạ hay gặp lúc nóng ẩm, bí gió, tưới nhiều; vi khuẩn sống được trong đất ạ.",
+      "xu_ly": "Dạ cắt bỏ ngay phần bệnh (bệnh nặng thì bỏ cả cây), lau kéo bằng cồn sau mỗi lần cắt, tưới thưa lại, để chỗ thoáng. Bệnh này **không có thuốc nào chữa khỏi**, thuốc chỉ giúp làm chậm lây ạ.",
+      "nguon": [
+        {
+          "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+          "link": "https://edis.ifas.ufl.edu/publication/PP286"
+        }
+      ]
+    },
+    {
+      "ma": "dom-la-vi-khuan",
+      "bieu_tuong": "🟡",
+      "ten": "Đốm lá do vi khuẩn (Xanthomonas…)",
+      "nhan_biet": "Dạ đốm úng nước hoặc nâu đen, **có viền vàng**, thường bắt đầu từ mép lá rồi lan nhanh ạ.",
+      "vi_sao": "Dạ lây qua nước bắn tóe (mưa, tưới lên lá), dụng cụ cắt và côn trùng; cây thiếu dinh dưỡng, để chỗ lạnh, chật chội dễ bị hơn ạ.",
+      "xu_ly": "Dạ cắt bỏ lá bệnh, tách cây ra xa các chậu khác, chỉ tưới gốc, không để cây dính mưa ạ.",
+      "nguon": [
+        {
+          "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+          "link": "https://edis.ifas.ufl.edu/publication/PP286"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+          "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+        }
+      ]
+    },
+    {
+      "ma": "than-thu",
+      "bieu_tuong": "🟤",
+      "ten": "Thán thư, đốm lá do nấm (Colletotrichum…)",
+      "nhan_biet": "Dạ đốm nâu vàng, mép đốm vàng, trong đốm có **chấm đen nhỏ** xếp thành vòng ạ.",
+      "vi_sao": "Dạ lá ướt lâu, nhất là ướt qua đêm; cây yếu sau khi bị cháy phân ạ.",
+      "xu_ly": "Dạ ngắt lá bệnh, không phun sương lên lá, tưới buổi sáng để lá kịp khô ạ.",
+      "nguon": [
+        {
+          "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+          "link": "https://edis.ifas.ufl.edu/publication/PP286"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+          "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+        }
+      ]
+    },
+    {
+      "ma": "myrothecium",
+      "bieu_tuong": "⚫",
+      "ten": "Đốm lá Myrothecium",
+      "nhan_biet": "Dạ đốm ở chỗ lá bị dập, gãy; mặt dưới đốm có **chấm đen viền trắng** xếp thành vòng ạ.",
+      "xu_ly": "Dạ nhẹ tay khi xếp, dời chậu cho lá khỏi dập; giữ lá khô, thoáng gió ạ.",
+      "nguon": [
+        {
+          "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+          "link": "https://edis.ifas.ufl.edu/publication/PP286"
+        }
+      ]
+    },
+    {
+      "ma": "phan-trang",
+      "bieu_tuong": "⚪",
+      "ten": "Phấn trắng",
+      "nhan_biet": "Dạ lớp bột trắng như phấn trên mặt lá (hay gặp ở Thu hải đường) ạ.",
+      "xu_ly": "Dạ ngắt lá bệnh, để chỗ thoáng gió, không tưới quá nhiều ạ.",
+      "nguon": [
+        {
+          "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+          "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+        }
+      ]
+    },
+    {
+      "ma": "thoi-re",
+      "bieu_tuong": "🟫",
+      "ten": "Thối rễ, thối gốc (Pythium, Phytophthora, Rhizoctonia, Fusarium)",
+      "ghi_them": [
+        "Dạ chậu cây đặt **sát nền đất ngoài sân** dễ nhiễm nấm Phytophthora. Nên kê chậu lên cao, không để chạm đất ạ.",
+        "Dạ cây nhóm A (lan, dứa cảnh) trồng trong đất chặt hoặc tưới đọng nước rất dễ thối rễ ạ."
+      ],
+      "nguon": [
+        {
+          "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+          "link": "https://edis.ifas.ufl.edu/publication/PP286"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Phalaenopsis (Lan hồ điệp)",
+          "link": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Guzmania (Dứa cảnh)",
+          "link": "https://plants.ces.ncsu.edu/plants/guzmania/"
+        }
+      ]
+    }
+  ],
+  "sau_tieu_de": "Sâu hại",
+  "sau_cot": [
+    "Sâu",
+    "Nhận biết",
+    "Xử lý không dùng thuốc",
+    "Nguồn"
+  ],
+  "sau": [
+    {
+      "ma": "rep-sap",
+      "bieu_tuong": "🤍",
+      "ten": "Rệp sáp",
+      "nhan_biet": "Cụm bông trắng ở nách lá, mặt dưới lá, sát gốc; lá dính",
+      "xu_ly": "Tách cây; bắt tay, cắt bỏ phần nhiều rệp; xịt nước mạnh, lặp lại vài ngày một lần; kiểm cả chậu, cọc",
+      "nguon": [
+        {
+          "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+          "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Mealybugs – Pest Notes 74174",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/mealybugs/"
+        }
+      ]
+    },
+    {
+      "ma": "nhen-do",
+      "bieu_tuong": "🔴",
+      "ten": "Nhện đỏ",
+      "nhan_biet": "Lá lốm đốm chấm nhạt, có tơ mảnh; giũ lá trên giấy trắng thấy chấm li ti bò",
+      "xu_ly": "Xịt nước mạnh mặt dưới lá; tăng độ ẩm, đừng để cây khô hạn, bụi bám",
+      "nguon": [
+        {
+          "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+          "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Spider Mites – Pest Notes 7405",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/spider-mites/"
+        }
+      ]
+    },
+    {
+      "ma": "rep-vay",
+      "bieu_tuong": "🟫",
+      "ten": "Rệp vảy",
+      "nhan_biet": "Vảy nhỏ bám chặt thân, lá; có loại tiết dịch dính",
+      "xu_ly": "Cạo bằng móng tay hoặc khăn; cắt bỏ cành nhiễm nặng",
+      "nguon": [
+        {
+          "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+          "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Scales – Pest Notes 7408",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/scales/"
+        }
+      ]
+    },
+    {
+      "ma": "bo-tri",
+      "bieu_tuong": "⚡",
+      "ten": "Bọ trĩ",
+      "nhan_biet": "Lá có vệt bạc, chấm đen li ti, lá non xoăn",
+      "xu_ly": "Cắt bỏ phần bị hại; không tưới quá nhiều, không bón thừa đạm",
+      "nguon": [
+        {
+          "ten": "ĐH California (UC IPM): Thrips – Pest Notes 7429",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/thrips/"
+        }
+      ]
+    },
+    {
+      "ma": "ruoi-nam",
+      "bieu_tuong": "🦟",
+      "ten": "Ruồi nấm",
+      "nhan_biet": "Ruồi nhỏ đen bay quanh mặt chậu; ấu trùng có thể ăn rễ",
+      "xu_ly": "Để đất mặt khô giữa các lần tưới; đổ nước đọng ở đĩa; bẫy dính vàng bắt con trưởng thành",
+      "nguon": [
+        {
+          "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+          "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Fungus Gnats – Pest Notes 7448",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/fungus-gnats/"
+        }
+      ]
+    },
+    {
+      "ma": "rep-muoi",
+      "bieu_tuong": "🐜",
+      "ten": "Rệp muội",
+      "nhan_biet": "Rệp nhỏ bám ngọn non, lá vàng, xoăn, dính",
+      "xu_ly": "Lau, xịt nước; cắt ngọn bị nặng",
+      "nguon": [
+        {
+          "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+          "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Plant Toolbox – Philodendron",
+          "link": "https://plants.ces.ncsu.edu/plants/philodendron/"
+        }
+      ]
+    }
+  ],
+  "sau_chung": [
+    "Dạ sâu hại phải làm **lặp lại nhiều lần trong vài tuần** mới sạch, vì trứng nở tiếp ạ.",
+    "Dạ cây nhiễm quá nặng, ít giá trị thì bỏ cây sẽ đỡ lây sang chậu khác ạ."
+  ],
+  "thuoc": {
+    "thong_tu": "75/2025/TT-BNNMT",
+    "phu_luc": "I",
+    "tieu_de": "Khi nào cần thuốc?",
+    "cot": [
+      "Vấn đề",
+      "Hoạt chất (tên chung)",
+      "Có trong Thông tư 75/2025/TT-BNNMT, Phụ lục I",
+      "Nguồn quốc tế nêu hoạt chất này"
+    ],
+    "hang": [
+      {
+        "van_de": "Rệp sáp, rệp vảy, nhện đỏ",
+        "hoat_chat": [
+          {
+            "ten": "Petroleum spray oil",
+            "stt": "818",
+            "trang": "128"
+          }
+        ],
+        "chu_thich": "(dầu khoáng)",
+        "nguon": [
+          {
+            "ngan": "UC IPM",
+            "ten": "ĐH California (UC IPM): Mealybugs – Pest Notes 74174",
+            "link": "https://ipm.ucanr.edu/home-and-landscape/mealybugs/"
+          },
+          {
+            "ngan": "UC IPM",
+            "ten": "ĐH California (UC IPM): Spider Mites – Pest Notes 7405",
+            "link": "https://ipm.ucanr.edu/home-and-landscape/spider-mites/"
+          },
+          {
+            "ngan": "UC IPM",
+            "ten": "ĐH California (UC IPM): Scales – Pest Notes 7408",
+            "link": "https://ipm.ucanr.edu/home-and-landscape/scales/"
+          }
+        ]
+      },
+      {
+        "van_de": "Nhện đỏ, bọ trĩ, rệp sáp",
+        "hoat_chat": [
+          {
+            "ten": "Azadirachtin",
+            "stt": "206",
+            "trang": "31"
+          }
+        ],
+        "chu_thich": "(hoạt chất từ cây neem)",
+        "nguon": [
+          {
+            "ngan": "UC IPM",
+            "ten": "ĐH California (UC IPM): Thrips – Pest Notes 7429",
+            "link": "https://ipm.ucanr.edu/home-and-landscape/thrips/"
+          },
+          {
+            "ngan": "Clemson",
+            "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+            "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+          }
+        ]
+      },
+      {
+        "van_de": "Bọ trĩ",
+        "hoat_chat": [
+          {
+            "ten": "Spinosad",
+            "stt": "871",
+            "trang": "138"
+          }
+        ],
+        "nguon": [
+          {
+            "ngan": "UC IPM",
+            "ten": "ĐH California (UC IPM): Thrips – Pest Notes 7429",
+            "link": "https://ipm.ucanr.edu/home-and-landscape/thrips/"
+          },
+          {
+            "ngan": "Clemson",
+            "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+            "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+          }
+        ]
+      },
+      {
+        "van_de": "Đốm lá vi khuẩn; làm chậm thối nhũn",
+        "hoat_chat": [
+          {
+            "ten": "Copper hydroxide",
+            "stt": "217",
+            "trang": "172"
+          },
+          {
+            "ten": "Copper oxychloride",
+            "stt": "220",
+            "trang": "173"
+          }
+        ],
+        "chu_thich": "(gốc đồng)",
+        "nguon": [
+          {
+            "ngan": "UF/IFAS",
+            "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+            "link": "https://edis.ifas.ufl.edu/publication/PP286"
+          },
+          {
+            "ngan": "Clemson",
+            "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+            "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+          }
+        ]
+      },
+      {
+        "van_de": "Đốm lá vi khuẩn (phòng)",
+        "hoat_chat": [
+          {
+            "ten": "Bacillus subtilis",
+            "stt": "130",
+            "trang": "160"
+          }
+        ],
+        "chu_thich": "(vi khuẩn có ích)",
+        "nguon": [
+          {
+            "ngan": "UF/IFAS",
+            "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+            "link": "https://edis.ifas.ufl.edu/publication/PP286"
+          }
+        ]
+      },
+      {
+        "van_de": "Đốm lá vi khuẩn, thán thư",
+        "hoat_chat": [
+          {
+            "ten": "Mancozeb",
+            "stt": "627",
+            "trang": "226"
+          }
+        ],
+        "nguon": [
+          {
+            "ngan": "UF/IFAS",
+            "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+            "link": "https://edis.ifas.ufl.edu/publication/PP286"
+          }
+        ]
+      },
+      {
+        "van_de": "Đốm lá do nấm",
+        "hoat_chat": [
+          {
+            "ten": "Chlorothalonil",
+            "stt": "187",
+            "trang": "168"
+          }
+        ],
+        "nguon": [
+          {
+            "ngan": "Clemson",
+            "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+            "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+          }
+        ]
+      },
+      {
+        "van_de": "Đốm lá Myrothecium",
+        "hoat_chat": [
+          {
+            "ten": "Fludioxonil",
+            "stt": "436",
+            "trang": "199"
+          }
+        ],
+        "nguon": [
+          {
+            "ngan": "UF/IFAS",
+            "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+            "link": "https://edis.ifas.ufl.edu/publication/PP286"
+          }
+        ]
+      },
+      {
+        "van_de": "Thối rễ do Phytophthora",
+        "hoat_chat": [
+          {
+            "ten": "Metalaxyl / Metalaxyl-M",
+            "stt": "646 và 648",
+            "trang": "232"
+          },
+          {
+            "ten": "Fosetyl-aluminium",
+            "stt": "465",
+            "trang": "202"
+          },
+          {
+            "ten": "Phosphorous acid",
+            "stt": "706",
+            "trang": "241"
+          },
+          {
+            "ten": "Dimethomorph",
+            "stt": "367",
+            "trang": "190"
+          }
+        ],
+        "nguon": [
+          {
+            "ngan": "UF/IFAS",
+            "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+            "link": "https://edis.ifas.ufl.edu/publication/PP286"
+          }
+        ]
+      }
+    ],
+    "nguon_tt": [
+      {
+        "ten": "Bộ Nông nghiệp và Môi trường: Thông tư 75/2025/TT-BNNMT (trang văn bản)",
+        "link": "https://vanban.chinhphu.vn/?docid=216337&pageid=27160"
+      },
+      {
+        "ten": "Bộ Nông nghiệp và Môi trường: Phụ lục I – Danh mục thuốc BVTV được phép sử dụng",
+        "link": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/12/75-bnnmt-pl1.pdf"
+      }
+    ]
+  }
+}
