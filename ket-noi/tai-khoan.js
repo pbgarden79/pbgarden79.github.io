@@ -228,7 +228,7 @@ function tkThe(nd) {
     const [C, tt] = await Promise.all([tkChu(), tkTrangThai(false)]);
     let baoSau = '';
     try { baoSau = sessionStorage.getItem('pb_tk_bao') || ''; sessionStorage.removeItem('pb_tk_bao'); } catch (e) { /* bỏ qua */ }
-    const con = [h('h3', {}, C.tieu_de)];
+    const con = [h('h3', {}, BTT(C.tieu_de))];
     if (baoSau) con.push(h('p', { class: 'bao xanh' }, baoSau));
     const nutVuon = typeof vpNut === 'function' ? vpNut(nd) : '';
     if (tt.chu_shop) {
