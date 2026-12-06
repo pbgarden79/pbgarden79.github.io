@@ -266,3 +266,14 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .hn-than .hang-nut > .nut { font-size: 13px; padding: 8px 6px; white-space: nowrap; }
 .hn-than .hang-nut .bt-t { gap: 6px; }
 .hn-than .hang-nut .bt-nut, .hn-than .hang-nut .bt-nut svg { width: 18px; height: 18px; }
+
+/* Đợt 4 nhóm 4: tiêu đề/đoạn chữ + ô "Đổi mùa" trong mảng xanh (tab Vườn) */
+.man-xanh > h2 { margin: 8px 0 2px; font-size: var(--c-man); font-weight: 800; line-height: 1.25; color: #fff; }
+.man-xanh > p { margin: 0; font-size: var(--c-phu); color: #cfe5d2; }
+.man-xanh .gs-mua { margin: 12px 0 0; }
+.man-xanh .gs-mua summary { color: #eaf5e4; font-weight: 700; }
+.man-xanh .gs-mua .nho { color: #cfe5d2; }
+.man-xanh .gs-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.man-xanh .gs-chips::-webkit-scrollbar { display: none; }
+.man-xanh .gs-chip { flex: none; background: rgba(255,255,255,.12); border-color: transparent; color: #eaf5e4; font-weight: 600; }
+.man-xanh .gs-chip.dang { background: #fff; color: var(--pb-rung, #0e5a2c); }
