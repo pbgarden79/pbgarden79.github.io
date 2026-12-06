@@ -57,14 +57,18 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const L = chu.luoi;
     const muc = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) }));
     const soCan = muc.filter(x => x.s.con <= 0 && x.s.t.cuoi !== homNay()).length;
-    const the = h('section', { class: 'the' }, h('h3', {}, BTT(L.tieu_de)));
+    // Kiểu B "Xanh vườn" (đợt 4 nhóm 4): tiêu đề + dòng đếm + Đổi mùa nằm trong mảng xanh; ô tìm + lưới thẻ nổi lên trong .man-than
+    const xanh = h('div', { class: 'man-xanh' }, h('h2', {}, String(L.tieu_de).replace(/^\p{Extended_Pictographic}️?\s*/u, '')));
+    const the = h('div', { class: 'man-than' });
+    const goc = h('div', {}, xanh, the);
     if (!muc.length) {
-      the.append(h('p', { class: 'nho' }, L.trong), h('div', { class: 'vl-luoi' }, theThem()));
-      return the;
+      xanh.append(h('p', {}, L.trong));
+      the.append(h('div', { class: 'vl-luoi' }, theThem()));
+      return goc;
     }
-    the.append(h('p', { class: 'nho' }, soCan ? hnThay(L.co_viec, { n: soCan }) : L.tat_ca_on));
+    xanh.append(h('p', {}, soCan ? hnThay(L.co_viec, { n: soCan }) : L.tat_ca_on));
     const co2D = typeof gsAnhVuon === 'function';
-    if (co2D) the.append(gsChonMua());
+    if (co2D) xanh.append(gsChonMua());
     const luoi = h('div', { class: 'vl-luoi' });
     const khongThay = h('p', { class: 'nho', hidden: '' }, L.khong_thay);
     const loc = () => {
@@ -92,7 +96,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     else if (anh.length) the.append(h('p', { class: 'vl-ghi-cong' }, L.ghi_cong_anh + ' – ', ...anh.flatMap((a, i) => [
       i ? ' · ' : '', a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' }, a.tac_gia + ' (' + a.giay_phep + ')') : a.tac_gia + ' (' + a.giay_phep + ')'])));
     if (tim) loc();
-    return the;
+    return goc;
   }
 
   function theCay(x) {
@@ -117,12 +121,14 @@ function manHinhVuonLuoi(nd, ma, conHan) {
   function veChiTiet(c) {
     const C = chu.chi_tiet, v = hn.viec, cay = nd.cay[c.cay], s = hnTrangThai(c, cay), t = s.t;
     if (!nd.combo[c.ma]) nd.combo[c.ma] = { cay: c.cay, goi: '', chau: '', gia_the: '' }; // van-de.js cần nd.combo[mã]
-    const vo = h('div', { class: 'vl-chi-tiet' }, h('a', { class: 'vl-lui', href: '#vuon' }, C.quay_lai));
-
-    // Đầu: ảnh lớn (kèm ghi công) + tên + mã + sức khỏe
+    // Kiểu B: ảnh lớn phủ đầu màn (nút quay lại dạng viên thuốc trắng trên ảnh, dòng ghi công ảnh viên mờ góc dưới – BẮT BUỘC giữ), thẻ trắng kéo lên đè chân ảnh
     const anhLon = typeof anhCay === 'function' ? anhCay(cay) : '';
+    const vo = h('div', { class: 'vl-chi-tiet' },
+      h('div', { class: 'ct-anh' }, anhLon || h('div', { class: 'vl-anh lon' }, h('span', {}, cay.bieu_tuong || '🌿')),
+        h('a', { class: 'vl-lui', href: '#vuon' }, C.quay_lai)));
+
+    // Đầu: tên + mã + sức khỏe + ô số liệu
     const dau = h('section', { class: 'the vl-dau' },
-      anhLon || h('div', { class: 'vl-anh lon' }, h('span', {}, cay.bieu_tuong || '🌿')),
       h('h2', {}, (cay.bieu_tuong || '🌿') + ' ' + cay.ten),
       h('p', { class: 'vl-ma' }, h('span', { class: 'vl-chip' }, 'Mã ' + c.ma),
         h('span', { class: 'nhan-tt ' + s.mau }, h('span', { class: 'cham-sk ' + s.mau }), ' ', C['tt_' + s.mau])),
@@ -157,13 +163,14 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       if (typeof lichCham === 'function') nuoc.append(h('details', { class: 'gon vl-lich' }, h('summary', {}, BTT(C.lich)), lichCham(t)));
     } else nuoc.append(h('p', { class: 'vd-khoa' }, v.het_han));
     dau.append(nuoc);
-    vo.append(dau);
+    const than = h('div', { class: 'man-than ct' }, dau);
+    vo.append(than);
 
     // Lối sang: Nhật ký ảnh · Cây có vấn đề? · Hỏi shop (kèm mã cây)
     const panel = h('div', {});
     const lienHe = nutLienHe(nd.lienHe, c.ma, c.cay); // dùng lại link m.me?ref=<mã>_<loại cây> đã duyệt
     const nutPanel = (ten, chu2, ve2) => {
-      const b = h('button', { type: 'button', class: 'vl-loi', 'aria-expanded': String(moPanel === ten) }, chu2);
+      const b = h('button', { type: 'button', class: 'vl-loi', 'aria-expanded': String(moPanel === ten) }, BTT(chu2));
       b.onclick = () => { moPanel = moPanel === ten ? '' : ten; mo(); };
       b._ten = ten; b._ve = ve2;
       return b;
@@ -177,18 +184,18 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       panel.replaceChildren(b ? b._ve() : '');
       if (b) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
-    const hoi = h('a', { class: 'vl-loi', href: lienHe.querySelector('a').href, target: '_blank', rel: 'noopener' }, C.nut_hoi);
+    const hoi = h('a', { class: 'vl-loi', href: lienHe.querySelector('a').href, target: '_blank', rel: 'noopener' }, BTT(C.nut_hoi));
     // Có tab Cây có vấn đề? mới (van-de-tab.js, bước 4) → nút dẫn sang tab đó, chọn sẵn cây này; không thì mở màn cũ ngay tại đây
     if (typeof manHinhVanDeTab === 'function') {
       const i = cacNut.findIndex(b => b._ten === 'vd');
-      if (i >= 0) cacNut[i] = h('a', { class: 'vl-loi', href: '#van-de/' + encodeURIComponent(c.ma) }, C.nut_vd);
+      if (i >= 0) cacNut[i] = h('a', { class: 'vl-loi', href: '#van-de/' + encodeURIComponent(c.ma) }, BTT(C.nut_vd));
     }
-    vo.append(h('div', { class: 'vl-cac-loi' }, ...cacNut, hoi),
+    than.append(h('div', { class: 'vl-cac-loi' }, ...cacNut, hoi),
       h('p', { class: 'nho vl-hoi-nho' }, hnThay(C.hoi_nho, { ma: c.ma })), panel);
     if (moPanel) { const b = cacNut.find(x => x._ten === moPanel); if (b) panel.append(b._ve()); else moPanel = ''; }
 
     // Cách chăm + nguồn (cay.json, chủ shop đã duyệt)
-    vo.append(h('section', { class: 'the' }, h('h3', {}, BTT(C.cach_cham)),
+    than.append(h('section', { class: 'the' }, h('h3', {}, BTT(C.cach_cham)),
       h('ul', { class: 'cham' }, ...cay.cham.map(d => h('li', {}, d))),
       cay.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...cay.nguon.flatMap((n, i) => [
         i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : ''));
@@ -203,35 +210,44 @@ function vlKieu() {
   if (document.getElementById('kieu-vuon-luoi')) return;
   const s = document.createElement('style');
   s.id = 'kieu-vuon-luoi';
-  s.textContent = '.vl-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}'
-    + '.vl-the{display:flex;flex-direction:column;gap:2px;padding:8px 8px 10px;border:1px solid #edf2ea;border-radius:16px;background:#fff;'
+  s.textContent = '.vl-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}'
+    + '.vl-the{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;border:1px solid var(--vien);border-radius:20px;background:#fff;'
     + 'box-shadow:var(--bong);text-decoration:none;color:var(--chu);font-size:13px;-webkit-tap-highlight-color:transparent}'
     + '.vl-the[hidden]{display:none}.vl-the:active{transform:scale(.98)}'
     + '.vl-the.dang-xem{border-color:var(--xanh);box-shadow:0 0 0 2px var(--ok-nen)}'
-    + '.vl-the b{font-size:14px;line-height:1.25;margin-top:6px}.vl-the .nhan-tt{align-self:flex-start;margin-top:4px}'
+    + '.vl-the>b,.vl-the>.nho,.vl-the>.nhan-tt{margin-left:12px;margin-right:12px}.vl-the>:last-child{margin-bottom:12px}'
+    + '.vl-the b{font-size:15px;line-height:1.3;margin-top:10px}.vl-the .nho{font-size:13px}.vl-the .nhan-tt{align-self:flex-start;margin-top:6px}'
     + '.vl-the.them{border:1.5px dashed #b9d3ae;box-shadow:none;color:var(--xanh-dam)}'
     + '.vl-anh{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#e5f4e4,#cfe8c6);display:flex;align-items:center;justify-content:center}'
+    + '.vl-the .vl-anh{border-radius:0}'
     + '.vl-anh>span:first-child{font-size:44px}.vl-anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
-    + '.vl-anh .cham-sk{position:absolute;top:8px;right:8px;width:14px;height:14px;border:2px solid #fff}'
+    + '.vl-anh .cham-sk{position:absolute;top:10px;right:10px;width:12px;height:12px;border:0;box-shadow:0 0 0 3px #fff}'
     + '.vl-the.them .vl-anh{background:#f6faf4}.vl-the.them .vl-anh>span{font-size:34px;color:var(--xanh)}'
     + '.vl-anh.lon{aspect-ratio:4/3;margin:0 0 10px}.vl-anh.lon>span:first-child{font-size:80px}'
-    + 'input.vl-tim{display:block;width:100%;margin-top:8px;padding:11px 12px 11px 38px;font:inherit;font-size:16px;border:1px solid #c9d4c4;border-radius:12px;-webkit-appearance:none;'
-    + 'background:#f8faf6 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%235b6b5d%27 stroke-width=%272%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%277%27/%3E%3Cpath d=%27m20 20-4-4%27/%3E%3C/svg%3E") no-repeat 12px center/18px}'
+    + 'input.vl-tim{display:block;width:100%;margin:0 0 12px;padding:13px 14px 13px 40px;font:inherit;font-size:16px;border:0;border-radius:14px;-webkit-appearance:none;box-shadow:var(--bong);'
+    + 'background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%235b6b5d%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%277%27/%3E%3Cpath d=%27m20 20-4-4%27/%3E%3C/svg%3E") no-repeat 14px center/18px}'
     + '.vl-chu-thich{margin-top:10px}.vl-ghi-cong{font-size:10px;color:var(--nhat);margin:4px 0 0;line-height:1.4}'
-    + '.vl-lui{display:inline-block;margin:10px 0 0;font-weight:600;text-decoration:none;padding:6px 0}'
-    + '.vl-dau .anh-cay{margin:0 0 10px}.vl-dau h2{margin:4px 0 4px;color:var(--xanh-dam)}'
+    + '.ct-anh{position:relative;height:330px;margin:-8px -16px 0;background:#0b4a24;overflow:hidden}'
+    + '.ct-anh .anh-cay{margin:0;height:100%}.ct-anh .anh-cay img{height:100%;aspect-ratio:auto;border:0;border-radius:0;object-fit:cover}'
+    + '.ct-anh .anh-cay figcaption{position:absolute;right:10px;bottom:34px;max-width:calc(100% - 20px);font-size:12px;line-height:1.4;color:#fff;background:rgba(11,40,22,.55);border-radius:999px;padding:2px 10px}'
+    + '.ct-anh .anh-cay figcaption a{color:#fff}'
+    + '.ct-anh .vl-anh.lon{height:100%;aspect-ratio:auto;margin:0;border-radius:0}'
+    + '.ct-anh .vl-lui{position:absolute;top:12px;left:12px;z-index:2;margin:0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--pb-rung,#0e5a2c);font-size:14px;font-weight:700;text-decoration:none}'
+    + '.man-than.ct{margin-top:-24px}'
+    + '.vl-dau h2{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.25;color:var(--xanh-dam)}'
     + '.vl-ma{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}'
-    + '.vl-chip{font-size:12px;font-weight:700;background:#f1f5ef;border-radius:10px;padding:2px 8px}'
+    + '.vl-chip{font-size:12px;font-weight:700;background:#f1f5ef;border-radius:999px;padding:2px 10px}'
     + '.vl-ma .nhan-tt{font-size:12px;padding:2px 10px}.vl-ma .cham-sk{width:8px;height:8px;box-shadow:none}'
     + '.vl-hang-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin:12px 0 4px}'
-    + '.vl-hang-o .hn-o,.vl-o{width:auto;height:68px;border-radius:14px}'
+    + '.vl-hang-o .hn-o,.vl-o{width:auto;height:68px;border-radius:14px}.vl-hang-o .hn-o .bt-nut,.vl-hang-o .hn-o .bt-nut svg{width:24px;height:24px}'
     + '.vl-o{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f4f7f2;color:var(--xanh-dam);text-align:center}'
-    + '.vl-o[hidden]{display:none}.vl-o b{font-size:20px;line-height:1.1}.vl-o span{font-size:10px;line-height:1.15;color:var(--nhat)}'
+    + '.vl-o[hidden]{display:none}.vl-o b{font-size:22px;line-height:1.1;color:var(--chu)}.vl-o span{font-size:12px;line-height:1.15;color:var(--nhat)}'
     + '.vl-nuoc{border-top:1px solid var(--vien);margin-top:10px;padding-top:6px}.vl-lich{margin-top:10px}'
-    + '.vl-cac-loi{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:12px}'
-    + '.vl-loi{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 6px;border-radius:14px;'
-    + 'border:1.5px solid var(--vien);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--xanh-dam);text-decoration:none;cursor:pointer}'
+    + '.vl-cac-loi{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0 0 6px}'
+    + '.vl-loi{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 4px;border-radius:16px;'
+    + 'border:1px solid var(--vien);background:#fff;box-shadow:var(--bong);font:inherit;font-size:13px;line-height:1.25;font-weight:600;color:var(--xanh-dam);text-decoration:none;cursor:pointer}'
+    + '.vl-loi .bt-t{flex-direction:column;gap:6px;text-align:center}.vl-loi .bt{width:36px;height:36px}'
     + '.vl-loi[aria-expanded="true"]{border-color:var(--xanh);background:var(--ok-nen)}'
-    + '.vl-hoi-nho{margin:6px 2px 0}';
+    + '.vl-hoi-nho{margin:0 4px 12px;font-size:12px}';
   document.head.append(s);
 }
