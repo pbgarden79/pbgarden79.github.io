@@ -152,7 +152,7 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
   // THÊM: gói của tôi, thư viện, hỏi shop, xem cây khác, quyền riêng tư
   const goi = h('section', { class: 'the' }, h('h3', {}, BTT('⭐ Gói của tôi')),
     h('p', { class: 'han' + (conHan ? '' : ' den-han') }, conHan
-      ? 'Còn ' + soNgayConLai(han) + ' ngày · dùng đến hết ' + ngayVN(han)
+      ? ['Còn ', h('span', { class: 'han-so' }, String(soNgayConLai(han))), ' ngày · dùng đến hết ' + ngayVN(han)] // số ngày cỡ 24 xanh rừng (đợt 4 nhóm 7), chữ giữ nguyên
       : 'Đã hết hạn ngày ' + ngayVN(han)));
   if (!conHan) goi.append(h('a', { class: 'nut', href: '#hom-nay/gia-han' }, 'Xem cách gia hạn'));
   t.them.append(goi);

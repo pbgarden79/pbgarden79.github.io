@@ -288,3 +288,7 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .nut.cam, .nut.phu.cam { background: var(--pb-nen-cam); color: var(--pb-cam-chu); border: 0; box-shadow: none; }
 .nut.cam:active { background: #f6dccd; }
 .hang-nut > .nut { font-size: 13px; padding: 8px 6px; white-space: nowrap; }
+
+/* Đợt 4 nhóm 7: tab Thêm "Gói của tôi" – số ngày còn lại nổi bật; liên kết "← Về Hôm nay" ở màn Nhiệm vụ */
+.han-so { font-size: var(--c-man); font-weight: 800; color: var(--pb-rung); letter-spacing: -.01em; }
+.gs-man > .nut-chu { margin: 4px 0 0; }
