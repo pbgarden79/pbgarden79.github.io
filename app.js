@@ -53,7 +53,7 @@ async function khoiDong() {
   const goc = document.getElementById('app');
   const nd = await napNoiDung();
   const ts = new URLSearchParams(location.search);
-  if (ts.get('game') === '1' && typeof manHinhGame === 'function') return manHinhGame(goc, nd);
+  try { ['pb_game', 'pb_game_truoc'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ } // hướng B (06/12/2026): xóa dữ liệu cây ảo cũ trên máy khách
   let ma =(ts.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const cayXem = ts.get('cay'); // chủ shop xem thử từng loại cây đang bán (ket-noi/chu-shop.js) → mã ảo XEM-<loại cây>
   if (!ma && cayXem && (docPhienGoc() || {}).chu && nd.cay[cayXem] && nd.cay[cayXem].ten) {
@@ -173,7 +173,7 @@ function theXoaDuLieu(nd) {
     nut.disabled = true; bao.className = 'bao xanh'; bao.textContent = nd.loiNhan.xoa_dang_xoa;
     const r = await goiHam('xoa_du_lieu_cua_toi', {}, false);
     if (r.ok && r.data && r.data.ok) {
-      if (typeof _tkXoaMay === 'function') _tkXoaMay(); // Game Bước 4: xóa luôn tiến trình chơi trên máy, kẻo lần sau tự đẩy lại lên
+      if (typeof _tkXoaMay === 'function') _tkXoaMay(); // xóa luôn góc cây / cây ở nhà đã lưu trên máy, kẻo lần sau tự đẩy lại lên
       bao.textContent = nd.loiNhan.xoa_xong;
       nut.remove();
       setTimeout(() => location.reload(), 1800);
@@ -241,7 +241,7 @@ function veTrangCu(goc, nd, ma, han) {
 // gửi 1 lần: tuần đầu của máy (thứ Hai, máy tự nhớ theo từng nhóm) + chỗ + nhóm (đã / chưa kích hoạt).
 // KHÔNG gửi mã máy, tên, SĐT → máy chủ chỉ cộng số đếm (supabase/29_dem_quay_lai.sql). Chủ shop không tính. Lỗi thì bỏ qua im lặng.
 const PB_DEM_KHOA = 'pb_dem';
-let _pbNhom = null; // 'da_kich_hoat' | 'chua'; null = chưa biết (vd trang game ẩn) → không đếm
+let _pbNhom = null; // 'da_kich_hoat' | 'chua'; null = chưa biết (chưa đọc xong tài khoản) → không đếm
 function pbThuHai(iso) { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); }
 async function pbDem(man) {
   try {
