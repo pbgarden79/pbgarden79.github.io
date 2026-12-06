@@ -292,3 +292,9 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 /* Đợt 4 nhóm 7: tab Thêm "Gói của tôi" – số ngày còn lại nổi bật; liên kết "← Về Hôm nay" ở màn Nhiệm vụ */
 .han-so { font-size: var(--c-man); font-weight: 800; color: var(--pb-rung); letter-spacing: -.01em; }
 .gs-man > .nut-chu { margin: 4px 0 0; }
+/* Đợt 4 nhóm 8: ô "Đổi mùa" thu gọn như mẫu – chip hiện sẵn, tiêu đề không bấm đóng/mở, bỏ câu hỏi thừa, giải thích nhỏ lại */
+.man-xanh .gs-mua summary { list-style: none; pointer-events: none; cursor: default; }
+.man-xanh .gs-mua summary::-webkit-details-marker { display: none; }
+.man-xanh .gs-mua summary + .nho { display: none; }
+.man-xanh .gs-mua .nho { font-size: 12px; margin: 6px 0 0; }
+.man-xanh .gs-chips { margin: 8px 0 0; }.man-xanh .gs-mua > summary::after { display: none; }

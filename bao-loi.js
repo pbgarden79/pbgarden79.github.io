@@ -108,6 +108,17 @@
     } catch (e) { return null; } finally { if (hen) clearTimeout(hen); }
   }
 
+  // Biểu tượng nét (đợt 4 nhóm 8): tự vẽ SVG ngay trong file này (file này không được phụ thuộc file khác). Style nội tuyến để vẫn đẹp khi giao-dien.css hỏng.
+  const NET_LA = '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19 14 10"/>';
+  const NET_NHAN = '<path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H9z"/><path d="M9 9.5h6M9 12.5h4"/>';
+  const NET_TAI_LAI = '<path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.5 4.5v4h-4"/>';
+  function icon(net, lop) {
+    const s = el('span', { class: 'bt ' + (lop || 'bt-nut'), 'aria-hidden': 'true', style: 'display:inline-grid;place-items:center;flex:none;vertical-align:middle;' + (lop === 'bt-lon' ? 'width:36px;height:36px;border-radius:11px;background:#edf5e8;color:#0e5a2c;margin-right:10px' : 'width:20px;height:20px;margin-right:8px') });
+    s.innerHTML = '<svg viewBox="0 0 24 24" width="' + (lop === 'bt-lon' ? 22 : 20) + '" height="' + (lop === 'bt-lon' ? 22 : 20) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + net + '</svg>';
+    return s;
+  }
+  const chuNut = (net, chu) => el('span', { style: 'display:inline-flex;align-items:center;justify-content:center' }, icon(net), el('span', {}, chu.replace(/^\p{Extended_Pictographic}️?\s*/u, '')));
+
   const linkAnToan = s => typeof s === 'string' && /^https:\/\//.test(s) ? s : '';
 
   function ve(goc, ma, lh, loai, cay) {
@@ -117,18 +128,18 @@
     const mLink = ref ? m + (m.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(ref) : m;
     const zalo = linkAnToan(lh && lh.zalo);
     const the = el('section', { class: 'the', id: 'man-du-phong' },
-      el('h2', {}, CHU.tieu_de),
+      el('h2', { style: 'display:flex;align-items:center' }, icon(NET_LA, 'bt-lon'), el('span', {}, CHU.tieu_de.replace(/^\p{Extended_Pictographic}️?\s*/u, ''))),
       el('p', {}, CHU.xin_loi),
-      el('button', { class: 'nut', type: 'button', onclick: () => location.reload() }, CHU.tai_lai),
-      el('a', { class: 'nut phu', href: mLink, target: '_blank', rel: 'noopener', style: 'margin-top:8px' }, CHU.messenger),
-      zalo ? el('a', { class: 'nut phu', href: zalo, target: '_blank', rel: 'noopener', style: 'margin-top:8px' }, CHU.zalo) : '',
+      el('button', { class: 'nut', type: 'button', onclick: () => location.reload() }, chuNut(NET_TAI_LAI, CHU.tai_lai)),
+      el('a', { class: 'nut phu', href: mLink, target: '_blank', rel: 'noopener', style: 'margin-top:8px' }, chuNut(NET_NHAN, CHU.messenger)),
+      zalo ? el('a', { class: 'nut phu', href: zalo, target: '_blank', rel: 'noopener', style: 'margin-top:8px' }, chuNut(NET_NHAN, CHU.zalo)) : '',
       el('p', { class: 'nho' }, CHU.nho));
     const ds = [the];
     if (cay) {
       const nguon = Array.isArray(cay.nguon) ? cay.nguon.filter(n => n && linkAnToan(n.link)) : [];
       ds.unshift(el('section', { class: 'the' },
         ma ? el('p', { class: 'nho' }, 'Mã ' + ma) : '',
-        el('h2', {}, (cay.bieu_tuong || '🌿') + ' ' + (cay.ten || '')),
+        el('h2', cay.bieu_tuong ? {} : { style: 'display:flex;align-items:center' }, cay.bieu_tuong ? cay.bieu_tuong + ' ' + (cay.ten || '') : [icon(NET_LA, 'bt-lon'), el('span', {}, cay.ten || '')]),
         el('p', {}, CHU.co_cay),
         el('ul', { class: 'cham' }, cay.cham.map(d => el('li', {}, String(d)))),
         nguon.length ? el('p', { class: 'nho' }, 'Nguồn: ', nguon.flatMap((n, i) => [i ? ' · ' : '', el('a', { href: n.link, target: '_blank', rel: 'noopener' }, String(n.ten || 'link'))])) : ''));

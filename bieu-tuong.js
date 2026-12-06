@@ -29,7 +29,7 @@ const BT_NET = {
 const BT_EMOJI = {
   '🌿': ['la'], '🌟': ['sao'], '💧': ['nuoc'], '☀': ['nang'], '🌧': ['mua'], '📍': ['ghim'], '✅': ['viec'], '🏡': ['nha'],
   '🛋': ['goc'], '🪴': ['chau'], '🎯': ['co'], '⭐': ['sao'], '🎁': ['qua', 1], '📚': ['sach'], '💬': ['nhan', 1],
-  '🔎': ['tim'], '🔒': ['khoa'], '🔓': ['mo'], '📸': ['anh'], '📷': ['anh'], '🩺': ['kham'], '📅': ['lich'], '⏳': ['han']
+  '🔎': ['tim'], '🔒': ['khoa'], '🔐': ['khoa'], '🔓': ['mo'], '📸': ['anh'], '📷': ['anh'], '🩺': ['kham'], '📅': ['lich'], '⏳': ['han']
 };
 /** Ô biểu tượng: bt('la') hoặc bt('nhan', true) (cam). */
 function bt(ten, cam, kieu) {
