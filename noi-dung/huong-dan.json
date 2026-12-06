@@ -189,6 +189,9 @@
           ]
         },
         {
+          "du_lieu": "hinh_4_tang"
+        },
+        {
           "tieu_de": "Bốn kiểu sống, bốn kiểu chăm",
           "du_lieu": "kieu_song"
         }
@@ -600,6 +603,106 @@
         {
           "ten": "ĐH bang North Carolina (NC State Extension): Pilea peperomioides",
           "link": "https://plants.ces.ncsu.edu/plants/pilea-peperomioides/"
+        }
+      ]
+    },
+    {
+      "ma": "cham-theo-vung-mien",
+      "bieu_tuong": "🗺️",
+      "tieu_de": "Chăm cây theo vùng miền",
+      "mien_phi": true,
+      "phan": [
+        {
+          "du_lieu": "vung"
+        },
+        {
+          "du_lieu": "nang_nong"
+        }
+      ],
+      "nguon": [
+        {
+          "ten": "Hội Làm vườn Hoàng gia Anh (RHS): Philodendron mamei",
+          "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+          "link": "https://edis.ifas.ufl.edu/publication/PP286"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+          "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Aglaonema (Vạn lộc)",
+          "link": "https://plants.ces.ncsu.edu/plants/aglaonema/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Spathiphyllum (Lan ý)",
+          "link": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Zamioculcas zamiifolia (Kim tiền)",
+          "link": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Maranta leuconeura (Cầu nguyện)",
+          "link": "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Heptapleurum (Schefflera) arboricola (Chân chim)",
+          "link": "https://plants.ces.ncsu.edu/plants/schefflera-arboricola/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Strelitzia reginae (Thiên điểu)",
+          "link": "https://plants.ces.ncsu.edu/plants/strelitzia-reginae/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Pilea peperomioides",
+          "link": "https://plants.ces.ncsu.edu/plants/pilea-peperomioides/"
+        },
+        {
+          "ten": "Ngân hàng Thế giới (World Bank): Climate Knowledge Portal – Vietnam, khí hậu 1991–2020",
+          "link": "https://climateknowledgeportal.worldbank.org/node/4477"
+        },
+        {
+          "ten": "Encyclopaedia Britannica: Vietnam – Climate",
+          "link": "https://www.britannica.com/place/Vietnam/Climate"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS): EP103 – tổn thương do lạnh ở cây lá nhiệt đới",
+          "link": "https://edis.ifas.ufl.edu/publication/EP103"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Fittonia albivenis (Cẩm nhung)",
+          "link": "https://plants.ces.ncsu.edu/plants/fittonia-albivenis/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Goeppertia (Đuôi công, trước là Calathea)",
+          "link": "https://plants.ces.ncsu.edu/plants/goeppertia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Nephrolepis exaltata (Dương xỉ Boston)",
+          "link": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Plant Toolbox – Philodendron",
+          "link": "https://plants.ces.ncsu.edu/plants/philodendron/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Monstera deliciosa",
+          "link": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Anthurium (Hồng môn)",
+          "link": "https://plants.ces.ncsu.edu/plants/anthurium/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Ficus elastica (Đa búp đỏ)",
+          "link": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Ficus lyrata (Bàng Singapore)",
+          "link": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/"
         }
       ]
     },
