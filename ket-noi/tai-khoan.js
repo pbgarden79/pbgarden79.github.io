@@ -7,7 +7,8 @@
 //   Dùng cho cả khách đã kích hoạt (anh duyệt câu 5). Mốc từng khóa ở 'pb_dong_bo' = { khoa: { luc, gui }, _co }.
 // Câu chữ: noi-dung/tai-khoan.json. Lời đồng ý: nd.dongY (nguyên văn dong-y.md).
 
-const TK_KHOA = { game: 'pb_game', goc: 'pb_goc', mua: 'pb_mua', cay_nha: 'pb_cay_nha' };
+const TK_KHOA = { goc: 'pb_goc', // hướng B (06/12/2026): bỏ khóa 'game' (cây ảo), ngừng đồng bộ
+ mua: 'pb_mua', cay_nha: 'pb_cay_nha' };
 const TK_META = 'pb_dong_bo';
 let _tkC = null, _tkTT = null, _tkHen = null, _tkDangDay = false;
 

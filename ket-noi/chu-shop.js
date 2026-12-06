@@ -53,7 +53,7 @@ function _thanhChu() {
   thanh.append(ds);
   // "🔑 Đặt lại PIN" (Game Bước 4, 03/12/2026): khách quên PIN tài khoản Vườn Pb → máy chủ tạo PIN TẠM ngẫu nhiên (hiện 1 lần,
   // hết hạn 24 giờ, đăng xuất mọi máy của khách đó); khách vào bằng PIN tạm thì bắt buộc đặt PIN mới (supabase/25, chu_dat_lai_pin).
-  if (!xem) {
+  if (!xem && false) { // TẠM ẨN (hướng B, anh duyệt H3 06/12/2026): tài khoản PIN chưa dùng; bật lại thì bỏ "&& false"
     const khungPin = h('div', { class: 'ds-cay-chu', hidden: '' });
     const nutPin = h('button', { type: 'button', 'aria-expanded': 'false' }, '🔑 Đặt lại PIN');
     const oSdt = h('input', { type: 'tel', inputmode: 'numeric', placeholder: 'SĐT khách', maxlength: '13', style: 'max-width:150px' });
