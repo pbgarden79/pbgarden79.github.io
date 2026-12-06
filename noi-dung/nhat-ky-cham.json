@@ -1,0 +1,60 @@
+{
+  "_ghi_chu": "Câu chữ Nhật ký chăm cây (hướng B, 06/12/2026). Số lần, đúng hẹn, chuỗi và dấu mốc do máy chủ tính (supabase/32_nhat_ky_thay_sao.sql); file này chỉ là chữ hiển thị. {n} {d} {k} {ten} {ngay} được thay bằng số/tên.",
+  "trang_thai": "Chủ shop DUYỆT nguyên văn mục 3b–3d của DE_XUAT_HUONG_B.md ngày 06/12/2026. Riêng phần vườn 2D (mua) và dòng chủ shop (mau, thu, dong) giữ chữ cũ đã duyệt 02/12/2026.",
+  "the": {
+    "tieu_de": "📒 Nhật ký chăm cây",
+    "tom_tat": "Dạ anh/chị đã kiểm tra nước {n} lần, đúng hẹn {d} lần ạ.",
+    "chuoi": "Dạ đang chăm đều {k} lần liền, mỗi lần không trễ quá 2 ngày ạ. 🌿",
+    "chua_co": "Dạ khi anh/chị bấm \"Đã kiểm tra nước\", em ghi lại ở đây để mình theo dõi cây ạ.",
+    "moc_moi": "✅ Mới: {ten}",
+    "nut": "📒 Xem nhật ký"
+  },
+  "man": {
+    "tieu_de": "📒 Nhật ký chăm cây",
+    "ve": "← Về Hôm nay",
+    "viec": "Việc hôm nay",
+    "co_viec": "Dạ {n} cây đang tới hẹn kiểm tra nước ạ.",
+    "khong_viec": "Dạ hôm nay chưa có việc, anh/chị nghỉ ngơi nhé ạ.",
+    "het_han": "Dạ gói đã hết hạn nên nhật ký tạm dừng ghi ạ. Anh/chị gia hạn để chăm tiếp nhé ạ.",
+    "nut_di": "Đi kiểm tra",
+    "moc": "Dấu mốc chăm cây",
+    "chua_dat": "Chưa đạt",
+    "da_dat": "Đạt ngày {ngay}",
+    "cach_tinh": "Cách tính đúng hẹn",
+    "mau": "👑 Chế độ chủ shop: số liệu mẫu, bấm thử không ghi vào dữ liệu khách.",
+    "nguon": "Hình minh họa tạo bằng công cụ vẽ AI (Google Gemini). Dáng lá cây White Knight tham khảo ảnh của Yercaud-elango, giấy phép CC BY 4.0."
+  },
+  "mua": {
+    "_ghi_chu": "Chọn mùa của vườn 2D (DUYỆT 02/12/2026). Tự động: Xuân 1–3, Hè 4–7, Thu 8–9, Đông 10–12 (code: man-hinh/nhat-ky-cham.js → nkMuaTheoThang)",
+    "tieu_de": "🎨 Đổi mùa cho vườn",
+    "hoi": "Dạ anh/chị chọn mùa để ngắm vườn nhé ạ:",
+    "tu_dong": "🔄 Tự động",
+    "xuan": "🌸 Xuân",
+    "he": "☀️ Hè",
+    "thu": "🍂 Thu",
+    "dong": "🌧️ Đông",
+    "giai_thich": "Tự động: vườn đổi mùa theo tháng — Xuân tháng 1–3, Hè tháng 4–7, Thu tháng 8–9, Đông (mùa mưa Nha Trang) tháng 10–12 ạ."
+  },
+  "tam_trang": { "_ghi_chu": "DUYỆT 06/12/2026 (3d-1..3) – nhãn trên hình cây ở tab Vườn: ok = còn ≥2 ngày tới hẹn, sap = hôm nay/mai, tre = đã trễ", "ok": "🌿 Ổn", "sap": "💧 Sắp tới hẹn", "tre": "👀 Cần xem" },
+  "cach_tinh": [
+    "Dạ ngày hẹn là 7 ngày sau lần kiểm tra trước ạ.",
+    "Kiểm tra trong khoảng 1 ngày trước tới đúng ngày hẹn là đúng hẹn.",
+    "Trễ không quá 2 ngày vẫn tính là chăm đều ạ."
+  ],
+  "ket_qua": {
+    "dung_hen": "Dạ đúng hẹn rồi ạ! Cây được chăm đều sẽ khỏe lắm ạ. Lần hẹn tới: {ngay}.",
+    "tre_nhe": "Dạ hơi trễ một chút nhưng vẫn kịp ạ. Lần hẹn tới: {ngay}.",
+    "tre_nhieu": "Dạ cây đang chờ anh/chị đó ạ. Mình kiểm tra đều hơn để cây khỏe nhé ạ! Lần hẹn tới: {ngay}.",
+    "som": "Dạ em ghi nhận rồi ạ. Chưa tới hẹn nên anh/chị nhớ sờ đất trước khi tưới nhé ạ.",
+    "lan_dau": "Dạ em đã ghi lần chăm đầu tiên của cây này ạ! 🌱 Lần hẹn tới: {ngay}.",
+    "da_tinh": "Dạ hôm nay cây này đã được ghi rồi ạ.",
+    "moc_dat": "✅ Dạ anh/chị vừa đạt dấu mốc \"{ten}\" ạ!",
+    "thu": "👑 Chế độ chủ shop: bấm thử, không ghi vào dữ liệu khách.",
+    "dong": "Đóng"
+  },
+  "moc": [
+    { "ma": "kiem_dau",   "ten": "Lần kiểm tra nước đầu tiên", "dieu_kien": "Dạ bấm \"Đã kiểm tra nước\" lần đầu cho một cây ạ." },
+    { "ma": "dung_hen_3", "ten": "Đúng hẹn 3 lần",             "dieu_kien": "Dạ kiểm tra nước đúng hẹn 3 lần ạ." },
+    { "ma": "cham_deu_4", "ten": "Chăm đều 4 tuần",            "dieu_kien": "Dạ chăm liên tục 4 lần cho một cây, mỗi lần không trễ quá 2 ngày ạ." }
+  ]
+}

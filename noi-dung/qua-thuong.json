@@ -1,14 +1,16 @@
 {
   "_ghi_chu": "Quà chăm cây (trước là 'Quà Vườn Pb', Game Bước 5). Câu chữ anh DUYỆT nguyên văn 03/12/2026 (DE_XUAT_GAME_BUOC5.md mục 8); 05/12/2026 anh duyệt đổi tên 'Quà chăm cây' + Thể lệ (Bước 6, tách quà khỏi game theo NĐ 147/2024 Điều 57). Hiện ở tab Hôm nay, KHÔNG đặt trong màn game. Điều kiện + mức trần nằm trên máy chủ (supabase/27_qua_thuong.sql).",
+  "bat": false,
+  "bat_ghi_chu": "TẠM TẮT (anh duyệt H4 06/12/2026): thẻ không hiện với khách tới khi shop có ĐKKD và Sở Công Thương trả lời. Bật lại: đổi bat thành true VÀ điền {ngày bật} / {ngày kết thúc} ở dòng cuối thể lệ.",
   "tieu_de": "🎁 Quà chăm cây",
   "the_le_tieu_de": "📜 Thể lệ",
   "the_le": [
-    "Dạ chương trình dành cho khách đã mua combo và kích hoạt mã trên thẻ chăm ạ.",
-    "Mốc quà tính theo số lần anh/chị bấm \"Đã kiểm tra nước\" cho cây thật và số loại combo đã kích hoạt.",
+    "Dạ đây là chương trình tri ân của Pb Garden 79, dành cho khách đã mua combo và kích hoạt mã trên thẻ chăm ạ.",
+    "Mốc quà tính theo nhật ký chăm cây thật của combo anh/chị đã mua và số loại combo đã kích hoạt ạ.",
     "Mỗi mốc nhận 1 lần, quà không đổi thành tiền mặt.",
     "Mã giảm giá và mã nhận quà dùng trong 60 ngày, mỗi mã dùng 1 lần.",
     "Mỗi tháng shop trao tối đa 10 mã giảm giá và 5 quà tại shop. Hết lượt thì mốc vẫn giữ, anh/chị nhận từ ngày 1 tháng sau ạ.",
-    "Chương trình áp dụng từ 03/12/2026 đến khi shop thông báo kết thúc trên app ạ."
+    "Chương trình áp dụng từ {ngày bật} đến {ngày kết thúc} ạ."
   ],
   "gioi_thieu": "Dạ chăm cây đều tay là có quà thật từ shop ạ. Mỗi mốc anh/chị nhận được 1 lần.",
   "moc": {
