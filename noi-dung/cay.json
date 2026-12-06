@@ -3,6 +3,7 @@
   "philodendron-ring-of-fire": {
     "ten": "Philodendron Ring of Fire (cây đột biến)",
     "bieu_tuong": "🌿",
+    "kieu_song": "B",
     "kiem_tra_ngay": 7,
     "cham": [
       "☀️ Đặt chỗ sáng nhưng không bị nắng chiếu thẳng; nắng gắt làm vàng lá, thiếu sáng lá nhỏ",
@@ -25,6 +26,7 @@
   "philodendron-pink-princess": {
     "ten": "Philodendron Pink Princess (Trầu bà đế vương hồng)",
     "bieu_tuong": "🌸",
+    "kieu_song": "B",
     "kiem_tra_ngay": 7,
     "cham": [
       "☀️ Đặt chỗ sáng nhiều nhưng không bị nắng chiếu thẳng; phần lá hồng rất dễ cháy nắng",
@@ -48,6 +50,7 @@
   "philodendron-white-knight": {
     "ten": "Philodendron White Knight (Trầu bà hiệp sĩ trắng)",
     "bieu_tuong": "🤍",
+    "kieu_song": "B",
     "kiem_tra_ngay": 7,
     "cham": [
       "☀️ Đặt chỗ sáng nhiều nhưng không bị nắng chiếu thẳng; phần lá trắng rất dễ cháy nắng",
@@ -71,6 +74,7 @@
   "philodendron-paraiso-verde": {
     "ten": "Philodendron Paraiso Verde (Trầu bà xanh loang)",
     "bieu_tuong": "🍃",
+    "kieu_song": "B",
     "kiem_tra_ngay": 7,
     "cham": [
       "☀️ Đặt chỗ sáng dịu, tránh nắng chiếu thẳng; thiếu sáng cây chậm lớn",
@@ -93,6 +97,7 @@
   "philodendron-gloriosum": {
     "ten": "Philodendron Gloriosum (Trầu bà nhung gân trắng)",
     "bieu_tuong": "💚",
+    "kieu_song": "C",
     "kiem_tra_ngay": 7,
     "cham": [
       "🪴 Cây mọc bò ngang: chậu nên rộng, để phần thân bò trên mặt đất",
@@ -117,6 +122,7 @@
   "philodendron-mamei": {
     "ten": "Philodendron Mamei (Trầu bà đốm bạc)",
     "bieu_tuong": "🌱",
+    "kieu_song": "C",
     "kiem_tra_ngay": 7,
     "cham": [
       "🪴 Cây mọc bò ngang: chậu nên rộng, để phần thân bò trên mặt đất",
@@ -139,6 +145,7 @@
   "monstera-albo": {
     "ten": "Monstera Albo (Monstera cẩm thạch trắng)",
     "bieu_tuong": "🪴",
+    "kieu_song": "B",
     "kiem_tra_ngay": 7,
     "cham": [
       "☀️ Đặt chỗ sáng dịu, tránh nắng gắt; phần lá trắng rất dễ cháy",

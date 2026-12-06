@@ -21,9 +21,18 @@
         "Thỉnh thoảng đổ hết nước cũ, rửa bể khi thấy nước đục hoặc đóng rêu ạ."
       ],
       "nguon": [
-        { "ten": "Virginia Tech (VCE)", "link": "https://www.pubs.ext.vt.edu/SPES/spes-804.html" },
-        { "ten": "ĐH Maryland (UMD Extension)", "link": "https://extension.umd.edu/resource/self-watering-containers" },
-        { "ten": "ĐH Connecticut (UConn)", "link": "https://homegarden.cahnr.uconn.edu/factsheets/houseplant-watering-recommendations/" }
+        {
+          "ten": "Virginia Tech (VCE)",
+          "link": "https://www.pubs.ext.vt.edu/SPES/spes-804.html"
+        },
+        {
+          "ten": "ĐH Maryland (UMD Extension)",
+          "link": "https://extension.umd.edu/resource/self-watering-containers"
+        },
+        {
+          "ten": "ĐH Connecticut (UConn)",
+          "link": "https://homegarden.cahnr.uconn.edu/factsheets/houseplant-watering-recommendations/"
+        }
       ]
     },
     {
@@ -40,9 +49,18 @@
         "Đưa cây lại gần chỗ sáng hơn (vẫn tránh nắng chiếu thẳng), để các chậu cách nhau cho thoáng gió ạ."
       ],
       "nguon": [
-        { "ten": "ĐH Wisconsin (UW Extension)", "link": "https://hort.extension.wisc.edu/articles/edema/" },
-        { "ten": "Virginia Tech (VCE)", "link": "https://www.pubs.ext.vt.edu/SPES/spes-804.html" },
-        { "ten": "ĐH Florida (UF/IFAS)", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/houseplant-care/" }
+        {
+          "ten": "ĐH Wisconsin (UW Extension)",
+          "link": "https://hort.extension.wisc.edu/articles/edema/"
+        },
+        {
+          "ten": "Virginia Tech (VCE)",
+          "link": "https://www.pubs.ext.vt.edu/SPES/spes-804.html"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS)",
+          "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/houseplant-care/"
+        }
       ]
     },
     {
@@ -59,9 +77,18 @@
         "Không để cây ngay luồng gió máy lạnh thổi thẳng, gió khô làm lá mất nước nhanh ạ."
       ],
       "nguon": [
-        { "ten": "Virginia Tech (VCE)", "link": "https://www.pubs.ext.vt.edu/SPES/spes-804.html" },
-        { "ten": "ĐH Florida (UF/IFAS)", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/houseplant-care/" },
-        { "ten": "ĐH Connecticut (UConn)", "link": "https://homegarden.cahnr.uconn.edu/factsheets/houseplant-watering-recommendations/" }
+        {
+          "ten": "Virginia Tech (VCE)",
+          "link": "https://www.pubs.ext.vt.edu/SPES/spes-804.html"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS)",
+          "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/houseplant-care/"
+        },
+        {
+          "ten": "ĐH Connecticut (UConn)",
+          "link": "https://homegarden.cahnr.uconn.edu/factsheets/houseplant-watering-recommendations/"
+        }
       ]
     },
     {
@@ -78,9 +105,18 @@
         "Thấy mép lá cháy khô hoặc mặt đất đóng lớp trắng: ngưng bón, tưới xả nước sạch cho trôi bớt ạ."
       ],
       "nguon": [
-        { "ten": "ĐH Arkansas (UADA Extension)", "link": "https://www.uaex.uada.edu/counties/white/news/horticulture/20210428RepottingHouseplants.aspx" },
-        { "ten": "Vườn Bách thảo New York (NYBG)", "link": "https://libguides.nybg.org/houseplantbasics" },
-        { "ten": "ĐH Nebraska (UNL Extension)", "link": "https://extensionpubs.unl.edu/publication/g2205/na/html/view" }
+        {
+          "ten": "ĐH Arkansas (UADA Extension)",
+          "link": "https://www.uaex.uada.edu/counties/white/news/horticulture/20210428RepottingHouseplants.aspx"
+        },
+        {
+          "ten": "Vườn Bách thảo New York (NYBG)",
+          "link": "https://libguides.nybg.org/houseplantbasics"
+        },
+        {
+          "ten": "ĐH Nebraska (UNL Extension)",
+          "link": "https://extensionpubs.unl.edu/publication/g2205/na/html/view"
+        }
       ]
     },
     {
@@ -97,9 +133,18 @@
         "Cây đang ở chậu tự tưới của shop thì anh/chị nhắn shop trước để được tư vấn cỡ chậu hợp ạ."
       ],
       "nguon": [
-        { "ten": "ĐH Arkansas (UADA Extension)", "link": "https://www.uaex.uada.edu/counties/white/news/horticulture/20210428RepottingHouseplants.aspx" },
-        { "ten": "ĐH Florida (UF/IFAS)", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/houseplant-care/" },
-        { "ten": "ĐH Connecticut (UConn)", "link": "https://homegarden.cahnr.uconn.edu/factsheets/houseplant-watering-recommendations/" }
+        {
+          "ten": "ĐH Arkansas (UADA Extension)",
+          "link": "https://www.uaex.uada.edu/counties/white/news/horticulture/20210428RepottingHouseplants.aspx"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS)",
+          "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/houseplant-care/"
+        },
+        {
+          "ten": "ĐH Connecticut (UConn)",
+          "link": "https://homegarden.cahnr.uconn.edu/factsheets/houseplant-watering-recommendations/"
+        }
       ]
     },
     {
@@ -116,9 +161,502 @@
         "Lau cả kính cửa sổ, kính bẩn có thể che bớt tới một nửa ánh sáng ạ."
       ],
       "nguon": [
-        { "ten": "ĐH Florida (UF/IFAS)", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/houseplant-care/" },
-        { "ten": "ĐH Nebraska (UNL Extension)", "link": "https://extensionpubs.unl.edu/publication/g2205/na/html/view" },
-        { "ten": "Vườn Bách thảo New York (NYBG)", "link": "https://libguides.nybg.org/houseplantbasics" }
+        {
+          "ten": "ĐH Florida (UF/IFAS)",
+          "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/houseplant-care/"
+        },
+        {
+          "ten": "ĐH Nebraska (UNL Extension)",
+          "link": "https://extensionpubs.unl.edu/publication/g2205/na/html/view"
+        },
+        {
+          "ten": "Vườn Bách thảo New York (NYBG)",
+          "link": "https://libguides.nybg.org/houseplantbasics"
+        }
+      ]
+    },
+    {
+      "ma": "cay-nhiet-doi-ngoai-rung",
+      "bieu_tuong": "🌳",
+      "tieu_de": "Cây nhiệt đới sống thế nào ngoài rừng?",
+      "mien_phi": true,
+      "gioi_thieu": "Dạ phần lớn cây lá trồng trong nhà là cây của **rừng nhiệt đới**: ở Trung và Nam Mỹ, châu Phi, Đông Nam Á và các đảo Thái Bình Dương ạ.",
+      "phan": [
+        {
+          "y": [
+            "Dạ biết cây sống thế nào ngoài rừng thì sẽ hiểu cây cần gì ở nhà: **cần bao nhiêu sáng, giữ ẩm hay để khô, trồng đất hay vỏ thông** ạ.",
+            "Dạ trong rừng nhiệt đới có nhiều tầng: cây cao che nắng, cây nhỏ sống ở tầng dưới, cây khác bám hoặc leo lên thân cây lớn. Mỗi tầng có lượng sáng và độ ẩm khác nhau ạ."
+          ]
+        },
+        {
+          "tieu_de": "Bốn kiểu sống, bốn kiểu chăm",
+          "du_lieu": "kieu_song"
+        }
+      ],
+      "nguon": [
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Plant Toolbox – Philodendron",
+          "link": "https://plants.ces.ncsu.edu/plants/philodendron/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Monstera deliciosa",
+          "link": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/"
+        },
+        {
+          "ten": "Hội Làm vườn Hoàng gia Anh (RHS): Philodendron",
+          "link": "https://www.rhs.org.uk/plants/philodendron"
+        },
+        {
+          "ten": "Hội Làm vườn Hoàng gia Anh (RHS): Philodendron mamei",
+          "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details"
+        },
+        {
+          "ten": "Vườn Thực vật Hoàng gia Kew (POWO): Philodendron gloriosum",
+          "link": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:87777-1"
+        },
+        {
+          "ten": "Vườn Thực vật Hoàng gia Kew (POWO): Philodendron erubescens",
+          "link": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:87759-1"
+        },
+        {
+          "ten": "Vườn Thực vật Missouri (T. B. Croat): The Philodendron family – interesting and diverse",
+          "link": "https://www.missouribotanicalgarden.org/Portals/0/staff/PDFs/croat/PhilodendronFamily-InterestingAndDiverse.pdf"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Anthurium (Hồng môn)",
+          "link": "https://plants.ces.ncsu.edu/plants/anthurium/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Alocasia (Môn)",
+          "link": "https://plants.ces.ncsu.edu/plants/alocasia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Aglaonema (Vạn lộc)",
+          "link": "https://plants.ces.ncsu.edu/plants/aglaonema/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Syngonium podophyllum (Tróc bạc)",
+          "link": "https://plants.ces.ncsu.edu/plants/syngonium-podophyllum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Epipremnum aureum (Trầu bà)",
+          "link": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Spathiphyllum (Lan ý)",
+          "link": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Zamioculcas zamiifolia (Kim tiền)",
+          "link": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Goeppertia (Đuôi công, trước là Calathea)",
+          "link": "https://plants.ces.ncsu.edu/plants/goeppertia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Maranta leuconeura (Cầu nguyện)",
+          "link": "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Begonia (Thu hải đường)",
+          "link": "https://plants.ces.ncsu.edu/plants/begonia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Peperomia",
+          "link": "https://plants.ces.ncsu.edu/plants/peperomia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Hoya (Cẩm cù)",
+          "link": "https://plants.ces.ncsu.edu/plants/hoya/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Ficus elastica (Đa búp đỏ)",
+          "link": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Ficus lyrata (Bàng Singapore)",
+          "link": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Phalaenopsis (Lan hồ điệp)",
+          "link": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Guzmania (Dứa cảnh)",
+          "link": "https://plants.ces.ncsu.edu/plants/guzmania/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Tillandsia (Cây không khí)",
+          "link": "https://plants.ces.ncsu.edu/plants/tillandsia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Nephrolepis exaltata (Dương xỉ Boston)",
+          "link": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Asplenium nidus (Dương xỉ tổ chim)",
+          "link": "https://plants.ces.ncsu.edu/plants/asplenium-nidus/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Platycerium bifurcatum (Dương xỉ gạc nai)",
+          "link": "https://plants.ces.ncsu.edu/plants/platycerium-bifurcatum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Dracaena fragrans (Phát tài)",
+          "link": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Heptapleurum (Schefflera) arboricola (Chân chim)",
+          "link": "https://plants.ces.ncsu.edu/plants/schefflera-arboricola/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Strelitzia reginae (Thiên điểu)",
+          "link": "https://plants.ces.ncsu.edu/plants/strelitzia-reginae/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Fittonia albivenis (Cẩm nhung)",
+          "link": "https://plants.ces.ncsu.edu/plants/fittonia-albivenis/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Pilea peperomioides",
+          "link": "https://plants.ces.ncsu.edu/plants/pilea-peperomioides/"
+        }
+      ]
+    },
+    {
+      "ma": "tra-cay-theo-ho",
+      "bieu_tuong": "📖",
+      "tieu_de": "Tra cây theo họ",
+      "mien_phi": true,
+      "phan": [
+        {
+          "tieu_de": "Bảng tra nhanh theo họ",
+          "du_lieu": "ho"
+        },
+        {
+          "tieu_de": "Nhiệt độ quê nhà, và vì sao cây sợ lạnh",
+          "y": [
+            "Dạ phần lớn cây lá nhiệt đới hợp khoảng **18–29°C** ạ.",
+            "Dạ đa số cây lá nhiệt đới **bắt đầu bị hại khi trời dưới khoảng 10°C**. Lá có thể không đổi màu ngay, nhưng cây chậm lớn hẳn ạ.",
+            "Dạ có cây chịu lạnh kém hơn: Vạn lộc (Aglaonema) rất nhạy lạnh; Kim tiền, Chân chim nên đem vào nhà khi trời dưới khoảng 16°C ạ.",
+            "Dạ dưới khoảng 4°C là nhiều cây bị hại nặng, vd Lan ý, Dương xỉ tổ chim ạ."
+          ]
+        },
+        {
+          "tieu_de": "Độ ẩm quê nhà",
+          "y": [
+            "Dạ cây rừng mưa quen không khí ẩm. Nhóm **ưa ẩm cao** gồm Đuôi công, Cầu nguyện, Thu hải đường lá màu, Hồng môn, Lan hồ điệp, dương xỉ ạ.",
+            "Dạ nhiều cây khác **thích nghi được với độ ẩm trong nhà bình thường**: Philodendron, Peperomia, Pilea, Cẩm cù ạ."
+          ]
+        },
+        {
+          "tieu_de": "Lưu ý an toàn",
+          "y": [
+            "Dạ **hầu hết cây họ Ráy** (Philodendron, Monstera, Trầu bà, Lan ý, Kim tiền, Môn…), cùng Bàng Singapore, Chân chim, Thu hải đường, có **tinh thể canxi oxalat**: nhai phải sẽ rát, sưng miệng; nhựa có thể làm ngứa da ạ.",
+            "Dạ Phát tài (Dracaena) có chất saponin, chó mèo ăn phải có thể nôn ạ.",
+            "Dạ một số cây NC State ghi **không độc với chó mèo**: Lan hồ điệp, Dương xỉ Boston, Gạc nai, Cẩm nhung, Pilea, Peperomia ạ.",
+            "Dạ nhà có trẻ nhỏ, thú cưng thì để cây ngoài tầm với và đeo găng khi cắt tỉa ạ."
+          ]
+        }
+      ],
+      "nguon": [
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Plant Toolbox – Philodendron",
+          "link": "https://plants.ces.ncsu.edu/plants/philodendron/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Monstera deliciosa",
+          "link": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/"
+        },
+        {
+          "ten": "Hội Làm vườn Hoàng gia Anh (RHS): Philodendron",
+          "link": "https://www.rhs.org.uk/plants/philodendron"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Anthurium (Hồng môn)",
+          "link": "https://plants.ces.ncsu.edu/plants/anthurium/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Alocasia (Môn)",
+          "link": "https://plants.ces.ncsu.edu/plants/alocasia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Aglaonema (Vạn lộc)",
+          "link": "https://plants.ces.ncsu.edu/plants/aglaonema/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Syngonium podophyllum (Tróc bạc)",
+          "link": "https://plants.ces.ncsu.edu/plants/syngonium-podophyllum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Epipremnum aureum (Trầu bà)",
+          "link": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Spathiphyllum (Lan ý)",
+          "link": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Zamioculcas zamiifolia (Kim tiền)",
+          "link": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Goeppertia (Đuôi công, trước là Calathea)",
+          "link": "https://plants.ces.ncsu.edu/plants/goeppertia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Maranta leuconeura (Cầu nguyện)",
+          "link": "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Begonia (Thu hải đường)",
+          "link": "https://plants.ces.ncsu.edu/plants/begonia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Peperomia",
+          "link": "https://plants.ces.ncsu.edu/plants/peperomia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Hoya (Cẩm cù)",
+          "link": "https://plants.ces.ncsu.edu/plants/hoya/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Ficus elastica (Đa búp đỏ)",
+          "link": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Ficus lyrata (Bàng Singapore)",
+          "link": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Phalaenopsis (Lan hồ điệp)",
+          "link": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Guzmania (Dứa cảnh)",
+          "link": "https://plants.ces.ncsu.edu/plants/guzmania/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Tillandsia (Cây không khí)",
+          "link": "https://plants.ces.ncsu.edu/plants/tillandsia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Nephrolepis exaltata (Dương xỉ Boston)",
+          "link": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Asplenium nidus (Dương xỉ tổ chim)",
+          "link": "https://plants.ces.ncsu.edu/plants/asplenium-nidus/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Platycerium bifurcatum (Dương xỉ gạc nai)",
+          "link": "https://plants.ces.ncsu.edu/plants/platycerium-bifurcatum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Dracaena fragrans (Phát tài)",
+          "link": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Heptapleurum (Schefflera) arboricola (Chân chim)",
+          "link": "https://plants.ces.ncsu.edu/plants/schefflera-arboricola/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Strelitzia reginae (Thiên điểu)",
+          "link": "https://plants.ces.ncsu.edu/plants/strelitzia-reginae/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Fittonia albivenis (Cẩm nhung)",
+          "link": "https://plants.ces.ncsu.edu/plants/fittonia-albivenis/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Pilea peperomioides",
+          "link": "https://plants.ces.ncsu.edu/plants/pilea-peperomioides/"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS): EP103 – tổn thương do lạnh ở cây lá nhiệt đới",
+          "link": "https://edis.ifas.ufl.edu/publication/EP103"
+        }
+      ]
+    },
+    {
+      "ma": "goc-rung-trong-nha",
+      "bieu_tuong": "🏡",
+      "tieu_de": "Tạo góc rừng trong nhà",
+      "mien_phi": true,
+      "phan": [
+        {
+          "tieu_de": "Chăm theo kiểu sống (nhóm A–D)",
+          "du_lieu": "cham_kieu_song"
+        },
+        {
+          "tieu_de": "Áp dụng chung (mọi nhóm)",
+          "y": [
+            "Dạ chậu nào cũng phải có **lỗ thoát nước**, không để chậu đứng trong đĩa đầy nước ạ.",
+            "Dạ dùng **giá thể đóng bao sạch**, không trộn đất vườn (đất vườn có thể mang mầm bệnh) ạ.",
+            "Dạ để các chậu **cách nhau cho thoáng**; chỗ bí gió, lá ướt lâu thì dễ đốm lá ạ.",
+            "Dạ **không để cây ngoài mưa hay chỗ nước mưa hắt**: nước bắn tóe là đường lây chính của bệnh đốm lá do vi khuẩn ở cây họ Ráy ạ.",
+            "Dạ nhà **chạy máy lạnh** thì không khí khô: đừng để cây ngay luồng gió; có thể đặt chậu trên khay sỏi có nước (đáy chậu không chạm nước) hoặc dùng máy tạo ẩm ạ."
+          ]
+        }
+      ],
+      "nguon": [
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Plant Toolbox – Philodendron",
+          "link": "https://plants.ces.ncsu.edu/plants/philodendron/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Monstera deliciosa",
+          "link": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/"
+        },
+        {
+          "ten": "Hội Làm vườn Hoàng gia Anh (RHS): Philodendron",
+          "link": "https://www.rhs.org.uk/plants/philodendron"
+        },
+        {
+          "ten": "Hội Làm vườn Hoàng gia Anh (RHS): Philodendron mamei",
+          "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+          "link": "https://edis.ifas.ufl.edu/publication/PP286"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+          "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+          "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Spathiphyllum (Lan ý)",
+          "link": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Zamioculcas zamiifolia (Kim tiền)",
+          "link": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Goeppertia (Đuôi công, trước là Calathea)",
+          "link": "https://plants.ces.ncsu.edu/plants/goeppertia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Maranta leuconeura (Cầu nguyện)",
+          "link": "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Begonia (Thu hải đường)",
+          "link": "https://plants.ces.ncsu.edu/plants/begonia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Peperomia",
+          "link": "https://plants.ces.ncsu.edu/plants/peperomia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Hoya (Cẩm cù)",
+          "link": "https://plants.ces.ncsu.edu/plants/hoya/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Phalaenopsis (Lan hồ điệp)",
+          "link": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Guzmania (Dứa cảnh)",
+          "link": "https://plants.ces.ncsu.edu/plants/guzmania/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Tillandsia (Cây không khí)",
+          "link": "https://plants.ces.ncsu.edu/plants/tillandsia/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Nephrolepis exaltata (Dương xỉ Boston)",
+          "link": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Asplenium nidus (Dương xỉ tổ chim)",
+          "link": "https://plants.ces.ncsu.edu/plants/asplenium-nidus/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Platycerium bifurcatum (Dương xỉ gạc nai)",
+          "link": "https://plants.ces.ncsu.edu/plants/platycerium-bifurcatum/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Dracaena fragrans (Phát tài)",
+          "link": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Heptapleurum (Schefflera) arboricola (Chân chim)",
+          "link": "https://plants.ces.ncsu.edu/plants/schefflera-arboricola/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Strelitzia reginae (Thiên điểu)",
+          "link": "https://plants.ces.ncsu.edu/plants/strelitzia-reginae/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Fittonia albivenis (Cẩm nhung)",
+          "link": "https://plants.ces.ncsu.edu/plants/fittonia-albivenis/"
+        },
+        {
+          "ten": "ĐH bang North Carolina (NC State Extension): Pilea peperomioides",
+          "link": "https://plants.ces.ncsu.edu/plants/pilea-peperomioides/"
+        }
+      ]
+    },
+    {
+      "ma": "phong-benh-cho-cay",
+      "bieu_tuong": "🛡️",
+      "tieu_de": "Phòng bệnh cho cây",
+      "mien_phi": true,
+      "phan": [
+        {
+          "y": [
+            "Dạ **cây mới mua về để riêng khoảng 6 tuần**, mỗi tuần soi mặt dưới lá rồi mới xếp chung với các cây khác ạ.",
+            "Dạ dùng **giá thể đóng bao sạch**, không trộn đất vườn; chậu cũ dùng lại thì cọ rửa sạch, ngâm nước có pha thuốc tẩy (javel) rồi rửa lại ạ.",
+            "Dạ **lau kéo bằng cồn** trước và sau mỗi lần cắt tỉa, nhất là khi vừa cắt cây bệnh ạ.",
+            "Dạ **tưới đúng kiểu sống của cây** (xem bài \"Tạo góc rừng trong nhà\"): tưới vào gốc, buổi sáng; không để lá ướt qua đêm, không để nước đọng ở đĩa ạ.",
+            "Dạ **không để cây dính mưa**, không để chậu sát nền đất ngoài sân ạ.",
+            "Dạ **để các chậu cách nhau cho thoáng gió**, nhất là mùa mưa và mùa nồm ạ.",
+            "Dạ **giữ cây khỏi lạnh** (miền Bắc, vùng cao): cây bị lạnh yếu đi, dễ bệnh đốm lá do vi khuẩn ạ.",
+            "Dạ **lau lá 2–3 tuần một lần** (đã có bài \"Lau lá và xoay chậu\"), vừa sạch bụi vừa kịp phát hiện sâu sớm ạ.",
+            "Dạ **bón phân vừa đủ**: thiếu phân thì cây yếu, dễ bệnh đốm lá; thừa đạm lại dễ bị rệp sáp, bọ trĩ ạ.",
+            "Dạ **giữ cây khỏe**: đúng sáng, đúng nước. Cây bị stress (khô hạn, thiếu sáng) dễ bị sâu hại hơn ạ."
+          ]
+        }
+      ],
+      "nguon": [
+        {
+          "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
+          "link": "https://edis.ifas.ufl.edu/publication/PP286"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+          "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2252): Common Houseplant Insects & Related Pests",
+          "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Mealybugs – Pest Notes 74174",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/mealybugs/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Spider Mites – Pest Notes 7405",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/spider-mites/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Fungus Gnats – Pest Notes 7448",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/fungus-gnats/"
+        },
+        {
+          "ten": "ĐH California (UC IPM): Thrips – Pest Notes 7429",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/thrips/"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS): EP103 – tổn thương do lạnh ở cây lá nhiệt đới",
+          "link": "https://edis.ifas.ufl.edu/publication/EP103"
+        }
       ]
     }
   ],
