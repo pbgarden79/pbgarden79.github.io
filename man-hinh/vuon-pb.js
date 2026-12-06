@@ -1,9 +1,9 @@
 // GAME "VƯỜN PB" – BƯỚC 4: màn "🌿 Vườn cây của tôi" + cây "Có ở shop" có VƯƠNG MIỆN (03/12/2026, DE_XUAT_GAME_BUOC4.md).
 // • Cây nhà mình = loại cây các combo đã kích hoạt (tai_khoan_cua_toi) + cây khách tự thêm "đang có ở nhà" (localStorage 'pb_cay_nha',
 //   đồng bộ lên tài khoản qua tkDanhDau('cay_nha') ở ket-noi/tai-khoan.js).
-// • Cây shop bán (7 loại trong cay.json) mà khách chưa có → hình mờ + 👑. Bấm → cách chăm NGUYÊN VĂN cay.json + nguồn,
+// • Cây shop bán (7 loại trong cay.json) mà khách chưa có → hình mờ + nhãn 🏷️. Bấm → cách chăm NGUYÊN VĂN cay.json + nguồn,
 //   nút "Hỏi mua combo" mở Messenger kèm ref=MUA_<mã loại cây> (Edge Function messenger ghi tên cây cho Telegram). KHÔNG hiện giá.
-// Mở bằng vpMo(nd) (lớp phủ toàn màn, nút Quay lại của điện thoại đóng). Nút vào: vpNut(nd) ở tai-khoan.js, game.js, game-sao.js.
+// Mở bằng vpMo(nd) (lớp phủ toàn màn, nút Quay lại của điện thoại đóng). Nút vào: vpNut(nd) ở tai-khoan.js, game.js, nhat-ky-cham.js.
 
 const VP_KHOA = 'pb_cay_nha';
 let _vpC = null;
@@ -50,7 +50,7 @@ async function vpMo(nd) {
   const the = (k, co, nhan) => {
     const c = nd.cay[k];
     return h('button', { class: 'vp-the' + (co ? '' : ' vp-chua'), type: 'button', onclick: () => veChiTiet(k) },
-      h('span', { class: 'vp-khung' }, h('img', { src: vpHinh(k), alt: '', loading: 'lazy', decoding: 'async' }), co ? '' : h('span', { class: 'vp-vuong-mien', 'aria-label': 'Có ở shop' }, '👑')),
+      h('span', { class: 'vp-khung' }, h('img', { src: vpHinh(k), alt: '', loading: 'lazy', decoding: 'async' }), co ? '' : h('span', { class: 'vp-vuong-mien', 'aria-label': 'Có ở shop' }, '🏷️')),
       h('b', {}, vpTenNgan(c)),
       h('span', { class: 'vp-nhan' + (co ? '' : ' shop') }, nhan));
   };
@@ -68,8 +68,8 @@ async function vpMo(nd) {
     phan.push(h('h3', {}, C.nhom_co));
     phan.push(co.length ? h('div', { class: 'vp-luoi' }, co.map(k => the(k, true, combo.includes(k) ? C.nhan_combo : C.nhan_nha)))
       : h('p', { class: 'nho' }, C.vuon_trong));
-    if (chua.length) phan.push(h('h3', {}, C.nhom_shop), h('div', { class: 'vp-luoi' }, chua.map(k => the(k, false, C.nhom_shop.replace(/^👑\s*/, '')))));
-    if (typeof gsDongNguon === 'function') phan.push(gsDongNguon());
+    if (chua.length) phan.push(h('h3', {}, C.nhom_shop), h('div', { class: 'vp-luoi' }, chua.map(k => the(k, false, C.nhom_shop.replace(/^🏷\uFE0F?\s*/, '')))));
+    if (typeof nkDongNguon === 'function') phan.push(nkDongNguon());
     than.replaceChildren(...phan);
   };
 
@@ -80,7 +80,7 @@ async function vpMo(nd) {
     const bao = h('p', { class: 'bao xanh', hidden: '' });
     const phan = [h('button', { class: 'nut phu vp-ve', type: 'button', onclick: veLuoi }, C.ve_vuon),
       h('div', { class: 'vp-anh-lon' + (laCombo || laNha ? '' : ' vp-chua') }, h('img', { src: vpHinh(k), alt: ten }),
-        laCombo || laNha ? '' : h('span', { class: 'vp-vuong-mien' }, '👑')),
+        laCombo || laNha ? '' : h('span', { class: 'vp-vuong-mien' }, '🏷️')),
       h('h2', {}, (c.bieu_tuong || '🌿') + ' ' + c.ten),
       h('p', {}, h('span', { class: 'vp-nhan' + (laCombo || laNha ? '' : ' shop') }, laCombo ? C.nhan_combo : laNha ? C.nhan_nha : C.nhom_shop)),
       h('h3', {}, C.cach_cham),
@@ -109,7 +109,7 @@ async function vpMo(nd) {
     }
     bao.classList.add('vp-bao-them');
     phan.splice(1, 0, bao);
-    if (typeof gsDongNguon === 'function') phan.push(gsDongNguon());
+    if (typeof nkDongNguon === 'function') phan.push(nkDongNguon());
     than.replaceChildren(...phan.filter(Boolean));
     nen.scrollTop = 0;
   };

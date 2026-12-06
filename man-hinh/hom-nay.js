@@ -87,8 +87,8 @@ function theViecHomNay(nd, chu, ds, conHan) {
       nut.onclick = async () => {
         nut.disabled = true; bao.className = 'bao'; bao.textContent = '';
         const r = await goiHam('ghi_cham', { p_ma: x.c.ma }, false);
-        if (r.ok && r.data && r.data.chu_shop) { bao.className = 'bao xanh'; bao.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof gsSauCham === 'function') gsSauCham(r.data); return; }
-        if (r.ok && r.data && r.data.ok) { bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof gsSauCham === 'function') gsSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 900); }
+        if (r.ok && r.data && r.data.chu_shop) { bao.className = 'bao xanh'; bao.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof nkSauCham === 'function') nkSauCham(r.data); return; }
+        if (r.ok && r.data && r.data.ok) { bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 900); }
         else { nut.disabled = false; bao.textContent = v.loi; }
       };
     }

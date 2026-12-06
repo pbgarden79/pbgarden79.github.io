@@ -67,8 +67,8 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       return goc;
     }
     xanh.append(h('p', {}, soCan ? hnThay(L.co_viec, { n: soCan }) : L.tat_ca_on));
-    const co2D = typeof gsAnhVuon === 'function';
-    if (co2D) xanh.append(gsChonMua());
+    const co2D = typeof nkAnhVuon === 'function';
+    if (co2D) xanh.append(nkChonMua());
     const luoi = h('div', { class: 'vl-luoi' });
     const khongThay = h('p', { class: 'nho', hidden: '' }, L.khong_thay);
     const loc = () => {
@@ -92,7 +92,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     // Ghi công ảnh (bắt buộc theo giấy phép CC): tác giả + giấy phép từng ảnh loại cây đang hiện
     // Vườn 2D: lưới chỉ hiện hình vẽ → ghi nguồn hình vẽ (ảnh chụp + ghi công vẫn ở Chi tiết cây)
     const anh = co2D ? [] : [...new Set(muc.map(x => x.c.cay))].map(k => nd.cay[k].anh).filter(a => a && a.tac_gia);
-    if (co2D) the.append(gsDongNguon());
+    if (co2D) the.append(nkDongNguon());
     else if (anh.length) the.append(h('p', { class: 'vl-ghi-cong' }, L.ghi_cong_anh + ' – ', ...anh.flatMap((a, i) => [
       i ? ' · ' : '', a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' }, a.tac_gia + ' (' + a.giay_phep + ')') : a.tac_gia + ' (' + a.giay_phep + ')'])));
     if (tim) loc();
@@ -103,7 +103,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const L = chu.luoi, s = x.s;
     const nhan = s.t.cuoi === homNay() ? L.the_da : s.con < 0 ? hnThay(L.the_tre, { n: -s.con })
       : s.con === 0 ? L.the_nay : s.con === 1 ? L.the_mai : hnThay(L.the_con, { n: s.con });
-    const anh = typeof gsAnhVuon === 'function' ? gsAnhVuon(x.c.cay, s.mau) : vlAnhNho(x.cay); // vườn 2D (game-sao.js), thiếu file thì ảnh cũ
+    const anh = typeof nkAnhVuon === 'function' ? nkAnhVuon(x.c.cay, s.mau) : vlAnhNho(x.cay); // vườn 2D (nhat-ky-cham.js), thiếu file thì ảnh cũ
     anh.append(h('span', { class: 'cham-sk ' + s.mau, 'aria-hidden': 'true' }));
     return h('a', { class: 'vl-the' + (x.c.ma === ma ? ' dang-xem' : ''), href: '#vuon/' + encodeURIComponent(x.c.ma),
       'data-ma': x.c.ma, 'data-tim': (x.c.ma + vlTen(x.cay)).toUpperCase().replace(/[^A-Z0-9]/g, '') },
@@ -154,8 +154,8 @@ function manHinhVuonLuoi(nd, ma, conHan) {
         nut.onclick = async () => {
           nut.disabled = true; bao.className = 'bao'; bao.textContent = '';
           const r = await goiHam('ghi_cham', { p_ma: c.ma }, false);
-          if (r.ok && r.data && r.data.chu_shop) { bao.className = 'bao xanh'; bao.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof gsSauCham === 'function') gsSauCham(r.data); return; }
-          if (r.ok && r.data && r.data.ok) { bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof gsSauCham === 'function') gsSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 900); }
+          if (r.ok && r.data && r.data.chu_shop) { bao.className = 'bao xanh'; bao.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof nkSauCham === 'function') nkSauCham(r.data); return; }
+          if (r.ok && r.data && r.data.ok) { bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 900); }
           else { nut.disabled = false; bao.textContent = v.loi; }
         };
         nuoc.append(h('p', { class: 'nho' }, v.huong_dan), nut, bao);

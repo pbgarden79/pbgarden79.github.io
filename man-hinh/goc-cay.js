@@ -4,7 +4,7 @@
 // Nút "Gửi góc này cho shop báo giá" (RPC gui_goc_bao_gia, supabase/24_goc_bao_gia.sql) – TẮT với khách tới khi có giá thật
 // (noi-dung/goc-cay.json → bao_gia_bat), chủ shop /chu luôn thấy để thử.
 // Góc bày lưu TRÊN MÁY KHÁCH (localStorage 'pb_goc'), không gửi lên máy chủ. Câu chữ + số liệu: noi-dung/goc-cay.json.
-// Mở bằng gcMo(nd) (lớp phủ toàn màn, nút Quay lại của điện thoại đóng lớp phủ). Nút vào: gcNut(nd) ở game-sao.js, game.js.
+// Mở bằng gcMo(nd) (lớp phủ toàn màn, nút Quay lại của điện thoại đóng lớp phủ). Nút vào: gcNut(nd) ở nhat-ky-cham.js, game.js.
 
 const GC_KHOA = 'pb_goc';
 const GC_TL = 1029 / 768; // tỉ lệ cao/rộng của hình góc nhà
@@ -186,7 +186,7 @@ async function gcMo(nd, opts) {
     });
   };
   damBaoAo();
-  const muaTheoThang = () => (typeof gsMuaTheoThang === 'function' ? gsMuaTheoThang(+homNay().slice(5, 7)) : 'xuan');
+  const muaTheoThang = () => (typeof nkMuaTheoThang === 'function' ? nkMuaTheoThang(+homNay().slice(5, 7)) : 'xuan');
 
   // ── Tính các ô (kể cả ô trên kệ) với vị trí tuyệt đối trong khung (% ngang, % dọc) ──
   const dsO = g => {

@@ -1,7 +1,7 @@
 // QUÀ CHĂM CÂY (trước là "Quà Vườn Pb", Game Bước 5 03/12/2026, thiết kế DE_XUAT_GAME_BUOC5.md – anh duyệt).
 // Bước 6 (05/12/2026, anh chọn hướng A): quà thật TÁCH khỏi game (NĐ 147/2024 Điều 57 khoản 3 cấm gắn khuyến mãi có thưởng vào
 // giao diện/tính năng trò chơi) → thẻ riêng "🎁 Quà chăm cây" ở tab Hôm nay (app.js → veTrangTab gọi qtThe), có Thể lệ.
-// KHÔNG gắn vào game.js / game-sao.js (màn Nhiệm vụ, thẻ Vườn Pb) nữa.
+// KHÔNG gắn vào game.js / nhat-ky-cham.js (màn Nhiệm vụ, thẻ Vườn Pb) nữa.
 // Điều kiện, mức trần, mã giảm giá đều nằm trên máy chủ (supabase/27_qua_thuong.sql: qua_cua_toi, nhan_qua) – app chỉ hiển thị.
 // Câu chữ: noi-dung/qua-thuong.json.
 
@@ -28,6 +28,8 @@ function qtThe(nd, conHan) {
   const sec = h('section', { class: 'the qt-the', hidden: '' });
   let mo = null; // nhớ khách đã tự mở/đóng thẻ để vẽ lại (sau khi bấm Nhận) không bị gập lại
   const ve = async () => {
+    const J0 = await qtJson();
+    if (J0.bat === false) { sec.remove(); return; } // tạm tắt quà (hướng B, H4): không hiện, không gọi máy chủ
     const [J, D] = await Promise.all([qtJson(), qtDuLieu()]);
     if (!D || !D.da_kich_hoat) { sec.remove(); return; }
     const ds = D.moc || [];
