@@ -34,7 +34,8 @@ async function sbFetch(path, opts = {}, lan = 0) {
     const hetGio = e && e.name === 'AbortError';
     if (hen) clearTimeout(hen);
     // đứt mạng (không phải hết giờ) ở hàm chỉ đọc → chờ 0,8 giây rồi thử lại 1 lần
-    if (!hetGio && lan === 0 && (method === 'GET' || SB_DOC.test(ten))) {
+    // 08/12/2026: POST /auth/v1/token (đăng nhập / làm mới phiên) cũng thử lại 1 lần — đứt mạng nghĩa là chưa tới máy chủ, thử lại không gây ghi 2 lần
+    if (!hetGio && lan === 0 && (method === 'GET' || SB_DOC.test(ten) || ten === '/auth/v1/token')) {
       await new Promise(xong => setTimeout(xong, 800));
       return sbFetch(path, opts, 1);
     }
