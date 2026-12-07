@@ -578,6 +578,7 @@ async function gcMo(nd, opts) {
     if (g.canh_mua) phan.push(veMua());
     phan.push(h('button', { class: 'nut', type: 'button', onclick: luuAnh }, C.luu_anh));
     if (J.bao_gia_bat || gcChuShop()) phan.push(veBaoGia());
+    if (J.gia_dk) phan.push(veGiaDuKien(J.gia_dk));
     phan.push(h('p', { class: 'nho gc-nguon' }, C.nguon_hinh));
     than.replaceChildren(...phan);
     gcGhi(st);
@@ -745,6 +746,22 @@ async function gcMo(nd, opts) {
     khung.append(ds);
     nap();
     return khung;
+  };
+
+  // ── T2 Thử thị trường (07/12/2026): giá dự kiến + Đăng ký nhận đợt đầu + khảo sát giá (đếm ẩn danh qua pbPhieu) ──
+  const veGiaDuKien = G => {
+    const dem = (sk, m) => { if (typeof pbPhieu === 'function') pbPhieu(sk, m); };
+    const tb = h('p', { class: 'nho', hidden: '' }, G.cam_on);
+    const huongDan = h('p', { class: 'nho', hidden: '' }, G.dang_ky_huong_dan);
+    const dangKy = h('a', { class: 'nut', href: G.messenger, target: '_blank', rel: 'noopener',
+      onclick: () => { dem('dang_ky_dot_dau'); huongDan.hidden = false; } }, G.nut_dang_ky);
+    const khaoSat = h('div', { class: 'gdk-muc' }, G.combo.map((c, i) => h('button', { class: 'nut phu', type: 'button',
+      onclick: () => { dem('khao_sat_gia', i + 1); tb.hidden = false; } }, c.ten + ' · ' + c.gia)));
+    return h('section', { class: 'the gdk' },
+      h('h3', {}, G.tieu_de), h('p', { class: 'nho' }, G.gioi_thieu),
+      h('ul', { class: 'gdk-ds' }, G.combo.map(c => h('li', {}, h('b', {}, c.ten), ' · ' + c.gia))),
+      dangKy, huongDan,
+      h('p', {}, G.hoi_gia), khaoSat, tb);
   };
 
   // ── Lưu ảnh: ghép nền + mọi món đang hiện (đúng vị trí trên màn) vào canvas 768 px ──
