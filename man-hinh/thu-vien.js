@@ -5,7 +5,7 @@
 //   conHan = true/false nếu đã biết hạn; bỏ trống = tự hỏi máy chủ (chỉ khi máy đã có phiên).
 function theThuVien(conHan) {
   thuVienKieu();
-  const the = h('section', { class: 'the thu-vien' }, h('h3', {}, BTT('📚 Thư viện hướng dẫn')), h('p', { class: 'nho' }, 'Đang tải…'));
+  const the = h('section', { class: 'thu-vien tv3' }, h('h3', {}, BTT('📚 Thư viện hướng dẫn')), h('p', { class: 'nho' }, 'Đang tải…'));
   const hoiHan = conHan !== undefined ? Promise.resolve(!!conHan)
     : docPhien() ? goiHam('han_su_dung', {}, false).then(r => !!(r.ok && r.data && r.data >= homNay())).catch(() => false)
     : Promise.resolve(false);
@@ -15,10 +15,51 @@ function theThuVien(conHan) {
   Promise.all([fetch('/noi-dung/huong-dan.json', { cache: 'no-cache' }).then(r => r.json()), hoiHan, hoiKT, hoiSB]).then(([hd, mo, kt, sb]) => {
     const cc = hd.cau_chu || {};
     the.textContent = '';
-    the.append(h('h3', {}, BTT(cc.tieu_de || '📚 Thư viện hướng dẫn')), cc.gioi_thieu ? h('p', { class: 'nho' }, cc.gioi_thieu) : '',
-      ...(hd.bai || []).map(b => baiHuongDan(b, mo || b.mien_phi, cc, kt, sb, mo)));
+    // Hướng C "Vườn sống" (đợt 3, 08/12/2026, anh duyệt mẫu): lưới thẻ bài 2 cột → chạm bài thì màn bài trượt vào từ phải, "‹ Thư viện" trượt về.
+    const vung = h('div', {});
+    the.append(vung);
+    const veLuoi = lui => {
+      const nhac = h('p', { class: 'tv3-nhac nho', hidden: '' }, cc.khoa || '');
+      const luoi = h('div', { class: 'tv3-luoi' }, ...(hd.bai || []).map((b, k) => {
+        const kh = !(mo || b.mien_phi);
+        const t = h('button', { type: 'button', class: 'tv3-the hv-vao' + (kh ? ' khoa-the' : ''), style: '--i:' + Math.min(k, 7) },
+          h('div', { class: 'tv3-anh' }, h('span', { class: kh ? '' : 'hv-lay' }, tvIcon(b.bieu_tuong)),
+            kh ? h('span', { class: 'tv3-kh', 'aria-label': 'Phần nâng cao' }, '🔒') : ''),
+          h('b', {}, b.tieu_de));
+        t.onclick = () => { // bài khóa: chỉ hiện 1 dòng nhắc nhẹ như cũ
+          if (kh) { nhac.hidden = false; nhac.scrollIntoView({ block: 'center', behavior: lui === 0 ? 'auto' : 'smooth' }); return; }
+          veBai(b);
+        };
+        return t;
+      }));
+      const dau = h('div', { class: 'tv3-xanh' }, h('h3', {}, BTT(cc.tieu_de || '📚 Thư viện hướng dẫn')),
+        cc.gioi_thieu ? h('p', {}, cc.gioi_thieu) : '');
+      vung.replaceChildren(h('div', { class: lui ? 'c-vao-trai' : '' }, dau, luoi, nhac));
+    };
+    const veBai = b => {
+      const quay = h('button', { type: 'button', class: 'tv3-lui' }, '‹ Thư viện');
+      quay.onclick = () => { veLuoi(1); the.scrollIntoView({ block: 'start' }); };
+      const noi = [
+        b.gioi_thieu ? h('p', { class: 'tv3-gt' }, ...tvChu(b.gioi_thieu)) : '',
+        b.buoc ? h('ol', { class: 'tv3-buoc' }, ...b.buoc.map((s, k) => h('li', { class: 'hv-vao', style: '--i:' + (k + 1) }, h('i', {}, String(k + 1)), h('span', {}, s)))) : '',
+        ...(b.phan || []).flatMap(p => tvPhan(p, kt, sb, mo, cc.khoa)),
+        b.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...b.nguon.flatMap((n, i) => [
+          i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : ''];
+      vung.replaceChildren(h('div', { class: 'tv3-bai c-vao-phai' },
+        h('div', { class: 'tv3-bai-anh' }, quay, h('span', { class: 'hv-lay' }, tvIcon(b.bieu_tuong))),
+        h('div', { class: 'tv3-tam' }, h('div', { class: 'c-tay' }), h('h3', {}, b.tieu_de), ...noi)));
+      the.scrollIntoView({ block: 'start' });
+    };
+    veLuoi(0);
   }).catch(() => the.remove());
   return the;
+}
+
+/** Biểu tượng nét cho thẻ bài (từ emoji đầu `bieu_tuong` trong huong-dan.json); không có thì lá. */
+const TV_BT = { '💧': 'nuoc', '🌧': 'mua', '☀': 'nang', '🧪': 'phan', '🪴': 'chau', '🍃': 'la', '🌳': 'la', '📖': 'sach', '🏡': 'nha', '🗺': 'goc', '🛡': 'an', '🐛': 'kham' };
+function tvIcon(e) {
+  const k = Array.from(e || '')[0], n = TV_BT[k] || 'la';
+  return typeof bt === 'function' ? bt(n) : h('span', {}, e || '🌿');
 }
 
 /** Chữ có **đậm** → mảng nút chữ/thẻ <strong> (không dùng innerHTML). */
@@ -224,6 +265,31 @@ function thuVienKieu() {
     + '.thu-vien details.tv-gap{margin:6px 0}'
     + '.thu-vien details.tv-gap>summary{border:1.5px solid var(--xanh);border-radius:12px;padding:10px 12px;color:var(--xanh-dam)}'
     + '.thu-vien .tv-sb-nd{margin-top:8px}'
-    + '.thu-vien.tv-sb{margin-top:10px}';
+    + '.thu-vien.tv-sb{margin-top:10px}'
+    // ── hướng C đợt 3: lưới thẻ bài + màn bài ──
+    + '.tv3{margin:12px 0}'
+    + '.tv3-xanh{position:relative;overflow:hidden;border-radius:24px;padding:16px 16px 56px;color:#fff;background:radial-gradient(120% 90% at 20% 0%,#1d7a45,#0e5a2c 55%,#083b1d)}'
+    + '.tv3-xanh h3{margin:0 0 4px;font-size:20px;font-weight:800;color:#fff}.tv3-xanh p{margin:0;font-size:13.5px;color:#d8ecd9}'
+    + '.tv3-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:-40px 0 0;position:relative;z-index:1}'
+    + '.tv3-the{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid var(--vien);border-radius:20px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,90,46,.5);-webkit-tap-highlight-color:transparent;transition:transform var(--td-nhanh) var(--dc-nay)}'
+    + '.tv3-the:active{transform:scale(.97)}'
+    + '.tv3-anh{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(160deg,#e5f4e4,#cfe8c6);color:var(--xanh-dam);overflow:hidden}'
+    + '.tv3-anh::before{content:"";position:absolute;width:90px;height:110px;right:-22px;bottom:-30px;background:#5fae3a;opacity:.14;border-radius:50% 0 50% 0;transform:rotate(-20deg)}'
+    + '.tv3-anh .bt{width:auto;height:auto;background:none;color:inherit}.tv3-anh svg{width:46px;height:46px}'
+    + '.tv3-kh{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.9);border-radius:999px;font-size:12px;padding:2px 7px}'
+    + '.tv3-the b{display:block;font-size:14px;line-height:1.3;padding:10px 12px 12px;color:var(--chu)}'
+    + '.tv3-the.khoa-the .tv3-anh{background:linear-gradient(160deg,#eeeee6,#e0e0d4);color:#8a9387}.tv3-the.khoa-the b{color:var(--nhat);font-weight:600}'
+    + '.tv3-nhac{background:#fff;border:1px solid var(--vien);border-radius:16px;padding:12px 14px;line-height:1.5;margin:12px 0 0}.tv3-nhac[hidden]{display:none}'
+    + '.tv3-bai{border-radius:24px;overflow:hidden}'
+    + '.tv3-bai-anh{position:relative;height:190px;display:grid;place-items:center;background:radial-gradient(120% 100% at 30% 0%,#2a8a52,#0e5a2c 60%,#083b1d);color:#fff;overflow:hidden}'
+    + '.tv3-bai-anh .bt{background:none;color:#fff;width:auto;height:auto}.tv3-bai-anh svg{width:72px;height:72px}'
+    + '.tv3-lui{all:unset;cursor:pointer;position:absolute;top:12px;left:12px;z-index:2;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--xanh-dam);font-size:14px;font-weight:700}'
+    + '.tv3-tam{position:relative;z-index:1;margin-top:-28px;background:var(--pb-kem,#f7f4ea);border-radius:28px 28px 24px 24px;padding:10px 14px 18px;animation:tamLen 560ms var(--dc-ra) 120ms both}'
+    + '.tv3-tam h3{margin:6px 0 6px;font-size:20px;line-height:1.25;color:var(--xanh-dam)}'
+    + '.tv3-gt{font-size:14.5px;line-height:1.5;margin:0 0 10px}'
+    + '.tv3-buoc{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}'
+    + '.tv3-buoc li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--vien);border-radius:16px;padding:11px 12px;font-size:14.5px;line-height:1.5}'
+    + '.tv3-buoc li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--xanh-dam);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center}'
+    + '.tv3-bai.c-vao-phai{animation:ctVaoPhai 340ms var(--dc-ra) backwards}.tv3 .c-vao-trai{animation:ctVaoTrai 340ms var(--dc-ra) backwards}';
   document.head.append(s);
 }
