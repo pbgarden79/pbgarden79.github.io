@@ -20,7 +20,9 @@ function manHinhHomNay(nd, ma, conHan) {
   const tt = h('div', { class: 'hn-tt' }, h('p', { class: 'nho' }, 'Đang tải thời tiết…'));
   const viec = h('div', {}), tienDo = h('div', {});
   // Kiểu B "Xanh vườn" (đợt 4 nhóm 3): lời chào + thời tiết nằm trong mảng xanh rừng; các thẻ sau nổi lên trên (.man-than kéo lên). Game (gs-goc) chèn vào đầu .hn-than.
-  vung.append(h('div', { class: 'man-xanh' }, chao, tt), h('div', { class: 'man-than hn-than' }, viec, tienDo));
+  // Hướng C "Vườn sống" (đợt 2 giao diện): mảng xanh có 3 bóng lá trôi chậm (.c-bong, tắt khi Giảm chuyển động), chữ vào lần lượt.
+  chao.classList.add('hv-vao'); tt.classList.add('hv-vao'); tt.style.setProperty('--i', '1');
+  vung.append(h('div', { class: 'man-xanh c-xanh' }, hnBongLa(), chao, tt), h('div', { class: 'man-than hn-than' }, viec, tienDo));
   hnChu().then(chu => {
     const gio = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
     chao.append(h('h2', {}, gio < 11 ? chu.chao.sang : gio < 18 ? chu.chao.chieu : chu.chao.toi),
@@ -33,11 +35,30 @@ function manHinhHomNay(nd, ma, conHan) {
         ds.push({ ma, cay: nd.combo[ma].cay, kich_hoat: homNay(), ngay_cham: [] });
       viec.replaceChildren(theViecHomNay(nd, chu, ds, conHan));
       tienDo.replaceChildren(theTienDo(nd, chu, ma ? ds.filter(c => c.ma === ma) : ds, !ma));
+      if (typeof hnGanCham === 'function') hnGanCham(viec);
     }).catch(() => {}); // màn đã bị thay (vẽ lại khung tab) → thôi nghe
     ve();
     document.addEventListener('vuon-doi', ve); // vừa bấm "Đã kiểm tra nước" ở đâu đó → vẽ lại
   }).catch(() => { tt.remove(); });
   return vung;
+}
+
+/** 3 bóng lá trôi chậm trên nền xanh đầu trang (trang trí, không bấm được). */
+function hnBongLa() {
+  const la = k => '<svg class="' + k + '" viewBox="0 0 100 120"><path d="M50 4C84 34 92 74 50 116C8 74 16 34 50 4z"/></svg>';
+  const d = h('div', { class: 'c-bong', 'aria-hidden': 'true' });
+  d.innerHTML = la('l1') + la('l2') + la('l3');
+  return d;
+}
+
+/** Chấm trang dưới hàng thẻ ảnh vuốt ngang: chấm "đang" chạy theo thẻ đang ở giữa. */
+function hnGanCham(goc) {
+  const bang = goc.querySelector('.c-bang'), cham = goc.querySelector('.c-cham-cham');
+  if (!bang || !cham) return;
+  bang.addEventListener('scroll', () => {
+    const t = bang.firstElementChild, k = Math.round(bang.scrollLeft / ((t ? t.offsetWidth : 1) + 12));
+    cham.querySelectorAll('i').forEach((d, j) => d.classList.toggle('dang', j === k));
+  }, { passive: true });
 }
 
 /** Trạng thái 1 cây cho Hôm nay: số ngày tới hạn (âm = trễ), màu ok/sap/tre. */
@@ -75,25 +96,41 @@ function theViecHomNay(nd, chu, ds, conHan) {
     h('p', { class: 'nho' }, soCan ? hnThay(v.co_viec, { so: soCan }) : v.khong_viec));
   if (!can.length) return the;
   if (conHan) the.append(h('p', { class: 'nho' }, v.huong_dan));
-  can.forEach(x => {
-    const bao = h('p', { class: 'bao' });
-    const ten = h('div', { class: 'hn-ten' }, h('b', {}, x.cay.ten.replace(/\s*\(.*\)$/, '')),
-      h('span', { class: 'nho' }, x.c.ma + (x.s.t.cuoi ? ' · lần cuối ' + ngayVN(x.s.t.cuoi) : '')));
-    ten.append(hnNhan(chu, x.s));
-    const dong = h('div', { class: 'hn-dong' }, hnAnh(x.cay), ten);
-    let nut = null;
+  // Hướng C: mỗi cây cần kiểm tra là 1 thẻ ảnh lớn (80% rộng) vuốt ngang; nút giọt nước tròn nổi trên ảnh (chỉ khi còn hạn).
+  if (typeof vlKieu === 'function') vlKieu();
+  const bang = h('div', { class: 'c-bang' }), cham = h('div', { class: 'c-cham-cham' });
+  const baoChung = h('p', { class: 'bao' });
+  can.forEach((x, k) => {
+    const chip = h('span', { class: 'c-chip ' + x.s.mau }, x.s.con === 0 ? v.o_nay : Math.abs(x.s.con) + ' ' + (x.s.con < 0 ? v.o_tre : v.o_con));
+    const anh = typeof vlAnhNho === 'function' ? vlAnhNho(x.cay) : h('div', { class: 'vl-anh' }, h('span', {}, x.cay.bieu_tuong || '🌿'));
+    const the1 = h('div', { class: 'c-the hv-vao', role: 'link', tabindex: '0', style: '--i:' + (k + 2) }, anh,
+      h('div', { class: 'tren' }, chip),
+      h('div', { class: 'duoi' }, h('b', {}, x.cay.ten.replace(/\s*\(.*\)$/, '')),
+        h('span', {}, x.c.ma + (x.s.t.cuoi ? ' · lần cuối ' + ngayVN(x.s.t.cuoi) : ''))));
+    const mo = () => { location.hash = '#vuon/' + x.c.ma; };
+    the1.onclick = mo;
+    the1.onkeydown = e => { if (e.key === 'Enter') mo(); };
     if (conHan) {
-      nut = h('button', { class: 'nut hn-nut', type: 'button' }, BTT(v.nut, 'nut'));
-      nut.onclick = async () => {
-        nut.disabled = true; bao.className = 'bao'; bao.textContent = '';
+      const nut = h('button', { class: 'c-giot hv-nay hv-tho', type: 'button', 'aria-label': String(v.nut).replace(/^\S+\s/, '') }, bt('nuoc'));
+      nut.onclick = async e => {
+        e.stopPropagation();
+        nut.disabled = true; baoChung.className = 'bao'; baoChung.textContent = '';
         const r = await goiHam('ghi_cham', { p_ma: x.c.ma }, false);
-        if (r.ok && r.data && r.data.chu_shop) { bao.className = 'bao xanh'; bao.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof nkSauCham === 'function') nkSauCham(r.data); return; }
-        if (r.ok && r.data && r.data.ok) { bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 900); }
-        else { nut.disabled = false; bao.textContent = v.loi; }
+        const xong = () => { // giọt + gợn, rồi chip "đã ghi" thay chip ngày
+          if (typeof banGiot === 'function') banGiot(nut);
+          nut.classList.add('xong'); nut.classList.remove('hv-tho'); nut.replaceChildren(bt('viec'));
+          chip.className = 'c-chip ghi'; chip.textContent = v.da_ghi;
+        };
+        if (r.ok && r.data && r.data.chu_shop) { xong(); baoChung.className = 'bao xanh'; baoChung.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof nkSauCham === 'function') nkSauCham(r.data); return; }
+        if (r.ok && r.data && r.data.ok) { xong(); if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 1400); }
+        else { nut.disabled = false; baoChung.className = 'bao'; baoChung.textContent = v.loi; }
       };
+      the1.append(nut);
     }
-    the.append(h('div', { class: 'hn-viec' }, dong, nut || '', bao));
+    bang.append(the1);
+    cham.append(h('i', { class: k ? '' : 'dang' }));
   });
+  the.append(bang, can.length > 1 ? cham : '', baoChung);
   if (!conHan) the.append(h('p', { class: 'vd-khoa' }, v.het_han));
   return the;
 }
@@ -112,7 +149,8 @@ function theTienDo(nd, chu, ds, tatCa) {
       h('div', { class: 'hn-td-dau' }, hnAnh(cay), h('b', {}, (tatCa ? c.ma + ' · ' : '') + hnThay(s.veNha === 0 && td.dong_moi ? td.dong_moi : td.dong, { n: s.veNha })), // ngày đầu: "mới về nhà hôm nay" (lỗi 9)
         hnNhan(chu, s)),
       thanh,
-      h('p', { class: 'nho' }, s.con === 0 ? td.toi_nay : s.con < 0 ? hnThay(td.toi_tre, { n: -s.con }) : hnThay(td.toi_con, { n: s.con }))));
+      // 07/12/2026: bỏ dòng "Lần kiểm tra nước tới: {n} ngày nữa" (đã có chip "{n} ngày nữa" ở trên)
+      s.con > 0 ? '' : h('p', { class: 'nho' }, s.con === 0 ? td.toi_nay : hnThay(td.toi_tre, { n: -s.con }))));
   });
   if (tatCa && ds.length > 6) the.append(h('a', { href: '#vuon', class: 'nho' }, td.xem_vuon));
   return the;
@@ -155,6 +193,7 @@ function tomTatThoiTiet(ts, nguong) {
   const dau = ds[0].data, cacNgay = Object.values(ngay).slice(0, 5);
   return {
     nhiet: Math.round(dau.instant.details.air_temperature),
+    am: dau.instant.details.relative_humidity != null ? Math.round(dau.instant.details.relative_humidity) : null,
     bt: ((dau.next_1_hours || dau.next_6_hours || {}).summary || {}).symbol_code || '',
     nongMax: toi.length ? Math.round(Math.max(...toi.map(x => x.nhiet))) : null,
     nong: toi.some(x => x.nhiet >= nguong.nong_c),
@@ -188,8 +227,11 @@ function theThoiTiet(chu, the) {
     const loi = s.nong ? hnThay(c.nong, { nhiet: s.nongMax }) : s.mua ? c.mua : c.binh_thuong;
     the.replaceChildren(
       h('h3', {}, BTT(c.tieu_de)),
-      h('div', { class: 'hn-tt-dau' }, h('span', { class: 'hn-tt-bt' }, hnBieuTuong(s.bt)), h('b', { class: 'hn-tt-do' }, s.nhiet + '°'),
-        h('span', { class: 'nho' }, (s.nongMax !== null ? 'Cao nhất ' + s.nongMax + '°C' : '') + ' · mưa ' + s.muaToi + ' mm (' + chu.nguong.gio_toi + ' giờ tới)')),
+      // Hướng C: thời tiết thành chip kính (nhiệt độ đếm lên · độ ẩm kèm biểu tượng giọt · cao nhất + mưa)
+      h('div', { class: 'c-kinh' },
+        h('span', { class: 'lon' }, hnBieuTuong(s.bt), h('span', { 'data-dem': String(s.nhiet) }, String(s.nhiet)), '°'),
+        s.am !== null ? h('span', {}, bt('nuoc', false, 'bt-nho'), s.am + '%') : '',
+        h('span', {}, (s.nongMax !== null ? 'Cao nhất ' + s.nongMax + '°C' : '') + ' · mưa ' + s.muaToi + ' mm (' + chu.nguong.gio_toi + ' giờ tới)')),
       h('p', { class: 'hn-nhac' + (s.nong ? ' nong' : s.mua ? ' mua' : '') }, loi),
       (s.nong || s.mua) && c.xem_them ? h('p', { class: 'nho' }, c.xem_them) : '',
       h('div', { class: 'hn-ngay' }, s.ngay.map(n => h('div', {},
@@ -197,6 +239,7 @@ function theThoiTiet(chu, the) {
         h('i', {}, hnBieuTuong(n.bt)), h('b', {}, Math.round(n.max) + '°'), h('span', { class: 'nho' }, Math.round(n.min) + '°'),
         h('span', { class: 'hn-mm' }, n.mua >= 0.5 ? Math.round(n.mua) + ' mm' : '')))),
       h('p', { class: 'hn-ghi-cong' }, c.ghi_cong));
+    if (typeof demSo === 'function') demSo(the);
   }).catch(() => the.replaceChildren(h('h3', {}, BTT(c.tieu_de)), h('p', { class: 'nho' }, c.loi)));
 }
 
