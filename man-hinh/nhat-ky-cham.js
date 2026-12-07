@@ -64,7 +64,7 @@ function nkGanHomNay(tab, nd, conHan) {
   nkKieu();
   const the = h('div', { class: 'gs-goc' }), man = h('div', { class: 'gs-man', hidden: '' });
   const than = tab.querySelector('.hn-than'), chao = tab.querySelector('.hn-chao');
-  if (than) than.prepend(the); else if (chao) chao.after(the); else tab.prepend(the); // kiểu B: thẻ nằm đầu .hn-than (nổi trên mảng xanh)
+  if (than) than.append(the); else if (chao) chao.after(the); else tab.prepend(the); // gọn tab: nhật ký nằm CUỐI .hn-than (sau Việc hôm nay + gợi ý theo ngày) // kiểu B: thẻ nằm đầu .hn-than (nổi trên mảng xanh)
   tab.append(man);
   const moNK = () => location.hash.startsWith('#hom-nay/nhat-ky');
   const tomTat = (C, D) => D.so_lan > 0 ? nkThay(C.the.tom_tat, { n: D.so_lan, d: D.dung_hen }) : C.the.chua_co;
@@ -73,12 +73,14 @@ function nkGanHomNay(tab, nd, conHan) {
     const [C, D] = await Promise.all([nkChu(), nkDuLieu(moi)]);
     if (!D) { the.replaceChildren(); return; }
     const mocHomNay = (D.moc || []).filter(x => x.ngay === homNay()).map(x => (C.moc.find(m => m.ma === x.ma) || {}).ten).filter(Boolean);
-    the.replaceChildren(h('section', { class: 'the gs-the' },
-      h('div', { class: 'gs-dau' }, h('div', {}, h('h3', {}, String(C.the.tieu_de).replace(/^\p{Extended_Pictographic}️?\s*/u, '')), h('b', { class: 'gs-cap' }, tomTat(C, D)))),
-      D.chuoi >= 2 ? h('p', { class: 'nho' }, nkThay(C.the.chuoi, { k: D.chuoi })) : '',
+    // Gọn tab (08/12/2026): tiêu đề (bấm mở màn nhật ký) + hàng chip dấu mốc ✅/○ + 2 nút phụ; chữ giữ nguyên nhat-ky-cham.json
+    const co = {}; (D.moc || []).forEach(x => { co[x.ma] = x.ngay; });
+    the.replaceChildren(h('section', { class: 'the gs-the gt-nk' },
+      h('button', { class: 'gt-nk-dau', type: 'button', 'aria-label': C.the.nut, onclick: () => { location.hash = 'hom-nay/nhat-ky'; } },
+        h('h3', {}, BTT(C.the.tieu_de)), h('span', { class: 'gt-mui', 'aria-hidden': 'true' }, '›')),
+      h('div', { class: 'dauvet' }, ...C.moc.map(m => h('span', { class: co[m.ma] ? 'dat' : '' }, (co[m.ma] ? '✅ ' : '○ ') + m.ten))),
       ...mocHomNay.map(ten => h('p', { class: 'gs-moi' }, nkThay(C.the.moc_moi, { ten }))),
       D.mau ? h('p', { class: 'nho' }, C.man.mau) : '',
-      h('button', { class: 'nut', type: 'button', onclick: () => { location.hash = 'hom-nay/nhat-ky'; } }, BTT(C.the.nut, 'nut')),
       nkHangNut(nd))); // Kiểu B: "Vườn cây của tôi" + "Góc cây của tôi" thành 2 nút phụ nhỏ cạnh nhau
   };
 
@@ -211,6 +213,12 @@ function nkKieu() {
 .hn-than .gs-dau h3 { font-size: 14px; font-weight: 600; color: var(--pb-chu-phu, #5a6a5c); }
 .hn-than .gs-cap { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; }
 .hn-than .gs-the .nut { margin-top: 12px; }
+.gt-nk-dau { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; width: 100%; margin-bottom: 8px; -webkit-tap-highlight-color: transparent; }
+.gt-nk-dau h3 { margin: 0; flex: 1; }
+.gt-mui { margin-left: auto; font-size: 18px; line-height: 1; color: var(--pb-chu-phu, #5a6a5c); }
+.dauvet { display: flex; gap: 8px; flex-wrap: wrap; }
+.dauvet span { background: #fff; border: 1px solid var(--pb-vien, #e8e4d8); border-radius: 99px; padding: 6px 11px; font-size: 12.5px; font-weight: 600; color: var(--pb-chu-phu, #5a6a5c); }
+.dauvet span.dat { color: var(--pb-rung, #0e5a2c); background: var(--pb-nen-xanh, #edf5e8); }
 .hn-than .gs-the .hang-nut { margin-top: 8px; }
 .gs-thanh { height: 12px; border-radius: 99px; background: var(--vien); overflow: hidden; margin: 10px 0 4px; }
 .gs-thanh span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f4b400, #7bc043); transition: width .5s; }

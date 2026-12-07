@@ -18,11 +18,11 @@ function manHinhHomNay(nd, ma, conHan) {
   const vung = h('div', { class: 'hom-nay' });
   const chao = h('div', { class: 'hn-chao' });
   const tt = h('div', { class: 'hn-tt' }, h('p', { class: 'nho' }, 'Đang tải thời tiết…'));
-  const viec = h('div', {}), tienDo = h('div', {});
+  const viec = h('div', {}), goiY = h('div', {}); // "mỗi tab một việc, mỗi thẻ một ý" (08/12/2026): Hôm nay = đầu xanh + Việc hôm nay + gợi ý theo ngày (nhật ký chăm cây nối sau, nhat-ky-cham.js); "Cây về nhà" chuyển sang Chi tiết cây
   // Kiểu B "Xanh vườn" (đợt 4 nhóm 3): lời chào + thời tiết nằm trong mảng xanh rừng; các thẻ sau nổi lên trên (.man-than kéo lên). Game (gs-goc) chèn vào đầu .hn-than.
   // Hướng C "Vườn sống" (đợt 2 giao diện): mảng xanh có 3 bóng lá trôi chậm (.c-bong, tắt khi Giảm chuyển động), chữ vào lần lượt.
   chao.classList.add('hv-vao'); tt.classList.add('hv-vao'); tt.style.setProperty('--i', '1');
-  vung.append(h('div', { class: 'man-xanh c-xanh' }, hnBongLa(), chao, tt), h('div', { class: 'man-than hn-than' }, viec, tienDo));
+  vung.append(h('div', { class: 'man-xanh c-xanh' }, hnBongLa(), chao, tt), h('div', { class: 'man-than hn-than' }, viec, goiY));
   hnChu().then(chu => {
     const gio = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
     chao.append(h('h2', {}, gio < 11 ? chu.chao.sang : gio < 18 ? chu.chao.chieu : chu.chao.toi),
@@ -34,8 +34,7 @@ function manHinhHomNay(nd, ma, conHan) {
       if (ma && !ds.some(c => c.ma === ma) && typeof laMaXem === 'function' && laMaXem(ma))
         ds.push({ ma, cay: nd.combo[ma].cay, kich_hoat: homNay(), ngay_cham: [] });
       viec.replaceChildren(theViecHomNay(nd, chu, ds, conHan));
-      tienDo.replaceChildren(theTienDo(nd, chu, ma ? ds.filter(c => c.ma === ma) : ds, !ma));
-      if (typeof hnGanCham === 'function') hnGanCham(viec);
+      if (typeof gonGoiY === 'function') gonGoiY(nd, ds, ma).then(el => goiY.replaceChildren(el || '')).catch(() => {}); // thẻ gợi ý theo ngày (gon-tab.js)
     }).catch(() => {}); // màn đã bị thay (vẽ lại khung tab) → thôi nghe
     ve();
     document.addEventListener('vuon-doi', ve); // vừa bấm "Đã kiểm tra nước" ở đâu đó → vẽ lại
@@ -95,42 +94,36 @@ function theViecHomNay(nd, chu, ds, conHan) {
   const the = h('section', { class: 'the' }, h('h3', {}, BTT(v.tieu_de)),
     h('p', { class: 'nho' }, soCan ? hnThay(v.co_viec, { so: soCan }) : v.khong_viec));
   if (!can.length) return the;
-  if (conHan) the.append(h('p', { class: 'nho' }, v.huong_dan));
-  // Hướng C: mỗi cây cần kiểm tra là 1 thẻ ảnh lớn (80% rộng) vuốt ngang; nút giọt nước tròn nổi trên ảnh (chỉ khi còn hạn).
+  // Gọn tab (08/12/2026): mỗi cây cần kiểm tra là 1 hàng = ảnh + tên + chip ngày + nút giọt nước lớn (chỉ khi còn hạn); đoạn hướng dẫn dài nằm sau nút ⓘ.
   if (typeof vlKieu === 'function') vlKieu();
-  const bang = h('div', { class: 'c-bang' }), cham = h('div', { class: 'c-cham-cham' });
   const baoChung = h('p', { class: 'bao' });
+  if (conHan && v.huong_dan) the.append(h('details', { class: 'gt-chi' }, h('summary', { 'aria-label': v.tieu_de.replace(/^\S+\s/, '') }, 'ⓘ'), h('p', { class: 'nho' }, v.huong_dan)));
   can.forEach((x, k) => {
-    const chip = h('span', { class: 'c-chip ' + x.s.mau }, x.s.con === 0 ? v.o_nay : Math.abs(x.s.con) + ' ' + (x.s.con < 0 ? v.o_tre : v.o_con));
+    const chip = h('span', { class: 'c-chip gt-chip ' + x.s.mau }, x.s.con === 0 ? v.o_nay : Math.abs(x.s.con) + ' ' + (x.s.con < 0 ? v.o_tre : v.o_con));
     const anh = typeof vlAnhNho === 'function' ? vlAnhNho(x.cay) : h('div', { class: 'vl-anh' }, h('span', {}, x.cay.bieu_tuong || '🌿'));
-    const the1 = h('div', { class: 'c-the hv-vao', role: 'link', tabindex: '0', style: '--i:' + (k + 2) }, anh,
-      h('div', { class: 'tren' }, chip),
-      h('div', { class: 'duoi' }, h('b', {}, x.cay.ten.replace(/\s*\(.*\)$/, '')),
-        h('span', {}, x.c.ma + (x.s.t.cuoi ? ' · lần cuối ' + ngayVN(x.s.t.cuoi) : ''))));
-    const mo = () => { location.hash = '#vuon/' + x.c.ma; };
-    the1.onclick = mo;
-    the1.onkeydown = e => { if (e.key === 'Enter') mo(); };
+    const hang = h('div', { class: 'gt-viec hv-vao', style: '--i:' + (k + 1) },
+      h('a', { class: 'gt-anh', href: '#vuon/' + x.c.ma, 'aria-label': x.cay.ten }, anh),
+      h('div', { class: 'gt-ten' }, h('b', {}, x.cay.ten.replace(/\s*\(.*\)$/, '')),
+        h('span', { class: 'nho' }, x.c.ma + (x.s.t.cuoi ? ' · lần cuối ' + ngayVN(x.s.t.cuoi) : '')), chip));
     if (conHan) {
-      const nut = h('button', { class: 'c-giot hv-nay hv-tho', type: 'button', 'aria-label': String(v.nut).replace(/^\S+\s/, '') }, bt('nuoc'));
-      nut.onclick = async e => {
-        e.stopPropagation();
+      const nut = h('button', { class: 'gt-giot hv-nay hv-tho', type: 'button', 'aria-label': String(v.nut).replace(/^\S+\s/, '') }, bt('nuoc'));
+      nut.onclick = async () => {
         nut.disabled = true; baoChung.className = 'bao'; baoChung.textContent = '';
         const r = await goiHam('ghi_cham', { p_ma: x.c.ma }, false);
         const xong = () => { // giọt + gợn, rồi chip "đã ghi" thay chip ngày
           if (typeof banGiot === 'function') banGiot(nut);
           nut.classList.add('xong'); nut.classList.remove('hv-tho'); nut.replaceChildren(bt('viec'));
-          chip.className = 'c-chip ghi'; chip.textContent = v.da_ghi;
+          chip.className = 'c-chip gt-chip ghi'; chip.textContent = v.da_ghi;
         };
         if (r.ok && r.data && r.data.chu_shop) { xong(); baoChung.className = 'bao xanh'; baoChung.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof nkSauCham === 'function') nkSauCham(r.data); return; }
         if (r.ok && r.data && r.data.ok) { xong(); if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 1400); }
         else { nut.disabled = false; baoChung.className = 'bao'; baoChung.textContent = v.loi; }
       };
-      the1.append(nut);
+      hang.append(nut);
     }
-    bang.append(the1);
-    cham.append(h('i', { class: k ? '' : 'dang' }));
+    the.append(hang);
   });
-  the.append(bang, can.length > 1 ? cham : '', baoChung);
+  the.append(baoChung);
   if (!conHan) the.append(h('p', { class: 'vd-khoa' }, v.het_han));
   return the;
 }
@@ -225,21 +218,29 @@ function theThoiTiet(chu, the) {
     const s = tomTatThoiTiet(ts, chu.nguong);
     if (!s) throw new Error('trong');
     const loi = s.nong ? hnThay(c.nong, { nhiet: s.nongMax }) : s.mua ? c.mua : c.binh_thuong;
+    // Gọn tab (08/12/2026): đầu xanh chỉ có chip (nhiệt độ · độ ẩm · tên nơi) + dải dự báo 4 ngày; chạm dải để mở chi tiết (5 ngày, mưa, lời nhắc, ghi công).
+    const noi = String(c.tieu_de).replace(/^\P{L}*\s*Thời tiết\s*/u, '') || 'Nha Trang';
+    const thu = n => (n.ngay === homNay() ? 'Hôm nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(n.ngay + 'T12:00:00Z').getUTCDay()]);
+    const mo = h('div', { class: 'gt-du-mo', hidden: '' },
+      h('p', { class: 'nho gt-cao' }, (s.nongMax !== null ? 'Cao nhất ' + s.nongMax + '°C' : '') + ' · mưa ' + s.muaToi + ' mm (' + chu.nguong.gio_toi + ' giờ tới)'),
+      s.nong || s.mua ? '' : h('p', { class: 'hn-nhac' }, loi),
+      h('div', { class: 'hn-ngay' }, s.ngay.map(n => h('div', {},
+        h('span', { class: 'nho' }, thu(n)), h('i', {}, hnBieuTuong(n.bt)), h('b', {}, Math.round(n.max) + '°'), h('span', { class: 'nho' }, Math.round(n.min) + '°'),
+        h('span', { class: 'hn-mm' }, n.mua >= 0.5 ? Math.round(n.mua) + ' mm' : '')))),
+      h('p', { class: 'hn-ghi-cong' }, c.ghi_cong));
+    const du = h('button', { type: 'button', class: 'gt-du hv-nay', 'aria-expanded': 'false' },
+      ...s.ngay.filter(n => n.ngay !== homNay()).slice(0, 4).map(n => h('span', {}, thu(n) + ' ', h('b', {}, Math.round(n.max) + '°'), n.mua >= 1 ? ' ' + hnBieuTuong(n.bt) : '')),
+      h('span', { class: 'gt-mui', 'aria-hidden': 'true' }, '›'));
+    du.onclick = () => { const bat = mo.hidden; mo.hidden = !bat; du.setAttribute('aria-expanded', String(bat)); du.classList.toggle('mo', bat); };
     the.replaceChildren(
-      h('h3', {}, BTT(c.tieu_de)),
-      // Hướng C: thời tiết thành chip kính (nhiệt độ đếm lên · độ ẩm kèm biểu tượng giọt · cao nhất + mưa)
       h('div', { class: 'c-kinh' },
         h('span', { class: 'lon' }, hnBieuTuong(s.bt), h('span', { 'data-dem': String(s.nhiet) }, String(s.nhiet)), '°'),
         s.am !== null ? h('span', {}, bt('nuoc', false, 'bt-nho'), s.am + '%') : '',
-        h('span', {}, (s.nongMax !== null ? 'Cao nhất ' + s.nongMax + '°C' : '') + ' · mưa ' + s.muaToi + ' mm (' + chu.nguong.gio_toi + ' giờ tới)')),
-      h('p', { class: 'hn-nhac' + (s.nong ? ' nong' : s.mua ? ' mua' : '') }, loi),
-      (s.nong || s.mua) && c.xem_them ? h('p', { class: 'nho' }, c.xem_them) : '',
-      h('div', { class: 'hn-ngay' }, s.ngay.map(n => h('div', {},
-        h('span', { class: 'nho' }, n.ngay === homNay() ? 'Hôm nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(n.ngay + 'T12:00:00Z').getUTCDay()]),
-        h('i', {}, hnBieuTuong(n.bt)), h('b', {}, Math.round(n.max) + '°'), h('span', { class: 'nho' }, Math.round(n.min) + '°'),
-        h('span', { class: 'hn-mm' }, n.mua >= 0.5 ? Math.round(n.mua) + ' mm' : '')))),
-      h('p', { class: 'hn-ghi-cong' }, c.ghi_cong));
-    if (typeof demSo === 'function') demSo(the);
+        h('span', {}, bt('ghim', false, 'bt-nho'), noi)),
+      du,
+      s.nong || s.mua ? h('p', { class: 'hn-nhac' + (s.nong ? ' nong' : ' mua') }, loi) : '', // nắng nóng / mưa: lời nhắc luôn hiện (có ích cho việc tưới)
+      s.nong || s.mua ? (c.xem_them ? h('p', { class: 'nho' }, c.xem_them) : '') : '',
+      mo);    if (typeof demSo === 'function') demSo(the);
   }).catch(() => the.replaceChildren(h('h3', {}, BTT(c.tieu_de)), h('p', { class: 'nho' }, c.loi)));
 }
 
@@ -277,6 +278,18 @@ function hnKieu() {
     + '.hn-td-dau .hn-anh{width:40px;height:40px;border-radius:10px}.hn-td-dau .hn-anh .vl-anh>span:first-child{font-size:20px}.hn-td-dau .hn-nhan{margin:0}'
     + '.hn-thanh{height:6px;border-radius:6px;background:#eeece4;overflow:hidden;margin:8px 0 4px}'
     + '.hn-thanh i{display:block;height:100%;border-radius:6px;background:var(--ok)}'
-    + '.hn-thanh.sap i{background:var(--sap)}.hn-thanh.tre i{background:var(--tre)}';
+    + '.hn-thanh.sap i{background:var(--sap)}.hn-thanh.tre i{background:var(--tre)}'
+    // ── gọn tab (08/12/2026): dải dự báo 4 ngày + hàng việc hôm nay ──
+    + '.gt-du{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:12px;padding:9px 12px;border-radius:14px;background:rgba(0,0,0,.2);color:#fff;font-size:12.5px;-webkit-tap-highlight-color:transparent}'
+    + '.gt-du b{font-weight:700}.gt-mui{margin-left:auto;font-size:18px;line-height:1;transition:transform var(--td-vua) var(--dc-ra)}.gt-du.mo .gt-mui{transform:rotate(90deg)}'
+    + '.gt-du-mo{margin-top:10px}.gt-du-mo[hidden]{display:none}.gt-cao{margin:0 0 6px}'
+    + '.gt-viec{display:flex;align-items:center;gap:12px;border-top:1px solid var(--vien);padding-top:12px;margin-top:12px}'
+    + '.gt-anh{flex:none;width:76px;height:76px;border-radius:18px;overflow:hidden;display:block}.gt-anh .vl-anh{width:100%;height:100%;aspect-ratio:auto;border-radius:0}'
+    + '.gt-ten{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.gt-ten b{font-size:16px;line-height:1.25}'
+    + '.gt-chip{margin-top:4px;background:var(--ok-nen);color:var(--ok)}.gt-chip.sap{background:var(--sap-nen);color:var(--sap)}.gt-chip.tre{background:var(--tre-nen);color:var(--tre)}.gt-chip.ghi{background:var(--pb-la,#5fae3a);color:#fff}'
+    + '.gt-giot{all:unset;box-sizing:border-box;flex:none;position:relative;width:58px;height:58px;border-radius:50%;background:var(--pb-rung,#0e5a2c);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 7px rgba(14,90,44,.12);-webkit-tap-highlight-color:transparent}'
+    + '.gt-giot .bt{background:none;color:inherit;width:auto;height:auto}.gt-giot svg{width:28px;height:28px}'
+    + '.gt-giot.xong{background:var(--pb-la,#5fae3a);box-shadow:none}.gt-giot[disabled]{cursor:default}'
+    + '.gt-chi{margin:4px 0 0}.gt-chi>summary{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--pb-nen-xanh,#edf5e8);color:var(--pb-rung,#0e5a2c);font-size:15px;align-items:center;justify-content:center;list-style:none;cursor:pointer}.gt-chi>summary::after{display:none!important}.gt-chi>summary::-webkit-details-marker{display:none}';
   document.head.append(s);
 }
