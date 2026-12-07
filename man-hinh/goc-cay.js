@@ -130,12 +130,22 @@ async function gcMo(nd, opts) {
 
   const gocHien = () => J.goc.find(g => g.ma === st.goc);
   const bay = () => (st.ds[st.goc] = st.ds[st.goc] || { o: {} });
-  const mucSang = g => { let m = g.sang; const o = bay().o; if (o.den && MON[o.den.ma] && m <= 2) m += 1; return m; };
+  // ── 07/12/2026 (anh duyệt): BẤM DẤU ＋ NÀO CŨNG CHỌN ĐƯỢC MỌI MÓN. Ô vẫn có `loai` trong json = loại mở sẵn ở khay;
+  // mọi chỗ khác xét theo MÓN đang đặt (loaiMon), không theo ô. Kệ đặt ở ô nào cũng có ô cây trên kệ: ô 'ke' giữ mã cũ
+  // k0, k1 (tiến trình cũ không đổi), ô khác là <mã ô>k0, <mã ô>k1 (vd c1k0). Đèn cần mặt bàn (dat: 'ban') chỉ đặt ở ô có
+  // chỗ bàn (s.ban) hoặc ô không nằm trên sàn (bậu cửa, mặt bàn – đo bằng phoi_canh).
+  const loaiMon = v => (v && (nd.cay[v.ma] ? 'cay' : (MON[v.ma] || {}).loai)) || '';
+  const laKe = v => loaiMon(v) === 'ke';
+  const idTren = (sid, i) => (sid === 'ke' ? '' : sid) + 'k' + i;
+  const chaTren = id => { const r = /^(.*)k(\d)$/.exec(id); return r ? (r[1] || 'ke') : null; };
+  const boTren = (o, sid, tu) => Object.keys(o).filter(k => chaTren(k) === sid && +k.slice(-1) >= (tu || 0)).forEach(k => delete o[k]);
+  const coDen = o => Object.keys(o).some(k => !chaTren(k) && loaiMon(o[k]) === 'den');
+  const mucSang = g => { let m = g.sang; const o = bay().o; if (coDen(o) && m <= 2) m += 1; return m; };
 
   // ── CÂY ẢO trong góc (03/12/2026, DE_XUAT_GOP_CAY_AO.md): 1 mục trong ô cây có ao: true. Sức khỏe/lá/chuỗi ở pb_game (game.js).
   const coGame = !!(opts.ao && gd && typeof gmDoc === 'function' && typeof gmMoBangCham === 'function');
   const timAo = () => { for (const g of J.goc) { const o = (st.ds[g.ma] || {}).o || {}; for (const id of Object.keys(o)) if (o[id] && o[id].ao) return { gma: g.ma, id }; } return null; };
-  const mucSangGoc = gma => { const g = J.goc.find(x => x.ma === gma); const o = (st.ds[gma] || {}).o || {}; let m = g.sang; if (o.den && MON[o.den.ma] && m <= 2) m += 1; return m; };
+  const mucSangGoc = gma => { const g = J.goc.find(x => x.ma === gma); const o = (st.ds[gma] || {}).o || {}; let m = g.sang; if (coDen(o) && m <= 2) m += 1; return m; };
   const datAo = (gma, cu) => { // đặt cây ảo vào ô cây trống (c1 rồi c2) của góc gma; kín chỗ → false
     const o = (st.ds[gma] = st.ds[gma] || { o: {} }).o;
     const id = ['c1', 'c2'].find(k => !o[k]);
@@ -193,11 +203,12 @@ async function gcMo(nd, opts) {
     const o = bay().o, ra = [];
     g.o.forEach(s => {
       ra.push(Object.assign({ z: Math.round(s.y * 10) }, s));
-      if (s.loai === 'ke' && o.ke && MON[o.ke.ma]) {
-        const k = MON[o.ke.ma], pk = viTri(g, s, o.ke, k), w = rongPhanTram(k, pk) * coV(o.ke), imgH = w / GC_TL;
+      const vk = o[s.id];
+      if (laKe(vk)) { // 07/12/2026: kệ ở ô nào cũng có ô trên kệ (ô 'ke' giữ mã k0, k1 như cũ)
+        const k = MON[vk.ma], pk = viTri(g, s, vk, k), w = rongPhanTram(k, pk) * coV(vk), imgH = w / GC_TL;
         const yDay = pk.y + (1 - (k.day || 1)) * imgH; // mép dưới hình kệ (kệ đã kéo thì theo chỗ mới; kệ phóng to/nhỏ, xoay mặt thì ô trên kệ theo)
-        const hmk = hinhMonGoc(k, o.ke), tr = ((k.tren_goc || {})[hmk.g]) || k.tren || []; // ô cây trên kệ theo góc xoay của kệ (k.tren_goc[góc]), 225/270 lật ngang
-        tr.forEach((t, i) => ra.push({ id: 'k' + i, loai: 'cay', x: pk.x - w / 2 + (hmk.lat ? 1 - t.x : t.x) * w, y: yDay - (1 - t.y) * imgH, rong_cm: pk.rong_cm, z: pk.z + 2 + i, trenKe: true }));
+        const hmk = hinhMonGoc(k, vk), tr = ((k.tren_goc || {})[hmk.g]) || k.tren || []; // ô cây trên kệ theo góc xoay của kệ (k.tren_goc[góc]), 225/270 lật ngang
+        tr.forEach((t, i) => ra.push({ id: idTren(s.id, i), loai: 'cay', x: pk.x - w / 2 + (hmk.lat ? 1 - t.x : t.x) * w, y: yDay - (1 - t.y) * imgH, rong_cm: pk.rong_cm, z: pk.z + 2 + i, trenKe: true }));
       }
     });
     return ra;
@@ -207,8 +218,13 @@ async function gcMo(nd, opts) {
   // thì dùng chỗ mới v.vt {x, y}. Món đứng trên SÀN (ô có rong_cm khớp phối cảnh sàn) kéo xa/gần thì nhỏ/to theo
   // phoi_canh của góc; món trên bậu/bàn/kệ giữ nguyên cỡ. Đèn thả chỉ kéo ngang. ──
   const rongSan = (g, y) => g.phoi_canh ? g.phoi_canh.k / Math.max(1, y - g.phoi_canh.chan_troi) : 0;
+  // 07/12/2026: ô nằm trên SÀN (bề ngang khung ở ô khớp phối cảnh sàn) hay trên mặt bàn/bậu cửa · ô đặt được đèn cần mặt bàn
+  const laSan = (g, s) => { const rs = rongSan(g, s.y); return !!rs && Math.abs(rs - s.rong_cm) / s.rong_cm < 0.1; };
+  const coBan = (g, s) => !s.trenKe && (!!s.ban || !laSan(g, s));
+  // đèn thả: ở ô đèn thì treo trên ô c1 như cũ; ở ô khác thì treo ngay trên ô đó (07/12/2026)
+  const treoTai = (g, s) => { const c1 = g.o.find(q => q.id === 'c1'); return s.loai === 'den' && c1 ? c1 : s; };
   const viTri = (g, s, v, m) => {
-    const c1 = g.o.find(q => q.id === 'c1');
+    const c1 = treoTai(g, s);
     const p = Object.assign({ z: Math.round(s.y * 10) }, s,
       m && m.dat === 'ban' && s.ban ? s.ban : m && m.treo && c1 ? { x: c1.x, rong_cm: c1.rong_cm } : {});
     const rs = rongSan(g, p.y);
@@ -293,12 +309,12 @@ async function gcMo(nd, opts) {
     const o = bay().o, ds = [];
     g.o.forEach(s => {
       const v = o[s.id]; if (!v) return;
-      const m = s.loai === 'cay' ? null : MON[v.ma];
-      if (s.loai === 'cay' ? !nd.cay[v.ma] : (!m || m.treo)) return;
+      const lm = loaiMon(v), m = lm === 'cay' ? null : MON[v.ma]; // 07/12/2026: theo món đang đặt, không theo ô
+      if (!lm || (m && m.treo)) return;
       const p = viTri(g, s, v, m), k = m || kichCay(v.ma), w = rongPhanTram(k, p) * coV(v);
       const hg = m ? hinhMonGoc(m, v) : hinhGoc(v), f = m ? hg.tep : hg.f, lt = hg.lat, hv = hopVat(f, lt, p.x, p.y, w, m ? m.day : (k.day || 0.96));
-      if (s.loai === 'den') { const dh = doHinh(f, lt), c = p.x - w / 2 + (dh[4] + dh[5]) / 2 * w, n = (dh[5] - dh[4]) * w * 1.3; hv.l = c - n / 2; hv.r = c + n / 2; } // đèn đứng: chỉ chân đèn chiếm chỗ, cần đèn vươn trên cao
-      ds.push({ id: s.id, rong: p.rong_cm || 200, l: hv.l, r: hv.r, uu: UU[s.loai] || 0 });
+      if (lm === 'den') { const dh = doHinh(f, lt), c = p.x - w / 2 + (dh[4] + dh[5]) / 2 * w, n = (dh[5] - dh[4]) * w * 1.3; hv.l = c - n / 2; hv.r = c + n / 2; } // đèn đứng: chỉ chân đèn chiếm chỗ, cần đèn vươn trên cao
+      ds.push({ id: s.id, rong: p.rong_cm || 200, l: hv.l, r: hv.r, uu: UU[lm] || 0 });
     });
     ds.sort((a, b) => b.uu - a.uu);
     const daDat = [];
@@ -326,7 +342,7 @@ async function gcMo(nd, opts) {
   // của kệ (hết chỗ thì đứng yên như kéo thường). Nhấc món đang ở trên kệ ra chỗ khác → xuống sàn, vào ô trống cùng loại.
   const thaLenKe = (g, s, v, nx, ny) => {
     const o = bay().o, m = MON[v.ma];
-    if (s.loai === 'ke' || s.loai === 'den' || (m && (m.treo || m.loai === 'ke' || m.loai === 'den'))) return false;
+    if (m && (m.treo || m.loai === 'ke' || m.loai === 'den')) return false; // 07/12/2026: xét theo món, không theo ô
     const gan = dsO(g).filter(q => q.trenKe && (!o[q.id] || q.id === s.id))
       .map(q => ({ q, d: Math.hypot(q.x - nx, (q.y - ny) * 1.3) })).filter(t => t.d < 10).sort((a, b) => a.d - b.d)[0];
     if (gan) {
@@ -334,7 +350,7 @@ async function gcMo(nd, opts) {
       const v2 = Object.assign({}, v); delete v2.vt; delete o[s.id]; o[gan.q.id] = v2; chon = null; return true;
     }
     if (s.trenKe) { // nhấc từ kệ xuống sàn
-      const loai = nd.cay[v.ma] ? 'cay' : m && m.loai, dich = g.o.find(q => q.loai === loai && !o[q.id]);
+      const loai = loaiMon(v), dich = g.o.find(q => q.loai === loai && !o[q.id]) || g.o.find(q => !o[q.id]); // ô trống cùng loại, không có thì ô trống bất kỳ
       if (dich) { const v2 = Object.assign({}, v, { vt: { x: Math.round(nx * 10) / 10, y: Math.round(ny * 10) / 10 } }); delete o[s.id]; o[dich.id] = v2; chon = null; }
       return true; // hết ô trống cùng loại → giữ nguyên trên kệ
     }
@@ -459,7 +475,7 @@ async function gcMo(nd, opts) {
       if (!m.treo) nhom.unshift(veBong(f, lt, p.x, p.y, w, p.z - 1));
       // đèn: nón sáng vàng xuống mặt đặt – đèn đứng/đèn bàn: chỗ đặt đèn; đèn thả: sàn dưới ô cây 1
       if (m.bong_den) {
-        const c1 = g.o.find(q => q.id === 'c1');
+        const c1 = treoTai(g, s); // đèn thả ở ô đèn: sàn dưới ô cây 1; ở ô khác: mặt đặt của chính ô đó (07/12/2026)
         veAnhSang(m, lt, p.x, tren, w, m.treo ? (c1 ? c1.y : 95) : p.y, p.z - 1, (m.bong_goc || {})[hm.g]).forEach(x => { x.dataset.o = s.id; canh.append(x); });
       }
       hopMon[s.id] = hopVat(f, lt, p.x, p.y, w, m.day, m.treo ? tren : undefined);
@@ -477,6 +493,7 @@ async function gcMo(nd, opts) {
       }
       const nut = h('button', { class: 'gc-cong', type: 'button', 'aria-label': C.o[s.loai] }, '＋');
       nut.style.cssText = 'left:' + x + '%;top:' + y + '%;z-index:' + (s.z + 500);
+      nut.dataset.o = s.id;
       nut.onclick = () => { chon = null; moKhay(s); };
       canh.append(nut);
     });
@@ -518,7 +535,7 @@ async function gcMo(nd, opts) {
     const daNhac = {};
     dsO(g).forEach(s => {
       const v = o[s.id];
-      if (s.loai !== 'cay' || !v || !nd.cay[v.ma] || daNhac[v.ma]) return;
+      if (!v || !nd.cay[v.ma] || daNhac[v.ma]) return; // cây đặt ở ô nào cũng được nhắc (07/12/2026)
       daNhac[v.ma] = 1;
       const tt = (J.cay_hop[v.ma] || [])[ms - 1] || 'hop';
       const ten = gcTenCay(nd, v.ma), dong = gcBoBieuTuong(gcDong(nd, v.ma, '☀️'));
@@ -537,7 +554,7 @@ async function gcMo(nd, opts) {
       h('div', { class: 'gc-dau-trang' }, h('button', { class: 'nut phu gc-ve', type: 'button', onclick: quayLai }, C.ve), h('h2', {}, C.tieu_de)),
       h('p', { class: 'nho' }, C.huong_dan), chips,
       h('p', { class: 'gc-sang' }, gcThay(C.muc_sang, { sang: J.muc_sang[ms] })),
-      o.den && g.sang <= 2 ? h('p', { class: 'nho gc-den' }, C.den_nang, ' ', h('a', { href: J.nguon_den.link, target: '_blank', rel: 'noopener' }, J.nguon_den.ten)) : '',
+      coDen(o) && g.sang <= 2 ? h('p', { class: 'nho gc-den' }, C.den_nang, ' ', h('a', { href: J.nguon_den.link, target: '_blank', rel: 'noopener' }, J.nguon_den.ten)) : '',
       canh];
     // Cây ảo (03/12/2026): chưa nuôi → dải mời nhận nuôi (đặt vào ô cây trống của góc đang xem); đã nuôi → nút "Chăm cây ảo"
     if (coGame) {
@@ -597,8 +614,15 @@ async function gcMo(nd, opts) {
   };
 
   // ── Khay chọn món cho 1 ô ──
+  // 07/12/2026 (anh duyệt): hàng nút chuyển loại ở đầu khay – mở sẵn ở loại của món đang đặt, chưa có món thì loại của ô (json).
+  // Ô trên kệ chỉ có Cây · Chậu & phụ kiện · Thiết bị (không đặt kệ/đèn lên kệ).
+  const LOAI_KHAY = ['cay', 'pk', 'ke', 'den', 'tb'];
+  const TEN_LOAI = { cay: 'Cây', pk: 'Chậu & phụ kiện', ke: 'Kệ', den: 'Đèn', tb: 'Thiết bị' };
   const moKhay = s => {
-    const o = bay().o, v = o[s.id];
+    const o = bay().o, g = gocHien();
+    const dsLoai = s.trenKe ? ['cay', 'pk', 'tb'] : LOAI_KHAY;
+    let tab = loaiMon(o[s.id]) || s.loai;
+    if (!dsLoai.includes(tab)) tab = dsLoai[0];
     const lop = h('div', { class: 'gc-khay-nen' });
     const khay = h('div', { class: 'gc-khay' });
     lop.append(khay);
@@ -607,33 +631,43 @@ async function gcMo(nd, opts) {
     const ve2 = () => {
       const v2 = o[s.id];
       const ds = h('div', { class: 'gc-luoi' });
-      const oMon = (ma, ten, hinh, shop, can, chon, bam, moPhong) => {
+      const oMon = (ma, ten, hinh, shop, can, chon, bam, moPhong, canBan) => {
         const khoa = can > sao;
-        const b = h('button', { type: 'button', class: 'gc-o' + (chon ? ' chon' : '') + (khoa ? ' khoa' : '') },
+        const b = h('button', { type: 'button', class: 'gc-o' + (chon ? ' chon' : '') + (khoa ? ' khoa' : '') + (canBan ? ' can-ban' : '') },
           h('img', { src: hinh, alt: '', loading: 'lazy' }), h('span', {}, ten),
-          khoa ? h('em', {}, gcThay(C.khoa, { n: can })) : shop ? h('em', { class: 'shop' }, C.nhan_shop) : '');
+          khoa ? h('em', {}, gcThay(C.khoa, { n: can })) : canBan ? h('em', { class: 'can-ban' }, C.can_ban || 'Cần đặt trên bàn')
+            : shop ? h('em', { class: 'shop' }, C.nhan_shop) : '');
         b.onclick = () => {
           if (khoa) { thongBao(gcThay(C.khoa_giai_thich, { n: sao })); return; }
+          if (canBan) { thongBao(C.can_ban_giai_thich || C.can_ban || 'Cần đặt trên bàn'); return; }
           bam();
           if (moPhong) thongBao(phanBon());
         };
         ds.append(b);
       };
-      if (s.loai === 'cay') {
+      if (tab === 'cay') {
         CAY.forEach(k => oMon(k, gcTenCay(nd, k), hinhCay(k), true, 0, v2 && v2.ma === k, () => {
-          o[s.id] = Object.assign({ chau: 'chau-gom', dia: false }, v2 || {}, { ma: k }); ve2();
+          const cu = v2 && nd.cay[v2.ma] ? v2 : null; // đổi cây → giữ chậu, dĩa, chỗ kéo, cỡ như cũ; món khác đổi sang cây thì bắt đầu mới
+          if (laKe(v2)) boTren(o, s.id);
+          o[s.id] = Object.assign({ chau: 'chau-gom', dia: false }, cu || {}, { ma: k }); ve2();
           if (typeof pbPhieu === 'function') pbPhieu('bay_cay'); // đo phễu: đặt ≥1 cây vào góc
         }));
       } else {
-        J.mon.filter(m => m.loai === s.loai).forEach(m => oMon(m.ma, m.ten, '/hinh/game/' + m.hinh, m.shop, m.sao || 0, v2 && v2.ma === m.ma,
+        J.mon.filter(m => m.loai === tab).forEach(m => oMon(m.ma, m.ten, '/hinh/game/' + m.hinh, m.shop, m.sao || 0, v2 && v2.ma === m.ma,
           () => {
+            const cuKe = laKe(v2);
             o[s.id] = { ma: m.ma };
-            if (s.loai === 'ke') Object.keys(o).filter(k => /^k\d$/.test(k) && +k.slice(1) >= (m.tren || []).length).forEach(k => delete o[k]);
+            if (m.loai === 'ke') boTren(o, s.id, (m.tren || []).length); else if (cuKe) boTren(o, s.id);
             if (!m.mo_phong) xong(); else ve2();
-          }, m.mo_phong));
+          }, m.mo_phong, m.dat === 'ban' && !coBan(g, s)));
       }
-      const phan = [h('h3', {}, C.o[s.loai]), ds];
-      if (s.loai === 'cay' && v2 && nd.cay[v2.ma]) { // chậu/dĩa chỉ cho cây (ô trên kệ có thể đang đặt phụ kiện)
+      const tabs = h('div', { class: 'gc-chips gc-tab-loai', role: 'tablist' }, dsLoai.map(l => {
+        const b = h('button', { type: 'button', role: 'tab', 'aria-selected': String(l === tab), class: 'gc-chip' + (l === tab ? ' dang' : '') }, (C.loai_nut || {})[l] || TEN_LOAI[l]);
+        b.onclick = () => { if (tab === l) return; tab = l; ve2(); };
+        return b;
+      }));
+      const phan = [tabs, h('h3', {}, C.o[tab]), ds];
+      if (tab === 'cay' && v2 && nd.cay[v2.ma]) { // chậu/dĩa chỉ cho cây
         const hang = (nhan, lua) => h('div', { class: 'gc-hang' }, h('b', {}, nhan), h('div', { class: 'gc-chips' }, lua));
         phan.push(hang(C.chau, J.chau.map(c => {
           const b = h('button', { type: 'button', class: 'gc-chip' + (v2.chau === c.ma ? ' dang' : '') }, c.ten);
@@ -649,7 +683,7 @@ async function gcMo(nd, opts) {
       const tb = h('p', { class: 'gc-tb', hidden: '' });
       phan.push(tb);
       const nut = h('div', { class: 'gc-hai-nut' });
-      if (v2) nut.append(h('button', { class: 'nut phu', type: 'button', onclick: () => { delete o[s.id]; if (s.loai === 'ke') Object.keys(o).filter(k => /^k\d$/.test(k)).forEach(k => delete o[k]); xong(); } }, C.bo_ra));
+      if (v2) nut.append(h('button', { class: 'nut phu', type: 'button', onclick: () => { if (laKe(o[s.id])) boTren(o, s.id); delete o[s.id]; xong(); } }, C.bo_ra));
       nut.append(h('button', { class: 'nut', type: 'button', onclick: xong }, C.xong));
       phan.push(nut);
       khay.replaceChildren(...phan);
@@ -672,8 +706,8 @@ async function gcMo(nd, opts) {
     const them = ma => { dem[ma] = (dem[ma] || 0) + 1; };
     Object.keys(o).forEach(id => {
       const v = o[id]; if (!v || v.ao) return; // cây ảo không vào báo giá
+      if (chaTren(id) && !laKe(o[chaTren(id)])) return; // món trên kệ đã bỏ ra: không tính (07/12/2026: kệ ở ô nào cũng được)
       if (nd.cay[v.ma]) {
-        if (/^k\d$/.test(id) && !(o.ke && MON[o.ke.ma])) return;
         them(v.ma);
         const ch = J.chau.find(c => c.ma === v.chau); if (ch && ch.shop) them(ch.ma);
         if (v.dia) them(J.dia_lot.ma);
@@ -852,6 +886,12 @@ html.gc-mo, html.gc-mo body { overflow: hidden; }
 .gc-o.chon { border-color: var(--xanh, #2e8b57); background: var(--ok-nen, #e7f5ea); }
 .gc-o.khoa img { filter: grayscale(1); opacity: .4; }
 .gc-o.khoa em { color: var(--sap, #d98a00); }
+.gc-tab-loai { flex-wrap: nowrap; overflow-x: auto; gap: 5px; margin: 0 -14px 10px; padding: 0 14px 2px; scrollbar-width: none; }
+.gc-tab-loai::-webkit-scrollbar { display: none; }
+.gc-tab-loai .gc-chip { flex: 0 0 auto; white-space: nowrap; padding: 6px 8px; font-size: 13.5px; }
+.gc-o.can-ban img { filter: grayscale(1); opacity: .4; }
+.gc-o.can-ban span { opacity: .6; }
+.gc-o em.can-ban { color: var(--sap, #d98a00); }
 .gc-hang { margin-top: 10px; }
 .gc-tb { background: var(--ok-nen, #e7f5ea); border-radius: 10px; padding: 8px 10px; margin: 10px 0 0; line-height: 1.5; }
 .gc-hai-nut { display: flex; gap: 8px; margin-top: 12px; }
