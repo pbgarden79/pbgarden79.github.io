@@ -76,7 +76,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     }
     xanh.append(h('p', {}, soCan ? hnThay(L.co_viec, { n: soCan }) : L.tat_ca_on));
     const co2D = typeof nkAnhVuon === 'function';
-    if (co2D) xanh.append(nkChonMua());
+    // Đổi mùa đã chuyển sang mục "Cây nhà mình qua 4 mùa" (tab Thêm, hoàn thiện đợt 1); dòng ghi nguồn hình vẽ vẫn giữ ở cuối lưới (còn dùng hình vẽ ở đây tới đợt 2)
     const luoi = h('div', { class: 'vl-luoi' });
     const khongThay = h('p', { class: 'nho', hidden: '' }, L.khong_thay);
     const loc = () => {

@@ -20,7 +20,10 @@ function theThuVien(conHan) {
     the.append(vung);
     const veLuoi = lui => {
       const nhac = h('p', { class: 'tv3-nhac nho', hidden: '' }, cc.khoa || '');
-      const luoi = h('div', { class: 'tv3-luoi' }, ...(hd.bai || []).map((b, k) => {
+      // Hoàn thiện tổng thể đợt 1: thẻ đầu Thư viện dẫn sang "Cây nhà mình qua 4 mùa" (chỉ trong tab Thêm của máy đã kích hoạt; chữ = tiêu đề đã duyệt 07/12)
+      const theMua = document.body.classList.contains('co-tab') && typeof hdmDuLieu === 'function' ? h('a', { class: 'tv3-the ht-tv-mua hv-vao', href: '#them/bon-mua', style: '--i:0', onclick: e => { e.preventDefault(); location.hash = 'them/bon-mua'; } },
+        h('div', { class: 'tv3-anh' }, h('span', { class: 'hv-lay' }, typeof bt === 'function' ? bt('nang') : '')), h('b', {}, 'Cây nhà mình qua 4 mùa')) : '';
+      const luoi = h('div', { class: 'tv3-luoi' }, theMua, ...(hd.bai || []).map((b, k) => {
         const kh = !(mo || b.mien_phi);
         const t = h('button', { type: 'button', class: 'tv3-the hv-vao' + (kh ? ' khoa-the' : ''), style: '--i:' + Math.min(k, 7) },
           h('div', { class: 'tv3-anh' }, h('span', { class: kh ? '' : 'hv-lay' }, tvIcon(b.bieu_tuong)),

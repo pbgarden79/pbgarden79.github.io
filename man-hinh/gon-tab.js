@@ -45,10 +45,11 @@ function gonHomNay(tab, nd, ma, conHan, theGiaHan) {
 }
 
 /** Một dòng của danh sách tab Thêm: biểu tượng + tên (+ mô tả) + "›"; bấm mới mở nội dung (tạo khi mở lần đầu, trừ khi ngay=true). */
-function gtDong(ic, ten, tao, ngay) {
+function gtDong(ic, ten, tao, ngay, mau) {
   const det = h('details', { class: 'gt-dong' });
   const noi = h('div', { class: 'gt-noi' });
-  det.append(h('summary', {}, h('span', { class: 'gt-ic' }, typeof bt === 'function' ? bt(ic) : ''), h('span', { class: 'gt-tx' }, h('b', {}, ten)),
+  // mau (Q9, hoàn thiện đợt 1): '' xanh nhạt · 'cam' · 'ht-nuoc' xanh nước · 'ht-vang' vàng
+  det.append(h('summary', {}, h('span', { class: 'gt-ic' }, typeof bt === 'function' ? bt(ic, mau === 'cam', mau && mau !== 'cam' ? mau : '') : ''), h('span', { class: 'gt-tx' }, h('b', {}, ten)),
     h('span', { class: 'gt-mui', 'aria-hidden': 'true' }, '›')), noi);
   let da = false;
   const dung = () => { if (da) return; da = true; const el = tao(); if (el) noi.append(el); };
@@ -76,17 +77,30 @@ function gtNhacLich(nd) {
 /** Tab Thêm gọn: Phần nâng cao · Nhắc nhở · Shop hỗ trợ · Quyền riêng tư. */
 function gonThem(vung, nd, ma, han, conHan) {
   gonKieu();
-  const goi = h('section', { class: 'the gt-goi' }, h('h3', {}, BTT('⭐ Phần nâng cao')),
-    h('p', { class: 'han' + (conHan ? '' : ' den-han') }, conHan
-      ? ['Còn ', h('span', { class: 'han-so' }, String(soNgayConLai(han))), ' ngày · dùng đến hết ' + ngayVN(han)]
-      : 'Đã hết hạn ngày ' + ngayVN(han)));
-  if (!conHan) goi.append(h('a', { class: 'nut', href: '#hom-nay/gia-han' }, 'Xem cách gia hạn'));
-  vung.append(goi);
+  // HOÀN THIỆN TỔNG THỂ đợt 1 (08/12/2026): đầu xanh chuẩn Q4 + thẻ kính "Phần nâng cao" + thẻ nổi bật Hướng dẫn 4 mùa (#them/bon-mua) + danh sách nhóm ô biểu tượng 4 màu.
+  const tab = vung, lop = h('div', { class: 'ht-lop' });
+  tab.append(lop);
+  const bongLa = k => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ht-bong ' + k); s.innerHTML = '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/>'; return s; };
+  const g = nd.goi || {};
+  const bangGoi = h('section', { class: 'ht-the gt-goi-bang', hidden: '' },
+    ...['thang', 'nam'].filter(k => g[k]).map(k => h('div', { class: 'gt-goi-dong' }, h('b', {}, g[k].ten), h('span', {}, g[k].gia), h('small', {}, g[k].moi_ngay))),
+    h('a', { class: 'ht-nut vien', href: nd.lienHe && nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 Nhắn shop', 'nut')));
+  const nutGoi = conHan
+    ? h('button', { type: 'button', class: 'ht-xem-goi', onclick: () => { bangGoi.hidden = !bangGoi.hidden; } }, 'Xem gói')
+    : h('a', { class: 'ht-xem-goi', href: '#hom-nay/gia-han', onclick: e => { e.preventDefault(); location.hash = 'hom-nay/gia-han'; } }, 'Xem gói');
+  const dau = h('div', { class: 'ht-dau' }, bongLa('ht-b1'), bongLa('ht-b2'),
+    h('div', { style: 'position:relative' }, h('h1', {}, 'Thêm'),
+      h('div', { class: 'ht-goi' }, typeof bt === 'function' ? bt('la') : '',
+        h('div', {}, h('b', {}, 'Phần nâng cao'), h('span', {}, conHan ? 'Còn ' + soNgayConLai(han) + ' ngày · dùng đến hết ' + ngayVN(han) : 'Đã hết hạn ngày ' + ngayVN(han))), nutGoi)));
+  const than = h('div', { class: 'ht-than' }, bangGoi);
+  lop.append(dau, than);
+  vung = than;
+  if (typeof hdmThe === 'function') than.append(hdmThe());
 
   // Nhắc nhở
   const nhac = [];
-  if (conHan && typeof taiLichNhac === 'function') nhac.push(gtDong('lich', gtBo('📅 Nhắc kiểm tra nước'), () => gtNhacLich(nd)));
-  const caiApp = gtDong('nha', 'Cài app ra màn hình chính', () => h('div', { id: 'cho-cai-app' }), true);
+  if (conHan && typeof taiLichNhac === 'function') nhac.push(gtDong('lich', gtBo('📅 Nhắc kiểm tra nước'), () => gtNhacLich(nd), false, 'ht-nuoc'));
+  const caiApp = gtDong('dt', 'Cài app ra màn hình chính', () => h('div', { id: 'cho-cai-app' }), true);
   caiApp.hidden = true; // chỉ hiện khi cai-app.js có thẻ mời (chưa cài + chưa bấm "Để sau")
   const choCai = () => { const vo = document.querySelector('.vo-cai-app'); if (!vo) return; caiApp._noi.firstChild.append(vo); caiApp.hidden = false; };
   document.addEventListener('cai-app-san-sang', choCai); choCai();
@@ -97,16 +111,22 @@ function gonThem(vung, nd, ma, han, conHan) {
   const shop = [
     gtDong('kham', gtBo('🩺 Nhờ shop khám cây'), () => h('div', {},
       h('p', { class: 'nho' }, 'Dạ anh/chị chụp 3 ảnh (cả cây, cận chỗ lạ, mặt dưới lá), vào mục Cây có vấn đề? chọn dấu hiệu rồi gửi shop ngay trong app ạ.'),
-      h('a', { class: 'nut phu', href: '#van-de' + (ma ? '/' + encodeURIComponent(ma) : '') }, BTT('🩺 Mở mục Cây có vấn đề?', 'nut')))),
+      h('a', { class: 'nut phu', href: '#van-de' + (ma ? '/' + encodeURIComponent(ma) : '') }, BTT('🩺 Mở mục Cây có vấn đề?', 'nut'))), false, 'cam'),
   ];
-  if (typeof theThuVien === 'function') shop.push(gtDong('sach', gtBo('📚 Thư viện hướng dẫn'), () => theThuVien(conHan)));
-  shop.push(gtDong('nhan', gtBo('💬 Hỏi shop'), () => nutLienHe(nd.lienHe, ma, ma && nd.combo[ma] && nd.combo[ma].cay)));
-  shop.push(gtDong('tim', gtBo('🔎 Xem cây khác'), () => theNhapMa(nd, '🔎 Xem cây khác')));
+  let hangThuVien = null;
+  if (typeof theThuVien === 'function') { hangThuVien = gtDong('sach', gtBo('📚 Thư viện hướng dẫn'), () => theThuVien(conHan)); shop.push(hangThuVien); }
+  shop.push(gtDong('nhan', gtBo('💬 Hỏi shop'), () => nutLienHe(nd.lienHe, ma, ma && nd.combo[ma] && nd.combo[ma].cay), false, 'cam'));
+  shop.push(gtDong('tim', gtBo('🔎 Xem cây khác'), () => theNhapMa(nd, '🔎 Xem cây khác'), false, 'ht-vang'));
   vung.append(h('p', { class: 'gt-nhom' }, GT_CHU.nhom_shop), h('div', { class: 'gt-bang' }, ...shop));
 
   // Quyền riêng tư
   vung.append(h('div', { class: 'gt-bang', style: 'margin-top:14px' },
     gtDong('khoa', gtBo('🔒 Quyền riêng tư'), () => h('div', {}, h('p', { class: 'nho' }, nd.dongY), theXoaDuLieu(nd)))));
+
+  // Màn "Cây nhà mình qua 4 mùa" (#them/bon-mua) thay danh sách; thẻ phụ ở cuối bài dẫn về mục Thư viện
+  if (typeof hdmGan === 'function') hdmGan(tab, lop, () => {
+    if (hangThuVien) setTimeout(() => { hangThuVien.open = true; hangThuVien.scrollIntoView({ block: 'center' }); }, 60);
+  });
 }
 
 function gonKieu() {
@@ -114,18 +134,19 @@ function gonKieu() {
   const s = document.createElement('style');
   s.id = 'kieu-gon-tab';
   s.textContent = 'body.co-tab>.vo-cai-app{display:none}'
-    + '.gt-bang{background:#fff;border:1px solid var(--vien);border-radius:22px;padding:2px 14px;box-shadow:var(--bong);margin-bottom:6px}'
-    + '.gt-nhom{margin:16px 6px 8px;font-size:12px;font-weight:700;color:var(--nhat);text-transform:uppercase;letter-spacing:.05em}'
+    + '.gt-bang{background:#fff;border:0;border-radius:20px;padding:0 14px;box-shadow:0 2px 10px rgba(14,90,44,.07);margin-bottom:6px}'
+    + '.gt-nhom{margin:24px 6px 8px;font-size:15px;font-weight:800;color:var(--nhat);text-transform:uppercase;letter-spacing:.05em}'
     + '.gt-dong{border-bottom:1px solid var(--vien)}.gt-dong:last-child{border-bottom:0}.gt-dong[hidden]{display:none}'
     + '.gt-dong>summary,.gt-goiy>summary{display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}'
     + '.gt-dong>summary::after,.gt-goiy>summary::after{display:none!important}.gt-dong>summary::-webkit-details-marker,.gt-goiy>summary::-webkit-details-marker{display:none}'
-    + '.gt-ic .bt{width:38px;height:38px;border-radius:12px}.gt-ic .bt svg{width:20px;height:20px}'
-    + '.gt-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.gt-tx b{font-size:15px;line-height:1.3}.gt-tx small{font-size:13px;color:var(--nhat);line-height:1.35}'
+    + '.gt-ic .bt{width:44px;height:44px;border-radius:14px}.gt-ic .bt svg{width:24px;height:24px}'
+    + '.gt-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.gt-tx b{font-size:16px;font-weight:700;line-height:1.3}.gt-tx small{font-size:15px;color:var(--nhat);line-height:1.35}'
     + '.gt-mui{margin-left:auto;font-size:20px;line-height:1;color:#a9b4ab;transition:transform var(--td-vua) var(--dc-ra)}'
     + 'details[open]>summary .gt-mui{transform:rotate(90deg)}'
     + '.gt-noi{padding:0 0 14px}.gt-noi>.the{margin:0;border:0;box-shadow:none;padding:0}'
     + '.gt-goiy{padding:0 14px}.gt-goiy>summary{padding:14px 0}.gt-goiy>.gt-noi{padding:0 0 14px}.gt-goiy>.gt-noi>*{margin-top:8px}'
-    + '.gt-goi{background:linear-gradient(135deg,#fff7e6,#fff);border-color:#f1dcb0}'
+    + '.gt-goi-bang{padding:6px 16px 16px}.gt-goi-dong{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--vien);font-size:16px}'
+    + '.gt-goi-dong span{font-weight:800;color:var(--pb-rung)}.gt-goi-dong small{flex-basis:100%;font-size:15px;color:var(--nhat)}.gt-goi-bang .ht-nut{margin-top:12px}'
     + '.gt-nhac{margin-bottom:14px}.gt-nhac .nut{margin-top:8px}';
   document.head.append(s);
 }
