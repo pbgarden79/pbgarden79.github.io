@@ -33,6 +33,11 @@ const BT_NET = {
   gio: '<path d="M4 9h10.5a2.5 2.5 0 1 0-2.5-2.5M4 13h13.5a2.5 2.5 0 1 1-2.5 2.5M4 17h6"/>',
   dt: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
   bo: '<ellipse cx="12" cy="13.5" rx="4.5" ry="5.5"/><path d="M12 8V19M8 5.5l2 2.5M16 5.5l-2 2.5M7.5 12H4.5M19.5 12h-3M7.5 16l-2.5 1.5M16.5 16l2.5 1.5"/>',
+  // 4 nét thời tiết (đợt A giao diện 08/12/2026): thay emoji ☁️🌫️… trong chip nhiệt độ (emoji sương mù hiện thành ô xám mờ)
+  may: '<path d="M7 18a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.4A3.3 3.3 0 0 1 17 18z"/>',
+  nangmay: '<circle cx="9" cy="8.5" r="3"/><path d="M9 2.5v1.2M3 8.5h1.2M4.8 4.3l.9.9M13.2 4.3l-.9.9"/><path d="M8 19a3.6 3.6 0 0 1-.3-7.2 5 5 0 0 1 9.6 1.2A3 3 0 0 1 16.8 19z"/>',
+  trang: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+  suong: '<path d="M7 12a4 4 0 0 1-.4-7.5 5.5 5.5 0 0 1 10.6 1.4A3 3 0 0 1 17 12z"/><path d="M4 15.5h16M6 19h12"/>',
 };
 // emoji đầu chuỗi → [tên biểu tượng, màu cam?]
 const BT_EMOJI = {
