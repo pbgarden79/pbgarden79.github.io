@@ -37,6 +37,21 @@ function hdmThe() {
   return cho;
 }
 
+/** Thẻ mùa ở Hôm nay (hoàn thiện đợt 2): ảnh minh họa nhỏ + tên mùa + 1 câu + link sang mục 4 mùa.
+ *  Mùa mưa (Đông): chữ anh duyệt 07/12 ("Mùa mưa Nha Trang" / "Dạ trời ẩm thì cây uống ít nước hơn ạ."). Mùa khác: dùng tháng + câu tóm mùa đã duyệt trong json. */
+function hdmTheMua() {
+  const cho = h('div', {});
+  Promise.all([hdmDuLieu(), hdmLoaiCay()]).then(([{ hd }, cay]) => {
+    const mua = typeof nkMua === 'function' ? nkMua() : 'dong', m = hd.mua[mua] || hd.mua.dong;
+    const tieu = mua === 'dong' ? hd.the_mua_dong.tieu_de : m.thang, cau = mua === 'dong' ? hd.the_mua_dong.cau : m.tom;
+    const the = h('a', { class: 'ht-the ht-mua hv-vao hv-nay', href: '#them/bon-mua', style: '--i:3', onclick: hdmDi('them/bon-mua') },
+      h('div', { class: 'ht-mua-anh' }, typeof nkCanh === 'function' ? nkCanh(cay, '1/1.18', 1.35, 66) : ''),
+      h('div', { class: 'ht-mua-chu' }, h('h3', {}, tieu), h('div', { class: 'ht-ph' }, cau), h('span', { class: 'ht-xem' }, hd.tieu_de + ' ›')));
+    cho.replaceWith(the);
+  }).catch(() => cho.remove());
+  return cho;
+}
+
 /** Màn hướng dẫn. moThuVien() = mở mục Thư viện ở danh sách Thêm. */
 function hdmMan(moThuVien) {
   const goc = h('div', { class: 'ht-hdm' });

@@ -27,9 +27,10 @@ function gonGoiY(nd, ds, ma) {
     const cau = (loi.textContent.match(/^.*?[.!?](\s|$)/) || [loi.textContent])[0].trim(); // câu đầu của lời nhắc
     const nut = (sb => { const m = sb.moc.find(x => tieu.textContent.includes(gtBo(x.tieu_de).split('{')[0].trim())); return m ? m.nut : ''; })(nd.sauBan);
     const ic = nut === 'kham' ? 'kham' : nut === 'danh_gia' ? 'sao' : 'la';
+    const cauGoiY = nut === 'kham' ? 'Dạ lá vàng hay rũ thì chụp ảnh gửi shop ạ.' : cau; // Hoàn thiện đợt 2: thẻ Ngày thứ 3 rút còn 1 câu (anh duyệt 07/12); đủ chữ cũ vẫn ở nút ›
     const det = h('details', { class: 'the gt-goiy hv-vao', style: '--i:3' },
-      h('summary', {}, h('span', { class: 'gt-ic' }, typeof bt === 'function' ? bt(ic) : ''),
-        h('span', { class: 'gt-tx' }, h('b', {}, gtBo(tieu.textContent)), h('small', {}, cau)), h('span', { class: 'gt-mui', 'aria-hidden': 'true' }, '›')));
+      h('summary', {}, h('span', { class: 'gt-ic' }, typeof bt === 'function' ? bt(ic, ic === 'kham') : ''),
+        h('span', { class: 'gt-tx' }, h('b', {}, gtBo(tieu.textContent)), h('small', {}, cauGoiY)), h('span', { class: 'gt-mui', 'aria-hidden': 'true' }, '›')));
     const rest = Array.from(sec.children).filter(e => e !== tieu);
     det.append(h('div', { class: 'gt-noi' }, ...rest));
     return det;

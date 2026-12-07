@@ -217,7 +217,7 @@ function nkKieu() {
 .gt-nk-dau h3 { margin: 0; flex: 1; }
 .gt-mui { margin-left: auto; font-size: 18px; line-height: 1; color: var(--pb-chu-phu, #5a6a5c); }
 .dauvet { display: flex; gap: 8px; flex-wrap: wrap; }
-.dauvet span { background: #fff; border: 1px solid var(--pb-vien, #e8e4d8); border-radius: 99px; padding: 6px 11px; font-size: 12.5px; font-weight: 600; color: var(--pb-chu-phu, #5a6a5c); }
+.dauvet span { background: #fff; border: 1px solid var(--pb-vien, #e8e4d8); border-radius: 99px; padding: 7px 12px; font-size: 15px; font-weight: 600; color: var(--pb-chu-phu, #5a6a5c); }
 .dauvet span.dat { color: var(--pb-rung, #0e5a2c); background: var(--pb-nen-xanh, #edf5e8); }
 .hn-than .gs-the .hang-nut { margin-top: 8px; }
 .gs-thanh { height: 12px; border-radius: 99px; background: var(--vien); overflow: hidden; margin: 10px 0 4px; }

@@ -10,6 +10,7 @@ function vlChu() {
 }
 const vlTen = cay => cay.ten.replace(/\s*\(.*\)$/, '');
 // Nhãn 3 nút chuyển trong Chi tiết cây (gọn tab đợt B) – CHỮ MỚI, chờ anh duyệt trước khi tải
+const VL_TT = { ok: 'Ổn', sap: 'Sắp tới hẹn', tre: 'Cần xem' }; // chip trạng thái: chữ anh duyệt 06/12, bỏ emoji (xác nhận 07/12)
 const CT_CHU = { cham: 'Chăm sóc', lich: 'Lịch', anh: 'Ảnh' };
 
 /** Ảnh loại cây (mục "anh" trong cay.json); không có / lỗi tải → biểu tượng trên nền xanh. */
@@ -75,8 +76,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       return goc;
     }
     xanh.append(h('p', {}, soCan ? hnThay(L.co_viec, { n: soCan }) : L.tat_ca_on));
-    const co2D = typeof nkAnhVuon === 'function';
-    // Đổi mùa đã chuyển sang mục "Cây nhà mình qua 4 mùa" (tab Thêm, hoàn thiện đợt 1); dòng ghi nguồn hình vẽ vẫn giữ ở cuối lưới (còn dùng hình vẽ ở đây tới đợt 2)
+    // Hoàn thiện đợt 2: lưới ảnh THẬT của shop. Đã bỏ hình vẽ AI, ô Đổi mùa, chú thích 🟢🟠🔴 và dòng nguồn hình vẽ (hình vẽ chỉ còn ở mục "Cây nhà mình qua 4 mùa")
     const luoi = h('div', { class: 'vl-luoi' });
     const khongThay = h('p', { class: 'nho', hidden: '' }, L.khong_thay);
     const loc = () => {
@@ -92,16 +92,15 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     if (muc.length >= 4) { // nhiều cây → ô tìm theo mã (chủ shop xem mọi mã cũng dùng được)
       const o = h('input', { type: 'search', class: 'vl-tim', placeholder: L.tim, 'aria-label': L.tim, autocapitalize: 'characters', value: tim });
       o.oninput = () => { tim = o.value; loc(); };
-      the.append(o);
+      xanh.append(o); // ô tìm nằm trong phần đầu xanh
     }
     muc.forEach(x => luoi.append(theCay(x)));
     luoi.append(theThem());
-    the.append(luoi, khongThay, h('p', { class: 'nho vl-chu-thich' }, L.chu_thich));
+    the.append(luoi, khongThay);
     // Ghi công ảnh (bắt buộc theo giấy phép CC): tác giả + giấy phép từng ảnh loại cây đang hiện
     // Vườn 2D: lưới chỉ hiện hình vẽ → ghi nguồn hình vẽ (ảnh chụp + ghi công vẫn ở Chi tiết cây)
-    const anh = co2D ? [] : [...new Set(muc.map(x => x.c.cay))].map(k => nd.cay[k].anh).filter(a => a && a.tac_gia);
-    if (co2D) the.append(nkDongNguon());
-    else if (anh.length) the.append(h('p', { class: 'vl-ghi-cong' }, L.ghi_cong_anh + ' – ', ...anh.flatMap((a, i) => [
+    const anh = [...new Set(muc.map(x => x.c.cay))].map(k => nd.cay[k].anh).filter(a => a && a.tac_gia && a.giay_phep !== 'ảnh của shop');
+    if (anh.length) the.append(h('p', { class: 'vl-ghi-cong' }, L.ghi_cong_anh + ' – ', ...anh.flatMap((a, i) => [
       i ? ' · ' : '', a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' }, a.tac_gia + ' (' + a.giay_phep + ')') : a.tac_gia + ' (' + a.giay_phep + ')'])));
     if (tim) loc();
     return goc;
@@ -111,9 +110,10 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const L = chu.luoi, s = x.s;
     const nhan = s.t.cuoi === homNay() ? L.the_da : s.con < 0 ? hnThay(L.the_tre, { n: -s.con })
       : s.con === 0 ? L.the_nay : s.con === 1 ? L.the_mai : hnThay(L.the_con, { n: s.con });
-    const anh = typeof nkAnhVuon === 'function' ? nkAnhVuon(x.c.cay, s.mau) : vlAnhNho(x.cay); // vườn 2D (nhat-ky-cham.js), thiếu file thì ảnh cũ
-    anh.append(h('span', { class: 'cham-sk ' + s.mau, 'aria-hidden': 'true' }));
-    return h('a', { class: 'vl-the' + (x.c.ma === ma ? ' dang-xem' : ''), href: '#vuon/' + encodeURIComponent(x.c.ma),
+    // Hoàn thiện đợt 2: ảnh THẬT vuông, chip trạng thái (Ổn / Sắp tới hẹn / Cần xem – chữ duyệt 06/12, bỏ emoji) đè góc ảnh, cây cần kiểm tra có viền cam
+    const anh = vlAnhNho(x.cay);
+    anh.append(h('span', { class: 'ht-tt kinh ' + s.mau }, h('i', {}), VL_TT[s.mau]));
+    return h('a', { class: 'vl-the' + (x.c.ma === ma ? ' dang-xem' : '') + (s.mau !== 'ok' ? ' ht-can' : ''), href: '#vuon/' + encodeURIComponent(x.c.ma),
       'data-ma': x.c.ma, 'data-tim': (x.c.ma + vlTen(x.cay)).toUpperCase().replace(/[^A-Z0-9]/g, '') },
       anh, h('b', {}, vlTen(x.cay)), h('span', { class: 'nho' }, x.c.ma),
       h('span', { class: 'nhan-tt ' + s.mau }, nhan));
@@ -139,8 +139,9 @@ function manHinhVuonLuoi(nd, ma, conHan) {
 
     // Đầu: tên + mã + sức khỏe + ô số liệu
     const dau = h('section', { class: 'the vl-dau' },
-      h('h2', {}, (cay.bieu_tuong || '🌿') + ' ' + cay.ten),
-      h('p', { class: 'vl-ma' }, h('span', { class: 'vl-chip' }, 'Mã ' + c.ma),
+      h('h2', {}, vlTen(cay)),
+      h('div', { class: 'ht-ph' }, ((cay.ten.match(/\(([^)]*)\)\s*$/) || [])[1] ? (cay.ten.match(/\(([^)]*)\)\s*$/) || [])[1] + ' · ' : '') + c.ma),
+      h('p', { class: 'vl-ma' },
         h('span', { class: 'nhan-tt ' + s.mau }, h('span', { class: 'cham-sk ' + s.mau }), ' ', C['tt_' + s.mau])),
       h('p', { class: 'nho' }, hnThay(s.veNha === 0 && C.ve_nha_moi ? C.ve_nha_moi : C.ve_nha, { n: s.veNha, ngay: ngayVN(c.kich_hoat) }))); // ngày đầu (lỗi 9)
 
@@ -167,8 +168,15 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const nhom = NHOM.map(n => ({ ...n, ds: [] }));
     cay.cham.forEach(d => { const e = Array.from(d)[0], g = nhom.find(n => n.em.includes(e)) || nhom[0]; g.ds.push(d); });
     const co = nhom.filter(n => n.ds.length), mac = co.find(n => n.bt === 'nuoc') || co[0];
-    const loiCham = h('div', { class: 'c-loi-cham' });
-    const hienLoi = n => { loiCham.replaceChildren(...n.ds.map(d => h('p', {}, d))); loiCham.classList.remove('doi'); void loiCham.offsetWidth; loiCham.classList.add('doi'); };
+    // Hoàn thiện đợt 2: dòng "Nguồn: … ›" nằm TRONG thẻ lời khuyên (bấm › mở danh sách nguồn cũ); đoạn hướng dẫn kiểm tra nước (trước là ⓘ) nằm trong nút "Tưới nước"
+    const loiNoi = h('div', {});
+    const nguonEl = cay.nguon ? h('details', { class: 'ht-nguon-ct' }, h('summary', {}, 'Nguồn: ' + cay.nguon[0].ten.replace(/^.*\(([^)]*)\)\s*$/, '$1') + ' ›'),
+      h('p', { class: 'nho' }, ...cay.nguon.flatMap((n, i) => [i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)]))) : '';
+    const loiCham = h('div', { class: 'c-loi-cham' }, loiNoi, nguonEl);
+    const hienLoi = n => {
+      loiNoi.replaceChildren(...n.ds.map(d => h('p', {}, d)), ...(n.bt === 'nuoc' && conHan && v.huong_dan ? [h('p', { class: 'nho' }, v.huong_dan)] : []));
+      loiCham.classList.remove('doi'); void loiCham.offsetWidth; loiCham.classList.add('doi');
+    };
     const chon = h('div', { class: 'c-chon' }, ...co.map(n => {
       const b = h('button', { type: 'button', class: 'hv-nay', 'aria-pressed': String(n === mac) }, h('i', {}, bt(n.bt)), n.ten);
       b.onclick = () => { chon.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); hienLoi(n); };
@@ -187,8 +195,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
           if (r.ok && r.data && r.data.ok) { if (typeof banGiot === 'function') banGiot(nut); bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 1400); }
           else { nut.disabled = false; bao.textContent = v.loi; }
         };
-        pCham.append(h('div', { class: 'vl-nuoc' }, nut, bao,
-          v.huong_dan ? h('details', { class: 'gt-chi' }, h('summary', { 'aria-label': 'Hướng dẫn' }, 'ⓘ'), h('p', { class: 'nho' }, v.huong_dan)) : ''));
+        pCham.append(h('div', { class: 'vl-nuoc' }, nut, bao));
       }
     } else pCham.append(h('p', { class: 'vd-khoa' }, v.het_han));
 
@@ -220,12 +227,13 @@ function manHinhVuonLuoi(nd, ma, conHan) {
 
     // — Chân gọn: Nguồn · Hỏi shop · Cây có vấn đề? —
     const lienHe = nutLienHe(nd.lienHe, c.ma, c.cay); // dùng lại link m.me?ref=<mã>_<loại cây> đã duyệt
-    const chan = h('div', { class: 'vl-chan' });
-    if (cay.nguon) chan.append(h('details', { class: 'vl-nguon' }, h('summary', {}, 'ⓘ Nguồn'),
-      h('p', { class: 'nho' }, ...cay.nguon.flatMap((n, i) => [i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)]))));
-    chan.append(h('a', { class: 'vl-loi-nho', href: lienHe.querySelector('a').href, target: '_blank', rel: 'noopener' }, BTT(C.nut_hoi)));
-    chan.append(h('a', { class: 'vl-loi-nho', href: '#van-de/' + encodeURIComponent(c.ma) }, BTT(C.nut_vd)));
-    than.append(chan, h('p', { class: 'nho vl-hoi-nho' }, hnThay(C.hoi_nho, { ma: c.ma })));    return vo;
+    // Hoàn thiện đợt 2: chân gom còn 1 hàng 2 nút viền (Hỏi shop · Cây có vấn đề?); Nguồn đã vào thẻ lời khuyên
+    const boEm = s => String(s || '').replace(/^\p{Extended_Pictographic}️?\s*/u, '');
+    const chan = h('div', { class: 'ht-hang2' },
+      h('a', { class: 'ht-nut vien hv-nay', href: lienHe.querySelector('a').href, target: '_blank', rel: 'noopener' }, bt('nhan', false, 'bt-nut'), boEm(C.nut_hoi)),
+      h('a', { class: 'ht-nut vien hv-nay', href: '#van-de/' + encodeURIComponent(c.ma) }, bt('hoi', false, 'bt-nut'), boEm(C.nut_vd)));
+    than.append(chan);
+    return vo;
   }
 
   return vung;
