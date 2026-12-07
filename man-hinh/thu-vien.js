@@ -96,25 +96,52 @@ function tvSauBenhJson() {
   return _tvSB;
 }
 
+/** Nguồn gập: "Nguồn ›" bấm mới mở (08/12/2026, thay cột Nguồn của bảng). */
+function tvsbNguon(ds, nhan) {
+  if (!ds || !ds.length) return '';
+  return h('details', { class: 'tvsb-ng' }, h('summary', {}, nhan || 'Nguồn'),
+    h('ul', { class: 'tvsb-ng-ds' }, ...ds.map(n => h('li', {}, h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)))));
+}
+
+/** Các bước đánh số tròn ①②③ (mảng chữ, hỗ trợ **đậm**). */
+function tvsbBuoc(ds) {
+  return h('ol', { class: 'tvsb-buoc' }, ...ds.map((c, i) => h('li', {}, h('i', {}, String(i + 1)), h('span', {}, ...tvChu(c)))));
+}
+
+/** Thẻ dọc cho 1 bệnh / 1 sâu: nhận biết, (vì sao), cách trị đủ bước (thiếu thì dùng xử lý cũ), ghi thêm, nguồn gập. */
+function tvsbThe(x, nhanTri, nhanNguon) {
+  const dong = (nhan, chu) => chu ? h('p', { class: 'tvsb-dong' }, h('strong', {}, nhan + ': '), ...tvChu(chu)) : '';
+  return h('div', { class: 'tvsb-the' },
+    h('h5', {}, (x.bieu_tuong || '') + ' ' + x.ten),
+    dong('Nhận biết', x.nhan_biet), dong('Vì sao', x.vi_sao),
+    x.cach_tri && x.cach_tri.length ? h('div', {}, h('p', { class: 'tvsb-tri' }, nhanTri + ':'), tvsbBuoc(x.cach_tri)) : dong('Xử lý', x.xu_ly),
+    ...(x.ghi_them || []).map(g => h('p', { class: 'tvsb-dong' }, ...tvChu(g))),
+    tvsbNguon(x.nguon, nhanNguon));
+}
+
 /** Bài sâu bệnh. mo = còn hạn nâng cao / có gói: phần thuốc chỉ mở khi mo; câu cảnh báo LUÔN hiện đầu phần thuốc. */
 function tvSauBenh(sb, mo, khoa) {
   if (!sb || !sb.benh) return [];
-  const nguonDong = ds => h('p', { class: 'nho tv-nguon' }, 'Nguồn: ', ...ds.flatMap((n, i) => [i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)]));
-  const dong = (nhan, chu) => chu ? h('li', {}, h('strong', {}, nhan + ': '), ...tvChu(chu)) : '';
-  const ra = [h('h4', { class: 'tv-h4' }, sb.benh_tieu_de || 'Bệnh')];
-  sb.benh.forEach(b => ra.push(h('div', { class: 'tv-khoi' }, h('h5', {}, b.bieu_tuong + ' ' + b.ten),
-    h('ul', { class: 'tv-ds' }, dong('Nhận biết', b.nhan_biet), dong('Vì sao', b.vi_sao), dong('Xử lý', b.xu_ly), ...(b.ghi_them || []).map(g => h('li', {}, ...tvChu(g)))),
-    b.nguon ? nguonDong(b.nguon) : '')));
-  ra.push(h('h4', { class: 'tv-h4' }, sb.sau_tieu_de || 'Sâu hại'),
-    tvBang(sb.sau_cot, sb.sau.map(s => [s.bieu_tuong + ' **' + s.ten + '**', s.nhan_biet, s.xu_ly, tvLinkNgan(s.nguon)])),
+  const nhanTri = sb.cach_tri_nhan || 'Cách trị', nhanNguon = sb.cach_tri_nguon_nhan || 'Nguồn';
+  const ra = [];
+  if (sb.cach_tri_mo_dau) ra.push(h('p', { class: 'tvsb-modau' }, sb.cach_tri_mo_dau));
+  ra.push(h('h4', { class: 'tv-h4' }, sb.benh_tieu_de || 'Bệnh'), ...sb.benh.map(b => tvsbThe(b, nhanTri, nhanNguon)));
+  ra.push(h('h4', { class: 'tv-h4' }, sb.sau_tieu_de || 'Sâu hại'), ...sb.sau.map(s => tvsbThe(s, nhanTri, nhanNguon)),
     tvDanhSach(sb.sau_chung));
   const t = sb.thuoc;
   if (t) {
-    const thanThuoc = mo ? [tvBang(t.cot, t.hang.map(r => [r.van_de,
-      '**' + r.hoat_chat.map(x => x.ten).join(', ') + '**' + (r.chu_thich ? ' ' + r.chu_thich : ''),
-      r.hoat_chat.map(x => 'STT ' + x.stt + ', trang ' + x.trang).join('; '),
-      tvLinkNgan(r.nguon)])),
-      t.nguon_tt ? nguonDong(t.nguon_tt) : '']
+    // thẻ thuốc: vấn đề, hoạt chất, cách dùng; số Thông tư + nguồn quốc tế nằm trong nút gập
+    const soTT = () => h('details', { class: 'tvsb-ng tvsb-ng-tt' }, h('summary', {}, t.xem_so || 'Xem số Thông tư và nguồn'),
+      h('p', { class: 'nho' }, 'Thông tư ' + t.thong_tu + (t.phu_luc ? ', Phụ lục ' + t.phu_luc : '')),
+      ...t.hang.map(r => h('div', { class: 'tvsb-tt' },
+        h('strong', {}, r.van_de),
+        h('ul', { class: 'tvsb-ng-ds' }, ...r.hoat_chat.map(x => h('li', {}, x.ten + ': STT ' + x.stt + ', trang ' + x.trang)),
+          ...(r.nguon || []).map(n => h('li', {}, h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)))))),
+      t.nguon_tt ? h('ul', { class: 'tvsb-ng-ds' }, ...t.nguon_tt.map(n => h('li', {}, h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)))) : '');
+    const thanThuoc = mo ? [...t.hang.map(r => h('div', { class: 'tvsb-the tvsb-thuoc' },
+      h('h5', {}, r.van_de),
+      h('p', { class: 'tvsb-dong' }, h('strong', {}, r.hoat_chat.map(x => x.ten).join(', ')), r.chu_thich ? ' ' + r.chu_thich : ''),
+      r.cach_dung ? h('p', { class: 'tvsb-dong' }, h('strong', {}, (t.cach_dung_nhan || 'Cách dùng') + ': '), r.cach_dung) : '')), soTT()]
       : [h('p', { class: 'nho' }, sb.khoa_thuoc || khoa || '')];
     // câu cảnh báo nằm TRONG nút gập, luôn ở đầu khi mở (anh duyệt 07/12/2026); khách chưa có gói mở ra thấy cảnh báo + câu khóa
     ra.push(h('div', { class: 'tv-thuoc' },
@@ -267,6 +294,23 @@ function thuVienKieu() {
     + '.thu-vien .tv-canhbao{margin:12px 0 8px;padding:10px 12px;border-left:4px solid #d9a21b;background:#fff7e0;border-radius:8px;line-height:1.5}'
     + '.thu-vien details.tv-gap{margin:6px 0}'
     + '.thu-vien details.tv-gap>summary{border:1.5px solid var(--xanh);border-radius:12px;padding:10px 12px;color:var(--xanh-dam)}'
+    // ── 08/12/2026 sâu bệnh dạng thẻ (tiền tố tvsb-) ──
+    + '.thu-vien .tvsb-modau{margin:8px 0;font-size:14.5px;line-height:1.5;color:var(--xanh-dam);font-weight:600}'
+    + '.thu-vien .tvsb-the{margin:8px 0;padding:12px;background:#fff;border:1px solid var(--vien);border-radius:16px;min-width:0;overflow-wrap:anywhere}'
+    + '.thu-vien .tvsb-the h5{margin:0 0 6px;font-size:15px;line-height:1.3;color:var(--xanh-dam)}'
+    + '.thu-vien .tvsb-dong{margin:4px 0;font-size:14px;line-height:1.5}'
+    + '.thu-vien .tvsb-tri{margin:8px 0 4px;font-size:14px;font-weight:700;color:var(--xanh-dam)}'
+    + '.thu-vien .tvsb-buoc{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}'
+    + '.thu-vien .tvsb-buoc li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}'
+    + '.thu-vien .tvsb-buoc li i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--xanh-dam);color:#fff;font-style:normal;font-weight:700;font-size:12.5px;display:grid;place-items:center}'
+    + '.thu-vien .tvsb-buoc li span{min-width:0;padding-top:2px}'
+    + '.thu-vien details.tvsb-ng{margin:8px 0 0}'
+    + '.thu-vien details.tvsb-ng>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--xanh);list-style:none;gap:4px}'
+    + '.thu-vien details.tvsb-ng>summary::-webkit-details-marker{display:none}'
+    + '.thu-vien details.tvsb-ng>summary{display:inline-flex}.thu-vien details.tvsb-ng>summary::after{margin-left:2px}'
+    + '.thu-vien ul.tvsb-ng-ds{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45}'
+    + '.thu-vien ul.tvsb-ng-ds li{margin:3px 0;overflow-wrap:anywhere}'
+    + '.thu-vien .tvsb-tt{margin:8px 0;font-size:13.5px}'
     + '.thu-vien .tv-sb-nd{margin-top:8px}'
     + '.thu-vien.tv-sb{margin-top:10px}'
     // ── hướng C đợt 3: lưới thẻ bài + màn bài ──
