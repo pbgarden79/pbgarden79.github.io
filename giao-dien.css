@@ -372,6 +372,29 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .c-cham-cham i{width:6px;height:6px;border-radius:3px;background:#d6d1c2;transition:width var(--td-vua) var(--dc-ra),background var(--td-vua)}
 .c-cham-cham i.dang{width:18px;background:var(--pb-rung,#0e5a2c)}
 
+/* Hướng C – Chi tiết cây (đợt 2): ảnh dính trên cùng, tấm kem trượt lên, 5 nút tròn Cách chăm */
+.vl-chi-tiet.c-vao-phai{animation:ctVaoPhai 340ms var(--dc-ra) backwards}
+.vuon-luoi>.c-vao-trai{animation:ctVaoTrai 340ms var(--dc-ra) backwards}
+@keyframes ctVaoPhai{from{opacity:0;transform:translateX(32px)}}
+@keyframes ctVaoTrai{from{opacity:0;transform:translateX(-32px)}}
+.ct-anh.c-ct-anh{position:sticky;top:0;z-index:0;height:380px}
+.ct-anh.c-ct-anh .anh-cay figcaption{bottom:62px}
+.ct-anh.c-ct-anh .vl-lui{z-index:3}
+.man-than.c-tam{position:relative;z-index:1;margin:-52px -16px 0;background:var(--pb-kem,#f7f4ea);border-radius:28px 28px 0 0;padding:10px 16px 24px;box-shadow:0 -10px 30px -16px rgba(0,0,0,.35)}
+.c-tay{width:40px;height:5px;border-radius:3px;background:#d6d1c2;margin:0 auto 10px}
+.vl-nuoc{position:relative}
+.c-chon{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:8px -4px 0;padding:6px 4px}
+.c-chon::-webkit-scrollbar{display:none}
+.c-chon button{all:unset;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;width:64px;font-size:12px;font-weight:600;color:var(--pb-chu-phu,#5a6a5c);text-align:center;-webkit-tap-highlight-color:transparent}
+.c-chon button i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--pb-vien,#e8e4d8);color:var(--pb-rung,#0e5a2c);transition:transform var(--td-vua) var(--dc-nay),background var(--td-vua)}
+.c-chon button i .bt{background:none;color:inherit;width:auto;height:auto}.c-chon button i svg{width:24px;height:24px}
+.c-chon button:active{transform:scale(.95)}
+.c-chon button[aria-pressed="true"]{color:var(--pb-rung,#0e5a2c)}
+.c-chon button[aria-pressed="true"] i{background:var(--pb-rung,#0e5a2c);color:#fff;border-color:var(--pb-rung,#0e5a2c);transform:scale(1.08)}
+.c-loi-cham{background:#fff;border:1px solid var(--pb-vien,#e8e4d8);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;margin:6px 0 10px;min-height:72px}
+.c-loi-cham p{margin:0}.c-loi-cham p+p{margin-top:8px}
+.c-loi-cham.doi{animation:hvVao 360ms var(--dc-ra) both}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
   .c-bong,.hv-lay,.hv-zoom,.hv-xoay,.hv-tho,.c-giot::before{animation:none!important}
