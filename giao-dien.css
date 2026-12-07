@@ -322,7 +322,7 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .giot{position:absolute;left:50%;top:40%;width:10px;height:14px;margin-left:-5px;pointer-events:none;z-index:5;animation:hvGiot 820ms cubic-bezier(.3,.1,.6,1) var(--tre,0ms) both}
 .giot::before{content:"";position:absolute;inset:0;background:var(--pb-nuoc);clip-path:polygon(50% 0,100% 62%,92% 85%,70% 100%,30% 100%,8% 85%,0 62%)}
 @keyframes hvGiot{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1;transform:translate(calc(var(--x) * .3),-34px) scale(1)}100%{opacity:0;transform:translate(var(--x),46px) scale(.7)}}
-.gon{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55) 0 35%,transparent 36%);animation:hvGon 600ms var(--dc-ra) forwards;opacity:0}
+.hv-gon{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55) 0 35%,transparent 36%);animation:hvGon 600ms var(--dc-ra) forwards;opacity:0}
 @keyframes hvGon{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(2.4)}}
 .man.vao{animation:manVao 340ms var(--dc-ra) both;z-index:2;box-shadow:-12px 0 30px -18px rgba(0,0,0,.4)}
 @keyframes manVao{from{transform:translateX(100%)}}
@@ -372,6 +372,13 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .c-cham-cham i{width:6px;height:6px;border-radius:3px;background:#d6d1c2;transition:width var(--td-vua) var(--dc-ra),background var(--td-vua)}
 .c-cham-cham i.dang{width:18px;background:var(--pb-rung,#0e5a2c)}
 
+/* SỬA 08/12/2026 (iPhone co nhỏ cả trang): màn trượt vào từ phải làm trang rộng hơn màn hình lúc đang chạy → Safari thu nhỏ trang và giữ nguyên.
+   Cắt phần tràn ngang ở #app (clip không tạo khung cuộn nên ảnh sticky vẫn dính); máy chưa hỗ trợ clip thì chỉ mờ dần, không trượt ngang. */
+#app{overflow-x:clip}
+@keyframes ctMo{from{opacity:0}}
+@supports not (overflow-x:clip){
+  .vl-chi-tiet.c-vao-phai,.vuon-luoi>.c-vao-trai,.tv3-bai.c-vao-phai,.tv3 .c-vao-trai{animation-name:ctMo!important}
+}
 /* Hướng C – Chi tiết cây (đợt 2): ảnh dính trên cùng, tấm kem trượt lên, 5 nút tròn Cách chăm */
 .vl-chi-tiet.c-vao-phai{animation:ctVaoPhai 340ms var(--dc-ra) backwards}
 .vuon-luoi>.c-vao-trai{animation:ctVaoTrai 340ms var(--dc-ra) backwards}

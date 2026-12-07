@@ -27,7 +27,7 @@ function banGiot(nut) {
   if (hvGiam() || !nut) return;
   const cha = nut.parentElement || nut;
   const g = document.createElement('span');
-  g.className = 'gon';
+  g.className = 'hv-gon'; // (không dùng tên "gon": trùng ô gập details.gon có sẵn → làm cả trang rộng ra trên iPhone)
   nut.appendChild(g);
   setTimeout(() => g.remove(), 900);
   for (let i = 0; i < 6; i++) {
