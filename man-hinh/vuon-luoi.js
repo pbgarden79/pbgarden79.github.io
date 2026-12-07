@@ -27,12 +27,18 @@ function manHinhVuonLuoi(nd, ma, conHan) {
   vlKieu();
   if (typeof hnKieu === 'function') hnKieu(); // kiểu ô đếm .hn-o
   const vung = h('div', { class: 'vuon-luoi' }, h('p', { class: 'nho' }, 'Đang tải vườn…'));
-  let ds = null, chu = null, hn = null, tim = '', moPanel = '';
+  let ds = null, chu = null, hn = null, tim = '', moPanel = '', truocCT = null;
   const maChiTiet = () => { const m = location.hash.match(/^#vuon\/(.+)$/); return m ? decodeURIComponent(m[1]).toUpperCase() : ''; };
   const ve = () => {
     if (!ds || !chu) return;
     const m = maChiTiet(), c = m && ds.find(x => x.ma.toUpperCase() === m);
-    vung.replaceChildren(c ? veChiTiet(c) : veLuoi());
+    const dangCT = !!c;
+    const man = c ? veChiTiet(c) : veLuoi();
+    // Đợt 2 giao diện: đi tới chi tiết = trượt vào từ phải; về lưới = trượt vào từ trái (chỉ khi đổi màn, không phải lần vẽ lại)
+    if (truocCT !== null && truocCT !== dangCT && man.classList) man.classList.add(dangCT ? 'c-vao-phai' : 'c-vao-trai');
+    truocCT = dangCT;
+    vung.replaceChildren(man);
+    if (typeof demSo === 'function') demSo(vung);
   };
   const nap = moi => layVuon(moi).then(d => {
     ds = d.filter(c => nd.cay[c.cay]);
@@ -123,8 +129,10 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     if (!nd.combo[c.ma]) nd.combo[c.ma] = { cay: c.cay, goi: '', chau: '', gia_the: '' }; // van-de.js cần nd.combo[mã]
     // Kiểu B: ảnh lớn phủ đầu màn (nút quay lại dạng viên thuốc trắng trên ảnh, dòng ghi công ảnh viên mờ góc dưới – BẮT BUỘC giữ), thẻ trắng kéo lên đè chân ảnh
     const anhLon = typeof anhCay === 'function' ? anhCay(cay) : '';
+    // Hướng C: ảnh dính trên cùng (sticky), phóng chậm (hv-zoom); tấm kem .c-tam trượt lên che dần ảnh
+    if (anhLon && anhLon.querySelector) { const im = anhLon.querySelector('img'); if (im) im.classList.add('hv-zoom'); }
     const vo = h('div', { class: 'vl-chi-tiet' },
-      h('div', { class: 'ct-anh' }, anhLon || h('div', { class: 'vl-anh lon' }, h('span', {}, cay.bieu_tuong || '🌿')),
+      h('div', { class: 'ct-anh c-ct-anh' }, anhLon || h('div', { class: 'vl-anh lon' }, h('span', {}, cay.bieu_tuong || '🌿')),
         h('a', { class: 'vl-lui', href: '#vuon' }, C.quay_lai)));
 
     // Đầu: tên + mã + sức khỏe + ô số liệu
@@ -137,8 +145,8 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     // Ô đếm ngày: chỉ những mục có dữ liệu thật (nước = nhật ký chăm; ảnh = nhật ký ảnh trên máy)
     const oAnh = h('div', { class: 'vl-o', hidden: '' }, h('b', {}, '0'), h('span', {}, C.o_anh));
     const hang = h('div', { class: 'vl-hang-o' }, oDemNgay(hn, s),
-      h('div', { class: 'vl-o' }, h('b', {}, String(s.veNha)), h('span', {}, C.o_ve_nha)),
-      h('div', { class: 'vl-o' }, h('b', {}, String(t.ds.length)), h('span', {}, C.o_lan)), oAnh);
+      h('div', { class: 'vl-o' }, h('b', { 'data-dem': String(s.veNha) }, String(s.veNha)), h('span', {}, C.o_ve_nha)),
+      h('div', { class: 'vl-o' }, h('b', { 'data-dem': String(t.ds.length) }, String(t.ds.length)), h('span', {}, C.o_lan)), oAnh);
     if (conHan && typeof nkaDanhSach === 'function')
       nkaDanhSach(c.ma).then(a => { if (a.length) { oAnh.firstChild.textContent = String(a.length); oAnh.hidden = false; } }).catch(() => {});
     dau.append(hang);
@@ -150,12 +158,12 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     if (conHan) {
       if (t.cuoi === homNay()) nuoc.append(h('p', { class: 'bao xanh' }, C.da_hom_nay));
       else {
-        const nut = h('button', { class: 'nut', type: 'button' }, BTT(v.nut, 'nut'));
+        const nut = h('button', { class: 'nut hv-nay', type: 'button' }, BTT(v.nut, 'nut'));
         nut.onclick = async () => {
           nut.disabled = true; bao.className = 'bao'; bao.textContent = '';
           const r = await goiHam('ghi_cham', { p_ma: c.ma }, false);
-          if (r.ok && r.data && r.data.chu_shop) { bao.className = 'bao xanh'; bao.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof nkSauCham === 'function') nkSauCham(r.data); return; }
-          if (r.ok && r.data && r.data.ok) { bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 900); }
+          if (r.ok && r.data && r.data.chu_shop) { if (typeof banGiot === 'function') banGiot(nut); bao.className = 'bao xanh'; bao.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof nkSauCham === 'function') nkSauCham(r.data); return; }
+          if (r.ok && r.data && r.data.ok) { if (typeof banGiot === 'function') banGiot(nut); bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 1400); }
           else { nut.disabled = false; bao.textContent = v.loi; }
         };
         nuoc.append(h('p', { class: 'nho' }, v.huong_dan), nut, bao);
@@ -163,7 +171,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       if (typeof lichCham === 'function') nuoc.append(h('details', { class: 'gon vl-lich' }, h('summary', {}, BTT(C.lich)), lichCham(t)));
     } else nuoc.append(h('p', { class: 'vd-khoa' }, v.het_han));
     dau.append(nuoc);
-    const than = h('div', { class: 'man-than ct' }, dau);
+    const than = h('div', { class: 'man-than ct c-tam' }, h('div', { class: 'c-tay' }), dau);
     vo.append(than);
 
     // Lối sang: Nhật ký ảnh · Cây có vấn đề? · Hỏi shop (kèm mã cây)
@@ -195,8 +203,23 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     if (moPanel) { const b = cacNut.find(x => x._ten === moPanel); if (b) panel.append(b._ve()); else moPanel = ''; }
 
     // Cách chăm + nguồn (cay.json, chủ shop đã duyệt)
+    // Hướng C: Cách chăm = các nút tròn cuộn ngang (Ánh sáng / Tưới nước / Độ ẩm / Bón phân / An toàn), chạm nút nào hiện lời khuyên nút đó.
+    // Câu chữ lấy nguyên từ cay.json (chia nhóm theo biểu tượng đầu câu); nhóm không có câu nào thì không hiện nút.
+    const NHOM = [{ ten: 'Ánh sáng', bt: 'nang', em: ['☀', '🪴'] }, { ten: 'Tưới nước', bt: 'nuoc', em: ['💧', '🚫'] },
+      { ten: 'Độ ẩm', bt: 'am', em: ['💦', '🌡'] }, { ten: 'Bón phân', bt: 'phan', em: ['🧪'] }, { ten: 'An toàn', bt: 'an', em: ['🐾', '🧤'] }];
+    const nhom = NHOM.map(n => ({ ...n, ds: [] }));
+    cay.cham.forEach(d => { const e = Array.from(d)[0], g = nhom.find(n => n.em.includes(e)) || nhom[0]; g.ds.push(d); });
+    const co = nhom.filter(n => n.ds.length), mac = co.find(n => n.bt === 'nuoc') || co[0];
+    const loiCham = h('div', { class: 'c-loi-cham' });
+    const hienLoi = n => { loiCham.replaceChildren(...n.ds.map(d => h('p', {}, d))); loiCham.classList.remove('doi'); void loiCham.offsetWidth; loiCham.classList.add('doi'); };
+    const chon = h('div', { class: 'c-chon' }, ...co.map(n => {
+      const b = h('button', { type: 'button', class: 'hv-nay', 'aria-pressed': String(n === mac) }, h('i', {}, bt(n.bt)), n.ten);
+      b.onclick = () => { chon.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); hienLoi(n); };
+      return b;
+    }));
+    if (mac) hienLoi(mac);
     than.append(h('section', { class: 'the' }, h('h3', {}, BTT(C.cach_cham)),
-      h('ul', { class: 'cham' }, ...cay.cham.map(d => h('li', {}, d))),
+      co.length ? chon : '', co.length ? loiCham : '',
       cay.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...cay.nguon.flatMap((n, i) => [
         i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : ''));
     return vo;

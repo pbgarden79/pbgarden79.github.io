@@ -70,7 +70,7 @@ function hnTrangThai(c, cay) {
 /** Ô đếm ngày (xanh/cam/đỏ). */
 function oDemNgay(chu, s) {
   return h('div', { class: 'hn-o ' + s.mau },
-    h('b', {}, s.con === 0 ? (typeof bt === 'function' ? bt('nuoc', false, 'bt-nut') : '💧') : String(Math.abs(s.con))),
+    s.con === 0 ? h('b', {}, typeof bt === 'function' ? bt('nuoc', false, 'bt-nut') : '💧') : h('b', { 'data-dem': String(Math.abs(s.con)) }, String(Math.abs(s.con))),
     h('span', {}, s.con === 0 ? chu.viec.o_nay : s.con < 0 ? chu.viec.o_tre : chu.viec.o_con));
 }
 
