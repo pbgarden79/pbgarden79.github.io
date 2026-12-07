@@ -406,3 +406,9 @@ footer { font-size: var(--c-nho); color: #8a968b; }
   *,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
   .c-bong,.hv-lay,.hv-zoom,.hv-xoay,.hv-tho,.c-giot::before{animation:none!important}
 }
+
+/* T2 Thử thị trường (07/12/2026): thẻ giá dự kiến trong Góc cây */
+.gdk-ds{list-style:none;margin:8px 0;padding:0}
+.gdk-ds li{padding:4px 0;border-bottom:1px solid var(--vien)}
+.gdk .nut{display:block;text-align:center;text-decoration:none;margin:8px 0}
+.gdk-muc{display:flex;flex-direction:column;gap:6px}
