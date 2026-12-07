@@ -3,6 +3,21 @@
   "_ghi_chu": "Game Vườn Pb – Bước 3 'Góc cây của tôi' (thiết kế DE_XUAT_GAME_BUOC3.md, anh duyệt 02/12/2026). Góc nhà + ô đặt đồ (x = tâm ngang %, y = đường sàn % từ trên xuống, rong_cm = bề ngang khung cảnh tính bằng cm ở độ sâu của ô – đo theo phối cảnh 03/12/2026; ô den.ban = chỗ đặt đèn bàn trên bậu cửa/bàn/gờ tường). Món: cao_cm = chiều cao thật, hinh_cao = phần có vật trong khung hình (đo bằng máy) → mọi món đúng cỡ thật so với nhau. phoi_canh (từng góc): chan_troi = đường chân trời (% dọc), k → bề ngang khung ở đường sàn y = k / (y − chan_troi) cm, san_tu = mép sàn xa nhất (%); dùng khi khách GIỮ RỒI KÉO món trên sàn (to/nhỏ theo xa gần) + món + mốc sao + câu chữ. Món 'shop: true' = nhãn 'Có ở shop' và vào tin báo giá. 'sao' = số sao (tổng, Bước 2) cần để mở. 'day'/'dinh' = mép dưới/trên thật của hình (phần còn lại trong suốt). Ánh sáng: 1 ít sáng, 2 sáng dịu, 3 sáng nhiều, 4 nắng chiếu thẳng; đèn nâng 1 bậc khi mức ≤ 2 (nguồn: Illinois Extension).",
   "trang_thai": "Chủ shop DUYỆT nguyên văn toàn bộ câu chữ + tên món 02/12/2026; thêm huong_dan_keo + xep_lai (giữ rồi kéo) DUYỆT 02/12/2026 tối; thêm huong_dan_chinh + cu_* (thanh chỉnh cỡ/xoay mặt/đổi món) DUYỆT 03/12/2026",
   "bao_gia_bat": false,
+  "gia_dk": {
+    "_ghi_chu": "T2 Thử thị trường (07/12/2026): giá dự kiến anh Duy đưa 07/12; câu chữ chờ anh duyệt. Không quà/ưu đãi gắn vào nút (Hướng B).",
+    "tieu_de": "💬 Giá dự kiến các combo",
+    "gioi_thieu": "Dạ shop chưa mở bán, đây là giá dự kiến để anh/chị tham khảo ạ.",
+    "combo": [
+      { "ten": "Combo 1", "gia": "99.000đ" },
+      { "ten": "Combo 2", "gia": "199.000đ" },
+      { "ten": "Combo 3", "gia": "299.000đ" }
+    ],
+    "nut_dang_ky": "💌 Đăng ký nhận đợt đầu",
+    "dang_ky_huong_dan": "Dạ đợt đầu dự kiến sau Tết. Anh/chị nhắn shop qua Messenger để shop báo khi có hàng ạ.",
+    "messenger": "https://m.me/61596198000781?ref=DOT_DAU",
+    "hoi_gia": "Anh/chị thấy mức nào hợp lý nhất ạ?",
+    "cam_on": "Dạ shop đã ghi nhận, cảm ơn anh/chị ạ."
+  },
   "muc_sang": { "1": "ít sáng, bóng râm", "2": "sáng dịu", "3": "sáng nhiều, không nắng chiếu thẳng", "4": "có nắng chiếu thẳng" },
   "goc": [
     { "ma": "cua-so", "ten": "🪟 Cửa sổ", "hinh": "goc-cua-so.webp", "sang": 3, "canh_mua": true, "phoi_canh": { "chan_troi": 41.8, "k": 9703, "san_tu": 74 },
