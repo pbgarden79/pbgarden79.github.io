@@ -41,7 +41,9 @@
     o.append(sau);
     const vo = tao('div', 'vo-cai-app');
     vo.append(o);
-    document.querySelector('footer').before(vo);
+    const cho = document.getElementById('cho-cai-app'); // gọn tab (08/12/2026): có tab Thêm thì thẻ mời nằm trong dòng "Cài app…" của tab Thêm
+    if (cho) cho.append(vo); else document.querySelector('footer').before(vo);
+    document.dispatchEvent(new Event('cai-app-san-sang'));
   }
 
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); loiMoi = e; hien(); });

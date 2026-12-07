@@ -103,9 +103,11 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
 
   // HÔM NAY (man-hinh/hom-nay.js: chào + thời tiết + việc hôm nay + tiến độ), rồi nhắc sau bán + trang cây khi mở bằng mã (?c=)
   const coHomNay = typeof manHinhHomNay === 'function';
-  if (coHomNay) t['hom-nay'].append(manHinhHomNay(nd, ma, conHan));
+  // GỌN TAB (08/12/2026, man-hinh/gon-tab.js): Hôm nay chỉ 3 khối, Thêm gom nhóm. Thiếu gon-tab.js thì dùng cách ghép cũ bên dưới.
+  const gon = coHomNay && typeof gonHomNay === 'function' && typeof gonThem === 'function';
+  if (coHomNay && !gon) t['hom-nay'].append(manHinhHomNay(nd, ma, conHan));
   // QUÀ CHĂM CÂY (Bước 6, 05/12/2026): thẻ riêng ngay dưới "Việc hôm nay", KHÔNG nằm trong game (man-hinh/qua-thuong.js)
-  if (typeof qtThe === 'function') t['hom-nay'].append(qtThe(nd, conHan));
+  if (!gon && typeof qtThe === 'function') t['hom-nay'].append(qtThe(nd, conHan));
   // Thẻ gia hạn (03/12/2026, sửa lỗi 1 BAO_CAO_LOI_0312): có id="gia-han" để nút "Xem cách gia hạn" (#hom-nay/gia-han) kéo tới.
   // "Nhập mã của cây mới" → form kích hoạt hiện thay thẻ, có nút quay lại danh sách gói (lỗi 5).
   const theGiaHan = () => {
@@ -117,7 +119,8 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
     veGoi();
     return vungHH;
   };
-  if (ma) {
+  if (gon) gonHomNay(t['hom-nay'], nd, ma, conHan, theGiaHan); // đầu xanh + việc hôm nay + gợi ý theo ngày (+ quà nếu bật, + thẻ gia hạn nếu hết hạn)
+  else if (ma) {
     const phan = h('div', {});
     phan.append(manHinhSauBan(nd, ma)); // mốc ngày 3/7 + chấm sao: hiện cả khi đã hết hạn
     if (conHan) phan.append(manHinhCham(nd, ma), manHinhNangCao(nd, ma, han));
@@ -137,6 +140,8 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
   keoGiaHan();
   // NHẬT KÝ CHĂM CÂY (hướng B, man-hinh/nhat-ky-cham.js): thẻ nhật ký ở đầu Hôm nay + màn nhật ký (#hom-nay/nhat-ky). Thiếu file thì bỏ qua.
   if (typeof nkGanHomNay === 'function') nkGanHomNay(t['hom-nay'], nd, conHan);
+  // AI XEM ẢNH (08/12/2026): thẻ "🩺 Shop đã trả lời ảnh cây …" ở ĐẦU Hôm nay + chấm đỏ tab Cây có vấn đề? (man-hinh/van-de-tab.js). Thiếu file thì bỏ qua.
+  if (typeof hoiAnhMoiHomNay === 'function') hoiAnhMoiHomNay(t['hom-nay']);
 
   // VƯỜN (man-hinh/vuon-luoi.js: lưới thẻ cây + Chi tiết cây, cần hom-nay.js; thiếu file thì dùng kệ cũ ở vuon.js)
   t.vuon.append(typeof manHinhVuonLuoi === 'function' && typeof hnTrangThai === 'function' ? manHinhVuonLuoi(nd, ma, conHan) : manHinhVuon(nd, ma));
@@ -150,6 +155,8 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
     h('p', { class: 'nho' }, 'Dạ anh/chị chọn cây đang gặp vấn đề trong vườn bên dưới để xem dấu hiệu và cách xử lý ạ.')), manHinhVuon(nd, ''));
 
   // THÊM: gói của tôi, thư viện, hỏi shop, xem cây khác, quyền riêng tư
+  if (typeof gonThem === 'function') gonThem(t.them, nd, ma, han, conHan);
+  else {
   const goi = h('section', { class: 'the' }, h('h3', {}, BTT('⭐ Gói của tôi')),
     h('p', { class: 'han' + (conHan ? '' : ' den-han') }, conHan
       ? ['Còn ', h('span', { class: 'han-so' }, String(soNgayConLai(han))), ' ngày · dùng đến hết ' + ngayVN(han)] // số ngày cỡ 24 xanh rừng (đợt 4 nhóm 7), chữ giữ nguyên
@@ -161,6 +168,7 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
     theNhapMa(nd, '🔎 Xem cây khác'),
     h('section', { class: 'the' }, h('details', { class: 'gon' }, h('summary', {}, BTT('🔒 Quyền riêng tư')),
       h('p', { class: 'nho' }, nd.dongY), theXoaDuLieu(nd))));
+  }
 }
 
 /** Nút "Xóa dữ liệu của tôi" (mục Quyền riêng tư, 01/12/2026): xóa tên, đồng ý lưu, nhật ký chăm, đánh giá,
