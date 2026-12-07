@@ -27,12 +27,21 @@ function anhCay(cay) {
   const a = cay.anh;
   if (!a || !/^https:\/\//.test(a.link || '')) return '';
   const khung = h('figure', { class: 'anh-cay' },
-    h('img', { src: a.link, alt: 'Ảnh minh họa ' + cay.ten, loading: 'lazy', decoding: 'async' }),
+    h('img', { src: a.link, alt: 'Ảnh minh họa ' + cay.ten, loading: 'eager', decoding: 'async' }), // ảnh đầu trang (màn đầu) → tải ngay, hiện mờ dần (đợt A 08/12/2026)
     h('figcaption', { class: 'nho' }, 'Ảnh: ',
       a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' },
         [a.tac_gia, a.giay_phep, /wikimedia/.test(a.trang) ? 'Wikimedia Commons' : ''].filter(Boolean).join(', '))
         : [a.tac_gia, a.giay_phep].filter(Boolean).join(', ')));
-  khung.querySelector('img').onerror = () => khung.remove();
+  if (!document.getElementById('kieu-nc-anh')) { // khung ảnh đã có chỗ cố định (vuông 1/1); thêm hiện mờ dần
+    const st = document.createElement('style'); st.id = 'kieu-nc-anh';
+    st.textContent = '.anh-cay img{opacity:0;transition:opacity 260ms ease}.anh-cay.nc-da img{opacity:1}@media (prefers-reduced-motion:reduce){.anh-cay img{transition:none}}';
+    document.head.append(st);
+  }
+  const im = khung.querySelector('img'), da = () => khung.classList.add('nc-da');
+  im.onerror = () => khung.remove();
+  im.onload = da;
+  setTimeout(() => { if (im.complete && im.naturalWidth) da(); }, 0);
+  setTimeout(da, 6000); // chốt: không bao giờ để ảnh ẩn mãi
   return khung;
 }
 

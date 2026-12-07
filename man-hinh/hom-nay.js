@@ -25,7 +25,7 @@ function manHinhHomNay(nd, ma, conHan) {
   vung.append(h('div', { class: 'man-xanh c-xanh' }, hnBongLa(), chao, tt), h('div', { class: 'man-than hn-than' }, viec, goiY, typeof hdmTheMua === 'function' ? hdmTheMua() : ''));
   hnChu().then(chu => {
     const gio = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
-    chao.append(h('h2', {}, gio < 11 ? chu.chao.sang : gio < 18 ? chu.chao.chieu : chu.chao.toi),
+    chao.append(h('h2', {}, ...ncDinh(gio < 11 ? chu.chao.sang : gio < 18 ? chu.chao.chieu : chu.chao.toi)),
       h('p', { class: 'nho' }, hnThu(homNay()) + ', ' + ngayVN(homNay())));
     theThoiTiet(chu, tt);
     const ve = () => (vung.isConnected || !viec.firstChild ? layVuon() : Promise.reject(document.removeEventListener('vuon-doi', ve))).then(ds => {
@@ -98,12 +98,14 @@ function theViecHomNay(nd, chu, ds, conHan) {
   const baoChung = h('p', { class: 'bao' });
   const nhanNgay = x => x.s.con === 0 ? v.o_nay : Math.abs(x.s.con) + ' ' + (x.s.con < 0 ? v.o_tre : v.o_con);
   /** Nút giọt nước: gọi ghi_cham (chỉ khi còn hạn); khi xong đổi sang dấu ✓ + báo "đã ghi". lon = nút 68px của thẻ nổi bật. */
-  const lamNut = (x, khiXong, lon) => {
-    const nut = h('button', { class: lon ? 'ht-giot hv-nay' : 'gt-giot hv-nay hv-tho', type: 'button', 'aria-label': String(v.nut).replace(/^\S+\s/, '') }, bt('nuoc'));
+  // Đợt A (08/12/2026): nút lớn có vòng nước quanh nút; nút nhỏ ở hàng dùng vòng quanh ảnh (vongNgoai). Bấm → giọt rơi, hóa ✓, vòng đầy lại.
+  const lamNut = (x, khiXong, lon, vongNgoai) => {
+    const vong = lon ? ncVong(x.s, x.cay, 'nc-quanh') : vongNgoai;
+    const nut = h('button', { class: lon ? 'ht-giot hv-nay' : 'gt-giot hv-nay hv-tho', type: 'button', 'aria-label': String(v.nut).replace(/^\S+\s/, '') }, lon ? vong : '', h('span', { class: 'nc-ic' }, bt('nuoc')));
     nut.onclick = async () => {
       nut.disabled = true; baoChung.className = 'bao'; baoChung.textContent = '';
       const r = await goiHam('ghi_cham', { p_ma: x.c.ma }, false);
-      const xong = () => { if (typeof banGiot === 'function') banGiot(nut); nut.classList.add('xong'); nut.classList.remove('hv-tho'); nut.replaceChildren(bt('viec')); khiXong(); };
+      const xong = () => { if (typeof banGiot === 'function') banGiot(nut); nut.classList.add('xong'); nut.classList.remove('hv-tho'); ncXong(nut, vong); khiXong(); };
       if (r.ok && r.data && r.data.chu_shop) { xong(); baoChung.className = 'bao xanh'; baoChung.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof nkSauCham === 'function') nkSauCham(r.data); return; }
       if (r.ok && r.data && r.data.ok) { xong(); if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 1400); }
       else { nut.disabled = false; baoChung.className = 'bao'; baoChung.textContent = v.loi; }
@@ -119,7 +121,7 @@ function theViecHomNay(nd, chu, ds, conHan) {
   const nut0 = conHan ? lamNut(x0, () => { duoi.replaceChildren(h('span', { class: 'ht-da-ghi' }, bt('viec'), v.da_ghi)); }, true) : '';
   const noi = h('section', { class: 'ht-noi hv-vao', style: '--i:1' },
     h('a', { class: 'ht-viec-anh', href: '#vuon/' + encodeURIComponent(x0.c.ma), 'aria-label': x0.cay.ten },
-      typeof vlAnhNho === 'function' ? vlAnhNho(x0.cay) : h('div', { class: 'vl-anh' }, h('span', {}, x0.cay.bieu_tuong || '🌿')),
+      typeof vlAnhNho === 'function' ? vlAnhNho(x0.cay, true) : h('div', { class: 'vl-anh' }, h('span', {}, x0.cay.bieu_tuong || '🌿')), // thẻ đầu nằm ngay màn đầu → tải ngay, không lazy
       chipTren, h('div', { class: 'ht-viec-ten' }, h('b', {}, tenNgan), h('span', {}, x0.c.ma + (x0.s.t.cuoi ? ' · lần cuối ' + ngayVN(x0.s.t.cuoi) : '')))),
     nut0, duoi, ghiCong(x0.cay));
   const goc = h('div', { class: 'ht-viec' }, noi);
@@ -129,10 +131,12 @@ function theViecHomNay(nd, chu, ds, conHan) {
     const the = h('section', { class: 'ht-the hv-vao', style: '--i:2' });
     can.slice(1).forEach(x => {
       const chip = h('span', { class: 'c-chip gt-chip ' + x.s.mau }, nhanNgay(x));
+      const vong = ncVong(x.s, x.cay, 'nc-quanh-anh');
       const hang = h('div', { class: 'gt-viec' },
-        h('a', { class: 'gt-anh', href: '#vuon/' + encodeURIComponent(x.c.ma), 'aria-label': x.cay.ten }, typeof vlAnhNho === 'function' ? vlAnhNho(x.cay) : h('div', { class: 'vl-anh' }, h('span', {}, x.cay.bieu_tuong || '🌿'))),
+        h('div', { class: 'nc-av' }, vong,
+          h('a', { class: 'gt-anh', href: '#vuon/' + encodeURIComponent(x.c.ma), 'aria-label': x.cay.ten }, typeof vlAnhNho === 'function' ? vlAnhNho(x.cay) : h('div', { class: 'vl-anh' }, h('span', {}, x.cay.bieu_tuong || '🌿')))),
         h('div', { class: 'gt-ten' }, h('b', {}, vlTen(x.cay)), h('span', { class: 'nho' }, x.c.ma + (x.s.t.cuoi ? ' · lần cuối ' + ngayVN(x.s.t.cuoi) : '')), chip, ghiCong(x.cay)));
-      if (conHan) hang.append(lamNut(x, () => { chip.className = 'c-chip gt-chip ghi'; chip.textContent = v.da_ghi; }, false));
+      if (conHan) hang.append(lamNut(x, () => { chip.className = 'c-chip gt-chip ghi'; chip.textContent = v.da_ghi; }, false, vong));
       the.append(hang);
     });
     goc.append(the);
@@ -217,7 +221,7 @@ function hnBieuTuong(k) {
   if (/snow|sleet/.test(k)) return '🌨️';
   if (/showers/.test(k) || k === 'lightrain') return '🌦️';
   if (/rain/.test(k)) return '🌧️';
-  if (k === 'fog') return '🌫️';
+  if (k === 'fog') return '☁️'; // 🌫️ hiện thành ô xám mờ trên nền xanh → dùng ☁️ (chip nhiệt độ dùng nét riêng: ncIcThoiTiet)
   if (k === 'cloudy') return '☁️';
   if (k === 'partlycloudy') return '⛅';
   if (k === 'fair') return '🌤️';
@@ -248,18 +252,122 @@ function theThoiTiet(chu, the) {
     du.onclick = () => { const bat = mo.hidden; mo.hidden = !bat; du.setAttribute('aria-expanded', String(bat)); du.classList.toggle('mo', bat); };
     the.replaceChildren(
       h('div', { class: 'c-kinh' },
-        h('span', { class: 'lon' }, hnBieuTuong(s.bt), h('span', { 'data-dem': String(s.nhiet) }, String(s.nhiet)), '°'),
+        h('span', { class: 'lon' }, ncIcThoiTiet(s.bt), h('span', { 'data-dem': String(s.nhiet) }, String(s.nhiet)), '°'),
         s.am !== null ? h('span', {}, bt('nuoc', false, 'bt-nho'), s.am + '%') : '',
         h('span', {}, bt('ghim', false, 'bt-nho'), noi)),
       du,
       s.nong || s.mua ? h('p', { class: 'hn-nhac' + (s.nong ? ' nong' : ' mua') }, loi) : '', // nắng nóng / mưa: lời nhắc luôn hiện (có ích cho việc tưới)
       s.nong || s.mua ? (c.xem_them ? h('p', { class: 'nho' }, c.xem_them) : '') : '',
       mo);    if (typeof demSo === 'function') demSo(the);
+    ncTroi(the.closest('.man-xanh'), s.bt);
   }).catch(() => the.replaceChildren(h('h3', {}, BTT(c.tieu_de)), h('p', { class: 'nho' }, c.loi)));
+}
+
+// ───────────── Đợt A giao diện (08/12/2026): vòng nước · giọt rơi hóa ✓ · đầu xanh theo trời · chữ chào dính biểu tượng ─────────────
+// Tiền tố nc-. Chỉ animate transform/opacity, 200–300 ms; "Giảm chuyển động" → bỏ chuyển động (chỉ đổi màu/hiện thẳng). Không đổi chữ khách thấy.
+
+/** Giữ 2 từ cuối + biểu tượng dính nhau ("anh/chị 🌿") để 🌿 không rớt xuống dòng riêng. Trả mảng con cho h(). */
+function ncDinh(chu) {
+  const m = String(chu).match(/^(.*\S)\s+(\S+\s+\S+)$/);
+  return m ? [m[1] + ' ', h('span', { class: 'nc-dinh' }, m[2].replace(/\s+/, ' '))] : [chu]; // khoảng trắng giữa 2 từ cuối = NBSP
+}
+
+/** Biểu tượng nét cho thời tiết (mã MET) – thay emoji trong chip nhiệt độ. */
+function ncIcThoiTiet(ma) {
+  if (typeof bt !== 'function') return hnBieuTuong(ma);
+  const dem = /_night$/.test(ma), k = String(ma).replace(/_(day|night|polartwilight)$/, '');
+  const ten = !k ? 'la' : /thunder|rain|shower|sleet|snow/.test(k) ? 'mua' : k === 'fog' ? 'suong' : k === 'cloudy' ? 'may'
+    : (k === 'partlycloudy' || k === 'fair') ? (dem ? 'may' : 'nangmay') : dem ? 'trang' : 'nang';
+  return bt(ten, false, 'nc-ic-tt');
+}
+
+/** Vòng nước: đầy lúc vừa kiểm nước, vơi dần theo số ngày tới hẹn (s = hnTrangThai, dùng số đã có). lop = nc-quanh (quanh nút) / nc-quanh-anh / nc-huy. */
+function ncVong(s, cay, lop) {
+  const C = 2 * Math.PI * 21, ck = Math.max(1, +cay.kiem_tra_ngay || 7);
+  const day = s.t.cuoi === homNay() ? 1 : Math.max(0, Math.min(1, s.con / ck));
+  const o = document.createElement('span');
+  o.className = 'nc-vong ' + s.mau + (lop ? ' ' + lop : '');
+  o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = '<svg viewBox="0 0 48 48" focusable="false"><circle class="nc-v-nen" cx="24" cy="24" r="21"/><circle class="nc-v-full" cx="24" cy="24" r="21"/>'
+    + (day > 0.01 ? '<circle class="nc-v-cung" cx="24" cy="24" r="21" transform="rotate(-90 24 24)" stroke-dasharray="' + (day * C).toFixed(1) + ' ' + C.toFixed(1) + '"/>' : '') + '</svg>';
+  return o;
+}
+
+/** Bấm nút giọt: giọt rơi → hóa ✓ → vòng nước đầy lại. Giảm chuyển động: hiện ✓ thẳng. */
+function ncXong(nut, vong) {
+  const ic = nut.querySelector('.nc-ic');
+  if (vong) vong.classList.add('nc-day');
+  if (!ic) return;
+  const hien = () => { ic.replaceChildren(bt('viec')); ic.classList.remove('nc-roi'); ic.classList.add('nc-hien'); };
+  if (typeof hvGiam === 'function' && hvGiam()) return hien();
+  ic.classList.add('nc-roi');
+  setTimeout(hien, 220);
+}
+
+/** Đầu xanh "sống" theo thời tiết đang hiện: mưa = vài giọt mờ rơi chậm · nắng = vệt sáng nhẹ · đêm = tối dịu. ma = mã MET hiện ở chip. */
+function ncTroi(xanh, ma) {
+  if (!xanh) return;
+  ma = String(ma || '');
+  const gio = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
+  const kieu = /rain|shower|sleet|thunder|drizzle/.test(ma) ? 'mua' : (/_night$/.test(ma) || gio >= 18 || gio < 5) ? 'dem'
+    : /^(clearsky|fair|partlycloudy)/.test(ma) ? 'nang' : '';
+  xanh.querySelectorAll('.nc-troi').forEach(e => e.remove());
+  if (!kieu) return;
+  const d = h('div', { class: 'nc-troi nc-troi-' + kieu, 'aria-hidden': 'true' });
+  if (kieu === 'mua') for (let i = 0; i < 7; i++) {
+    const g = h('i', {});
+    g.style.left = (6 + i * 14 + (i % 2) * 3) + '%'; g.style.animationDelay = (-i * 0.9) + 's'; g.style.animationDuration = (3.6 + (i % 3) * 0.7) + 's';
+    d.append(g);
+  }
+  if (kieu === 'dem') for (let i = 0; i < 5; i++) {
+    const g = h('i', {});
+    g.style.left = (12 + i * 19) + '%'; g.style.top = (10 + (i * 37) % 60) + '%'; g.style.animationDelay = (-i * 1.3) + 's';
+    d.append(g);
+  }
+  xanh.prepend(d);
+}
+
+function ncKieu() {
+  if (document.getElementById('kieu-nc')) return;
+  const s = document.createElement('style');
+  s.id = 'kieu-nc';
+  s.textContent = '.nc-dinh{white-space:nowrap}'
+    // chip nhiệt độ: biểu tượng nét + dấu ° sát số
+    + '.c-kinh>span.lon{gap:0}.c-kinh .nc-ic-tt{display:inline-flex;width:26px;height:26px;margin-right:7px}.c-kinh .nc-ic-tt svg{width:26px;height:26px;stroke-width:1.7}'
+    // vòng nước
+    + '.nc-vong{display:block;position:absolute;pointer-events:none;inset:0}.nc-vong svg{display:block;width:100%;height:100%;overflow:visible}'
+    + '.nc-vong circle{fill:none;stroke-width:3;stroke-linecap:round}'
+    + '.nc-v-nen{stroke:rgba(110,130,110,.28)}.nc-v-cung{stroke:#5fae3a;transition:opacity 240ms ease}.sap .nc-v-cung,.nc-vong.sap .nc-v-cung{stroke:#f0a63c}.tre .nc-v-cung,.nc-vong.tre .nc-v-cung{stroke:#e0533d}'
+    + '.nc-vong.tre .nc-v-nen{stroke:rgba(224,83,61,.35)}'
+    + '.nc-v-full{stroke:#5fae3a;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.9);transition:opacity 260ms ease,transform 260ms var(--dc-nay,ease)}'
+    + '.nc-day .nc-v-full{opacity:1;transform:none}.nc-day .nc-v-cung{opacity:0}.nc-vong.nc-day .nc-v-nen{stroke:rgba(110,130,110,.28)}'
+    + '.nc-quanh{inset:-14px}.nc-quanh circle{stroke-width:2.6}'
+    + '.nc-av{position:relative;flex:none;width:84px;height:84px}.nc-av .gt-anh{position:absolute;left:9px;top:9px;width:66px;height:66px;border-radius:50%}'
+    + '.nc-huy{inset:auto 8px 8px auto;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2}'
+    + '.nc-huy svg{position:absolute;inset:2px;width:38px;height:38px}.nc-huy .bt{position:relative;width:auto;height:auto;background:none;color:var(--pb-nuoc,#2f7fc1)}.nc-huy .bt svg{position:static;width:18px;height:18px}'
+    // giọt rơi → ✓
+    + '.nc-ic{display:grid;place-items:center;position:relative;z-index:1}'
+    + '.nc-roi{animation:ncRoi 220ms cubic-bezier(.5,0,1,.6) forwards}@keyframes ncRoi{to{transform:translateY(16px) scale(.75);opacity:0}}'
+    + '.nc-hien{animation:ncHien 260ms var(--dc-nay,ease) both}@keyframes ncHien{from{transform:scale(.4);opacity:0}}'
+    // đầu xanh theo trời
+    + '.man-xanh.c-xanh>div.nc-troi{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}'
+    + '.nc-troi-mua i{position:absolute;top:-14px;width:5px;height:9px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:rgba(190,225,255,.5);opacity:0;animation:ncMua 4s linear infinite}'
+    + '@keyframes ncMua{0%{opacity:0;transform:translateY(0)}15%{opacity:.5}85%{opacity:.35}100%{opacity:0;transform:translateY(250px)}}'
+    + '.nc-troi-nang::before{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,228,150,.55),rgba(255,228,150,0) 68%);animation:ncNang 9s ease-in-out infinite alternate}'
+    + '@keyframes ncNang{from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1.08)}}'
+    + '.nc-troi-nang::after{content:"";position:absolute;left:-60%;top:0;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.11),transparent);animation:ncVet 14s ease-in-out infinite}'
+    + '@keyframes ncVet{from{transform:translateX(0)}to{transform:translateX(420%)}}'
+    + '.nc-troi-dem{background:linear-gradient(180deg,rgba(5,16,38,.42),rgba(5,16,38,.14))}'
+    + '.nc-troi-dem i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e8f1ff;opacity:.15;animation:ncSao 5s ease-in-out infinite alternate}'
+    + '@keyframes ncSao{to{opacity:.7}}'
+    + '@media (prefers-reduced-motion:reduce){.nc-troi i,.nc-troi::before,.nc-troi::after,.nc-roi,.nc-hien{animation:none!important}.nc-troi-mua i{display:none}.nc-troi-dem i{opacity:.4}.nc-troi-nang::after{display:none}'
+    + '.nc-v-full,.nc-v-cung{transition:none!important}.nc-v-full{transform:none}}';
+  document.head.append(s);
 }
 
 /** Kiểu riêng của màn Hôm nay (để ở đây cho khỏi sửa giao-dien.css). Dùng biến màu trạng thái --ok/--sap/--tre (bước 1). */
 function hnKieu() {
+  ncKieu();
   if (document.getElementById('kieu-hom-nay')) return;
   const s = document.createElement('style');
   s.id = 'kieu-hom-nay';

@@ -14,13 +14,20 @@ const VL_TT = { ok: 'Ổn', sap: 'Sắp tới hẹn', tre: 'Cần xem' }; // chi
 const CT_CHU = { cham: 'Chăm sóc', lich: 'Lịch', anh: 'Ảnh' };
 
 /** Ảnh loại cây (mục "anh" trong cay.json); không có / lỗi tải → biểu tượng trên nền xanh. */
-function vlAnhNho(cay) {
+function vlAnhNho(cay, uuTien) {
+  // Đợt A (08/12/2026): khung vuông giữ chỗ cố định (không nhảy khi tải), ảnh hiện mờ dần khi tải xong (class nc-da), khung xương chỉ ở lưới Vườn (.nc-cho);
+  // ảnh dưới màn đầu tải lười (lazy), ảnh nằm ngay màn đầu (uuTien = true) tải ngay.
   const o = h('div', { class: 'vl-anh' }, h('span', {}, cay.bieu_tuong || '🌿'));
   const a = cay.anh;
   if (a && /^https:\/\//.test(a.link || '')) {
-    const img = h('img', { src: a.link, alt: '', loading: 'lazy', decoding: 'async' });
-    img.onerror = () => img.remove();
+    const img = h('img', { src: a.link, alt: '', loading: uuTien ? 'eager' : 'lazy', decoding: 'async' });
+    const da = () => { o.classList.remove('nc-cho'); o.classList.add('nc-da'); };
+    o.classList.add('nc-cho');
+    img.onload = da;
+    img.onerror = () => { img.remove(); o.classList.remove('nc-cho'); };
     o.append(img);
+    setTimeout(() => { if (img.complete && img.naturalWidth) da(); }, 0); // ảnh có sẵn trong bộ nhớ đệm
+    setTimeout(da, 6000); // chốt: không bao giờ để ảnh ẩn mãi
   }
   return o;
 }
@@ -113,6 +120,11 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     // Hoàn thiện đợt 2: ảnh THẬT vuông, chip trạng thái (Ổn / Sắp tới hẹn / Cần xem – chữ duyệt 06/12, bỏ emoji) đè góc ảnh, cây cần kiểm tra có viền cam
     const anh = vlAnhNho(x.cay);
     anh.append(h('span', { class: 'ht-tt kinh ' + s.mau }, h('i', {}), VL_TT[s.mau]));
+    if (typeof ncVong === 'function') { // vòng nước ở góc ảnh: đầy = vừa kiểm nước, vơi dần tới hẹn
+      const huy = ncVong(s, x.cay, 'nc-huy');
+      huy.append(bt('nuoc'));
+      anh.append(huy);
+    }
     return h('a', { class: 'vl-the' + (x.c.ma === ma ? ' dang-xem' : '') + (s.mau !== 'ok' ? ' ht-can' : ''), href: '#vuon/' + encodeURIComponent(x.c.ma),
       'data-ma': x.c.ma, 'data-tim': (x.c.ma + vlTen(x.cay)).toUpperCase().replace(/[^A-Z0-9]/g, '') },
       anh, h('b', {}, vlTen(x.cay)), h('span', { class: 'nho' }, x.c.ma),
@@ -291,6 +303,11 @@ function vlKieu() {
     + '.vl-chan{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;margin:16px 0 4px;font-size:13px}'
     + '.vl-nguon{width:100%;text-align:center}.vl-nguon>summary{display:inline-flex;color:var(--nhat);cursor:pointer;list-style:none}.vl-nguon>summary::after{display:none!important}.vl-nguon>summary::-webkit-details-marker{display:none}'
     + '.vl-loi-nho{color:var(--xanh-dam);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px}.vl-loi-nho .bt-t{gap:6px}.vl-loi-nho .bt{width:22px;height:22px;border-radius:7px}.vl-loi-nho .bt svg{width:14px;height:14px}'
-    + '.vl-hoi-nho{text-align:center}';
+    + '.vl-hoi-nho{text-align:center}'
+    // ── đợt A (08/12/2026): ảnh hiện mờ dần + khung xương (chỉ lưới Vườn) ──
+    + '.vl-anh img{opacity:0;transition:opacity 260ms ease}.vl-anh.nc-da img{opacity:1}'
+    + '.vl-the .vl-anh.nc-cho::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:ncXuong 1.4s ease-in-out infinite}'
+    + '@keyframes ncXuong{from{transform:translateX(-100%)}to{transform:translateX(100%)}}'
+    + '@media (prefers-reduced-motion:reduce){.vl-the .vl-anh.nc-cho::before{animation:none!important;transform:none;background:rgba(255,255,255,.35)}.vl-anh img{transition:none}}';
   document.head.append(s);
 }
