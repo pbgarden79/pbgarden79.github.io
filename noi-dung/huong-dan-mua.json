@@ -1,0 +1,68 @@
+{
+  "_ghi_chu": "Mục 'Hướng dẫn trồng cây trong nhà' (đợt 1 hoàn thiện tổng thể, 08/12/2026). Chữ anh Duy DUYỆT nguyên văn 07/12/2026 (DE_XUAT_HOAN_THIEN.md mục 6). Sửa chữ ở đây, không đụng code. Chữ chip mùa lấy từ nhat-ky-cham.json (mua).",
+  "nhan": "Hướng dẫn trồng cây trong nhà",
+  "tieu_de": "Cây nhà mình qua 4 mùa",
+  "gioi_thieu": "Dạ đặt cây chỗ nào, mỗi mùa chăm khác gì ạ.",
+  "xem": "Xem hướng dẫn",
+  "lui": "Thêm",
+  "minh_hoa": "Hình minh họa",
+  "chon_mua": "Dạ anh/chị chọn mùa để xem cách chăm ạ:",
+  "muc_cham": "Mùa này chăm thế nào",
+  "muc_dat": "Đặt cây chỗ nào",
+  "vuot": "vuốt ›",
+  "doc_bai": "Đọc bài đầy đủ trong Thư viện",
+  "nguon_dong": "Nguồn: ĐH Florida (UF/IFAS) · Virginia Tech · ĐH Wisconsin",
+  "bai_mua": { "xuan": "mua-nang-nong-nha-trang", "he": "mua-nang-nong-nha-trang", "thu": "mua-mua-nha-trang", "dong": "mua-mua-nha-trang" },
+  "mua": {
+    "xuan": {
+      "thang": "Tháng 1–3", "bt": "nang", "mau": "vang",
+      "tom": "Trời mát, ít mưa, cây bắt đầu ra lá mới ạ.",
+      "meo": [
+        { "bt": "nuoc", "mau": "nuoc", "ten": "Nước", "cau": "Dạ tưới khi đất mặt khô 2–3 cm, sờ đất trước mỗi lần ạ." },
+        { "bt": "nang", "mau": "vang", "ten": "Ánh sáng", "cau": "Dạ đặt chỗ sáng dịu, tránh nắng chiếu thẳng ạ." },
+        { "bt": "phan", "mau": "", "ten": "Bón phân", "cau": "Dạ thấy lá non thì bón phân nhẹ 2–4 tuần/lần ạ." }
+      ]
+    },
+    "he": {
+      "thang": "Tháng 4–7", "bt": "nang", "mau": "vang",
+      "tom": "Nắng nóng, đất khô nhanh hơn ạ.",
+      "meo": [
+        { "bt": "nuoc", "mau": "nuoc", "ten": "Nước", "cau": "Dạ xem đất hoặc bể nước thường hơn mùa mưa ạ." },
+        { "bt": "nang", "mau": "vang", "ten": "Ánh sáng", "cau": "Dạ dời cây khỏi chỗ nắng chiều hắt qua kính ạ." },
+        { "bt": "gio", "mau": "", "ten": "Gió máy lạnh", "cau": "Dạ đừng để cây ngay luồng gió máy lạnh thổi thẳng ạ." }
+      ]
+    },
+    "thu": {
+      "thang": "Tháng 8–9", "bt": "nang", "mau": "vang",
+      "tom": "Bắt đầu chuyển mưa, trời ẩm dần ạ.",
+      "meo": [
+        { "bt": "nuoc", "mau": "nuoc", "ten": "Nước", "cau": "Dạ giảm dần nước, đất còn ẩm thì chưa tưới ạ." },
+        { "bt": "nang", "mau": "vang", "ten": "Ánh sáng", "cau": "Dạ trời âm u thì đưa cây lại gần chỗ sáng ạ." },
+        { "bt": "gio", "mau": "", "ten": "Thoáng gió", "cau": "Dạ để các chậu cách nhau cho thoáng gió ạ." }
+      ]
+    },
+    "dong": {
+      "thang": "Tháng 10–12 · mùa mưa", "bt": "mua", "mau": "nuoc",
+      "tom": "Mùa mưa: cây uống ít nước, dễ úng rễ nhất ạ.",
+      "meo": [
+        { "bt": "nuoc", "mau": "nuoc", "ten": "Nước", "cau": "Dạ tưới thưa, nước đọng ở đĩa lót thì đổ đi ạ." },
+        { "bt": "nang", "mau": "vang", "ten": "Ánh sáng", "cau": "Dạ đưa cây gần chỗ sáng hơn, vẫn tránh nắng gắt ạ." },
+        { "bt": "mua", "mau": "", "ten": "Giờ tưới", "cau": "Dạ tưới buổi sáng để đất kịp ráo trước khi tối ạ." }
+      ]
+    }
+  },
+  "goc": [
+    { "hinh": "goc-cua-so", "ten": "Gần cửa sổ có rèm", "tt": "ok", "nhan": "Tốt nhất",
+      "cau": "Dạ sáng dịu qua rèm, cây lá ưa nhất ạ.", "cau_he": "Dạ mùa nắng thì kéo rèm hoặc lùi xa kính 1 m ạ.",
+      "cay": { "w": 34, "l": 44, "b": 6 } },
+    { "hinh": "goc-phong-khach", "ten": "Giữa phòng khách", "tt": "ok", "nhan": "Được",
+      "cau": "Dạ cách cửa sổ 1–2 m, phòng sáng là cây ổn ạ.",
+      "cay": { "w": 34, "l": 52, "b": 8 } },
+    { "hinh": "goc-ban-lam-viec", "ten": "Bàn làm việc", "tt": "sap", "nhan": "Dễ thiếu sáng",
+      "cau": "Dạ xa cửa sổ thì cây hay ra lá nhỏ, thân vươn dài ạ.",
+      "cay": { "w": 26, "l": 30, "b": 40 } },
+    { "hinh": "goc-ban-cong", "ten": "Ban công", "tt": "tre", "nhan": "Cẩn thận",
+      "cau": "Dạ chỉ để chỗ có mái che, tránh nắng trưa ạ.", "cau_mua": "Dạ mùa mưa nên đưa cây vào trong, tránh mưa tạt ạ.",
+      "cay": { "w": 34, "l": 33, "b": 10 } }
+  ]
+}
