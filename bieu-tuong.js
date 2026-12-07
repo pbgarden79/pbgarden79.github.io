@@ -27,6 +27,12 @@ const BT_NET = {
   chau: '<path d="M6.5 14h11l-1.6 7H8.1z"/><path d="M12 14V9"/><path d="M12 10c0-3.3 2.2-5.5 6.5-5.5 0 3.3-2.2 5.5-6.5 5.5z"/><path d="M12 11.5c0-2.7-1.8-4.5-5.5-4.5 0 2.7 1.8 4.5 5.5 4.5z"/>',
   lui: '<path d="M14.5 6 8.5 12l6 6"/>',
   toi: '<path d="M9.5 6l6 6-6 6"/>',
+  // 5 nét mới (hoàn thiện tổng thể đợt 1, chép từ thiet-ke/mau-hoan-thien.html)
+  hoi: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.3 2.4c-.6.3-.9.8-.9 1.4v.5M12 16.6v.3"/>',
+  luoi: '<rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/>',
+  gio: '<path d="M4 9h10.5a2.5 2.5 0 1 0-2.5-2.5M4 13h13.5a2.5 2.5 0 1 1-2.5 2.5M4 17h6"/>',
+  dt: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
+  bo: '<ellipse cx="12" cy="13.5" rx="4.5" ry="5.5"/><path d="M12 8V19M8 5.5l2 2.5M16 5.5l-2 2.5M7.5 12H4.5M19.5 12h-3M7.5 16l-2.5 1.5M16.5 16l2.5 1.5"/>',
 };
 // emoji đầu chuỗi → [tên biểu tượng, màu cam?]
 const BT_EMOJI = {

@@ -412,3 +412,100 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .gdk-ds li{padding:4px 0;border-bottom:1px solid var(--vien)}
 .gdk .nut{display:block;text-align:center;text-decoration:none;margin:8px 0}
 .gdk-muc{display:flex;flex-direction:column;gap:6px}
+
+/* ===== HOÀN THIỆN TỔNG THỂ – ĐỢT 1 (08/12/2026; anh Duy duyệt 07/12; mẫu thiet-ke/mau-hoan-thien.html) =====
+   Bộ quy chuẩn Q1–Q9 + đầu xanh chuẩn + Thêm + "Cây nhà mình qua 4 mùa". Lớp mới đều có tiền tố ht-. */
+:root{
+  --pb-rung2:#16733a; --pb-nuoc:#2f7fc1;
+  /* Q1 – chữ: 5 cỡ (26 tiêu đề màn · 18 tiêu đề thẻ · 16 chính · 15 phụ · 13 chỉ nhãn thanh tab + dòng nguồn) */
+  --c-man:26px; --c-the:18px; --c-than:16px; --c-phu:15px; --c-nho:13px;
+  --pb-chu-phu:#45564a; /* xám đậm hơn #5a6a5c cũ → đọc rõ ngoài nắng */
+  --q-l:16px; --q-k-the:12px; --q-k-muc:28px;
+  --q-bo:20px; --q-bo-lon:24px; --q-bo-nut:16px;
+  --q-bong:0 2px 10px rgba(14,90,44,.07); --q-bong-lon:0 12px 30px rgba(14,90,44,.22);
+}
+/* Q4 – khi có thanh tab: bỏ dải trắng "Pb Garden 79…" và dòng chân trang (trang chưa kích hoạt vẫn giữ: câu đếm ẩn danh nằm ở chân trang đó) */
+body.co-tab>header,body.co-tab>footer{display:none}
+body.co-tab main{padding-top:0}
+/* Q6 – nút: chính cao 54 bo 16 · viền */
+.nut{min-height:54px;border-radius:var(--q-bo-nut);font-size:var(--c-than);font-weight:800}
+.nut.phu{border-color:#cfe0c8}
+.ht-nut{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:var(--q-bo-nut);font-size:var(--c-than);font-weight:800;background:var(--pb-rung);color:#fff;text-decoration:none}
+.ht-nut.vien{background:#fff;color:var(--pb-rung);border:1.5px solid #cfe0c8}
+.ht-nut .bt{background:none;color:inherit;width:auto;height:auto}
+/* Q9 – ô biểu tượng 4 màu: xanh nhạt (mặc định) · cam · xanh nước · vàng */
+.bt.ht-nuoc{background:#e6f0fa;color:var(--pb-nuoc)}
+.bt.ht-vang{background:#fff4d6;color:#9a6a00}
+.bt.ht-mui{background:none;color:#9aa89c;width:22px;height:22px}.bt.ht-mui svg{width:22px;height:22px;stroke-width:2}
+/* Q4 – phần đầu xanh chuẩn + thân đè lên 28px */
+.ht-dau{position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,var(--pb-rung) 10%,var(--pb-rung2));margin:0 calc(-1 * var(--q-l));padding:24px 20px 52px}
+.ht-dau h1{font-size:var(--c-man);font-weight:800;line-height:1.22;margin:2px 0 6px;letter-spacing:-.01em;color:#fff}
+.ht-bong{position:absolute;pointer-events:none;opacity:.10;fill:#fff}
+.ht-b1{width:170px;right:-40px;top:-10px;transform:rotate(-24deg);animation:htTroi1 11s var(--dc-deu) infinite alternate}
+.ht-b2{width:110px;right:70px;bottom:-40px;transform:rotate(30deg);animation:htTroi2 9s var(--dc-deu) infinite alternate}
+@keyframes htTroi1{to{transform:rotate(-14deg) translate(-10px,8px)}}
+@keyframes htTroi2{to{transform:rotate(40deg) translate(8px,-6px)}}
+.ht-than{position:relative;margin-top:-28px}
+.ht-lop[hidden],.ht-hd-vo[hidden]{display:none}
+.ht-goi{margin-top:16px;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:12px 14px}
+.ht-goi .bt{background:rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:14px}.ht-goi .bt svg{width:24px;height:24px}
+.ht-goi b{font-size:var(--c-than);font-weight:800;display:block}
+.ht-goi span:not(.bt){font-size:var(--c-phu);opacity:.92}
+.ht-xem-goi{margin-left:auto;font:inherit;font-weight:800;font-size:var(--c-phu);background:#fff;color:var(--pb-rung);border:0;border-radius:99px;padding:7px 12px;white-space:nowrap;text-decoration:none;cursor:pointer;flex:none}
+/* Q5 – ba kiểu thẻ: nổi bật (ht-noi) · thường (ht-the) · phụ (ht-phu) */
+.ht-the{background:#fff;border-radius:var(--q-bo);box-shadow:var(--q-bong);padding:16px;margin-bottom:var(--q-k-the)}
+.ht-noi{display:block;border-radius:var(--q-bo-lon);box-shadow:var(--q-bong-lon);overflow:hidden;margin-bottom:16px;position:relative;background:#fff;color:inherit;text-decoration:none}
+.ht-phu{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;border:0;background:var(--pb-nen-xanh);border-radius:var(--q-bo);padding:14px 16px;margin-top:14px}
+.ht-phu h3,.ht-the h3{font-size:var(--c-the);font-weight:800;line-height:1.3;color:var(--pb-rung);margin:0}
+.ht-phu h3{font-size:16px}
+.ht-ph{font-size:var(--c-phu);color:var(--pb-chu-phu);line-height:1.45;font-weight:500}
+.ht-nguon{font-size:var(--c-nho);color:var(--pb-chu-phu);line-height:1.45;margin-top:14px}
+.ht-muc{font-size:var(--c-the);font-weight:800;color:var(--pb-rung);margin:var(--q-k-muc) 4px 12px;display:flex;align-items:center;gap:8px}
+.ht-muc small{margin-left:auto;font-size:var(--c-phu);font-weight:600;color:var(--pb-chu-phu)}
+/* Q7 – chip trạng thái chấm màu */
+.ht-tt{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 11px;font-size:var(--c-phu);font-weight:700;align-self:flex-start}
+.ht-tt i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.ht-tt.ok{background:var(--pb-nen-xanh);color:var(--pb-rung)}.ht-tt.sap{background:#fff1dc;color:#9a5a00}.ht-tt.tre{background:#fde6e1;color:#b3361e}
+/* Thẻ nổi bật Hướng dẫn 4 mùa (tab Thêm) */
+.ht-hd{display:flex;min-height:172px;background:linear-gradient(135deg,#fff,#f4f9ef)}
+.ht-hd-chu{flex:1;padding:18px 6px 18px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ht-nhan{font-size:var(--c-nho);font-weight:800;color:var(--pb-cam-chu);letter-spacing:.03em;text-transform:uppercase}
+.ht-hd h3{font-size:20px;font-weight:800;color:var(--pb-rung);line-height:1.25}
+.ht-xem{margin-top:auto;color:var(--pb-rung);font-weight:800;font-size:var(--c-phu)}
+.ht-hd-canh{width:142px;flex:none;overflow:hidden;position:relative}
+/* Mục hướng dẫn: hình đầu + tiêu đề đè lên hình + thân kem bo trên */
+.ht-hd-vo.c-vao-phai{animation:htPhai 340ms var(--dc-ra) both}.ht-hd-vo.c-vao-trai{animation:htTrai 340ms var(--dc-ra) both}
+.ht-lop.c-vao-trai{animation:htTrai 340ms var(--dc-ra) both}
+@keyframes htPhai{from{transform:translateX(36%);opacity:.3}}@keyframes htTrai{from{transform:translateX(-24%);opacity:.5}}
+.ht-hdm{margin:0 calc(-1 * var(--q-l))}
+.ht-hdd{position:relative;isolation:isolate;overflow:hidden}
+.ht-hdd .gs-canh{border-radius:0}
+.ht-hdd-td{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 46px;background:linear-gradient(180deg,transparent,rgba(8,40,20,.78));color:#fff;z-index:2}
+.ht-hdd-td small{font-size:var(--c-nho);font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+.ht-hdd-td h2{font-size:var(--c-man);font-weight:800;line-height:1.2;margin-top:4px;color:#fff}
+.ht-mh{position:absolute;right:12px;top:14px;z-index:3;background:rgba(255,255,255,.85);border-radius:99px;padding:3px 9px;font-size:var(--c-nho);font-weight:700;color:var(--pb-chu-phu)}
+.ht-lui{position:absolute;top:14px;left:14px;z-index:4;display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.94);color:var(--pb-rung);border-radius:99px;padding:8px 14px 8px 8px;font-size:var(--c-phu);font-weight:800;box-shadow:0 2px 10px #0002;text-decoration:none}
+.ht-lui .bt{background:none;color:inherit;width:20px;height:20px}.ht-lui .bt svg{width:20px;height:20px;stroke-width:2.2}
+.ht-tam{position:relative;z-index:1;background:var(--pb-kem);border-radius:28px 28px 0 0;margin-top:-30px;padding:22px var(--q-l) 28px}
+.ht-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.ht-chips::-webkit-scrollbar{display:none}
+.ht-chips button{flex:none;font:inherit;background:#fff;border:1.5px solid var(--pb-vien);border-radius:99px;padding:9px 14px;font-size:var(--c-phu);font-weight:700;color:var(--pb-chu);cursor:pointer;transition:background var(--td-vua),color var(--td-vua)}
+.ht-chips button.on{background:var(--pb-rung);border-color:var(--pb-rung);color:#fff}
+.ht-mt{margin-top:12px;display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--q-bong)}
+.ht-mt b{font-size:var(--c-than)}
+.ht-meo{display:flex;gap:14px;align-items:center}
+.ht-meo .bt,.ht-mt .bt,.ht-phu .bt:not(.ht-mui),.gt-ic .bt{width:44px;height:44px;border-radius:14px}
+.ht-meo .bt svg,.ht-mt .bt svg,.ht-phu .bt:not(.ht-mui) svg{width:24px;height:24px}
+.ht-gcuon{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 10px;margin:0 -16px;scrollbar-width:none}
+.ht-gcuon::-webkit-scrollbar{display:none}
+.ht-goc{flex:none;width:236px;scroll-snap-align:start;background:#fff;border-radius:var(--q-bo);box-shadow:var(--q-bong);overflow:hidden}
+.ht-goc-anh{aspect-ratio:768/700;position:relative;overflow:hidden;background-size:cover;background-position:center 30%}
+.ht-goc-anh img{position:absolute;height:auto}
+.ht-goc-chu{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.ht-goc-chu b{font-size:var(--c-than);font-weight:800}
+.tv3-luoi a.tv3-the{text-decoration:none;color:inherit}
+@media (prefers-reduced-motion:reduce){
+  .ht-bong{display:none}
+  .ht-hd-vo.c-vao-phai,.ht-hd-vo.c-vao-trai,.ht-lop.c-vao-trai{animation:none!important}
+}
+.ht-hd-canh .gs-canh{border-radius:0}
