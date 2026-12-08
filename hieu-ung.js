@@ -58,8 +58,8 @@ function chuyenMan(cu, moi, huong) {
 
 // MÀN MỞ ĐẦU – hướng A "Chồi mọc từ logo" (anh chọn 08/12/2026, DE_XUAT_MAN_MO_DAU.md). Kiểu CSS: khối md-* cuối giao-dien.css.
 // Chạy ngay khi file này nạp (trước app.js, nên app.js vẫn tải dữ liệu song song bên dưới). Mỗi lần mở app 1 lần (sessionStorage md_da):
-// chuyển tab / tải lại không chạy lại. ≤1,5 s, chạm bất kỳ đâu để bỏ qua. Giảm chuyển động → chỉ mờ dần 0,5 s. Không có chữ mới.
-/** Ở 0,85 s (mở app): đo ô xanh đầu trang + ô logo đầu trang → nền thu về ô xanh, logo bay về chỗ logo. Chưa vẽ xong → chỉ mờ dần. */
+// chuyển tab / tải lại không chạy lại. 2,5 s, chạm bất kỳ đâu để bỏ qua. Giảm chuyển động → chỉ mờ dần 1 s. Không có chữ mới.
+/** Ở 1,45 s (mở app): đo ô xanh đầu trang + ô logo đầu trang → nền thu về ô xanh, logo bay về chỗ logo. Chưa vẽ xong → chỉ mờ dần. */
 function mdThuVe(mo) {
   const dau = document.querySelector('#app .man-xanh'), H = innerHeight, r = dau && dau.getBoundingClientRect();
   // ô xanh có lề âm (top ≈ -8px) nên cho phép hơi âm
@@ -94,11 +94,12 @@ function mdThuVe(mo) {
     b.append(mo);
     const hen = [];
     const go = () => { hen.forEach(clearTimeout); b.classList.remove('md-dang'); mo.remove(); };
-    if (giam) { hen.push(setTimeout(go, 520)); return; }
+    if (giam) { hen.push(setTimeout(go, 1020)); return; }
     b.classList.add('md-dang');
     mo.addEventListener('pointerdown', () => { hen.forEach(clearTimeout); b.classList.remove('md-dang'); mo.classList.add('md-bo'); setTimeout(go, 160); }, { once: true });
-    hen.push(setTimeout(() => b.classList.remove('md-dang'), 900));
-    if (!qr) hen.push(setTimeout(() => { if (mdThuVe(mo)) hen.push(setTimeout(() => mo.classList.add('md-het'), 450)); }, 850));
-    hen.push(setTimeout(go, 1500));
+    // 2,5 s (08/12/2026 anh thử thấy 1,5 s nhanh quá): lá mọc 0–1 s, tên shop 1–1,45 s, thu về 1,45–2,15 s, mờ 2,15–2,45 s
+    hen.push(setTimeout(() => b.classList.remove('md-dang'), 1550));
+    if (!qr) hen.push(setTimeout(() => { if (mdThuVe(mo)) hen.push(setTimeout(() => mo.classList.add('md-het'), 700)); }, 1450));
+    hen.push(setTimeout(go, 2500));
   } catch (e) { /* lỗi thì thôi: CSS mdTat tự ẩn ở 1,5 s */ }
 })();
