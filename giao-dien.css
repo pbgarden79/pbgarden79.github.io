@@ -572,13 +572,13 @@ body.co-tab main{padding-top:0}
 .ht-nguon-ct>summary{font-weight:500}
 
 /* ===== MÀN MỞ ĐẦU – hướng A "Chồi mọc từ logo" (anh chọn 08/12/2026, DE_XUAT_MAN_MO_DAU.md, mẫu thiet-ke/mau-mo-dau.html) =====
-   JS: mdMoDau() cuối hieu-ung.js. Lớp md-*, keyframes md*. Dài 2,5 s (08/12/2026 anh thử thấy 1,5 s nhanh quá → kéo dài); chỉ transform/opacity (+visibility tự tắt, gân lá stroke-dashoffset). */
+   JS: mdMoDau() cuối hieu-ung.js. Lớp md-*, keyframes md*. Dài 3,5 s (08/12/2026 anh thử: 1,5 s rồi 2,5 s vẫn nhanh → 3,5 s); chỉ transform/opacity (+visibility tự tắt, gân lá stroke-dashoffset). */
 .md-mo{position:fixed;inset:0;z-index:1000;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  animation:mdTat 2.5s forwards} /* tự ẩn ở 2,5 s kể cả khi JS lỗi → không bao giờ che app */
+  animation:mdTat 3.5s forwards} /* tự ẩn ở 3,5 s kể cả khi JS lỗi → không bao giờ che app */
 @keyframes mdTat{to{visibility:hidden}}
 .md-mo.md-bo{opacity:0;transition:opacity .15s}
-.md-mo.md-het{opacity:0;transition:opacity .3s ease-in}
-.md-mo.md-mo-dan{opacity:0;transition:opacity .5s ease-in}
+.md-mo.md-het{opacity:0;transition:opacity .4s ease-in}
+.md-mo.md-mo-dan{opacity:0;transition:opacity .7s ease-in}
 .md-nen,.md-n1,.md-n2{position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 0%,#2f8a3e 0%,#0e5a2c 55%,#0b4a24 100%);transform-origin:top center;will-change:transform}
 .md-logo{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-70px 0 0 -48px;border-radius:28px;display:grid;place-items:center;background-color:rgba(14,90,44,0);will-change:transform}
 .md-la{width:64px;height:64px;transform-origin:20.8% 79%;overflow:visible}
@@ -587,27 +587,27 @@ body.co-tab main{padding-top:0}
 .md-ten b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .md-ten small{display:block;font-size:12px;opacity:.85;margin-top:2px}
 /* lá mọc + gân tự vẽ + tên shop */
-.md-app .md-la,.md-qr .md-la{animation:mdMoc .9s cubic-bezier(.34,1.56,.64,1) .1s both}
+.md-app .md-la,.md-qr .md-la{animation:mdMoc 1.25s cubic-bezier(.34,1.56,.64,1) .15s both}
 @keyframes mdMoc{from{transform:scale(0) rotate(-35deg);opacity:0}35%{opacity:1}}
-.md-app .md-gan,.md-qr .md-gan{stroke-dashoffset:1;animation:mdVe .5s ease-out .7s forwards}
+.md-app .md-gan,.md-qr .md-gan{stroke-dashoffset:1;animation:mdVe .7s ease-out 1s forwards}
 @keyframes mdVe{to{stroke-dashoffset:0}}
-.md-app .md-ten,.md-qr .md-ten{animation:mdTen 2.5s both}
+.md-app .md-ten,.md-qr .md-ten{animation:mdTen 3.5s both}
 @keyframes mdTen{0%,28%{opacity:0;transform:translateY(10px)}40%,58%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-6px)}}
-/* mở app: ở 1,45 s JS đo ô xanh đầu trang (.man-xanh) → nền thu về đúng ô đó (0,7 s), logo bay về ô logo đầu trang (hoặc mờ đi nếu đầu trang ẩn) */
-.md-thu .md-nen{transform:translateY(var(--md-y)) scaleY(var(--md-k));transition:transform .7s cubic-bezier(.65,0,.35,1)}
-.md-thu .md-logo{transform:translate(var(--md-lx),var(--md-ly)) scale(var(--md-ls));background-color:var(--pb-rung);transition:transform .7s cubic-bezier(.65,0,.35,1),background-color .15s}
-.md-thu.md-an-logo .md-logo{opacity:0;background-color:rgba(14,90,44,0);transition:transform .7s cubic-bezier(.65,0,.35,1),background-color .15s,opacity .6s ease-in}
+/* mở app: ở 2,03 s JS đo ô xanh đầu trang (.man-xanh) → nền thu về đúng ô đó (1 s), logo bay về ô logo đầu trang (hoặc mờ đi nếu đầu trang ẩn) */
+.md-thu .md-nen{transform:translateY(var(--md-y)) scaleY(var(--md-k));transition:transform 1s cubic-bezier(.65,0,.35,1)}
+.md-thu .md-logo{transform:translate(var(--md-lx),var(--md-ly)) scale(var(--md-ls));background-color:var(--pb-rung);transition:transform 1s cubic-bezier(.65,0,.35,1),background-color .2s}
+.md-thu.md-an-logo .md-logo{opacity:0;background-color:rgba(14,90,44,0);transition:transform 1s cubic-bezier(.65,0,.35,1),background-color .2s,opacity .85s ease-in}
 /* quét QR: chiếc lá tách đôi theo gân giữa, mở ra trang cây */
 .md-n1{clip-path:polygon(0 0,100% 0,0 100%)}
 .md-n2{clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(160deg,#126b35 10%,var(--pb-rung))}
-.md-qr .md-n1{animation:mdTach1 2.5s both}.md-qr .md-n2{animation:mdTach2 2.5s both}
+.md-qr .md-n1{animation:mdTach1 3.5s both}.md-qr .md-n2{animation:mdTach2 3.5s both}
 @keyframes mdTach1{0%,58%{transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}92%,100%{transform:translate(-78%,-78%)}}
 @keyframes mdTach2{0%,58%{transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}92%,100%{transform:translate(78%,78%)}}
-.md-qr .md-logo{animation:mdLaMo 2.5s both}
+.md-qr .md-logo{animation:mdLaMo 3.5s both}
 @keyframes mdLaMo{0%,56%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.4,0,.2,1)}78%,100%{transform:scale(2.1) rotate(10deg);opacity:0}}
-/* nội dung hiện ra đúng lúc màn mở đầu thu lại: phần tử vẽ trong lúc đang chạy (body.md-dang, bỏ ở 1,55 s) trễ thêm 1,2 s */
-body.md-dang .hv-vao{animation-delay:calc(var(--i,0) * 70ms + 1200ms)}
-body.md-dang .cb-than .anh-cay,body.md-dang .man-xanh h2{animation:mdVaoCay .7s cubic-bezier(.2,.8,.2,1) 1.2s both}
+/* nội dung hiện ra đúng lúc màn mở đầu thu lại: phần tử vẽ trong lúc đang chạy (body.md-dang, bỏ ở 2,17 s) trễ thêm 1,7 s */
+body.md-dang .hv-vao{animation-delay:calc(var(--i,0) * 70ms + 1700ms)}
+body.md-dang .cb-than .anh-cay,body.md-dang .man-xanh h2{animation:mdVaoCay .8s cubic-bezier(.2,.8,.2,1) 1.7s both}
 @keyframes mdVaoCay{from{opacity:0;transform:translateY(14px) scale(1.04)}}
 /* Giảm chuyển động (Apple: mờ dần thay cho trượt/phóng): nền + logo đứng yên, mờ dần, tổng 1 s. Thắng luật 1ms chung ở trên nhờ độ ưu tiên cao hơn. */
 .md-mo.md-giam{animation:mdTat 1s forwards,mdMoDan 1s ease-in forwards}
