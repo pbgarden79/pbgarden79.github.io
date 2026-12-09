@@ -17,10 +17,99 @@ function manHinhCoBan(nd, ma, kieuB) {
   // → khe .cb-khe (app.js đặt thẻ "Phần nâng cao" vào đây) → cách chăm + nguồn + Hỏi shop (nút cam nhạt).
   const hoi = cachCham[cachCham.length - 1].querySelector('a.nut');
   if (hoi) hoi.classList.add('cam');
+  try { return cqTrang(nd, ma, combo, cay, cachCham[cachCham.length - 1]); } catch (e) { /* lỗi vẽ kiểu mới → quay về kiểu B cũ bên dưới */ }
   return h('div', { class: 'cb' },
     h('div', { class: 'man-xanh' }, h('p', {}, 'Mã ' + ma + ' · ' + combo.goi), h('h2', {}, cay.bieu_tuong + ' ' + cay.ten)),
     h('div', { class: 'man-than cb-than' }, anhCay(cay), h('div', { class: 'cb-khe' }), h('section', { class: 'the' }, ...cachCham)));
 }
+/* ===== TRANG CÂY "Chân dung cây" (đợt 0912b, anh duyệt 08/12/2026; DE_XUAT_5_MAN.md màn 1a). Kiểu CSS: khối cq-* cuối giao-dien.css.
+ * Ảnh cây tràn đầu trang, 5 nút tròn "vòng chăm", cách chăm thành thẻ theo nhóm. Chữ nguyên văn cay.json (bỏ emoji đầu câu, thay biểu tượng nét).
+ * Thẻ "Phần nâng cao", Cây có vấn đề?, Thư viện do app.js đặt vào → chỉ đổi kiểu bằng CSS. Các hàm tc… và kt… gọi qua typeof. */
+const CQ_NHOM = [
+  { id: 'nang', ten: 'Ánh sáng', bt: 'nang', mau: 'vang', em: ['☀', '🪴'] },
+  { id: 'nuoc', ten: 'Tưới nước', bt: 'nuoc', mau: 'nuoc', em: ['💧', '🚫'] },
+  { id: 'am', ten: 'Độ ẩm', bt: 'am', mau: 'nuoc', em: ['💦', '🌡'] },
+  { id: 'phan', ten: 'Bón phân', bt: 'phan', mau: '', em: ['🧪'] },
+  { id: 'an', ten: 'An toàn', bt: 'an', mau: 'cam', em: ['🐾', '🧤'] },
+];
+const cqEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cqIc = (ten, mau) => '<span class="bt' + (mau ? ' cq-' + mau : '') + '" aria-hidden="true"><svg viewBox="0 0 24 24">'
+  + ((typeof BT_NET !== 'undefined' && BT_NET[ten]) || '') + '</svg></span>';
+function cqNhom(cay) {
+  const g = CQ_NHOM.map(n => ({ ...n, ds: [] }));
+  (cay.cham || []).forEach(d => {
+    const e = Array.from(d)[0];
+    (g.find(n => n.em.includes(e)) || g[0]).ds.push(String(d).replace(/^\p{Extended_Pictographic}️?\s*/u, ''));
+  });
+  return g.filter(n => n.ds.length);
+}
+function cqTrang(nd, ma, combo, cay, khoiHoi) {
+  const giamCd = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const kq = /^(.*?)\s*\((.*)\)\s*$/.exec(cay.ten || ''), ten = kq ? kq[1] : (cay.ten || ''), phu = kq ? kq[2] : '';
+  const la = o => (typeof ktLa === 'function' ? ktLa(o) : '');
+  const goc = document.createElement('div'); goc.className = 'cb cq';
+
+  // 1) ô đầu: ảnh cây tràn (hoặc nền xanh + biểu tượng cây), lá trôi, mã, tên
+  const dau = document.createElement('div'); dau.className = 'man-xanh cq-dau';
+  const khungAnh = document.createElement('div'); khungAnh.className = 'cq-anh'; khungAnh.dataset.sau = '0.3';
+  const bt = document.createElement('div'); bt.className = 'cq-bt'; bt.setAttribute('aria-hidden', 'true'); bt.textContent = cay.bieu_tuong || '🌿';
+  khungAnh.append(bt);
+  const fig = anhCay(cay);
+  let ghi = null;
+  if (fig) {
+    ghi = fig.querySelector('figcaption'); if (ghi) { ghi.remove(); ghi.className = 'cq-ghi'; }
+    khungAnh.append(fig);
+    const im = fig.querySelector('img');
+    if (im) im.addEventListener('error', () => { dau.classList.add('ve-nen'); if (ghi) ghi.remove(); });
+  } else dau.classList.add('ve-nen');
+  const phuDau = document.createElement('div'); phuDau.className = 'cq-phu';
+  dau.append(khungAnh, phuDau);
+  dau.insertAdjacentHTML('beforeend',
+    la({ x: -14, y: 150, w: 46, mau: '#b7ec8f', sau: .14, mo: .35, t: 11 })
+    + la({ x: -36, y: 300, w: 84, mau: '#4fa82e', sau: -.12, mo: .55, ben: 'right', r0: -28, r1: -16, dx: -10 })
+    + la({ x: -40, y: 150, w: 80, mau: '#2f8a3c', sau: -.2, mo: .75, duoi: 1, r0: 24, r1: 38, t: 12 })
+    + '<div class="cq-tren"><span class="tc-chip">Mã ' + cqEsc(ma) + '</span></div>'
+    + '<div class="cq-chu"><small>' + cqEsc(combo.goi) + '</small><h2>' + cqEsc(ten) + '</h2>' + (phu ? '<p>' + cqEsc(phu) + '</p>' : '') + '</div>');
+  if (ghi) dau.append(ghi);
+
+  // 2) thân: vòng chăm (5 nút tròn), chip chậu/giá thể, cách chăm theo nhóm, nguồn, khe thẻ nâng cao, Hỏi shop
+  const than = document.createElement('div'); than.className = 'man-than cb-than cq-than';
+  const nhom = cqNhom(cay);
+  const vong = document.createElement('div'); vong.className = 'cq-vong';
+  vong.innerHTML = nhom.map(n => '<button class="cq-nut" type="button" data-n="' + n.id + '"><span>' + cqIc(n.bt, n.mau) + '</span><b>' + n.ten + '</b></button>').join('');
+  than.append(vong);
+  const chip = [combo.chau, combo.gia_the].filter(Boolean);
+  if (chip.length) { const c = document.createElement('div'); c.className = 'cq-combo'; c.innerHTML = chip.map(x => '<span>' + cqEsc(x) + '</span>').join(''); than.append(c); }
+  const muc = document.createElement('div'); muc.className = 'kt-muc tc-hien'; muc.innerHTML = '<h3>Cách chăm cây này</h3>'; muc.style.order = '3';
+  const cham = document.createElement('div'); cham.className = 'cq-cham';
+  cham.innerHTML = nhom.map(n => '<section class="cq-the tc-hien" id="cq-' + n.id + '-' + cqEsc(ma) + '">' + cqIc(n.bt, n.mau) + '<div><h4>' + n.ten + '</h4>' + n.ds.map(d => '<p>' + cqEsc(d) + '</p>').join('') + '</div></section>').join('');
+  than.append(muc, cham);
+  if (cay.nguon) {
+    const ng = h('p', { class: 'nho cq-nguon tc-hien' }, 'Nguồn: ', ...cay.nguon.flatMap((n, i) => [
+      i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)]));
+    than.append(ng);
+  }
+  than.append(h('div', { class: 'cb-khe' }));
+  const hoi = h('section', { class: 'cq-hoi tc-hien' }, khoiHoi);
+  than.append(hoi);
+  goc.append(dau, than);
+  Array.from(vong.querySelectorAll('.cq-nut')).forEach(b => b.onclick = () => {
+    Array.from(vong.querySelectorAll('.cq-nut')).forEach(x => x.classList.toggle('dang', x === b));
+    const t = cham.querySelector('[id^="cq-' + b.dataset.n + '-"]'); if (!t) return;
+    t.classList.add('da');
+    t.scrollIntoView({ behavior: giamCd ? 'auto' : 'smooth', block: 'center' });
+    t.classList.remove('nhay'); void t.offsetWidth; t.classList.add('nhay');
+  });
+
+  // 3) hiện dần + chiều sâu khi cuộn: dùng hàm của trang chủ mới nếu có (gọi sau khi app.js đã đặt các thẻ vào); không có thì hiện thẳng
+  setTimeout(() => {
+    if (!goc.isConnected) return;
+    if (typeof tcHienDan === 'function') tcHienDan(goc); else goc.querySelectorAll('.tc-hien').forEach(e => e.classList.add('da'));
+    if (typeof tcChieuSau === 'function' && goc.querySelector('[data-sau]')) tcChieuSau(goc);
+  }, 0);
+  return goc;
+}
+
 /** Ảnh cây (mục "anh" trong cay.json) + dòng ghi công bắt buộc theo giấy phép CC. Không có ảnh → bỏ qua.
  *  Ảnh lỗi tải → ẩn cả khung, trang vẫn hiện biểu tượng như cũ. */
 function anhCay(cay) {

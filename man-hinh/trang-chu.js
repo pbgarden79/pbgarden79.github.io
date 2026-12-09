@@ -1,0 +1,184 @@
+// TRANG CHỦ MỚI – hướng A "Cửa vườn" (anh Duy chọn + duyệt chữ 08/12/2026, xem DE_XUAT_TRANG_CHU.md).
+// File này chỉ được dùng khi app.js có dòng:  if (typeof veTrangChu === 'function') return veTrangChu(goc, nd);
+// (nhánh !ma của veTrangCu). Chưa có dòng đó thì file nằm im, trang cũ giữ nguyên. Chữ: đúng bản đã duyệt, không thêm chữ mới.
+// Phụ thuộc có sẵn (thiếu thì bỏ phần đó, không lỗi): h(), gcMo (Góc cây), vpMo (Vườn cây), theThuVien (Thư viện), manHinhVuon, layThoiTiet (hom-nay.js).
+const TC_SCRIPT = (document.currentScript && document.currentScript.src) || '';
+const TC_V = (TC_SCRIPT.match(/\?v=([\w-]+)/) || [])[1];
+const tcLink = f => '/' + f + (TC_V ? '?v=' + TC_V : '');
+const tcGiam = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+// 4 cây có ảnh thật của shop (ảnh nhỏ 400 px cho dải, ảnh 800 px khi xem lớn); cây còn lại dùng hình vẽ
+const TC_ANH = { 'monstera-albo': 'monstera-albo', 'philodendron-pink-princess': 'pink-princess', 'philodendron-gloriosum': 'gloriosum', 'philodendron-mamei': 'mamei' };
+const TC_VE = { 'philodendron-ring-of-fire': 'cay-ring-of-fire', 'philodendron-white-knight': 'cay-white-knight', 'philodendron-paraiso-verde': 'cay-paraiso-verde' };
+const TC_THU_TU = ['monstera-albo', 'philodendron-pink-princess', 'philodendron-gloriosum', 'philodendron-mamei', 'philodendron-ring-of-fire', 'philodendron-white-knight', 'philodendron-paraiso-verde'];
+
+// Lời chào theo giờ: chữ đã duyệt ở hom-nay.json → chao (bỏ 🌿 vì đã có logo)
+const TC_CHAO = { sang: 'Dạ chào buổi sáng anh/chị', chieu: 'Dạ chào buổi chiều anh/chị', toi: 'Dạ chào buổi tối anh/chị' };
+function tcBuoi() {
+  const g = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hour12: false }).format(new Date());
+  return g < 11 ? 'sang' : g < 18 ? 'chieu' : 'toi';
+}
+
+// SVG tĩnh của chính app (không có chữ người dùng) → dựng bằng innerHTML an toàn
+function tcSvg(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; }
+const TC_LA = d => '<svg width="' + d.w + '" height="' + d.hh + '" viewBox="0 0 70 90" style="' + d.st + '">' + d.p + '</svg>';
+const TC_LA_P = '<path d="M35 2C8 22 2 58 35 88 68 58 62 22 35 2Z" fill="';
+const TC_LOGO = '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="#7ccb55"/><path d="M5 19 15 9M9 15h3.5M9 15v-3.5M12 12h3M12 12V9" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>';
+const TC_MUA_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M7 15a4 4 0 0 1 .5-8A5 5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z"/><path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2"/></svg>';
+const TC_QR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8" y="8" width="3" height="3" rx=".6"/><rect x="13" y="8" width="3" height="3" rx=".6"/><rect x="8" y="13" width="3" height="3" rx=".6"/><path d="M13 13h3v3"/></svg>';
+const TC_IC_VUON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/><path d="M6 21h12"/></svg>';
+const TC_IC_SACH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>';
+const TC_IC_MESS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.4A7.9 7.9 0 0 1 4 12z"/><path d="M8.5 13.5l2.5-2.5 2 2 2.5-2.5"/></svg>';
+
+/* ---- tấm đáy (nhập mã tay / xem cây) ---- */
+function tcDongTam() { document.querySelectorAll('.tc-man,.tc-tam').forEach(e => e.classList.remove('mo')); }
+function tcTam(...noi) {
+  let man = document.querySelector('.tc-man'), tam = document.querySelector('.tc-tam');
+  if (!man) {
+    man = h('div', { class: 'tc-man' }); tam = h('div', { class: 'tc-tam', role: 'dialog' });
+    document.body.append(man, tam);
+    man.onclick = tcDongTam;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') tcDongTam(); });
+  }
+  tam.replaceChildren(...noi);
+  requestAnimationFrame(() => { man.classList.add('mo'); tam.classList.add('mo'); });
+  return tam;
+}
+
+/** Ô gõ mã tay (chữ đã duyệt 08/12/2026). Vào thẳng /?c=<mã> như ô nhập mã cũ. */
+function tcNhapMa() {
+  const o = h('input', { type: 'text', maxlength: '10', placeholder: 'Ví dụ: C001', autocapitalize: 'characters', autocomplete: 'off' });
+  const di = () => { const v = o.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v) location.href = '/?c=' + v; else o.focus(); };
+  o.onkeydown = e => { if (e.key === 'Enter') di(); };
+  tcTam(h('h3', {}, 'Nhập mã trên thẻ cây'), h('p', {}, 'Dạ mã in dưới mã QR, dạng C001 ạ.'), o, h('button', { class: 'nut', type: 'button', onclick: di }, 'Xem cách chăm'));
+  setTimeout(() => o.focus(), 340);
+}
+
+/** Nút quét: nạp ket-noi/quet-qr.js khi bấm (không nạp lúc mở trang). Lỗi nạp → mở ô gõ mã. */
+function tcQuet() {
+  const mo = () => { if (typeof pbQuetMo === 'function') pbQuetMo({ khiGoTay: tcNhapMa }); else tcNhapMa(); };
+  if (typeof pbQuetMo === 'function') return mo();
+  const s = document.createElement('script'); s.src = tcLink('ket-noi/quet-qr.js'); s.onload = mo; s.onerror = tcNhapMa;
+  document.head.append(s);
+}
+
+/** Thẻ cây → tấm đáy ảnh lớn + "Hỏi shop về cây này". */
+function tcXemCay(nd, c) {
+  const lh = (nd.lienHe || {}).messenger;
+  tcTam(h('img', { class: 'tc-anh-tam' + (c.anh ? '' : ' ve'), src: c.anhLon || c.ve, alt: '' }), h('h3', {}, c.ten), h('p', {}, c.phu),
+    lh ? h('a', { class: 'nut', href: lh, target: '_blank', rel: 'noopener' }, BTT('💬 Hỏi shop về cây này', 'nut')) : '');
+}
+
+/** Mở Thư viện ngay dưới trang chủ (dùng theThuVien có sẵn); tenBai: mở luôn bài có tên chứa chữ này. */
+function tcMoThuVien(tenBai) {
+  if (typeof theThuVien !== 'function') return;
+  let cho = document.getElementById('tc-thu-vien');
+  if (!cho) { cho = h('div', { id: 'tc-thu-vien' }); document.getElementById('app').append(cho); cho.append(theThuVien()); }
+  cho.scrollIntoView({ block: 'start', behavior: tcGiam() ? 'auto' : 'smooth' });
+  if (!tenBai) return;
+  let n = 0; const t = setInterval(() => {
+    const b = Array.from(cho.querySelectorAll('.tv3-the')).find(x => x.textContent.toLowerCase().includes(tenBai));
+    if (b) { clearInterval(t); b.click(); } else if (++n > 30) clearInterval(t);
+  }, 100);
+}
+
+/** Thẻ mùa mưa (chữ đã duyệt: huong-dan-mua.json the_mua_dong + tên bài huong-dan.json). */
+function tcTheMua() {
+  const giot = Array.from({ length: 14 }, (_, i) => h('span', { class: 'tc-giot',
+    style: 'left:' + ((i * 7.3 + (i % 3) * 3) % 100) + '%;animation-delay:' + (i * 0.137 % 1.1).toFixed(2) + 's;animation-duration:' + (0.9 + (i % 4) * 0.12).toFixed(2) + 's' }));
+  const a = h('a', { href: '#', onclick: e => { e.preventDefault(); tcMoThuVien('mùa mưa'); } }, 'Xem cách chăm mùa mưa ›');
+  return h('section', { class: 'tc-mua tc-hien' }, ...giot,
+    tcSvg('span', '', '<svg class="tc-may" viewBox="0 0 150 92"><path d="M38 78a24 24 0 0 1 3-48 32 32 0 0 1 61-6 26 26 0 0 1 13 54z" fill="#ffffff" opacity=".16"/></svg>'),
+    h('img', { class: 'tc-la-mua', src: '/hinh/game/la-monstera-albo.webp', alt: '', loading: 'lazy' }),
+    h('div', { class: 'tc-mua-h' }, h('small', {}, 'Tháng 10–12 · mùa mưa'), h('b', {}, 'Mùa mưa Nha Trang'), h('p', {}, 'Dạ trời ẩm thì cây uống ít nước hơn ạ.'), a));
+}
+
+/** Cuộn có chiều sâu: [data-sau="k"] dịch theo scrollY*k (rAF, passive). Giảm chuyển động: tắt. */
+function tcChieuSau(goc) {
+  if (tcGiam()) return;
+  const ds = Array.from(goc.querySelectorAll('[data-sau]')).map(e => [e, +e.dataset.sau]);
+  let cho = false;
+  const ve = () => { cho = false; const y = Math.min(scrollY, 900); ds.forEach(([e, k]) => { e.style.transform = 'translate3d(0,' + (y * k).toFixed(1) + 'px,0)'; }); };
+  const nghe = () => { if (!ds[0][0].isConnected) return removeEventListener('scroll', nghe); if (!cho) { cho = true; requestAnimationFrame(ve); } };
+  addEventListener('scroll', nghe, { passive: true });
+}
+
+/** Hiện dần khi cuộn tới. */
+function tcHienDan(goc) {
+  const ds = goc.querySelectorAll('.tc-hien');
+  if (tcGiam() || !('IntersectionObserver' in window)) { ds.forEach(e => e.classList.add('da')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  ds.forEach(e => io.observe(e));
+}
+
+/** Nhiệt độ Nha Trang từ bộ đệm / hàm của hom-nay.js; không có hoặc lỗi thì ẩn chip. */
+function tcThoiTiet(chip) {
+  if (typeof layThoiTiet !== 'function') return;
+  layThoiTiet().then(ts => {
+    const t = (ts || []).find(x => Date.parse(x.time) >= Date.now() - 36e5) || (ts || [])[0];
+    const n = t && t.data && t.data.instant && t.data.instant.details && t.data.instant.details.air_temperature;
+    if (typeof n !== 'number') return;
+    chip.append(tcSvg('span', 'tc-ic', TC_MUA_IC), Math.round(n) + '° Nha Trang');
+    chip.hidden = false;
+  }).catch(() => {});
+}
+
+function veTrangChu(goc, nd) {
+  goc.textContent = '';
+  document.body.classList.add('tc-trang'); // ẩn đầu trang cũ (xem giao-dien.css, khối tc-*)
+  const cay = TC_THU_TU.filter(k => nd.cay && nd.cay[k]).map(k => {
+    const m = String(nd.cay[k].ten || k).match(/^(.*?)\s*\((.*)\)\s*$/), ten = (m ? m[1] : String(nd.cay[k].ten || k)).replace(/^Philodendron /, ''), phu = m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : '';
+    return TC_ANH[k] ? { k, ten, phu, anh: '/anh/nho/' + TC_ANH[k] + '.jpg', anhLon: '/anh/' + TC_ANH[k] + '.jpg' } : { k, ten, phu, ve: '/hinh/game/' + TC_VE[k] + '.webp' };
+  });
+
+  // ── ô đầu: ảnh Monstera Albo tràn màn + lá trôi + lời chào + nút quét ──
+  const chip = h('span', { class: 'tc-chip', hidden: '' });
+  const dau = h('section', { class: 'man-xanh tc-dau' },
+    h('div', { class: 'tc-a-anh', 'data-sau': '0.35' }, h('img', { src: '/anh/monstera-albo.jpg', alt: '', fetchpriority: 'high' })),
+    h('div', { class: 'tc-a-phu' }),
+    ...[
+      ['left:-18px;top:120px;opacity:.55', '0.15', { w: 70, hh: 90, st: '--t:11s;--dx:8px;--dy:10px', p: TC_LA_P + '#7ccb55"/><path d="M35 8v76" stroke="#0e5a2c" stroke-width="2" opacity=".5"/>' }],
+      ['right:34px;top:96px;opacity:.4', '0.08', { w: 38, hh: 50, st: '--t:8s;--dx:-6px;--dy:12px;--r0:20deg;--r1:34deg', p: TC_LA_P + '#b7ec8f"/>' }],
+      ['right:-28px;top:250px;opacity:.85', '-0.12', { w: 120, hh: 150, st: '--t:10s;--dx:-10px;--dy:8px;--r0:-28deg;--r1:-16deg', p: TC_LA_P + '#4fa82e"/><path d="M35 8v76M35 30l-14-9M35 30l14-9M35 48l-18-10M35 48l18-10M35 66l-14-8M35 66l14-8" stroke="#0e5a2c" stroke-width="1.6" opacity=".45" fill="none"/>' }],
+      ['left:-34px;bottom:120px;opacity:.9', '-0.22', { w: 96, hh: 124, st: '--t:12s;--dx:12px;--dy:-8px;--r0:24deg;--r1:38deg', p: TC_LA_P + '#2f8a3c"/><path d="M35 8v76" stroke="#0a4321" stroke-width="2" opacity=".5"/>' }],
+    ].map(([st, sau, d]) => { const e = tcSvg('div', 'tc-a-la', TC_LA(d)); e.setAttribute('style', st); e.dataset.sau = sau; return e; }),
+    h('div', { class: 'tc-a-tren' },
+      tcSvg('span', 'tc-logo', '<i>' + TC_LOGO + '</i><span><b>Pb Garden 79</b><small>Mang không gian xanh vào nhà bạn</small></span>'), chip),
+    h('div', { class: 'tc-a-chu' },
+      h('p', { class: 'tc-chao' }, TC_CHAO[tcBuoi()]),
+      tcSvg('h2', '', 'Cây của bạn,<br><em>shop chăm cùng.</em>'),
+      h('p', {}, 'Dạ anh/chị quét mã QR trên thẻ cây để xem cách chăm riêng cho cây của mình ạ.')));
+
+  const nut = h('button', { class: 'tc-a-nut', type: 'button', 'aria-label': 'Quét mã trên thẻ cây', onclick: tcQuet });
+  nut.innerHTML = TC_QR + '<span class="tc-a-tia"></span>';
+  const quet = h('div', { class: 'tc-a-quet' }, nut, h('b', {}, 'Quét mã trên thẻ cây'),
+    h('button', { class: 'tc-a-go', type: 'button', onclick: tcNhapMa }, 'hoặc gõ mã in trên thẻ'));
+
+  // ── dải cây ──
+  const dai = h('div', { class: 'tc-dai tc-hien' }, ...cay.map(c => {
+    const b = h('button', { type: 'button', class: 'tc-a-the' + (c.anh ? '' : ' ve'), onclick: () => tcXemCay(nd, c) },
+      h('img', { src: c.anh || c.ve, alt: '', loading: 'lazy' }), h('span', {}, h('b', {}, c.ten), h('small', {}, c.phu)));
+    return b;
+  }));
+
+  // ── lưới tiện ích ──
+  const o = (cls, ic, ten, phu, fn) => {
+    const b = h('button', { class: 'tc-a-o ' + cls, type: 'button', onclick: fn }, ic ? tcSvg('span', 'ic', ic) : '', h('b', {}, ten), h('small', {}, phu));
+    return b;
+  };
+  const gocCay = h('button', { class: 'tc-a-o lon', type: 'button', onclick: () => { if (typeof gcMo === 'function') gcMo(nd); } },
+    tcSvg('span', 'tc-a-phong', '<img src="/hinh/game/cay-monstera-albo.webp" alt="" loading="lazy">'),
+    h('b', {}, 'Góc cây của tôi'), h('small', {}, 'Bày thử cây vào góc nhà trước khi mua'));
+  const vuon = o('', TC_IC_VUON, 'Vườn cây của tôi', 'Ghi cây đang có ở nhà', () => { if (typeof vpMo === 'function') vpMo(nd); });
+  const thuVien = o('', TC_IC_SACH, 'Thư viện hướng dẫn', 'Bài ngắn, có nguồn', () => tcMoThuVien());
+  const nhan = h('a', { class: 'tc-a-o ngang cam', href: (nd.lienHe || {}).messenger || '#', target: '_blank', rel: 'noopener' },
+    tcSvg('span', 'ic', TC_IC_MESS), h('span', {}, h('b', {}, 'Nhắn Pb Garden 79'), h('small', {}, 'Messenger · Zalo · Instagram')), h('i', {}, '›'));
+  const luoi = h('div', { class: 'tc-a-luoi tc-hien' }, gocCay, vuon, thuVien, nhan);
+
+  goc.append(dau, quet);
+  if (typeof docPhien === 'function' && docPhien() && typeof manHinhVuon === 'function') goc.append(manHinhVuon(nd, '')); // máy có phiên: kệ vườn cũ ngay dưới ô quét
+  goc.append(h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Cây shop đang chăm'), h('span', {}, 'Vuốt để xem ›')), dai,
+    h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Mùa này')), tcTheMua(),
+    h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Tiện ích miễn phí')), luoi);
+  tcHienDan(goc); tcChieuSau(goc); tcThoiTiet(chip);
+}
