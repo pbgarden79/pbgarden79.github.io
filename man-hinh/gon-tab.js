@@ -28,7 +28,8 @@ function gonGoiY(nd, ds, ma) {
     const nut = (sb => { const m = sb.moc.find(x => tieu.textContent.includes(gtBo(x.tieu_de).split('{')[0].trim())); return m ? m.nut : ''; })(nd.sauBan);
     const ic = nut === 'kham' ? 'kham' : nut === 'danh_gia' ? 'sao' : 'la';
     const cauGoiY = nut === 'kham' ? 'Dạ lá vàng hay rũ thì chụp ảnh gửi shop ạ.' : cau; // Hoàn thiện đợt 2: thẻ Ngày thứ 3 rút còn 1 câu (anh duyệt 07/12); đủ chữ cũ vẫn ở nút ›
-    const det = h('details', { class: 'the gt-goiy hv-vao', style: '--i:3' },
+    // Kiểu thẻ (màn Hôm nay 10/12/2026, CSS hm-goiy): thẻ gradient kem, ô biểu tượng 48px (cam khi là lời nhắc khám), tên + 1 câu + ›; bấm › vẫn mở đủ chữ cũ
+    const det = h('details', { class: 'the gt-goiy hm-goiy hv-vao', style: '--i:3' },
       h('summary', {}, h('span', { class: 'gt-ic' }, typeof bt === 'function' ? bt(ic, ic === 'kham') : ''),
         h('span', { class: 'gt-tx' }, h('b', {}, gtBo(tieu.textContent)), h('small', {}, cauGoiY)), h('span', { class: 'gt-mui', 'aria-hidden': 'true' }, '›')));
     const rest = Array.from(sec.children).filter(e => e !== tieu);

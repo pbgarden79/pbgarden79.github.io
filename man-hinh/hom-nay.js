@@ -13,20 +13,35 @@ const hnThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !
 const hnSoNgay = (tu, den) => Math.round((Date.parse(den + 'T12:00:00Z') - Date.parse(tu + 'T12:00:00Z')) / 864e5);
 
 /** Màn Hôm nay. ma = mã cây đang mở (?c=) hoặc ''. conHan = còn hạn nâng cao/gói. */
+// Kiểu "Bầu trời Nha Trang" (màn 2 của DE_XUAT_5_MAN.md, tiền tố CSS hm-): đầu màn = bầu trời theo thời tiết + giờ thật + 3 lớp đồi trượt khác tốc độ khi cuộn;
+// Việc hôm nay = chân dung cây tròn trong vòng nước lớn. Mọi chức năng/dữ liệu giữ nguyên. Đồ chung: ktLa (hieu-ung.js), tcChieuSau/tcHienDan (trang-chu.js) gọi qua typeof.
 function manHinhHomNay(nd, ma, conHan) {
   hnKieu();
   const vung = h('div', { class: 'hom-nay' });
-  const chao = h('div', { class: 'hn-chao' });
-  const tt = h('div', { class: 'hn-tt' }, h('p', { class: 'nho' }, 'Đang tải thời tiết…'));
-  const viec = h('div', {}), goiY = h('div', {}); // "mỗi tab một việc, mỗi thẻ một ý" (08/12/2026): Hôm nay = đầu xanh + Việc hôm nay + gợi ý theo ngày (nhật ký chăm cây nối sau, nhat-ky-cham.js); "Cây về nhà" chuyển sang Chi tiết cây
-  // Kiểu B "Xanh vườn" (đợt 4 nhóm 3): lời chào + thời tiết nằm trong mảng xanh rừng; các thẻ sau nổi lên trên (.man-than kéo lên). Game (gs-goc) chèn vào đầu .hn-than.
-  // Hướng C "Vườn sống" (đợt 2 giao diện): mảng xanh có 3 bóng lá trôi chậm (.c-bong, tắt khi Giảm chuyển động), chữ vào lần lượt.
-  chao.classList.add('hv-vao'); tt.classList.add('hv-vao'); tt.style.setProperty('--i', '1');
-  vung.append(h('div', { class: 'man-xanh c-xanh' }, hnBongLa(), chao, tt), h('div', { class: 'man-than hn-than' }, viec, goiY, typeof hdmTheMua === 'function' ? hdmTheMua() : ''));
+  const dau = h('section', { class: 'man-xanh hm-dau' });
+  const chao = h('div', { class: 'hm-chao hv-vao' });
+  const tt = h('div', { class: 'hm-tt hv-vao', style: '--i:1' }, h('p', { class: 'nho' }, 'Đang tải thời tiết…'));
+  const viec = h('div', {}), goiY = h('div', {}); // "mỗi tab một việc, mỗi thẻ một ý" (08/12/2026): Hôm nay = đầu trời + Việc hôm nay + gợi ý theo ngày (nhật ký chăm cây nối sau, nhat-ky-cham.js)
+  // Bầu trời + 3 lớp đồi + lá trôi (data-sau = độ sâu khi cuộn); trời đổi theo thời tiết thật khi theThoiTiet chạy xong (hmTroi)
+  const la = o => (typeof ktLa === 'function' ? ktLa(o) : '');
+  const doi = (k, d, c) => '<div class="hm-doi" data-sau="' + k + '" style="bottom:' + c + 'px"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path class="' + (k === .18 ? 'd1' : k === .1 ? 'd2' : 'd3') + '" d="' + d + '"/></svg></div>';
+  dau.innerHTML = '<div class="hm-troi"></div>'
+    + doi(.18, 'M0 70 C60 30 110 40 160 62 S260 20 320 44 S390 50 400 40 V120 H0Z', 60)
+    + doi(.1, 'M0 86 C70 60 120 72 190 80 S300 56 400 74 V120 H0Z', 26)
+    + doi(0, 'M0 96 C80 82 150 92 220 96 S340 84 400 92 V120 H0Z', -2)
+    + la({ x: -22, y: 210, w: 54, mau: '#b7ec8f', sau: .12, mo: .45, t: 11 })
+    + la({ x: -30, y: 190, w: 70, mau: '#4fa82e', sau: -.1, mo: .7, ben: 'right', r0: -26, r1: -14 })
+    + '<div class="hm-tren"><span class="tc-logo"><i><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="#7ccb55"/><path d="M5 19 15 9M9 15h3.5M9 15v-3.5M12 12h3M12 12V9" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></i><span><b>Pb Garden 79</b></span></span>'
+    + '<span class="tc-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (typeof BT_NET !== 'undefined' ? BT_NET.ghim : '') + '</svg>Nha Trang</span></div>';
+  dau.append(chao, tt, h('div', { class: 'hm-cho' }));
+  hmTroi(dau, ''); // trời tạm theo giờ; có thời tiết thật thì đổi (theThoiTiet)
+  const mua = typeof hdmTheMua === 'function' ? hdmTheMua() : '';
+  vung.append(dau, h('div', { class: 'man-than hn-than hm-than' }, viec, goiY, mua));
+  if (typeof tcChieuSau === 'function') tcChieuSau(vung);
   hnChu().then(chu => {
     const gio = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
-    chao.append(h('h2', {}, ...ncDinh(gio < 11 ? chu.chao.sang : gio < 18 ? chu.chao.chieu : chu.chao.toi)),
-      h('p', { class: 'nho' }, hnThu(homNay()) + ', ' + ngayVN(homNay())));
+    const loiChao = String(gio < 11 ? chu.chao.sang : gio < 18 ? chu.chao.chieu : chu.chao.toi).replace(/\s*\p{Extended_Pictographic}️?\s*$/u, ''); // 🌿 đã có logo ngay trên
+    chao.append(h('p', {}, hnThu(homNay()) + ', ' + ngayVN(homNay())), h('h2', {}, loiChao));
     theThoiTiet(chu, tt);
     const ve = () => (vung.isConnected || !viec.firstChild ? layVuon() : Promise.reject(document.removeEventListener('vuon-doi', ve))).then(ds => {
       ds = ds.filter(c => nd.cay[c.cay]);
@@ -34,12 +49,46 @@ function manHinhHomNay(nd, ma, conHan) {
       if (ma && !ds.some(c => c.ma === ma) && typeof laMaXem === 'function' && laMaXem(ma))
         ds.push({ ma, cay: nd.combo[ma].cay, kich_hoat: homNay(), ngay_cham: [] });
       viec.replaceChildren(theViecHomNay(nd, chu, ds, conHan));
-      if (typeof gonGoiY === 'function') gonGoiY(nd, ds, ma).then(el => goiY.replaceChildren(el || '')).catch(() => {}); // thẻ gợi ý theo ngày (gon-tab.js)
+      hmHien(vung);
+      if (typeof gonGoiY === 'function') gonGoiY(nd, ds, ma).then(el => { goiY.replaceChildren(el || ''); if (el && el.classList) el.classList.add('tc-hien'); hmHien(vung); }).catch(() => {}); // thẻ gợi ý theo ngày (gon-tab.js)
     }).catch(() => {}); // màn đã bị thay (vẽ lại khung tab) → thôi nghe
     ve();
     document.addEventListener('vuon-doi', ve); // vừa bấm "Đã kiểm tra nước" ở đâu đó → vẽ lại
   }).catch(() => { tt.remove(); });
   return vung;
+}
+
+/** Hiện dần phần tử .tc-hien khi cuộn tới (trang-chu.js); không có hàm đó thì hiện luôn (không để phần tử tàng hình). */
+function hmHien(goc) {
+  if (typeof tcHienDan === 'function') tcHienDan(goc);
+  else goc.querySelectorAll('.tc-hien').forEach(e => e.classList.add('da'));
+}
+
+/** Bầu trời: kiểu theo mã MET (mưa / u ám / đêm / nắng) và giờ VN. Chỉ transform/opacity; Giảm chuyển động xử lý ở CSS. */
+function hmTroi(dau, ma) {
+  if (!dau) return;
+  ma = String(ma || '');
+  const gio = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
+  const k = /rain|shower|sleet|thunder|drizzle/.test(ma) ? 'mua' : (/_night$/.test(ma) || gio >= 18 || gio < 5) ? 'dem' : /^(cloudy|fog)/.test(ma) ? 'may' : 'nang';
+  dau.dataset.troi = k;
+  let lop = '';
+  if (k === 'nang') lop = '<div class="hm-mat"></div><div class="hm-may" style="top:118px;right:-40px;--t:14s"></div>';
+  if (k === 'may') lop = '<div class="hm-may" style="top:50px;right:-20px;--t:16s;opacity:.7"></div><div class="hm-may" style="top:112px;right:30px;--t:22s;opacity:.55"></div><div class="hm-may" style="top:170px;right:-50px;--t:18s;opacity:.4"></div>';
+  if (k === 'mua') { lop = '<div class="hm-may" style="top:60px;right:-30px;--t:16s;opacity:.3"></div>'; for (let i = 0; i < 22; i++) lop += '<i class="hm-giot" style="left:' + ((i * 4.7 + (i % 3) * 2) % 100) + '%;animation-delay:' + (-(i * .137) % 1.1).toFixed(2) + 's;animation-duration:' + (.9 + (i % 4) * .12).toFixed(2) + 's"></i>'; }
+  if (k === 'dem') { lop = '<div class="hm-trang"></div>'; for (let i = 0; i < 14; i++) lop += '<i class="hm-sao" style="left:' + ((i * 37) % 96 + 2) + '%;top:' + ((i * 53) % 46 + 4) + '%;animation-delay:' + (-i * .7) + 's"></i>'; }
+  const t = dau.querySelector('.hm-troi');
+  if (t) t.innerHTML = lop;
+}
+
+/** Vòng nước lớn quanh chân dung cây (cùng màu/quy tắc ncVong; lớp kt-vong của giao-dien.css). r = bán kính trong khung 2r+6. Thêm kt-day lên phần tử cha để vòng đầy lại. */
+function hmVong(s, cay, r) {
+  const C = 2 * Math.PI * r, sz = r * 2 + 6, c = sz / 2, ck = Math.max(1, +cay.kiem_tra_ngay || 7);
+  const day = s.t.cuoi === homNay() ? 1 : Math.max(0, Math.min(1, s.con / ck));
+  const o = document.createElement('span');
+  o.className = 'hm-vong'; o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = '<svg class="kt-vong ' + s.mau + '" viewBox="0 0 ' + sz + ' ' + sz + '" focusable="false"><circle class="nen" cx="' + c + '" cy="' + c + '" r="' + r + '"/><circle class="day" cx="' + c + '" cy="' + c + '" r="' + r + '"/>'
+    + (day > .01 ? '<circle class="cung" cx="' + c + '" cy="' + c + '" r="' + r + '" transform="rotate(-90 ' + c + ' ' + c + ')" stroke-dasharray="' + (day * C).toFixed(1) + ' ' + C.toFixed(1) + '"/>' : '') + '</svg>';
+  return o;
 }
 
 /** 3 bóng lá trôi chậm trên nền xanh đầu trang (trang trí, không bấm được). */
@@ -86,26 +135,23 @@ function hnAnh(cay) {
 }
 
 /** "Việc hôm nay": cây tới hạn hôm nay/ngày mai hoặc đã trễ.
- *  Hoàn thiện tổng thể đợt 2 (08/12/2026): cây đầu tiên = THẺ NỔI BẬT ảnh thật 210px (tên đè trên ảnh, nút giọt tròn 68px đè mép ảnh, câu "Dạ kiểm tra nước giúp cây nhé ạ.");
- *  các cây còn lại (nếu có) = hàng nhỏ trong 1 thẻ thường bên dưới. Đoạn hướng dẫn dài đã nằm trong nút "Tưới nước" ở Chi tiết cây (không còn ⓘ ở đây). */
+ *  Kiểu "Bầu trời Nha Trang" (10/12/2026): cây đầu tiên = CHÂN DUNG tròn 192px trong vòng nước lớn đè lên đồi, tên + dòng 💧 của chính cây đó (cay.json), nút giọt 76px có vòng sáng thở;
+ *  các cây còn lại (nếu có) = dải thẻ tròn vuốt ngang, mỗi thẻ có vòng nước + nút giọt riêng. Bấm → giọt rơi hóa ✓, vòng nước đầy lại. */
 const HT_VIEC = { nhac: 'Dạ kiểm tra nước giúp cây nhé ạ.' }; // chữ anh duyệt 07/12/2026
 function theViecHomNay(nd, chu, ds, conHan) {
   const v = chu.viec, bo = s => String(s || '').replace(/^\p{Extended_Pictographic}️?\s*/u, '');
   const can = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) }))
     .filter(x => x.s.con <= 1 && x.s.t.cuoi !== homNay()).sort((a, b) => a.s.con - b.s.con);
-  if (!can.length) return h('section', { class: 'the' }, h('h3', {}, BTT(v.tieu_de)), h('p', { class: 'nho' }, v.khong_viec));
-  if (typeof vlKieu === 'function') vlKieu();
+  if (!can.length) return h('section', { class: 'the hm-trong' }, h('h3', {}, BTT(v.tieu_de)), h('p', { class: 'nho' }, v.khong_viec));
   const baoChung = h('p', { class: 'bao' });
   const nhanNgay = x => x.s.con === 0 ? v.o_nay : Math.abs(x.s.con) + ' ' + (x.s.con < 0 ? v.o_tre : v.o_con);
-  /** Nút giọt nước: gọi ghi_cham (chỉ khi còn hạn); khi xong đổi sang dấu ✓ + báo "đã ghi". lon = nút 68px của thẻ nổi bật. */
-  // Đợt A (08/12/2026): nút lớn có vòng nước quanh nút; nút nhỏ ở hàng dùng vòng quanh ảnh (vongNgoai). Bấm → giọt rơi, hóa ✓, vòng đầy lại.
-  const lamNut = (x, khiXong, lon, vongNgoai) => {
-    const vong = lon ? ncVong(x.s, x.cay, 'nc-quanh') : vongNgoai;
-    const nut = h('button', { class: lon ? 'ht-giot hv-nay' : 'gt-giot hv-nay hv-tho', type: 'button', 'aria-label': String(v.nut).replace(/^\S+\s/, '') }, lon ? vong : '', h('span', { class: 'nc-ic' }, bt('nuoc')));
+  /** Nút giọt nước: gọi ghi_cham (chỉ khi còn hạn); khi xong giọt rơi → ✓, vòng đầy lại (kt-day trên hop) + báo "đã ghi". lon = nút 76px của chân dung. */
+  const lamNut = (x, khiXong, lon, hop) => {
+    const nut = h('button', { class: (lon ? 'hm-giot-to' : 'hm-giot-nho') + ' hv-nay', type: 'button', 'aria-label': String(v.nut).replace(/^\S+\s/, '') }, h('span', { class: 'nc-ic' }, bt('nuoc')));
     nut.onclick = async () => {
       nut.disabled = true; baoChung.className = 'bao'; baoChung.textContent = '';
       const r = await goiHam('ghi_cham', { p_ma: x.c.ma }, false);
-      const xong = () => { if (typeof banGiot === 'function') banGiot(nut); nut.classList.add('xong'); nut.classList.remove('hv-tho'); ncXong(nut, vong); khiXong(); };
+      const xong = () => { if (typeof banGiot === 'function') banGiot(nut); nut.classList.add('xong'); ncXong(nut, null); if (hop) hop.classList.add('kt-day'); khiXong(); };
       if (r.ok && r.data && r.data.chu_shop) { xong(); baoChung.className = 'bao xanh'; baoChung.textContent = '👑 Chế độ chủ shop: bấm thử, không ghi vào nhật ký của khách.'; if (typeof nkSauCham === 'function') nkSauCham(r.data); return; }
       if (r.ok && r.data && r.data.ok) { xong(); if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 1400); }
       else { nut.disabled = false; baoChung.className = 'bao'; baoChung.textContent = v.loi; }
@@ -113,36 +159,38 @@ function theViecHomNay(nd, chu, ds, conHan) {
     return nut;
   };
   const ghiCong = cay => { const a = cay.anh; return a && a.tac_gia && a.giay_phep !== 'ảnh của shop' ? h('p', { class: 'ht-nguon' }, a.tac_gia + ' (' + a.giay_phep + ')') : ''; };
+  const anhCay = (x, uuTien) => typeof vlAnhNho === 'function' ? vlAnhNho(x.cay, uuTien) : h('div', { class: 'vl-anh' }, h('span', {}, x.cay.bieu_tuong || '🌿'));
+  if (typeof vlKieu === 'function') vlKieu();
 
-  // — thẻ nổi bật: cây đầu tiên —
-  const x0 = can[0], tenNgan = vlTen(x0.cay);
-  const chipTren = h('span', { class: 'ht-tt kinh ' + x0.s.mau }, h('i', {}), bo(v.tieu_de));
-  const duoi = h('div', { class: 'ht-viec-duoi' }, h('div', { class: 'ht-cau' }, HT_VIEC.nhac), h('span', { class: 'hn-nhan ' + x0.s.mau }, nhanNgay(x0)));
-  const nut0 = conHan ? lamNut(x0, () => { duoi.replaceChildren(h('span', { class: 'ht-da-ghi' }, bt('viec'), v.da_ghi)); }, true) : '';
-  const noi = h('section', { class: 'ht-noi hv-vao', style: '--i:1' },
-    h('a', { class: 'ht-viec-anh', href: '#vuon/' + encodeURIComponent(x0.c.ma), 'aria-label': x0.cay.ten },
-      typeof vlAnhNho === 'function' ? vlAnhNho(x0.cay, true) : h('div', { class: 'vl-anh' }, h('span', {}, x0.cay.bieu_tuong || '🌿')), // thẻ đầu nằm ngay màn đầu → tải ngay, không lazy
-      chipTren, h('div', { class: 'ht-viec-ten' }, h('b', {}, tenNgan), h('span', {}, x0.c.ma + (x0.s.t.cuoi ? ' · lần cuối ' + ngayVN(x0.s.t.cuoi) : '')))),
-    nut0, duoi, ghiCong(x0.cay));
+  // — chân dung: cây đầu tiên —
+  const x0 = can[0], dong0 = (x0.cay.cham || []).find(d => String(d).startsWith('💧')); // dòng 💧 của chính cây đó trong cay.json (không thêm chữ mới)
+  const hop0 = h('div', { class: 'hm-chan' }, hmVong(x0.s, x0.cay, 44),
+    h('a', { href: '#vuon/' + encodeURIComponent(x0.c.ma), 'aria-label': x0.cay.ten }, anhCay(x0, true)), // nằm ngay màn đầu → tải ngay, không lazy
+    h('span', { class: 'kt-tt ' + x0.s.mau }, h('i', {}), nhanNgay(x0)));
+  const nho0 = h('p', { class: 'hm-nho' }, bo(v.nut));
+  const noi = h('section', { class: 'hm-viec hv-vao', style: '--i:1' }, hop0,
+    h('small', { class: 'hm-nhom' }, bo(v.tieu_de)), h('h3', {}, vlTen(x0.cay)),
+    h('div', { class: 'hm-ma' }, x0.c.ma + (x0.s.t.cuoi ? ' · lần cuối ' + ngayVN(x0.s.t.cuoi) : '')),
+    h('div', { class: 'hm-cau' }, bt('nuoc'), h('p', {}, h('b', {}, HT_VIEC.nhac), dong0 ? bo(dong0) : '')));
+  if (conHan) noi.append(lamNut(x0, () => { nho0.textContent = v.da_ghi; nho0.classList.add('ok'); }, true, hop0), nho0);
+  noi.append(ghiCong(x0.cay), baoChung);
+  if (!conHan) noi.append(h('p', { class: 'vd-khoa' }, v.het_han));
   const goc = h('div', { class: 'ht-viec' }, noi);
 
-  // — các cây còn lại: 1 thẻ thường, mỗi cây 1 hàng —
+  // — các cây còn lại: dải thẻ tròn vuốt ngang —
   if (can.length > 1) {
-    const the = h('section', { class: 'ht-the hv-vao', style: '--i:2' });
+    goc.append(h('div', { class: 'kt-muc tc-hien' }, h('h3', {}, hnThay(v.co_viec, { so: can.length }))));
+    const dai = h('div', { class: 'hm-dai tc-hien' });
     can.slice(1).forEach(x => {
-      const chip = h('span', { class: 'c-chip gt-chip ' + x.s.mau }, nhanNgay(x));
-      const vong = ncVong(x.s, x.cay, 'nc-quanh-anh');
-      const hang = h('div', { class: 'gt-viec' },
-        h('div', { class: 'nc-av' }, vong,
-          h('a', { class: 'gt-anh', href: '#vuon/' + encodeURIComponent(x.c.ma), 'aria-label': x.cay.ten }, typeof vlAnhNho === 'function' ? vlAnhNho(x.cay) : h('div', { class: 'vl-anh' }, h('span', {}, x.cay.bieu_tuong || '🌿')))),
-        h('div', { class: 'gt-ten' }, h('b', {}, vlTen(x.cay)), h('span', { class: 'nho' }, x.c.ma + (x.s.t.cuoi ? ' · lần cuối ' + ngayVN(x.s.t.cuoi) : '')), chip, ghiCong(x.cay)));
-      if (conHan) hang.append(lamNut(x, () => { chip.className = 'c-chip gt-chip ghi'; chip.textContent = v.da_ghi; }, false, vong));
-      the.append(hang);
+      const nhan = h('span', { class: 'hn-nhan ' + x.s.mau }, nhanNgay(x));
+      const the = h('div', { class: 'hm-o' },
+        h('div', { class: 'hm-av' }, hmVong(x.s, x.cay, 21), h('a', { href: '#vuon/' + encodeURIComponent(x.c.ma), 'aria-label': x.cay.ten }, anhCay(x))),
+        h('b', {}, vlTen(x.cay)), nhan, ghiCong(x.cay));
+      if (conHan) the.append(h('br'), lamNut(x, () => { nhan.className = 'hn-nhan ghi'; nhan.textContent = bo(v.da_ghi); }, false, the));
+      dai.append(the);
     });
-    goc.append(the);
+    goc.append(dai);
   }
-  goc.append(baoChung);
-  if (!conHan) goc.append(h('p', { class: 'vd-khoa' }, v.het_han));
   return goc;
 }
 
@@ -236,30 +284,29 @@ function theThoiTiet(chu, the) {
     const s = tomTatThoiTiet(ts, chu.nguong);
     if (!s) throw new Error('trong');
     const loi = s.nong ? hnThay(c.nong, { nhiet: s.nongMax }) : s.mua ? c.mua : c.binh_thuong;
-    // Gọn tab (08/12/2026): đầu xanh chỉ có chip (nhiệt độ · độ ẩm · tên nơi) + dải dự báo 4 ngày; chạm dải để mở chi tiết (5 ngày, mưa, lời nhắc, ghi công).
-    const noi = String(c.tieu_de).replace(/^\P{L}*\s*Thời tiết\s*/u, '') || 'Nha Trang';
+    // Bầu trời Nha Trang (10/12/2026): số độ to 68px + độ ẩm (nơi = chip "Nha Trang" ở đầu) + dải 4 ngày dạng kính; chạm dải để mở chi tiết (5 ngày, mưa, lời nhắc, ghi công).
     const thu = n => (n.ngay === homNay() ? 'Hôm nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(n.ngay + 'T12:00:00Z').getUTCDay()]);
-    const mo = h('div', { class: 'gt-du-mo', hidden: '' },
+    const mo = h('div', { class: 'hm-mo', hidden: '' },
       h('p', { class: 'nho gt-cao' }, (s.nongMax !== null ? 'Cao nhất ' + s.nongMax + '°C' : '') + ' · mưa ' + s.muaToi + ' mm (' + chu.nguong.gio_toi + ' giờ tới)'),
       s.nong || s.mua ? '' : h('p', { class: 'hn-nhac' }, loi),
       h('div', { class: 'hn-ngay' }, s.ngay.map(n => h('div', {},
         h('span', { class: 'nho' }, thu(n)), h('i', {}, hnBieuTuong(n.bt)), h('b', {}, Math.round(n.max) + '°'), h('span', { class: 'nho' }, Math.round(n.min) + '°'),
         h('span', { class: 'hn-mm' }, n.mua >= 0.5 ? Math.round(n.mua) + ' mm' : '')))),
       h('p', { class: 'hn-ghi-cong' }, c.ghi_cong));
-    const du = h('button', { type: 'button', class: 'gt-du hv-nay', 'aria-expanded': 'false' },
-      ...s.ngay.filter(n => n.ngay !== homNay()).slice(0, 4).map(n => h('span', {}, thu(n) + ' ', h('b', {}, Math.round(n.max) + '°'), n.mua >= 1 ? ' ' + hnBieuTuong(n.bt) : '')),
+    const du = h('button', { type: 'button', class: 'hm-du hv-nay', 'aria-expanded': 'false' },
+      ...s.ngay.filter(n => n.ngay !== homNay()).slice(0, 4).map(n => h('span', { class: 'hm-d' }, thu(n), ncIcThoiTiet(n.bt), h('b', {}, Math.round(n.max) + '°'))),
       h('span', { class: 'gt-mui', 'aria-hidden': 'true' }, '›'));
     du.onclick = () => { const bat = mo.hidden; mo.hidden = !bat; du.setAttribute('aria-expanded', String(bat)); du.classList.toggle('mo', bat); };
     the.replaceChildren(
-      h('div', { class: 'c-kinh' },
-        h('span', { class: 'lon' }, ncIcThoiTiet(s.bt), h('span', { 'data-dem': String(s.nhiet) }, String(s.nhiet)), '°'),
-        s.am !== null ? h('span', {}, bt('nuoc', false, 'bt-nho'), s.am + '%') : '',
-        h('span', {}, bt('ghim', false, 'bt-nho'), noi)),
+      h('div', { class: 'hm-do' },
+        h('b', {}, h('span', { 'data-dem': String(s.nhiet) }, String(s.nhiet)), h('sup', {}, '°')),
+        h('span', {}, h('i', {}, ncIcThoiTiet(s.bt)), s.am !== null ? h('i', {}, bt('nuoc', false, 'bt-nut hm-i'), s.am + '%') : '')),
       du,
-      s.nong || s.mua ? h('p', { class: 'hn-nhac' + (s.nong ? ' nong' : ' mua') }, loi) : '', // nắng nóng / mưa: lời nhắc luôn hiện (có ích cho việc tưới)
-      s.nong || s.mua ? (c.xem_them ? h('p', { class: 'nho' }, c.xem_them) : '') : '',
-      mo);    if (typeof demSo === 'function') demSo(the);
-    ncTroi(the.closest('.man-xanh'), s.bt);
+      s.nong || s.mua ? h('p', { class: 'hm-nhac' + (s.nong ? ' nong' : ' mua') }, loi) : '', // nắng nóng / mưa: lời nhắc luôn hiện (có ích cho việc tưới)
+      s.nong || s.mua ? (c.xem_them ? h('p', { class: 'hm-xem' }, c.xem_them) : '') : '',
+      mo);
+    if (typeof demSo === 'function') demSo(the);
+    hmTroi(the.closest('.man-xanh'), s.bt);
   }).catch(() => the.replaceChildren(h('h3', {}, BTT(c.tieu_de)), h('p', { class: 'nho' }, c.loi)));
 }
 

@@ -73,15 +73,20 @@ function nkGanHomNay(tab, nd, conHan) {
     const [C, D] = await Promise.all([nkChu(), nkDuLieu(moi)]);
     if (!D) { the.replaceChildren(); return; }
     const mocHomNay = (D.moc || []).filter(x => x.ngay === homNay()).map(x => (C.moc.find(m => m.ma === x.ma) || {}).ten).filter(Boolean);
-    // Gọn tab (08/12/2026): tiêu đề (bấm mở màn nhật ký) + hàng chip dấu mốc ✅/○ + 2 nút phụ; chữ giữ nguyên nhat-ky-cham.json
+    // Màn Hôm nay "Bầu trời Nha Trang" (10/12/2026): tiêu đề (bấm mở màn nhật ký) + câu tóm tắt + 3 dấu mốc nối bằng một CÀNH (✓ xanh khi đạt, lá xám khi chưa; không phải huy hiệu) + 2 nút phụ. Chữ giữ nguyên nhat-ky-cham.json
     const co = {}; (D.moc || []).forEach(x => { co[x.ma] = x.ngay; });
-    the.replaceChildren(h('section', { class: 'the gs-the gt-nk' },
+    const n = C.moc.length, cuoiDat = C.moc.reduce((k, m, i) => (co[m.ma] ? i : k), -1); // cành xanh chạy tới dấu mốc đạt cuối cùng
+    const canh = h('div', { class: 'hm-canh', style: '--n:' + n + ';--f:' + (n > 1 ? Math.max(0, cuoiDat) / (n - 1) : 0) },
+      ...C.moc.map(m => h('div', { class: 'hm-moc' + (co[m.ma] ? ' dat' : '') }, h('span', {}, typeof bt === 'function' ? bt(co[m.ma] ? 'viec' : 'la') : (co[m.ma] ? '✅' : '○')), m.ten)));
+    the.replaceChildren(h('section', { class: 'the gs-the gt-nk hm-nk tc-hien' },
       h('button', { class: 'gt-nk-dau', type: 'button', 'aria-label': C.the.nut, onclick: () => { location.hash = 'hom-nay/nhat-ky'; } },
         h('h3', {}, BTT(C.the.tieu_de)), h('span', { class: 'gt-mui', 'aria-hidden': 'true' }, '›')),
-      h('div', { class: 'dauvet' }, ...C.moc.map(m => h('span', { class: co[m.ma] ? 'dat' : '' }, (co[m.ma] ? '✅ ' : '○ ') + m.ten))),
+      h('p', { class: 'hm-nk-tom' }, tomTat(C, D)),
+      canh,
       ...mocHomNay.map(ten => h('p', { class: 'gs-moi' }, nkThay(C.the.moc_moi, { ten }))),
       D.mau ? h('p', { class: 'nho' }, C.man.mau) : '',
-      nkHangNut(nd))); // Kiểu B: "Vườn cây của tôi" + "Góc cây của tôi" thành 2 nút phụ nhỏ cạnh nhau
+      nkHangNut(nd))); // "Vườn cây của tôi" + "Góc cây của tôi" thành 2 nút phụ nhỏ cạnh nhau
+    if (typeof tcHienDan === 'function') tcHienDan(the); else the.querySelectorAll('.tc-hien').forEach(e => e.classList.add('da')); // hiện dần khi cuộn tới (không có hàm thì hiện luôn)
   };
 
   const veMan = async () => {
