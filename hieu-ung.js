@@ -103,3 +103,20 @@ function mdThuVe(mo) {
     hen.push(setTimeout(go, 3500));
   } catch (e) { /* lỗi thì thôi: CSS mdTat tự ẩn ở 1,5 s */ }
 })();
+
+// ĐỒ CHUNG 5 MÀN (đợt 0912b, DE_XUAT_5_MAN.md mục 2; kiểu CSS: khối kt-* cuối giao-dien.css). Chỉ trả chuỗi HTML, không tự gắn vào trang.
+/** Lá trôi trong ô đầu màn. o: {x, y, w, mau, sau (độ sâu cuộn, data-sau), t (giây), dx, dy, r0, r1 (độ), mo (độ mờ), ben:'left'|'right', duoi (đặt theo đáy)} */
+function ktLa(o) {
+  const p = o.ben === 'right' ? 'right:' + o.x + 'px;' : 'left:' + o.x + 'px;';
+  const q = o.duoi ? 'bottom:' + o.y + 'px;' : 'top:' + o.y + 'px;';
+  return '<div class="kt-la" data-sau="' + (o.sau || 0) + '" style="' + p + q + 'opacity:' + (o.mo || .7) + '"><svg width="' + o.w + '" height="' + Math.round(o.w * 1.28) + '" viewBox="0 0 70 90" style="--t:' + (o.t || 10) + 's;--dx:' + (o.dx || 8) + 'px;--dy:' + (o.dy || 10) + 'px;--r0:' + (o.r0 || -8) + 'deg;--r1:' + (o.r1 || 6) + 'deg">'
+    + '<path d="M35 2C8 22 2 58 35 88 68 58 62 22 35 2Z" fill="' + (o.mau || '#4fa82e') + '"/><path d="M35 8v76M35 30l-14-9M35 30l14-9M35 50l-17-10M35 50l17-10" stroke="#0a4321" stroke-width="1.6" opacity=".35" fill="none"/></svg></div>';
+}
+/** Vòng nước (cùng màu ncVong). con = số ngày tới hẹn kiểm tra nước (âm = trễ); vuaXong = vừa kiểm tra (vòng đầy). r = bán kính (mặc định 21). */
+function ktVong(con, vuaXong, r) {
+  r = r || 21; const C = 2 * Math.PI * r, s = r * 2 + 6, c = s / 2;
+  const day = vuaXong ? 1 : Math.max(0, Math.min(1, con / 7)), mau = con < 0 ? 'tre' : con <= 1 ? 'sap' : 'ok';
+  return '<svg class="kt-vong ' + mau + '" viewBox="0 0 ' + s + ' ' + s + '" aria-hidden="true"><circle class="nen" cx="' + c + '" cy="' + c + '" r="' + r + '"/>'
+    + '<circle class="day" cx="' + c + '" cy="' + c + '" r="' + r + '"/>'
+    + (day > .01 ? '<circle class="cung" cx="' + c + '" cy="' + c + '" r="' + r + '" transform="rotate(-90 ' + c + ' ' + c + ')" stroke-dasharray="' + (day * C).toFixed(1) + ' ' + C.toFixed(1) + '"/>' : '') + '</svg>';
+}
