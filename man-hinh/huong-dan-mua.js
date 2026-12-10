@@ -24,14 +24,25 @@ function hdmMuaDat(ma) {
   if (typeof tkDanhDau === 'function') tkDanhDau('mua'); // đồng bộ lên tài khoản như cũ
 }
 
-/** Thẻ nổi bật đầu tab Thêm (đặt vào chỗ giữ sẵn; chữ từ json). */
+/** Thẻ nổi bật đầu tab Thêm (đặt vào chỗ giữ sẵn; chữ từ json).
+ *  Màn Thêm "Tủ tiện ích" (11/12/2026, CSS tm-): thẻ TỰ ĐỔI CẢNH Xuân → Hè → Thu → Đông (4 nền mùa có sẵn, bắt đầu từ mùa hiện tại), cây đung đưa, vạch chạy báo mùa.
+ *  Nền mùa chỉ tải khi thẻ cuộn tới gần màn hình. Máy bật Giảm chuyển động: đứng yên ở mùa hiện tại. Chữ giữ nguyên. */
 function hdmThe() {
   const cho = h('div', {});
   Promise.all([hdmDuLieu(), hdmLoaiCay()]).then(([{ hd }, cay]) => {
-    const canh = h('div', { class: 'ht-hd-canh' }, typeof nkCanh === 'function' ? nkCanh(cay, '142/190', 1.45, 68) : '');
-    const the = h('a', { class: 'ht-noi ht-hd hv-vao hv-nay', href: '#them/bon-mua', style: '--i:0', onclick: hdmDi('them/bon-mua') },
-      h('div', { class: 'ht-hd-chu' }, h('span', { class: 'ht-nhan' }, hd.nhan), h('h3', {}, hd.tieu_de), h('div', { class: 'ht-ph' }, hd.gioi_thieu),
-        h('span', { class: 'ht-xem' }, hd.xem + ' ›')), canh);
+    const muaNay = typeof nkMua === 'function' ? nkMua() : 'xuan', ds = ['xuan', 'he', 'thu', 'dong'], k0 = Math.max(0, ds.indexOf(muaNay));
+    const thuTu = ds.slice(k0).concat(ds.slice(0, k0));
+    const nen = thuTu.map(m => h('i', { 'data-m': m }));
+    const hinh = h('img', { src: typeof nkHinhCay === 'function' ? nkHinhCay(cay) : '/hinh/game/cay-monstera-albo.webp', alt: '', loading: 'lazy', decoding: 'async' });
+    hinh.onerror = () => hinh.remove();
+    const the = h('a', { class: 'tm-mua', href: '#them/bon-mua', onclick: hdmDi('them/bon-mua') }, ...nen, hinh,
+      h('div', { class: 'chu' }, h('small', {}, hd.nhan), h('h3', {}, hd.tieu_de), h('p', {}, hd.gioi_thieu), h('span', { class: 'xem' }, hd.xem + ' ›')),
+      h('div', { class: 'tm-cham', 'aria-hidden': 'true' }, h('span'), h('span'), h('span'), h('span')));
+    const nap = () => nen.forEach(i => { i.style.backgroundImage = 'url(/hinh/game/nen-' + i.dataset.m + '.webp)'; });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); nap(); } }, { rootMargin: '200px' });
+      io.observe(the);
+    } else nap();
     cho.replaceWith(the);
   }).catch(() => cho.remove());
   return cho;

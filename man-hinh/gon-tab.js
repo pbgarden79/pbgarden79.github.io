@@ -76,58 +76,166 @@ function gtNhacLich(nd) {
   return vung;
 }
 
-/** Tab Thêm gọn: Phần nâng cao · Nhắc nhở · Shop hỗ trợ · Quyền riêng tư. */
+let _tmHash = false, _tmVoCai = null;
+
+/** Mở tấm đáy (tcTam của trang chủ). cao = true → tấm cao, cuộn được (lớp kt-cao). Đổi địa chỉ (#…) thì tự đóng tấm. */
+function tmTam(cao, ...noi) {
+  const tam = tcTam(...noi);
+  tam.classList.toggle('kt-cao', !!cao);
+  if (!_tmHash) { _tmHash = true; window.addEventListener('hashchange', () => { if (typeof tcDongTam === 'function') tcDongTam(); }); }
+  return tam;
+}
+
+/** Nội dung tấm Nhật ký chăm cây đầy đủ: tóm tắt + 3 dấu mốc nối bằng cành dọc + cách tính (chữ nhat-ky-cham.json, không đổi). */
+function tmNhatKy(conHan) {
+  return Promise.all([nkChu(), nkDuLieu(true)]).then(([C, D]) => {
+    if (!D) return h('p', { class: 'nho' }, C.the.chua_co);
+    const co = {}; (D.moc || []).forEach(x => { co[x.ma] = x.ngay; });
+    const tom = D.so_lan > 0 ? nkThay(C.the.tom_tat, { n: D.so_lan, d: D.dung_hen }) : C.the.chua_co;
+    return h('div', {},
+      !conHan ? h('p', { class: 'nho' }, C.man.het_han) : '',
+      h('p', {}, tom), D.chuoi >= 2 ? h('p', { class: 'nho' }, nkThay(C.the.chuoi, { k: D.chuoi })) : '',
+      D.mau ? h('p', { class: 'bao xanh' }, C.man.mau) : '',
+      h('div', { class: 'kt-muc', style: 'margin-top:12px' }, h('h3', { style: 'font-size:16px' }, gtBo(C.man.moc))),
+      h('div', { class: 'tm-nk-ds' }, ...C.moc.map((m, i) => h('div', { class: 'tm-nk-d' + (co[m.ma] ? ' dat' : '') + (co[m.ma] && C.moc[i + 1] && co[C.moc[i + 1].ma] ? ' noi' : '') },
+        h('b', {}, m.ten), h('span', {}, m.dieu_kien), h('em', {}, co[m.ma] ? nkThay(C.man.da_dat, { ngay: ngayVN(co[m.ma]) }) : C.man.chua_dat)))),
+      h('details', { class: 'gon', style: 'margin-top:8px' }, h('summary', {}, C.man.cach_tinh), h('ul', { class: 'nho' }, ...C.cach_tinh.map(t => h('li', {}, t)))),
+      h('p', { class: 'nho' }, C.man.nguon));
+  });
+}
+
+/** Tab Thêm "Tủ tiện ích": đầu xanh có vòng đếm ngày + thẻ 4 mùa tự đổi cảnh + ô lớn có hình động + hàng ô tròn (Nhắc nhở · Shop hỗ trợ) + Quyền riêng tư.
+ *  Bấm ô → tấm đáy kéo lên (tcTam). Mọi mục cũ giữ nguyên chức năng. */
 function gonThem(vung, nd, ma, han, conHan) {
   gonKieu();
-  // HOÀN THIỆN TỔNG THỂ đợt 1 (08/12/2026): đầu xanh chuẩn Q4 + thẻ kính "Phần nâng cao" + thẻ nổi bật Hướng dẫn 4 mùa (#them/bon-mua) + danh sách nhóm ô biểu tượng 4 màu.
   const tab = vung, lop = h('div', { class: 'ht-lop' });
   tab.append(lop);
-  const bongLa = k => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ht-bong ' + k); s.innerHTML = '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/>'; return s; };
+  const coTam = typeof tcTam === 'function';
+  const maCay = ma && nd.combo[ma] && nd.combo[ma].cay;
   const g = nd.goi || {};
-  const bangGoi = h('section', { class: 'ht-the gt-goi-bang', hidden: '' },
-    ...['thang', 'nam'].filter(k => g[k]).map(k => h('div', { class: 'gt-goi-dong' }, h('b', {}, g[k].ten), h('span', {}, g[k].gia), h('small', {}, g[k].moi_ngay))),
-    h('a', { class: 'ht-nut vien', href: nd.lienHe && nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 Nhắn shop', 'nut')));
+
+  // ── Gói (Xem gói): các dòng gói tháng/năm + nút nhắn shop (giống cũ) ──
+  const dongGoi = () => [...['thang', 'nam'].filter(k => g[k]).map(k => h('div', { class: 'gt-goi-dong' }, h('b', {}, g[k].ten), h('span', {}, g[k].gia), h('small', {}, g[k].moi_ngay))),
+    h('a', { class: 'ht-nut vien', href: nd.lienHe && nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 Nhắn shop', 'nut'))];
+  const bangGoi = coTam ? null : h('section', { class: 'ht-the gt-goi-bang', hidden: '' }, ...dongGoi());
+  const moGoi = () => { if (coTam) tmTam(true, h('h3', {}, BTT('⭐ Gói của tôi')), h('div', { class: 'tm-noi' }, ...dongGoi())); else bangGoi.hidden = !bangGoi.hidden; };
+
+  // ── Đầu xanh: lá trôi + thẻ kính "Phần nâng cao" có vòng đếm ngày còn lại ──
+  const n = conHan ? soNgayConLai(han) : 0, o = Math.round(201 * (1 - Math.max(0, Math.min(n, 7)) / 7));
+  const dau = h('section', { class: 'man-xanh tm-dau' });
+  if (typeof ktLa === 'function') dau.insertAdjacentHTML('afterbegin', ktLa({ x: -24, y: 20, w: 70, mau: '#7ccb55', sau: .1, mo: .45, ben: 'right', r0: -24, r1: -10 }) + ktLa({ x: -30, y: 90, w: 54, mau: '#4fa82e', sau: -.08, mo: .5, t: 12 }));
+  const vong = h('div', { class: 'tm-vong', style: '--o:' + o });
+  vong.innerHTML = '<svg viewBox="0 0 74 74" aria-hidden="true"><circle class="nen" cx="37" cy="37" r="32"/><circle class="day" cx="37" cy="37" r="32"/></svg><b><span>' + n + '<small>ngày</small></span></b>';
   const nutGoi = conHan
-    ? h('button', { type: 'button', class: 'ht-xem-goi', onclick: () => { bangGoi.hidden = !bangGoi.hidden; } }, 'Xem gói')
-    : h('a', { class: 'ht-xem-goi', href: '#hom-nay/gia-han', onclick: e => { e.preventDefault(); location.hash = 'hom-nay/gia-han'; } }, 'Xem gói');
-  const dau = h('div', { class: 'ht-dau' }, bongLa('ht-b1'), bongLa('ht-b2'),
-    h('div', { style: 'position:relative' }, h('h1', {}, 'Thêm'),
-      h('div', { class: 'ht-goi' }, typeof bt === 'function' ? bt('la') : '',
-        h('div', {}, h('b', {}, 'Phần nâng cao'), h('span', {}, conHan ? 'Còn ' + soNgayConLai(han) + ' ngày · dùng đến hết ' + ngayVN(han) : 'Đã hết hạn ngày ' + ngayVN(han))), nutGoi)));
-  const than = h('div', { class: 'ht-than' }, bangGoi);
+    ? h('button', { type: 'button', class: 'tm-xem', onclick: moGoi }, 'Xem gói')
+    : h('a', { class: 'tm-xem', href: '#hom-nay/gia-han', onclick: e => { e.preventDefault(); location.hash = 'hom-nay/gia-han'; } }, 'Xem gói');
+  dau.append(h('h2', {}, 'Thêm'), h('div', { class: 'tm-goi' }, vong,
+    h('div', {}, h('b', {}, 'Phần nâng cao'), h('span', {}, conHan ? 'Còn ' + n + ' ngày · dùng đến hết ' + ngayVN(han) : 'Đã hết hạn ngày ' + ngayVN(han))), nutGoi));
+  if (typeof tcChieuSau === 'function' && dau.querySelector('[data-sau]')) tcChieuSau(dau);
+  const than = h('div', { class: 'ht-than tm-than' });
+  if (bangGoi) than.append(bangGoi);
   lop.append(dau, than);
-  vung = than;
   if (typeof hdmThe === 'function') than.append(hdmThe());
 
-  // Nhắc nhở
-  const nhac = [];
-  if (conHan && typeof taiLichNhac === 'function') nhac.push(gtDong('lich', gtBo('📅 Nhắc kiểm tra nước'), () => gtNhacLich(nd), false, 'ht-nuoc'));
-  const caiApp = gtDong('dt', 'Cài app ra màn hình chính', () => h('div', { id: 'cho-cai-app' }), true);
-  caiApp.hidden = true; // chỉ hiện khi cai-app.js có thẻ mời (chưa cài + chưa bấm "Để sau")
-  const choCai = () => { const vo = document.querySelector('.vo-cai-app'); if (!vo) return; caiApp._noi.firstChild.append(vo); caiApp.hidden = false; };
-  document.addEventListener('cai-app-san-sang', choCai); choCai();
-  nhac.push(caiApp);
-  vung.append(h('p', { class: 'gt-nhom' }, GT_CHU.nhom_nhac), h('div', { class: 'gt-bang' }, ...nhac));
-
-  // Shop hỗ trợ
-  const shop = [
-    gtDong('kham', gtBo('🩺 Nhờ shop khám cây'), () => h('div', {},
+  // ── Các mục (giữ đủ mục cũ) ──
+  let hangTV = null;
+  const M = {
+    lich: { ic: 'lich', mau: 'ht-nuoc', tieu: '📅 Nhắc kiểm tra nước', co: conHan && typeof taiLichNhac === 'function', tao: () => gtNhacLich(nd) },
+    cai: { ic: 'dt', tieu: 'Cài app ra màn hình chính', co: true, an: true, tao: () => _tmVoCai },
+    kham: { ic: 'kham', mau: 'cam', tieu: '🩺 Nhờ shop khám cây', co: true, tao: () => h('div', {},
       h('p', { class: 'nho' }, 'Dạ anh/chị chụp 3 ảnh (cả cây, cận chỗ lạ, mặt dưới lá), vào mục Cây có vấn đề? chọn dấu hiệu rồi gửi shop ngay trong app ạ.'),
-      h('a', { class: 'nut phu', href: '#van-de' + (ma ? '/' + encodeURIComponent(ma) : '') }, BTT('🩺 Mở mục Cây có vấn đề?', 'nut'))), false, 'cam'),
-  ];
-  let hangThuVien = null;
-  if (typeof theThuVien === 'function') { hangThuVien = gtDong('sach', gtBo('📚 Thư viện hướng dẫn'), () => theThuVien(conHan)); shop.push(hangThuVien); }
-  shop.push(gtDong('nhan', gtBo('💬 Hỏi shop'), () => nutLienHe(nd.lienHe, ma, ma && nd.combo[ma] && nd.combo[ma].cay), false, 'cam'));
-  shop.push(gtDong('tim', gtBo('🔎 Xem cây khác'), () => theNhapMa(nd, '🔎 Xem cây khác'), false, 'ht-vang'));
-  vung.append(h('p', { class: 'gt-nhom' }, GT_CHU.nhom_shop), h('div', { class: 'gt-bang' }, ...shop));
+      h('a', { class: 'nut phu', href: '#van-de' + (ma ? '/' + encodeURIComponent(ma) : '') }, BTT('🩺 Mở mục Cây có vấn đề?', 'nut'))) },
+    tv: { ic: 'sach', mau: 'ht-vang', tieu: '📚 Thư viện hướng dẫn', co: typeof theThuVien === 'function', ngoaiTieu: true, tao: () => theThuVien(conHan) },
+    hoi: { ic: 'nhan', mau: 'cam', tieu: '💬 Hỏi shop', co: true, tao: () => nutLienHe(nd.lienHe, ma, maCay) },
+    tim: { ic: 'tim', mau: 'ht-vang', tieu: '🔎 Xem cây khác', co: true, ngoaiTieu: true, tao: () => theNhapMa(nd, '🔎 Xem cây khác') },
+    rieng: { ic: 'khoa', tieu: '🔒 Quyền riêng tư', co: true, tao: () => h('div', {}, h('p', { class: 'nho' }, nd.dongY), theXoaDuLieu(nd)) },
+    nk: { ic: 'sach', tieu: '📒 Nhật ký chăm cây', co: typeof nkChu === 'function' && typeof nkDuLieu === 'function', tao: () => tmNhatKy(conHan) },
+  };
+  const tenM = k => gtBo(M[k].tieu);
+  const kieuBt = (mm, ic) => bt(ic || mm.ic, mm.mau === 'cam', mm.mau && mm.mau !== 'cam' ? mm.mau : '');
+  const moMuc = k => {
+    const mm = M[k]; if (!mm || !mm.co) return;
+    if (!coTam) return;
+    const noi = h('div', { class: 'tm-noi' });
+    tmTam(true, mm.ngoaiTieu ? '' : h('h3', {}, BTT(mm.tieu)), noi);
+    Promise.resolve(mm.tao()).then(el => { if (el) noi.append(el); }).catch(() => noi.append(h('p', { class: 'nho' }, 'Dạ chưa tải được mục này, anh/chị thử lại sau ạ.')));
+  };
 
-  // Quyền riêng tư
-  vung.append(h('div', { class: 'gt-bang', style: 'margin-top:14px' },
-    gtDong('khoa', gtBo('🔒 Quyền riêng tư'), () => h('div', {}, h('p', { class: 'nho' }, nd.dongY), theXoaDuLieu(nd)))));
+  // Cài app: chỉ hiện khi cai-app.js có thẻ mời (chưa cài + chưa bấm "Để sau")
+  const capNhatNhom = [];
+  const choCai = () => {
+    const vo = document.querySelector('.vo-cai-app'); if (vo) _tmVoCai = vo; if (!_tmVoCai) return;
+    if (M.cai.nutTron) M.cai.nutTron.hidden = false;
+    if (M.cai.dong) { M.cai.dong._noi.append(_tmVoCai); M.cai.dong.hidden = false; }
+    capNhatNhom.forEach(f => f());
+  };
+  document.addEventListener('cai-app-san-sang', choCai);
 
-  // Màn "Cây nhà mình qua 4 mùa" (#them/bon-mua) thay danh sách; thẻ phụ ở cuối bài dẫn về mục Thư viện
+  if (coTam) {
+    // thẻ ô lớn (hình động nhỏ)
+    const luoi = h('div', { class: 'tm-luoi tc-hien' });
+    if (typeof gcMo === 'function') {
+      const phong = h('span', { class: 'tm-phong' }, h('img', { src: '/hinh/game/cay-monstera-albo.webp', alt: '', loading: 'lazy' }));
+      luoi.append(h('button', { class: 'tm-o lon', type: 'button', onclick: () => gcMo(nd) }, phong, bt('goc'), h('b', {}, 'Góc cây của tôi'), h('small', {}, 'Bày thử cây vào góc nhà trước khi mua')));
+    }
+    if (M.nk.co) {
+      const moc = h('span', { class: 'tm-moc' }, h('span', {}), h('em', {}), h('span', {}), h('em', {}), h('span', {}));
+      const phu = h('small', {}, '');
+      luoi.append(h('button', { class: 'tm-o', type: 'button', onclick: () => moMuc('nk') }, moc, bt('sach'), h('b', {}, 'Nhật ký chăm cây'), phu));
+      Promise.all([nkChu(), nkDuLieu(false)]).then(([C, D]) => {
+        phu.textContent = D && D.so_lan > 0 ? 'Đã kiểm tra nước ' + D.so_lan + ' lần, đúng hẹn ' + D.dung_hen + ' lần' : C.the.chua_co;
+        const co = {}; ((D && D.moc) || []).forEach(x => { co[x.ma] = 1; });
+        const kq = C.moc.map(m => !!co[m.ma]), ds = Array.from(moc.children);
+        kq.forEach((d, i) => { if (ds[i * 2]) ds[i * 2].classList.toggle('dat', d); if (i > 0 && ds[i * 2 - 1]) ds[i * 2 - 1].classList.toggle('dat', d && kq[i - 1]); });
+      }).catch(() => { phu.remove(); });
+    }
+    if (M.tv.co) {
+      luoi.append(h('button', { class: 'tm-o', type: 'button', onclick: () => moMuc('tv') }, h('span', { class: 'tm-sach' }, h('i'), h('i'), h('i')), bt('sach', false, 'ht-vang'), h('b', {}, 'Thư viện hướng dẫn'), h('small', {}, 'Bài ngắn, có nguồn')));
+      hangTV = true;
+    }
+    if (typeof vpMo === 'function') {
+      luoi.append(h('button', { class: 'tm-o vuon ngang', type: 'button', onclick: () => vpMo(nd) }, h('img', { class: 'tm-chau', src: '/hinh/game/cay-pink-princess.webp', alt: '', loading: 'lazy' }), bt('chau'),
+        h('span', {}, h('b', {}, 'Vườn cây của tôi'), h('small', {}, 'Ghi cây đang có ở nhà'))));
+    }
+    than.append(luoi);
+
+    // hàng ô tròn
+    const tron = (cls, ds) => {
+      const hang = h('div', { class: 'tm-tron tc-hien ' + cls });
+      ds.forEach(k => {
+        if (!M[k].co) return;
+        const b = h('button', { type: 'button', onclick: () => moMuc(k) }, kieuBt(M[k]), tenM(k));
+        if (M[k].an) { b.hidden = true; M[k].nutTron = b; }
+        hang.append(b);
+      });
+      return hang;
+    };
+    const nhom = (ten, cls, ds) => {
+      const t = h('p', { class: 'tm-nhom tc-hien' }, ten), hang = tron(cls, ds);
+      const cap = () => { const co = Array.from(hang.children).some(b => !b.hidden); t.hidden = hang.hidden = !co; };
+      capNhatNhom.push(cap); cap();
+      return [t, hang];
+    };
+    than.append(...nhom(GT_CHU.nhom_nhac, 'hai', ['lich', 'cai']), ...nhom(GT_CHU.nhom_shop, '', ['kham', 'hoi', 'tim']));
+    than.append(h('button', { class: 'tm-rieng tc-hien', type: 'button', onclick: () => moMuc('rieng') }, kieuBt(M.rieng), tenM('rieng'), h('i', {}, '›')));
+    choCai();
+    if (typeof tcHienDan === 'function') tcHienDan(than); else than.querySelectorAll('.tc-hien').forEach(e => e.classList.add('da'));
+  } else {
+    // KHÔNG có tcTam: danh sách gập/mở cũ (gtDong)
+    const dong = {};
+    const lay = k => (dong[k] = gtDong(M[k].ic, tenM(k), () => M[k].tao(), k === 'cai', M[k].mau));
+    const nhacDs = ['lich', 'cai'].filter(k => M[k].co).map(lay);
+    const shopDs = ['kham', 'tv', 'hoi', 'tim'].filter(k => M[k].co).map(lay);
+    than.append(h('p', { class: 'gt-nhom' }, GT_CHU.nhom_nhac), h('div', { class: 'gt-bang' }, ...nhacDs), h('p', { class: 'gt-nhom' }, GT_CHU.nhom_shop), h('div', { class: 'gt-bang' }, ...shopDs),
+      h('div', { class: 'gt-bang', style: 'margin-top:14px' }, lay('rieng')));
+    dong.cai.hidden = true; M.cai.dong = dong.cai; hangTV = dong.tv || null;
+    choCai();
+  }
+
+  // Màn "Cây nhà mình qua 4 mùa" (#them/bon-mua) thay danh sách; bài cuối dẫn về mục Thư viện
   if (typeof hdmGan === 'function') hdmGan(tab, lop, () => {
-    if (hangThuVien) setTimeout(() => { hangThuVien.open = true; hangThuVien.scrollIntoView({ block: 'center' }); }, 60);
+    if (coTam) setTimeout(() => moMuc('tv'), 60);
+    else if (hangTV && hangTV.scrollIntoView) setTimeout(() => { hangTV.open = true; hangTV.scrollIntoView({ block: 'center' }); }, 60);
   });
 }
 

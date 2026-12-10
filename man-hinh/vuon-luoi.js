@@ -9,6 +9,12 @@ function vlChu() {
   return _vlChu;
 }
 const vlTen = cay => cay.ten.replace(/\s*\(.*\)$/, '');
+// Kiểu "Nhà kính" (tiền tố vn-, 11/12/2026): CSS ở khối vn-* của giao-dien.css (nháp: thiet-ke/vn-nhap.css)
+/** Tên view-transition của ảnh 1 cây (thẻ lưới ↔ ảnh lớn Chi tiết dùng CHUNG tên → ảnh bay). Chỉ chữ/số/gạch. */
+const vnTenBay = ma => 'vn-' + String(ma).replace(/[^A-Za-z0-9_-]/g, '-');
+/** Chèn chuỗi HTML dựng sẵn (hình kính, ktLa, ktVong – không có chữ khách nhập) vào phần tử. */
+function vnThem(cha, html, html2) { const t = document.createElement('template'); t.innerHTML = (html || '') + (html2 || ''); cha.append(t.content); }
+const VN_KINH = '<svg class="vn-kinh" viewBox="0 0 390 300" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M-10 300V120Q195-40 400 120V300"/><path d="M60 300V95M130 300V52M195 300V40M260 300V52M330 300V95"/><path d="M-10 200H400M-10 250H400"/><path d="M30 120Q195 10 360 120"/></svg>';
 // Nhãn 3 nút chuyển trong Chi tiết cây (gọn tab đợt B) – CHỮ MỚI, chờ anh duyệt trước khi tải
 const VL_TT = { ok: 'Ổn', sap: 'Sắp tới hẹn', tre: 'Cần xem' }; // chip trạng thái: chữ anh duyệt 06/12, bỏ emoji (xác nhận 07/12)
 const CT_CHU = { cham: 'Chăm sóc', lich: 'Lịch', anh: 'Ảnh' };
@@ -39,16 +45,18 @@ function manHinhVuonLuoi(nd, ma, conHan) {
   const vung = h('div', { class: 'vuon-luoi' }, h('p', { class: 'nho' }, 'Đang tải vườn…'));
   let ds = null, chu = null, hn = null, tim = '', moPanel = '', truocCT = null;
   const maChiTiet = () => { const m = location.hash.match(/^#vuon\/(.+)$/); return m ? decodeURIComponent(m[1]).toUpperCase() : ''; };
-  const ve = () => {
+  const ve = bay => {
     if (!ds || !chu) return;
     const m = maChiTiet(), c = m && ds.find(x => x.ma.toUpperCase() === m);
     const dangCT = !!c;
     const man = c ? veChiTiet(c) : veLuoi();
-    // Đợt 2 giao diện: đi tới chi tiết = trượt vào từ phải; về lưới = trượt vào từ trái (chỉ khi đổi màn, không phải lần vẽ lại)
-    if (truocCT !== null && truocCT !== dangCT && man.classList) man.classList.add(dangCT ? 'c-vao-phai' : 'c-vao-trai');
+    // Đợt 2 giao diện: đi tới chi tiết = trượt vào từ phải; về lưới = trượt vào từ trái (chỉ khi đổi màn, không phải lần vẽ lại).
+    // Kiểu Nhà kính (11/12/2026): khi dùng "ảnh bay" (bay = true) thì bỏ trượt, ảnh tự bay từ thẻ sang ảnh lớn
+    if (!bay && truocCT !== null && truocCT !== dangCT && man.classList) man.classList.add(dangCT ? 'c-vao-phai' : 'c-vao-trai');
     truocCT = dangCT;
     vung.replaceChildren(man);
     if (typeof demSo === 'function') demSo(vung);
+    if (!dangCT && typeof tcChieuSau === 'function') tcChieuSau(vung); // lá trôi ở đầu xanh chạy theo cuộn
   };
   const nap = moi => layVuon(moi).then(d => {
     ds = d.filter(c => nd.cay[c.cay]);
@@ -64,7 +72,13 @@ function manHinhVuonLuoi(nd, ma, conHan) {
   const doiDiaChi = () => {
     if (!vung.isConnected) return window.removeEventListener('hashchange', doiDiaChi);
     if (!/^#vuon(\/|$)/.test(location.hash)) return;
-    moPanel = ''; ve(); scrollTo(0, 0);
+    moPanel = '';
+    const doi = bay => { ve(bay); scrollTo(0, 0); };
+    // Ảnh bay (View Transitions): chỉ khi trình duyệt có và máy KHÔNG bật Giảm chuyển động; không thì vẽ thường
+    const giam = typeof hvGiam === 'function' ? hvGiam() : !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (document.startViewTransition && !giam) {
+      try { document.startViewTransition(() => doi(true)); } catch (e) { doi(false); }
+    } else doi(false);
   };
   window.addEventListener('hashchange', doiDiaChi);
 
@@ -73,36 +87,42 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const L = chu.luoi;
     const muc = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) }));
     const soCan = muc.filter(x => x.s.con <= 0 && x.s.t.cuoi !== homNay()).length;
-    // Kiểu B "Xanh vườn" (đợt 4 nhóm 4): tiêu đề + dòng đếm + Đổi mùa nằm trong mảng xanh; ô tìm + lưới thẻ nổi lên trong .man-than
-    const xanh = h('div', { class: 'man-xanh' }, h('h2', {}, String(L.tieu_de).replace(/^\p{Extended_Pictographic}️?\s*/u, '')));
+    // Kiểu "Nhà kính" (11/12/2026, anh duyệt 08/12): đầu xanh có khung kính + tia nắng + lá trôi + 3 chip đếm; ô tìm kiểu kính; lưới ảnh so le 2 cột (cột phải lệch xuống)
+    const xanh = h('div', { class: 'man-xanh vn-dau' });
+    vnThem(xanh, VN_KINH, '<div class="vn-tia"></div>');
+    if (typeof ktLa === 'function') vnThem(xanh, ktLa({ x: -26, y: 40, w: 60, mau: '#7ccb55', sau: .1, mo: .45, ben: 'right', r0: -20, r1: -6 }));
+    xanh.append(h('h2', {}, String(L.tieu_de).replace(/^\p{Extended_Pictographic}️?\s*/u, '')));
     const the = h('div', { class: 'man-than' });
     const goc = h('div', {}, xanh, the);
     if (!muc.length) {
       xanh.append(h('p', {}, L.trong));
-      the.append(h('div', { class: 'vl-luoi' }, theThem()));
+      the.append(h('div', { class: 'vn-luoi' }, h('div', { class: 'vn-cot' }, theThem())));
       return goc;
     }
     xanh.append(h('p', {}, soCan ? hnThay(L.co_viec, { n: soCan }) : L.tat_ca_on));
-    // Hoàn thiện đợt 2: lưới ảnh THẬT của shop. Đã bỏ hình vẽ AI, ô Đổi mùa, chú thích 🟢🟠🔴 và dòng nguồn hình vẽ (hình vẽ chỉ còn ở mục "Cây nhà mình qua 4 mùa")
-    const luoi = h('div', { class: 'vl-luoi' });
+    const dem = m => muc.filter(x => x.s.mau === m).length;
+    xanh.append(h('div', { class: 'vn-dem' }, ...['tre', 'sap', 'ok'].map(m => h('span', { class: m }, h('i', {}), dem(m) + ' ' + VL_TT[m]))));
+    // Lưới ảnh THẬT của shop (hình vẽ AI, ô Đổi mùa, chú thích 🟢🟠🔴 đã bỏ từ đợt hoàn thiện 2). Hai cột so le: thẻ lẻ cột trái, thẻ chẵn cột phải
+    const luoi = h('div', { class: 'vn-luoi' }), cotT = h('div', { class: 'vn-cot' }), cotP = h('div', { class: 'vn-cot' });
+    luoi.append(cotT, cotP);
     const khongThay = h('p', { class: 'nho', hidden: '' }, L.khong_thay);
     const loc = () => {
       const q = tim.toUpperCase().replace(/[^A-Z0-9]/g, '');
       const so = (q.match(/^C?0*(\d+)$/) || [])[1]; // gõ "3", "C3", "c003" đều ra C003
       let con = 0;
-      luoi.querySelectorAll('.vl-the[data-ma]').forEach(el => {
+      luoi.querySelectorAll('.vn-the[data-ma]').forEach(el => {
         const hien = !q || el.dataset.tim.includes(q) || (so && (el.dataset.ma.match(/^C0*(\d+)$/i) || [])[1] === so);
         el.hidden = !hien; if (hien) con++;
       });
       khongThay.hidden = con > 0;
     };
     if (muc.length >= 4) { // nhiều cây → ô tìm theo mã (chủ shop xem mọi mã cũng dùng được)
-      const o = h('input', { type: 'search', class: 'vl-tim', placeholder: L.tim, 'aria-label': L.tim, autocapitalize: 'characters', value: tim });
+      const o = h('input', { type: 'search', class: 'vl-tim vn-tim', placeholder: L.tim, 'aria-label': L.tim, autocapitalize: 'characters', value: tim });
       o.oninput = () => { tim = o.value; loc(); };
       xanh.append(o); // ô tìm nằm trong phần đầu xanh
     }
-    muc.forEach(x => luoi.append(theCay(x)));
-    luoi.append(theThem());
+    const ds2 = muc.map(theCay); ds2.push(theThem());
+    ds2.forEach((el, i) => (i % 2 ? cotP : cotT).append(el));
     the.append(luoi, khongThay);
     // Ghi công ảnh (bắt buộc theo giấy phép CC): tác giả + giấy phép từng ảnh loại cây đang hiện
     // Vườn 2D: lưới chỉ hiện hình vẽ → ghi nguồn hình vẽ (ảnh chụp + ghi công vẫn ở Chi tiết cây)
@@ -117,24 +137,31 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const L = chu.luoi, s = x.s;
     const nhan = s.t.cuoi === homNay() ? L.the_da : s.con < 0 ? hnThay(L.the_tre, { n: -s.con })
       : s.con === 0 ? L.the_nay : s.con === 1 ? L.the_mai : hnThay(L.the_con, { n: s.con });
-    // Hoàn thiện đợt 2: ảnh THẬT vuông, chip trạng thái (Ổn / Sắp tới hẹn / Cần xem – chữ duyệt 06/12, bỏ emoji) đè góc ảnh, cây cần kiểm tra có viền cam
-    const anh = vlAnhNho(x.cay);
-    anh.append(h('span', { class: 'ht-tt kinh ' + s.mau }, h('i', {}), VL_TT[s.mau]));
-    if (typeof ncVong === 'function') { // vòng nước ở góc ảnh: đầy = vừa kiểm nước, vơi dần tới hẹn
-      const huy = ncVong(s, x.cay, 'nc-huy');
-      huy.append(bt('nuoc'));
-      anh.append(huy);
+    // Kiểu "Nhà kính": ảnh THẬT 3:4 (ảnh nhỏ anh/nho/ trước, lỗi thì ảnh gốc), tên + dòng hẹn đè chân ảnh, chip trạng thái góc trên, vòng nước góc dưới; cây cần xem có viền cam/đỏ.
+    // Ảnh có view-transition-name riêng từng cây → chạm cây thì ảnh bay sang ảnh lớn Chi tiết.
+    const hinh = h('span', { class: 'vn-hinh', style: 'view-transition-name:' + vnTenBay(x.c.ma) }, h('span', { class: 'vn-bt' }, x.cay.bieu_tuong || '🌿'));
+    const a = x.cay.anh;
+    if (a && /^https:\/\//.test(a.link || '')) {
+      // ảnh của shop (pbgarden79.github.io/anh/X.jpg) có bản nhỏ nhẹ /anh/nho/X.jpg; ảnh nguồn khác dùng nguyên link
+      const nho = (a.link.match(/^https:\/\/pbgarden79\.github\.io\/anh\/([\w-]+\.jpg)$/) || [])[1];
+      const img = h('img', { src: nho ? '/anh/nho/' + nho : a.link, alt: '', loading: 'lazy', decoding: 'async' });
+      let thu = !nho; // không có bản nhỏ → lỗi thì thôi, ẩn ảnh
+      img.onerror = () => { if (!thu++) img.src = a.link; else img.remove(); };
+      hinh.append(img);
     }
-    return h('a', { class: 'vl-the' + (x.c.ma === ma ? ' dang-xem' : '') + (s.mau !== 'ok' ? ' ht-can' : ''), href: '#vuon/' + encodeURIComponent(x.c.ma),
+    const huy = h('span', { class: 'vn-huy' });
+    if (typeof ktVong === 'function') vnThem(huy, ktVong(s.con, s.t.cuoi === homNay(), 17));
+    huy.append(bt('nuoc', false, 'net'));
+    return h('a', { class: 'vn-the ' + s.mau + (s.mau !== 'ok' ? ' can' : '') + (x.c.ma === ma ? ' dang-xem' : ''), href: '#vuon/' + encodeURIComponent(x.c.ma),
       'data-ma': x.c.ma, 'data-tim': (x.c.ma + vlTen(x.cay)).toUpperCase().replace(/[^A-Z0-9]/g, '') },
-      anh, h('b', {}, vlTen(x.cay)), h('span', { class: 'nho' }, x.c.ma),
-      h('span', { class: 'nhan-tt ' + s.mau }, nhan));
+      hinh, h('span', { class: 'kt-tt ' + s.mau }, h('i', {}), VL_TT[s.mau]),
+      h('span', { class: 'vn-ten' }, h('b', {}, vlTen(x.cay)), h('small', {}, x.c.ma + ' · ' + nhan)), huy);
   }
 
   function theThem() {
     const L = chu.luoi;
-    return h('a', { class: 'vl-the them', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' },
-      h('div', { class: 'vl-anh' }, h('span', {}, '＋')), h('b', {}, L.them_cay), h('span', { class: 'nho' }, L.them_cay_nho));
+    return h('a', { class: 'vn-the them', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' },
+      h('span', {}, '＋'), h('b', {}, L.them_cay), h('small', {}, L.them_cay_nho));
   }
 
   // ───── Chi tiết cây ─────
@@ -146,7 +173,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     // Hướng C: ảnh dính trên cùng (sticky), phóng chậm (hv-zoom); tấm kem .c-tam trượt lên che dần ảnh
     if (anhLon && anhLon.querySelector) { const im = anhLon.querySelector('img'); if (im) im.classList.add('hv-zoom'); }
     const vo = h('div', { class: 'vl-chi-tiet' },
-      h('div', { class: 'ct-anh c-ct-anh' }, anhLon || h('div', { class: 'vl-anh lon' }, h('span', {}, cay.bieu_tuong || '🌿')),
+      h('div', { class: 'ct-anh c-ct-anh', style: 'view-transition-name:' + vnTenBay(c.ma) }, anhLon || h('div', { class: 'vl-anh lon' }, h('span', {}, cay.bieu_tuong || '🌿')),
         h('a', { class: 'vl-lui', href: '#vuon' }, C.quay_lai)));
 
     // Đầu: tên + mã + sức khỏe + ô số liệu
@@ -172,6 +199,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     // Chăm sóc = 5 nút tròn (câu chữ nguyên từ cay.json) + nút "Đã kiểm tra nước"; Lịch = lần cuối/tới + lịch tháng; Ảnh = nhật ký ảnh.
     // Nguồn + Hỏi shop + Cây có vấn đề? thu thành 1 hàng nhỏ ở cuối. Không xóa chữ nào, chỉ gập lại.
     const bao = h('p', { class: 'bao' });
+    let theViec = null; // thẻ xanh nước "Việc hôm nay" (kiểu Nhà kính), có khi cây cần xem / sắp tới hẹn
 
     // — Phần Chăm sóc —
     const pCham = h('div', { class: 'vl-ph' });
@@ -200,6 +228,8 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       if (t.cuoi === homNay()) pCham.append(h('p', { class: 'bao xanh' }, C.da_hom_nay));
       else {
         const nut = h('button', { class: 'nut vl-nut-nuoc hv-nay', type: 'button' }, BTT(v.nut, 'nut'));
+        // Kiểu Nhà kính: cây cần xem / sắp tới hẹn → nút nằm trong thẻ xanh nước "Việc hôm nay" (đầu màn); cây còn ổn → nút ở phần Chăm sóc như cũ
+        const trongThe = s.mau !== 'ok';
         nut.onclick = async () => {
           nut.disabled = true; bao.className = 'bao'; bao.textContent = '';
           const r = await goiHam('ghi_cham', { p_ma: c.ma }, false);
@@ -207,7 +237,12 @@ function manHinhVuonLuoi(nd, ma, conHan) {
           if (r.ok && r.data && r.data.ok) { if (typeof banGiot === 'function') banGiot(nut); bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 1400); }
           else { nut.disabled = false; bao.textContent = v.loi; }
         };
-        pCham.append(h('div', { class: 'vl-nuoc' }, nut, bao));
+        if (trongThe) {
+          const dongNuoc = (cay.cham.find(d => Array.from(d)[0] === '💧') || '').replace(/^\p{Extended_Pictographic}️?\s*/u, '');
+          theViec = h('div', { class: 'vn-viec' }, h('span', { class: 'vn-gon' }), h('span', { class: 'vn-gon' }),
+            h('small', {}, String(v.tieu_de).replace(/^\p{Extended_Pictographic}️?\s*/u, '')),
+            h('p', {}, h('b', {}, 'Dạ kiểm tra nước giúp cây nhé ạ.'), dongNuoc ? ' ' + dongNuoc : ''), nut, bao);
+        } else pCham.append(h('div', { class: 'vl-nuoc' }, nut, bao));
       }
     } else pCham.append(h('p', { class: 'vd-khoa' }, v.het_han));
 
@@ -227,13 +262,15 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const PH = [{ id: 'cham', ten: CT_CHU.cham, el: pCham }, { id: 'lich', ten: CT_CHU.lich, el: pLich }];
     if (coAnh) PH.push({ id: 'anh', ten: CT_CHU.anh, el: pAnh });
     if (!PH.some(x => x.id === moPanel)) moPanel = 'cham';
-    const seg = h('div', { class: 'vl-seg', role: 'tablist' });
+    const seg = h('div', { class: 'vl-seg vn-seg', role: 'tablist', style: '--n:' + PH.length }, h('i', {})); // <i> = viên trắng trượt dưới nút đang chọn
     const chonPh = id => {
       moPanel = id;
+      seg.style.setProperty('--vi', String(Math.max(0, PH.findIndex(x => x.id === id))));
       PH.forEach(x => { x.el.hidden = x.id !== id; x.nut.setAttribute('aria-selected', String(x.id === id)); });
       if (id === 'anh') veAnh();
     };
     PH.forEach(x => { x.nut = h('button', { type: 'button', role: 'tab', class: 'hv-nay', onclick: () => chonPh(x.id) }, x.ten); seg.append(x.nut); });
+    if (theViec) dau.after(theViec); // ngay dưới hàng 4 ô số, trước 3 nút chuyển
     than.append(seg, pCham, pLich, pAnh);
     chonPh(moPanel);
 
