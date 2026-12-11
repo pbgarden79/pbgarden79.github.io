@@ -79,8 +79,30 @@ function _thanhChu() {
   document.querySelector('header').after(thanh);
 }
 
+// GIỚI HẠN THỬ SAI PHÍA MÁY KHÁCH (11/12/2026): sai email/mật khẩu hoặc mã 6 số tổng cộng 5 lần → khóa 15 phút trên máy này.
+// Chỉ là lớp chặn thêm (xóa dữ liệu trình duyệt là hết khóa); giới hạn thật nằm ở Supabase Auth + bắt buộc mã 2 bước.
+const CHU_SAI_KHOA = 'pb_chu_sai', CHU_SAI_TOI_DA = 5, CHU_KHOA_PHUT = 15;
+function _chuConKhoa() { // số phút còn bị khóa (0 = không khóa)
+  try {
+    const s = JSON.parse(localStorage.getItem(CHU_SAI_KHOA) || 'null');
+    return s && s.den > Date.now() ? Math.ceil((s.den - Date.now()) / 60000) : 0;
+  } catch (e) { return 0; }
+}
+function _chuGhiSai() {
+  try {
+    let s = JSON.parse(localStorage.getItem(CHU_SAI_KHOA) || 'null') || { n: 0, den: 0 };
+    if (s.den && s.den <= Date.now()) s = { n: 0, den: 0 }; // hết khóa → đếm lại từ đầu
+    s.n += 1;
+    if (s.n >= CHU_SAI_TOI_DA) s = { n: 0, den: Date.now() + CHU_KHOA_PHUT * 60000 };
+    localStorage.setItem(CHU_SAI_KHOA, JSON.stringify(s));
+  } catch (e) { /* bỏ qua */ }
+}
+function _chuXoaSai() { try { localStorage.removeItem(CHU_SAI_KHOA); } catch (e) { /* bỏ qua */ } }
+const _chuTinKhoa = phut => 'Nhập sai nhiều lần, máy này tạm khóa đăng nhập chủ shop. Thử lại sau ' + phut + ' phút.';
+
 /** Màn đăng nhập chủ shop (thay chỗ nội dung trang cho tới khi xong hoặc bấm Quay lại). */
 function _manDangNhapChu() {
+  if (document.querySelector('.vo-chu')) return; // đã mở rồi (giữ logo nhiều lần)
   const main = document.getElementById('app');
   const vo = h('div', { class: 'vo-chu' });
   main.hidden = true;
@@ -97,10 +119,17 @@ function _manDangNhapChu() {
     h('label', {}, 'Email', email), h('label', {}, 'Mật khẩu', mk), nut1);
   form1.onsubmit = async ev => {
     ev.preventDefault();
+    const kh = _chuConKhoa();
+    if (kh) { bao.textContent = _chuTinKhoa(kh); return; }
     bao.textContent = ''; nut1.disabled = true;
     const r = await sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email.value.trim(), password: mk.value } });
     nut1.disabled = false;
-    if (!r.ok || !r.data || !r.data.access_token) { bao.textContent = r.status === 0 ? 'Chưa kết nối được, kiểm tra mạng rồi thử lại.' : 'Email hoặc mật khẩu chưa đúng.'; return; }
+    if (!r.ok || !r.data || !r.data.access_token) {
+      if (r.status !== 0) _chuGhiSai(); // rớt mạng không tính là nhập sai
+      const k2 = _chuConKhoa();
+      bao.textContent = k2 ? _chuTinKhoa(k2) : r.status === 0 ? 'Chưa kết nối được, kiểm tra mạng rồi thử lại.' : 'Email hoặc mật khẩu chưa đúng.';
+      return;
+    }
     mk.value = '';
     const f = ((r.data.user && r.data.user.factors) || []).find(x => x.factor_type === 'totp' && x.status === 'verified');
     if (!f) { bao.textContent = 'Tài khoản chưa bật xác minh 2 bước. Anh mở trang quản trị /bdk/ cài Google Authenticator trước.'; return; }
@@ -114,17 +143,24 @@ function _manDangNhapChu() {
     const form2 = h('form', {}, h('label', {}, 'Mã 6 số trong Google Authenticator', ma), nut2);
     form2.onsubmit = async ev => {
       ev.preventDefault();
+      const kh = _chuConKhoa();
+      if (kh) { bao.textContent = _chuTinKhoa(kh); return; }
       bao.textContent = ''; nut2.disabled = true;
       const c = await sbFetch('/auth/v1/factors/' + factorId + '/challenge', { method: 'POST', body: {}, token: token1 });
       const v = c.ok && c.data && c.data.id ? await sbFetch('/auth/v1/factors/' + factorId + '/verify',
         { method: 'POST', body: { challenge_id: c.data.id, code: ma.value.replace(/\D/g, '') }, token: token1 }) : c;
       nut2.disabled = false;
-      if (!v.ok || !v.data || !v.data.access_token) { bao.textContent = 'Mã chưa đúng hoặc đã hết hạn, chờ mã mới rồi nhập lại.'; ma.value = ''; return; }
+      if (!v.ok || !v.data || !v.data.access_token) {
+        if (v.status !== 0) _chuGhiSai();
+        const k2 = _chuConKhoa();
+        bao.textContent = k2 ? _chuTinKhoa(k2) : 'Mã chưa đúng hoặc đã hết hạn, chờ mã mới rồi nhập lại.'; ma.value = ''; return;
+      }
       const k = await sbFetch('/rest/v1/rpc/la_chu_shop', { method: 'POST', body: {}, token: v.data.access_token });
       if (!(k.ok && k.data === true)) {
         await sbFetch('/auth/v1/logout?scope=local', { method: 'POST', token: v.data.access_token });
         bao.textContent = 'Tài khoản này chưa có quyền chủ shop.'; return;
       }
+      _chuXoaSai();
       luuPhien(v.data, true); // ghi đè phiên ẩn danh của máy này
       try { sessionStorage.removeItem(XEM_KHACH_KHOA); } catch (e) { /* bỏ qua */ }
       _taiLai();
@@ -148,6 +184,51 @@ function _manDangNhapChu() {
     + '.vo-chu{max-width:560px;margin:0 auto;padding:8px 16px 24px}'
     + '.vo-chu input[type=email],.vo-chu input[type=password]{display:block;width:100%;margin-top:4px;padding:11px 12px;font-size:16px;border:1px solid #c9d4c4;border-radius:10px}';
   document.head.append(st);
+
+  // LỐI VÀO KÍN TRONG BIỂU TƯỢNG MÀN HÌNH CHÍNH (anh duyệt 11/12/2026): giữ logo/đầu trang ~3 giây → màn đăng nhập chủ shop
+  // (iOS tách bộ nhớ biểu tượng khỏi Safari nên gõ /chu không dùng được ở đó). Không nút, không chữ, không rung/hiệu ứng cho khách thấy.
+  // Bật ở mọi chế độ (không chỉ standalone) vì chủ shop cũng cần trên Android/Safari; chặn bấm nhầm bằng: giữ đủ 3 giây, ngón tay không
+  // trượt quá 12 px, nhả/hủy là thôi; đăng nhập vẫn đủ email + mật khẩu + mã 6 số, sai 5 lần khóa 15 phút (hàm _chuGhiSai).
+  st.textContent += 'header{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}';
+  (function () {
+    const GIU_MS = 3000, TRUOT_PX = 12;
+    let hen = null, x0 = 0, y0 = 0;
+    const huy = () => { if (hen) { clearTimeout(hen); hen = null; } };
+    document.addEventListener('pointerdown', e => {
+      huy();
+      if (!e.isPrimary || !(e.target.closest && e.target.closest('header'))) return;
+      const pc = docPhienGoc(); if (pc && pc.chu) return; // đã là chủ shop thì thôi
+      x0 = e.clientX; y0 = e.clientY;
+      hen = setTimeout(() => { hen = null; _manDangNhapChu(); }, GIU_MS);
+    }, { passive: true });
+    document.addEventListener('pointermove', e => { if (hen && Math.hypot(e.clientX - x0, e.clientY - y0) > TRUOT_PX) huy(); }, { passive: true });
+    ['pointerup', 'pointercancel', 'scroll', 'visibilitychange'].forEach(t => document.addEventListener(t, huy, { passive: true, capture: true }));
+    document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('header')) e.preventDefault(); });
+  })();
+
+  // MÁY TRỐNG MỞ TỪ BIỂU TƯỢNG (anh duyệt hướng 11/12/2026; chữ ở noi-dung/loi-nhan.json → mo_lai_may, CHỜ ANH DUYỆT): chạy ở app đã cài
+  // (standalone), vào thẳng "/", chưa có phiên/cây → thêm 1 dòng nhắc dưới câu mời nhập mã. Không thấy thẻ nhập mã thì không làm gì.
+  (function () {
+    const dangCai = (window.navigator && navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (!dangCai || location.pathname !== '/' || new URLSearchParams(location.search).size || docPhien()) return;
+    const goc = document.getElementById('app');
+    if (!goc) return;
+    let chu = null, xong = false;
+    fetch('/noi-dung/loi-nhan.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { chu = j.mo_lai_may || ''; thu(); }).catch(() => {});
+    const thu = () => {
+      if (xong || !chu) return;
+      const the = Array.from(goc.children).find(e => e.matches && e.matches('section.the') && e.querySelector('input'));
+      const p1 = the && the.querySelector('input') && the.querySelector('p');
+      if (!p1) return;
+      xong = true; mo.disconnect();
+      p1.after(h('p', { class: 'nho mo-lai-may' }, chu));
+    };
+    const mo = new MutationObserver(thu);
+    mo.observe(goc, { childList: true });
+    setTimeout(() => mo.disconnect(), 20000);
+    thu();
+  })();
+
   const p = docPhienGoc();
   if (p && p.chu) _thanhChu();
   if (new URLSearchParams(location.search).has('chu')) {
