@@ -88,8 +88,8 @@ function mdThuVe(mo) {
     mo.className = 'md-mo ' + (giam ? 'md-giam' : qr ? 'md-qr' : 'md-app');
     mo.setAttribute('aria-hidden', 'true');
     mo.innerHTML = (qr && !giam ? '<div class="md-n1"></div><div class="md-n2"></div>' : '<div class="md-nen"></div>') +
-      '<div class="md-logo"><img class="md-la" src="/icon/logo-trang.png?v=1112c" alt=""></div>' +
-      '<div class="md-ten"><b>Pb Garden 79</b><small>Mang không gian xanh vào nhà bạn</small></div>';
+      '<div class="md-logo"><img class="md-la" src="/icon/logo-trang.png?v=1112d" alt=""></div>' +
+      '<div class="md-ten"><small>Mang không gian xanh vào nhà bạn</small></div>';
     b.append(mo);
     const hen = [];
     const go = () => { hen.forEach(clearTimeout); b.classList.remove('md-dang'); mo.remove(); };

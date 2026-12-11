@@ -582,9 +582,8 @@ body.co-tab main{padding-top:0}
 .md-logo{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-70px 0 0 -48px;border-radius:28px;display:grid;place-items:center;background-color:rgba(14,90,44,0);will-change:transform}
 .md-la{height:120px;width:auto;display:block;transform-origin:50% 85%} /* ảnh logo trắng (bản d) trên nền xanh đậm */
 .md-gan{stroke-dasharray:1;stroke-dashoffset:0}
-.md-ten{position:absolute;left:0;right:0;top:50%;margin-top:38px;text-align:center;color:#fff;opacity:0;font-family:var(--pb-phong)}
-.md-ten b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
-.md-ten small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.md-ten{position:absolute;left:0;right:0;top:50%;margin-top:68px;text-align:center;color:#fff;opacity:0;font-family:var(--pb-phong)} /* 11/12 (1112d): logo bản d đã có chữ "Pb GARDEN 79" → bỏ dòng tên HTML, khẩu hiệu cách logo ~18px */
+.md-ten small{display:block;font-size:13px;opacity:.9}
 /* lá mọc + gân tự vẽ + tên shop */
 .md-app .md-la,.md-qr .md-la{animation:mdMoc 1.25s cubic-bezier(.34,1.56,.64,1) .15s both}
 @keyframes mdMoc{from{transform:scale(0) rotate(-35deg);opacity:0}35%{opacity:1}}
