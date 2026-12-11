@@ -23,7 +23,7 @@ function tcBuoi() {
 function tcSvg(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; return e; }
 const TC_LA = d => '<svg width="' + d.w + '" height="' + d.hh + '" viewBox="0 0 70 90" style="' + d.st + '">' + d.p + '</svg>';
 const TC_LA_P = '<path d="M35 2C8 22 2 58 35 88 68 58 62 22 35 2Z" fill="';
-const TC_LOGO = '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="#7ccb55"/><path d="M5 19 15 9M9 15h3.5M9 15v-3.5M12 12h3M12 12V9" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>';
+const TC_LOGO = '<img src="/icon/bieu-tuong-trang.png?v=1112c" alt="">';
 const TC_MUA_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M7 15a4 4 0 0 1 .5-8A5 5 0 0 1 17 8a3.5 3.5 0 0 1 0 7z"/><path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2"/></svg>';
 const TC_QR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8" y="8" width="3" height="3" rx=".6"/><rect x="13" y="8" width="3" height="3" rx=".6"/><rect x="8" y="13" width="3" height="3" rx=".6"/><path d="M13 13h3v3"/></svg>';
 const TC_IC_VUON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/><path d="M6 21h12"/></svg>';

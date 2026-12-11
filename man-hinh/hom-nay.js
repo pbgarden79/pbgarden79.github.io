@@ -31,7 +31,7 @@ function manHinhHomNay(nd, ma, conHan) {
     + doi(0, 'M0 96 C80 82 150 92 220 96 S340 84 400 92 V120 H0Z', -2)
     + la({ x: -22, y: 210, w: 54, mau: '#b7ec8f', sau: .12, mo: .45, t: 11 })
     + la({ x: -30, y: 190, w: 70, mau: '#4fa82e', sau: -.1, mo: .7, ben: 'right', r0: -26, r1: -14 })
-    + '<div class="hm-tren"><span class="tc-logo"><i><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="#7ccb55"/><path d="M5 19 15 9M9 15h3.5M9 15v-3.5M12 12h3M12 12V9" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></i><span><b>Pb Garden 79</b></span></span>'
+    + '<div class="hm-tren"><span class="tc-logo"><i><img src="/icon/bieu-tuong-trang.png?v=1112c" alt=""></i><span><b>Pb Garden 79</b></span></span>'
     + '<span class="tc-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (typeof BT_NET !== 'undefined' ? BT_NET.ghim : '') + '</svg>Nha Trang</span></div>';
   dau.append(chao, tt, h('div', { class: 'hm-cho' }));
   hmTroi(dau, ''); // trời tạm theo giờ; có thời tiết thật thì đổi (theThoiTiet)

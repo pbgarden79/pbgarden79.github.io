@@ -1,6 +1,6 @@
 // HƯỚNG DẪN TRỒNG CÂY TRONG NHÀ – "Cây nhà mình qua 4 mùa" (08/12/2026, hoàn thiện tổng thể đợt 1; anh Duy duyệt mẫu + tiêu đề + chữ 07/12/2026).
 // Chữ: noi-dung/huong-dan-mua.json (+ chip mùa & dòng ghi nguồn hình lấy từ nhat-ky-cham.json). Hình minh họa = nền mùa + hình vẽ AI của cây (hinh/game/…),
-// chỉ là hình minh họa hướng dẫn (hướng B: không phải cây ảo, không chơi/điểm). Địa chỉ: #them/bon-mua (khung-tab.js chỉ đọc phần trước dấu "/").
+// chỉ là hình minh họa hướng dẫn (hướng B: không phải cây ảo). Địa chỉ: #them/bon-mua (khung-tab.js chỉ đọc phần trước dấu "/").
 // Dùng lại nkCanh / nkMua / nkApMua / nkChu / nkHinhCay / NK_MUA (nhat-ky-cham.js) và biểu tượng nét bt() (bieu-tuong.js). KHÔNG đụng goc-cay.js.
 // Lớp CSS có tiền tố ht- (giao-dien.css, khối "HOÀN THIỆN TỔNG THỂ").
 let _hdmND = null;

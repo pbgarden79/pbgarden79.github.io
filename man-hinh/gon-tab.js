@@ -1,4 +1,4 @@
-// GỌN TAB (08/12/2026, anh Duy duyệt bố cục mẫu thiet-ke/mau-gon-tab.html): "mỗi tab một việc, mỗi thẻ một ý".
+// GỌN TAB (08/12/2026, anh Duy duyệt bố cục mẫu): "mỗi tab một việc, mỗi thẻ một ý".
 //  • Hôm nay = đầu xanh (hom-nay.js) + thẻ "Việc hôm nay" + 1 thẻ gợi ý theo ngày (gonGoiY) + nhật ký chăm cây dạng chip (nhat-ky-cham.js).
 //  • Thêm = danh sách gọn theo nhóm; mỗi dòng bấm "›" mới mở nội dung dài (không xóa chữ nào, chỉ gập lại).
 // Gắn ở app.js → veTrangTab (có kiểm typeof: thiếu file này thì app.js dùng cách ghép cũ). Chữ: tái dùng chữ đã duyệt (sau-ban.json, nang-cao.js, cai-app.json…);

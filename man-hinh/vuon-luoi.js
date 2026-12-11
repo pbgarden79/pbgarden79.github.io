@@ -9,7 +9,7 @@ function vlChu() {
   return _vlChu;
 }
 const vlTen = cay => cay.ten.replace(/\s*\(.*\)$/, '');
-// Kiểu "Nhà kính" (tiền tố vn-, 11/12/2026): CSS ở khối vn-* của giao-dien.css (nháp: thiet-ke/vn-nhap.css)
+// Kiểu "Nhà kính" (tiền tố vn-, 11/12/2026): CSS ở khối vn-* của giao-dien.css
 /** Tên view-transition của ảnh 1 cây (thẻ lưới ↔ ảnh lớn Chi tiết dùng CHUNG tên → ảnh bay). Chỉ chữ/số/gạch. */
 const vnTenBay = ma => 'vn-' + String(ma).replace(/[^A-Za-z0-9_-]/g, '-');
 /** Chèn chuỗi HTML dựng sẵn (hình kính, ktLa, ktVong – không có chữ khách nhập) vào phần tử. */
