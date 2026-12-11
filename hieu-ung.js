@@ -74,7 +74,7 @@ function mdThuVe(mo) {
   st.setProperty('--md-lx', (tx - cx) + 'px');
   st.setProperty('--md-ly', (ty - cy) + 'px');
   st.setProperty('--md-ls', (34 / lg.width).toFixed(3));
-  if (!hr) mo.classList.add('md-an-logo');
+  mo.classList.add('md-an-logo'); // logo mới (bản trắng) bay về đầu trang rồi mờ đi; biểu tượng nền kem ở đầu trang hiện ra bên dưới
   mo.classList.add('md-thu');
   return true;
 }
@@ -88,8 +88,7 @@ function mdThuVe(mo) {
     mo.className = 'md-mo ' + (giam ? 'md-giam' : qr ? 'md-qr' : 'md-app');
     mo.setAttribute('aria-hidden', 'true');
     mo.innerHTML = (qr && !giam ? '<div class="md-n1"></div><div class="md-n2"></div>' : '<div class="md-nen"></div>') +
-      '<div class="md-logo"><svg class="md-la" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="#4fa82e"/>' +
-      '<path class="md-gan" pathLength="1" d="M5 19 15 9M9 15h3.5M9 15v-3.5M12 12h3M12 12V9" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></div>' +
+      '<div class="md-logo"><img class="md-la" src="/icon/logo-trang.png?v=1112c" alt=""></div>' +
       '<div class="md-ten"><b>Pb Garden 79</b><small>Mang không gian xanh vào nhà bạn</small></div>';
     b.append(mo);
     const hen = [];
