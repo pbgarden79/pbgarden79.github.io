@@ -1071,7 +1071,7 @@ body.co-tab { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) {
   .hm-mat, .hm-may, .hm-giot, .hm-sao, .hm-giot-to::before, .hm-canh::after { animation: none; }
   .hm-giot { display: none; } .hm-may { transform: translateX(40px); } .hm-sao { opacity: .6; }
-  .hm-du .gt-mui { transition: none; }
+  .hm-du .gt-mui, .hm-giot-to { transition: none; }
 }
 
 /* Màn Vườn – kiểu Nhà kính (vn-), 1112b */
