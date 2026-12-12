@@ -1170,6 +1170,10 @@ body.co-tab { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .tm-vong b { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 26px; font-weight: 800; line-height: 1; }
 .tm-vong b span { display: flex; flex-direction: column; align-items: center; line-height: 1; }
 .tm-vong b small { display: block; font-size: 10.5px; font-weight: 700; color: #cfe9c2; margin-top: 2px; }
+.tm-vong.so-3 b { font-size: 21px; }
+.tm-vong.so-4 b { font-size: 16px; }
+.tm-vong.vo-han b { font-size: 34px; }
+.tm-vong b span { max-width: 58px; overflow: hidden; }
 .tm-goi > div:not(.tm-vong) { flex: 1; min-width: 0; color: #fff; }
 .tm-goi > div:not(.tm-vong) b { display: block; font-size: 16.5px; }
 .tm-goi > div:not(.tm-vong) span { display: block; font-size: 13.5px; color: #d8eed9; margin-top: 2px; line-height: 1.3; }
