@@ -99,13 +99,15 @@ function tcChieuSau(goc) {
   const ds = Array.from(goc.querySelectorAll('[data-sau]')).map(e => [e, +e.dataset.sau]);
   let cho = false;
   const ve = () => { cho = false; const y = Math.min(scrollY, 900); ds.forEach(([e, k]) => { e.style.transform = 'translate3d(0,' + (y * k).toFixed(1) + 'px,0)'; }); };
+  if (!ds.length) return; // không có phần tử nào để dịch → khỏi nghe cuộn
   const nghe = () => { if (!ds[0][0].isConnected) return removeEventListener('scroll', nghe); if (!cho) { cho = true; requestAnimationFrame(ve); } };
   addEventListener('scroll', nghe, { passive: true });
 }
 
 /** Hiện dần khi cuộn tới. */
 function tcHienDan(goc) {
-  const ds = goc.querySelectorAll('.tc-hien');
+  const ds = goc.querySelectorAll('.tc-hien:not(.da)'); // phần tử đã hiện thì bỏ qua → gọi lại nhiều lần không theo dõi thừa
+  if (!ds.length) return;
   if (tcGiam() || !('IntersectionObserver' in window)) { ds.forEach(e => e.classList.add('da')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   ds.forEach(e => io.observe(e));

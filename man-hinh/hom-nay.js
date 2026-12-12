@@ -91,14 +91,6 @@ function hmVong(s, cay, r) {
   return o;
 }
 
-/** 3 bóng lá trôi chậm trên nền xanh đầu trang (trang trí, không bấm được). */
-function hnBongLa() {
-  const la = k => '<svg class="' + k + '" viewBox="0 0 100 120"><path d="M50 4C84 34 92 74 50 116C8 74 16 34 50 4z"/></svg>';
-  const d = h('div', { class: 'c-bong', 'aria-hidden': 'true' });
-  d.innerHTML = la('l1') + la('l2') + la('l3');
-  return d;
-}
-
 /** Chấm trang dưới hàng thẻ ảnh vuốt ngang: chấm "đang" chạy theo thẻ đang ở giữa. */
 function hnGanCham(goc) {
   const bang = goc.querySelector('.c-bang'), cham = goc.querySelector('.c-cham-cham');
