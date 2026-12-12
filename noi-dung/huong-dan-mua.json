@@ -55,15 +55,15 @@
   "goc": [
     { "hinh": "goc-cua-so", "ten": "Gần cửa sổ có rèm", "tt": "ok", "nhan": "Tốt nhất",
       "cau": "Dạ sáng dịu qua rèm, cây lá ưa nhất ạ.", "cau_he": "Dạ mùa nắng thì kéo rèm hoặc lùi xa kính 1 m ạ.",
-      "cay": { "w": 34, "l": 44, "b": 6 } },
+      "cay": { "w": 28, "l": 58, "b": 25 } },
     { "hinh": "goc-phong-khach", "ten": "Giữa phòng khách", "tt": "ok", "nhan": "Được",
       "cau": "Dạ cách cửa sổ 1–2 m, phòng sáng là cây ổn ạ.",
       "cay": { "w": 34, "l": 52, "b": 8 } },
     { "hinh": "goc-ban-lam-viec", "ten": "Bàn làm việc", "tt": "sap", "nhan": "Dễ thiếu sáng",
       "cau": "Dạ xa cửa sổ thì cây hay ra lá nhỏ, thân vươn dài ạ.",
-      "cay": { "w": 26, "l": 30, "b": 40 } },
+      "cay": { "w": 24, "l": 40, "b": 45 } },
     { "hinh": "goc-ban-cong", "ten": "Ban công", "tt": "tre", "nhan": "Cẩn thận",
       "cau": "Dạ chỉ để chỗ có mái che, tránh nắng trưa ạ.", "cau_mua": "Dạ mùa mưa nên đưa cây vào trong, tránh mưa tạt ạ.",
-      "cay": { "w": 34, "l": 33, "b": 10 } }
+      "cay": { "w": 32, "l": 50, "b": 2 } }
   ]
 }
