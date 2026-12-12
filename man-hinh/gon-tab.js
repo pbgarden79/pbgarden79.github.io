@@ -124,13 +124,15 @@ function gonThem(vung, nd, ma, han, conHan) {
   const n = conHan ? soNgayConLai(han) : 0, o = Math.round(201 * (1 - Math.max(0, Math.min(n, 7)) / 7));
   const dau = h('section', { class: 'man-xanh tm-dau' });
   if (typeof ktLa === 'function') dau.insertAdjacentHTML('afterbegin', ktLa({ x: -24, y: 20, w: 70, mau: '#7ccb55', sau: .1, mo: .45, ben: 'right', r0: -24, r1: -10 }) + ktLa({ x: -30, y: 90, w: 54, mau: '#4fa82e', sau: -.08, mo: .5, t: 12 }));
-  const vong = h('div', { class: 'tm-vong', style: '--o:' + o });
-  vong.innerHTML = '<svg viewBox="0 0 74 74" aria-hidden="true"><circle class="nen" cx="37" cy="37" r="32"/><circle class="day" cx="37" cy="37" r="32"/></svg><b><span>' + n + '<small>ngày</small></span></b>';
+  // Hạn rất xa (> 3650 ngày) chỉ có ở chế độ chủ shop (hạn 31/12/2099) → vòng hiện "∞", câu phụ "Chế độ chủ shop · không giới hạn". Khách thường không bao giờ tới mức này.
+  const voHan = conHan && n > 3650, chuSo = String(Math.floor(Number(n) || 0)).length;
+  const vong = h('div', { class: 'tm-vong' + (voHan ? ' vo-han' : chuSo >= 4 ? ' so-4' : chuSo === 3 ? ' so-3' : ''), style: '--o:' + o });
+  vong.innerHTML = '<svg viewBox="0 0 74 74" aria-hidden="true"><circle class="nen" cx="37" cy="37" r="32"/><circle class="day" cx="37" cy="37" r="32"/></svg><b><span>' + (voHan ? '∞' : Math.floor(Number(n) || 0) + '<small>ngày</small>') + '</span></b>';
   const nutGoi = conHan
     ? h('button', { type: 'button', class: 'tm-xem', onclick: moGoi }, 'Xem gói')
     : h('a', { class: 'tm-xem', href: '#hom-nay/gia-han', onclick: e => { e.preventDefault(); location.hash = 'hom-nay/gia-han'; } }, 'Xem gói');
   dau.append(h('h2', {}, 'Thêm'), h('div', { class: 'tm-goi' }, vong,
-    h('div', {}, h('b', {}, 'Phần nâng cao'), h('span', {}, conHan ? 'Còn ' + n + ' ngày · dùng đến hết ' + ngayVN(han) : 'Đã hết hạn ngày ' + ngayVN(han))), nutGoi));
+    h('div', {}, h('b', {}, 'Phần nâng cao'), h('span', {}, voHan ? 'Chế độ chủ shop · không giới hạn' : conHan ? 'Còn ' + n + ' ngày · dùng đến hết ' + ngayVN(han) : 'Đã hết hạn ngày ' + ngayVN(han))), nutGoi));
   if (typeof tcChieuSau === 'function' && dau.querySelector('[data-sau]')) tcChieuSau(dau);
   const than = h('div', { class: 'ht-than tm-than' });
   if (bangGoi) than.append(bangGoi);
