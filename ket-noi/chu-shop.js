@@ -206,7 +206,7 @@ function _manDangNhapChu() {
     document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('header')) e.preventDefault(); });
   })();
 
-  // MÁY TRỐNG MỞ TỪ BIỂU TƯỢNG (anh duyệt hướng 11/12/2026; chữ ở noi-dung/loi-nhan.json → mo_lai_may, CHỜ ANH DUYỆT): chạy ở app đã cài
+  // MÁY TRỐNG MỞ TỪ BIỂU TƯỢNG (anh duyệt hướng 11/12/2026; chữ ở noi-dung/loi-nhan.json → mo_lai_may, anh đã duyệt bản dài 11/12/2026): chạy ở app đã cài
   // (standalone), vào thẳng "/", chưa có phiên/cây → thêm 1 dòng nhắc dưới câu mời nhập mã. Không thấy thẻ nhập mã thì không làm gì.
   (function () {
     const dangCai = (window.navigator && navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
