@@ -82,7 +82,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     b2.append(luoi);
     if (soKhoa) b2.append(h('p', { class: 'nho vd-khoa' }, cc.khoa.replace('{n}', soKhoa)));
     b2.append(h('p', { class: 'nho' }, cc.ghi_chu));
-    return khung(b1, b2);
+    return khung(b1, khoiTraLoiAnh(c), b2); // khoiTraLoiAnh: "Shop nhận định" nếu đã có câu trả lời ảnh (thẻ Hôm nay dẫn về đây)
   }
 
   // ───── Bước 3: kết quả ─────
@@ -112,71 +112,161 @@ function manHinhVanDeTab(nd, ma, conHan) {
     return [lui, the];
   }
 
-  // ───── Bước 5: gửi ảnh cho shop (khách tự chụp, anh tự gõ trả lời trên Telegram) ─────
+  // ───── Bước 5: gửi 1–3 ảnh cho shop (08/12/2026, AI soạn nháp → anh duyệt trên Telegram → khách nhận trong app) ─────
+  // Ảnh lên Storage (bucket hoi-anh, riêng tư, 30 ngày) → gui_hoi_anh_v2 (trả id) → gọi Edge Function xem-anh CHẠY NGẦM (AI soạn nháp,
+  // khách không phải chờ). Thiếu khóa AI / AI lỗi / hết lượt → ảnh VẪN tới anh như cũ, chỉ không có nháp.
+  const gioVN = () => +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+  const MAX_ANH = 3;
+
   function veGuiAnh(c, d) {
     const T = vd.cau_chu.tab, LOI = { qua_nhieu: T.gui_qua_nhieu, khong_phai_cay_cua_ban: T.gui_khong_phai_cay, thieu_anh: T.gui_loi_anh };
     const vungGa = h('div', { class: 'vdt-ga' });
     const dsHop = h('div', { class: 'vdt-ga-ds' });
     const chon = h('input', { type: 'file', accept: 'image/*', hidden: '' });
     const ghiChu = h('textarea', { class: 'vdt-ga-ghichu', placeholder: T.gui_ghi_chu_nhan, maxlength: '300', rows: '2', hidden: '' });
-    const xemAnh = h('img', { class: 'vdt-ga-xem', alt: '', hidden: '' });
+    const khay = h('div', { class: 'vdt-ga-khay' });
     const bao = h('p', { class: 'nho' });
+    const huongDan = h('p', { class: 'nho' }, T.gui_huong_dan);
     const nutMo = h('button', { class: 'nut phu', type: 'button' }, BTT(T.nut_gui_anh, 'nut'));
+    const nutThem = h('button', { class: 'nut phu', type: 'button', hidden: '' });
     const nutGui = h('button', { class: 'nut', type: 'button', hidden: '' }, T.gui_nut_xong);
     const nutHuy = h('button', { class: 'nut phu', type: 'button', hidden: '' }, T.gui_huy);
-    let dangChon = null; // Blob ảnh đã thu nhỏ, chờ bấm Gửi
+    let anh = []; // [{ blob, url }] đã thu nhỏ, chờ bấm Gửi
 
-    const resetForm = () => {
-      dangChon = null; chon.value = '';
-      ghiChu.hidden = true; ghiChu.value = '';
-      if (xemAnh.src) URL.revokeObjectURL(xemAnh.src);
-      xemAnh.src = ''; xemAnh.hidden = true;
-      nutGui.hidden = true; nutHuy.hidden = true; nutMo.hidden = false;
-      bao.className = 'nho'; bao.textContent = '';
+    const capNhat = () => {
+      khay.replaceChildren(...anh.map((a, i) => h('div', { class: 'vdt-ga-o1' },
+        h('img', { class: 'vdt-ga-xem', alt: '', src: a.url }),
+        h('button', { type: 'button', class: 'vdt-ga-x', 'aria-label': 'Bỏ ảnh này', onclick: () => { URL.revokeObjectURL(a.url); anh.splice(i, 1); capNhat(); } }, '✕'))));
+      const co = anh.length > 0;
+      ghiChu.hidden = !co; nutGui.hidden = !co; nutHuy.hidden = !co; nutMo.hidden = co;
+      nutThem.hidden = !co || anh.length >= MAX_ANH;
+      nutThem.textContent = T.gui_them_anh.replace('{n}', anh.length);
     };
-    nutMo.onclick = () => chon.click();
+    const resetForm = () => {
+      anh.forEach(a => URL.revokeObjectURL(a.url)); anh = []; chon.value = ''; ghiChu.value = '';
+      capNhat(); bao.className = 'nho'; bao.textContent = '';
+    };
+    nutMo.onclick = nutThem.onclick = () => chon.click();
     nutHuy.onclick = resetForm;
     chon.onchange = async () => {
       const tep = chon.files && chon.files[0];
-      if (!tep) return;
+      chon.value = '';
+      if (!tep || anh.length >= MAX_ANH) return;
       try {
-        dangChon = await nkaThuNho(tep); // dùng chung hàm thu nhỏ ảnh của man-hinh/nhat-ky-anh.js
-        xemAnh.src = URL.createObjectURL(dangChon); xemAnh.hidden = false;
-        ghiChu.hidden = false; nutGui.hidden = false; nutHuy.hidden = false; nutMo.hidden = true;
-        bao.className = 'nho'; bao.textContent = '';
+        const blob = await nkaThuNho(tep); // dùng chung hàm thu nhỏ ảnh của man-hinh/nhat-ky-anh.js (cạnh dài 1080 px)
+        anh.push({ blob, url: URL.createObjectURL(blob) });
+        capNhat(); bao.className = 'nho'; bao.textContent = '';
       } catch (e) { bao.className = 'bao'; bao.textContent = T.gui_loi_anh; }
     };
     nutGui.onclick = async () => {
-      if (!dangChon) return;
-      nutGui.disabled = true; nutHuy.disabled = true; bao.className = 'nho'; bao.textContent = T.gui_dang_gui;
-      const duongDan = c.ma + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
-      const len = await taiAnhLenKho('hoi-anh', duongDan, dangChon);
-      if (!len.ok) {
-        bao.className = 'bao'; bao.textContent = nd.loiNhan.loi_mang; nutGui.disabled = false; nutHuy.disabled = false; return;
+      if (!anh.length) return;
+      nutGui.disabled = nutHuy.disabled = nutThem.disabled = true; bao.className = 'nho'; bao.textContent = T.gui_dang_gui;
+      const moc = c.ma + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      const duong = anh.map((a, i) => moc + '-' + (i + 1) + '.jpg');
+      const mo = () => { nutGui.disabled = nutHuy.disabled = nutThem.disabled = false; };
+      for (let i = 0; i < anh.length; i++) {
+        const len = await taiAnhLenKho('hoi-anh', duong[i], anh[i].blob);
+        if (!len.ok) { bao.className = 'bao'; bao.textContent = nd.loiNhan.loi_mang; mo(); return; }
       }
-      const r = await goiHam('gui_hoi_anh', { p_ma: c.ma, p_dau_hieu: d.ma, p_ghi_chu: ghiChu.value.trim(), p_duong_dan: duongDan }, false);
-      nutGui.disabled = false; nutHuy.disabled = false;
+      const r = await goiHam('gui_hoi_anh_v2', { p_ma: c.ma, p_dau_hieu: d.ma, p_ghi_chu: ghiChu.value.trim(), p_duong_dan: duong[0], p_anh_them: duong.slice(1) }, false);
+      mo();
       const rd = r.data || {};
       if (!r.ok || !rd.ok) { bao.className = 'bao'; bao.textContent = nd.loiNhan[rd.loi] || LOI[rd.loi] || nd.loiNhan.loi_mang; return; }
+      vdtXemAnh(rd.id); // chạy ngầm, không chờ
       resetForm();
-      bao.className = 'bao xanh'; bao.textContent = T.gui_da_gui;
+      const gio = gioVN();
+      bao.className = 'bao xanh'; bao.textContent = T.gui_da_gui + (gio < 8 || gio >= 21 ? ' ' + T.gui_ngoai_gio : '');
       napDs();
     };
 
-    const napDs = () => goiHam('hoi_anh_cua_toi', { p_ma: c.ma }, false).then(r => {
-      const ds = (r.ok && Array.isArray(r.data)) ? r.data : [];
-      dsHop.replaceChildren(...ds.map(x => h('div', { class: 'vdt-ga-o' },
-        h('p', { class: 'nho' }, (x.trang_thai === 'da_tra_loi' ? '✅ ' : '⏳ ') + x.gui_luc + (x.ghi_chu ? ' · ' + x.ghi_chu : '')),
-        x.trang_thai === 'da_tra_loi' ? h('p', { class: 'vdt-ga-tl' }, h('b', {}, T.gui_da_tra_loi), ' ', x.tra_loi)
-          : h('p', { class: 'nho' }, T.gui_cho_tra_loi))));
-    }).catch(() => {});
-
-    vungGa.append(dsHop, h('p', { class: 'nho vdt-ga-rt' }, T.gui_rieng_tu), nutMo, chon, ghiChu, xemAnh, nutGui, nutHuy, bao);
+    const napDs = () => napDsAnh(c, false).then(ns => dsHop.replaceChildren(...ns));
+    vungGa.append(dsHop, huongDan, h('p', { class: 'nho vdt-ga-rt' }, T.gui_rieng_tu), nutMo, chon, khay, nutThem, ghiChu, nutGui, nutHuy, bao);
     napDs();
     return vungGa;
   }
 
+  /** Gọi Edge Function xem-anh (AI soạn nháp) bằng phiên khách. Lỗi/hết giờ: im lặng (ảnh vẫn tới shop, Apps Script báo sau 3 phút). */
+  async function vdtXemAnh(id) {
+    try {
+      const token = await layToken(false);
+      if (!token || !id) return;
+      const ac = typeof AbortController === 'function' ? new AbortController() : null;
+      if (ac) setTimeout(() => ac.abort(), 120000);
+      await fetch(SB.url + '/functions/v1/xem-anh', {
+        method: 'POST', headers: { apikey: SB.key, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }), signal: ac ? ac.signal : undefined,
+      });
+    } catch (e) { /* im lặng */ }
+  }
+
+  /** Thẻ 1 bệnh/sâu theo mã trong sau-benh.json (nhận biết + xử lý + nguồn). Không có mã (vd nguyên nhân chăm sóc) → null. KHÔNG có thuốc ở đây. */
+  function theBenhAnh(sb, ma) {
+    const b = ((sb && sb.benh) || []).concat((sb && sb.sau) || []).find(x => x.ma === ma);
+    if (!b) return null;
+    const chu = s => typeof tvChu === 'function' ? tvChu(s) : [String(s || '').replace(/\*\*/g, '')];
+    const dong = (nhan, s) => s ? h('li', {}, h('strong', {}, nhan + ': '), ...chu(s)) : '';
+    return h('div', { class: 'tv-khoi' }, h('h5', {}, (b.bieu_tuong || '') + ' ' + b.ten),
+      h('ul', { class: 'tv-ds' }, dong('Nhận biết', b.nhan_biet), dong('Vì sao', b.vi_sao), dong('Xử lý', b.xu_ly)),
+      b.nguon ? h('p', { class: 'nho tv-nguon' }, 'Nguồn: ', ...b.nguon.flatMap((n, i) => [i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : '');
+  }
+
+  /** Các lần gửi gần nhất của cây c (tối đa 5) thành mảng nút. chiTraLoi = chỉ hiện lần đã được shop trả lời. Mở ra xem → báo máy chủ "đã xem" (tắt chấm đỏ + thẻ Hôm nay). */
+  function napDsAnh(c, chiTraLoi) {
+    const T = vd.cau_chu.tab;
+    return Promise.all([goiHam('hoi_anh_cua_toi_v2', { p_ma: c.ma }, false), typeof tvSauBenhJson === 'function' ? tvSauBenhJson() : Promise.resolve({})]).then(([r, sb]) => {
+      let ds = (r.ok && Array.isArray(r.data)) ? r.data : [];
+      if (chiTraLoi) ds = ds.filter(x => x.trang_thai === 'da_tra_loi');
+      const chuaXem = ds.filter(x => x.trang_thai === 'da_tra_loi' && !x.khach_da_xem);
+      if (chuaXem.length) Promise.all(chuaXem.map(x => goiHam('hoi_anh_da_xem', { p_id: x.id }, false))).then(() => document.dispatchEvent(new Event('hoi-anh-doi'))).catch(() => {});
+      return ds.map(x => {
+        const xong = x.trang_thai === 'da_tra_loi';
+        const o = h('div', { class: 'vdt-ga-o' }, h('p', { class: 'nho' }, (xong ? '✅ ' : '⏳ ') + x.gui_luc + ' · ' + (x.so_anh || 1) + ' ảnh' + (x.ghi_chu ? ' · ' + x.ghi_chu : '')));
+        if (!xong) { o.append(h('p', { class: 'nho' }, T.gui_cho_tra_loi)); return o; }
+        o.append(h('p', { class: 'vdt-ga-tl' }, h('b', {}, T.kq_tieu_de), ' ', x.tra_loi));
+        if (x.nguon_tl === 'ai_duyet') o.append(h('p', { class: 'nho' }, T.kq_ai));
+        if (x.nguon_tl === 'shop_xem') o.append(nutLienHe(nd.lienHe, c.ma, c.cay));
+        const the = (x.ma_benh || []).map(m => theBenhAnh(sb, m)).filter(Boolean);
+        if (the.length) o.append(h('p', { class: 'nho' }, T.kq_the_benh), ...the, typeof nutSauBenh === 'function' ? nutSauBenh(conHan) : '');
+        return o;
+      });
+    }).catch(() => []);
+  }
+
+  /** Khối "Shop đã trả lời" ở màn chọn dấu hiệu của cây c (thẻ Hôm nay dẫn về đây). Ẩn nếu chưa có câu trả lời nào. */
+  function khoiTraLoiAnh(c) {
+    const the = h('section', { class: 'the', hidden: '' });
+    if (c.ngoai) return the;
+    napDsAnh(c, true).then(ns => { if (ns.length) { the.replaceChildren(h('h3', {}, vd.cau_chu.tab.kq_tieu_de), ...ns); the.hidden = false; } });
+    return the;
+  }
+
   return vung;
+}
+
+/** Thẻ "🩺 Dạ shop đã trả lời ảnh cây C003 ạ" ở ĐẦU tab Hôm nay + chấm đỏ ở nút tab "Cây có vấn đề?" (AI xem ảnh, 08/12/2026).
+ *  App không có thông báo đẩy → khách mở app là thấy. Khách mở xem câu trả lời (napDsAnh gọi hoi_anh_da_xem) → sự kiện 'hoi-anh-doi' → thẻ + chấm tự tắt.
+ *  goc = vùng tab Hôm nay. Máy chủ chưa có hàm / xem thử không có phiên → im lặng, không hiện gì. */
+function hoiAnhMoiHomNay(goc) {
+  const the = h('section', { class: 'the vdt-moi', hidden: '' });
+  goc.prepend(the);
+  const lam = () => {
+    if (!the.isConnected) { document.removeEventListener('hoi-anh-doi', lam); return; }
+    goiHam('hoi_anh_moi_cua_toi', {}, false).then(r => {
+      const d = (r.ok && r.data) || {}, ds = Array.isArray(d.ds) ? d.ds : [];
+      const ma = [...new Set(ds.map(x => x.combo_ma))];
+      if (typeof chamDoTab === 'function') chamDoTab('van-de', ma.length > 0);
+      if (!ma.length) { the.hidden = true; the.replaceChildren(); return; }
+      vdtChu().then(j => {
+        const T = (j.cau_chu || {}).tab || {};
+        the.replaceChildren(...ma.map(m => h('div', { class: 'vdt-moi-d' },
+          h('p', {}, h('b', {}, String(T.kq_moi_hom_nay || '🩺 Dạ shop đã trả lời ảnh cây {ma} ạ.').replace('{ma}', m))),
+          h('a', { class: 'nut', href: '#van-de/' + encodeURIComponent(m) }, T.kq_nut_xem || 'Xem trả lời'))));
+        the.hidden = false;
+      });
+    }).catch(() => {});
+  };
+  document.addEventListener('hoi-anh-doi', lam);
+  lam();
 }
 
 /** Kiểu riêng tab Cây có vấn đề? (để ở đây cho khỏi sửa giao-dien.css). */
@@ -211,8 +301,9 @@ function vdtKieu() {
     + '.vdt-ga{margin:14px 0;padding-top:12px;border-top:1px dashed var(--vien)}'
     + '.vdt-ga-o{background:#f7f8f6;border-radius:12px;padding:8px 10px;margin-bottom:6px}'
     + '.vdt-ga-tl{margin:4px 0 0;padding:6px 8px;background:var(--ok-nen);border-radius:10px}'
-    + '.vdt-ga-xem{max-width:160px;max-height:160px;border-radius:12px;display:block;margin:8px 0;object-fit:cover}'
-    + '.vdt-ga-ghichu{width:100%;border:1.5px solid var(--vien);border-radius:10px;padding:8px;font:inherit;margin:8px 0;box-sizing:border-box}'
+    + '.vdt-ga-khay{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.vdt-ga-o1{position:relative}'
+    + '.vdt-ga-xem{width:96px;height:96px;border-radius:12px;display:block;object-fit:cover}'
+    + '.vdt-ga-x{position:absolute;top:-6px;right:-6px;width:26px;height:26px;margin:0!important;padding:0;border:0;border-radius:50%;background:#333;color:#fff;font-size:13px;line-height:26px}'    + '.vdt-ga-ghichu{width:100%;border:1.5px solid var(--vien);border-radius:10px;padding:8px;font:inherit;margin:8px 0;box-sizing:border-box}'
     + '.vdt-ga button{margin:4px 8px 4px 0}.vdt-ga-rt{margin:2px 0 8px}';
   document.head.append(s);
 }
