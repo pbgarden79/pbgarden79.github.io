@@ -9,6 +9,23 @@ const TAB_DS = [
   { id: 'them', ten: 'Thêm', ve: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>' },
 ];
 
+/** Chấm đỏ ở nút tab (08/12/2026, AI xem ảnh: có câu trả lời mới). bat = true/false. Chữ đọc cho người dùng đọc màn hình đi kèm. */
+function chamDoTab(id, bat) {
+  const b = window._pbNutTab && window._pbNutTab[id];
+  if (!b) return;
+  // Chấm vẽ bằng 1 thẻ span có kiểu ngay trên thẻ (không thêm lớp CSS, tránh trùng giao-dien.css). Nút tab đã position:relative trong giao-dien.css.
+  let cham = b.querySelector('[data-cham-ai]');
+  if (bat && !cham) {
+    cham = document.createElement('span');
+    cham.setAttribute('data-cham-ai', '1');
+    cham.setAttribute('aria-hidden', 'true');
+    cham.style.cssText = 'position:absolute;top:2px;left:calc(50% + 14px);z-index:2;width:10px;height:10px;border-radius:50%;background:#d93025;border:2px solid #fff;box-sizing:content-box;pointer-events:none';
+    b.append(cham);
+  } else if (!bat && cham) cham.remove();
+  const ten = (TAB_DS.find(t => t.id === id) || {}).ten || '';
+  b.setAttribute('aria-label', bat ? ten + ' – có câu trả lời mới' : ten);
+}
+
 /** Dựng khung tab trong `goc`. Trả về { vung: { 'hom-nay': div, vuon: div, 'van-de': div, them: div }, chon(id) }. */
 function khungTab(goc) {
   goc.textContent = '';
@@ -29,6 +46,7 @@ function khungTab(goc) {
   });
   document.body.append(thanh);
   document.body.classList.add('co-tab');
+  window._pbNutTab = nut; // chamDoTab() dùng
 
   let dang = null;
   const chon = id => {
