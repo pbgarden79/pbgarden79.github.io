@@ -853,7 +853,7 @@ html.gc-mo, html.gc-mo body { overflow: hidden; }
 .gc-dau-trang h2 { margin: 0; font-size: 20px; }
 .gc-ve { width: auto; padding: 6px 12px; margin: 0; }
 .gc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-.gc-chip { border: 1.5px solid var(--vien, #dfe6da); background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 14px; cursor: pointer; color: inherit; font-family: inherit; }
+.gc-chip { border: 1.5px solid var(--vien, #dfe6da); background: #fff; border-radius: 99px; padding: 6px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; cursor: pointer; color: inherit; font-family: inherit; }
 .gc-chip.dang { border-color: var(--xanh, #2e8b57); background: var(--ok-nen, #e7f5ea); color: var(--xanh-dam, #1f5a36); font-weight: 700; }
 .gc-sang { font-weight: 700; color: var(--xanh-dam, #1f5a36); margin: 6px 0 2px; }
 .gc-den { margin: 2px 0 6px; }

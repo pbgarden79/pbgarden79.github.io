@@ -67,7 +67,8 @@ function manHinhHomNay(nd, ma, conHan) {
       muaBox.replaceChildren(theMua());
       dau.classList.remove('mt-troi-doi'); void dau.offsetWidth; dau.classList.add('mt-troi-doi'); // trời chuyển cảnh nhẹ
     });
-    if (typeof ctHoiLanDau === 'function') ctHoiLanDau(); // lần đầu mở app: hỏi tỉnh (1 lần, sau màn mở đầu)
+    // lần đầu mở app: hỏi tỉnh (1 lần, sau màn mở đầu). Vừa kích hoạt xong (rà soát V1) → chờ ~3,5 giây cho khách đọc lời chào trước
+    if (typeof ctHoiLanDau === 'function') { if (window.pbVuaKichHoat) { window.pbVuaKichHoat = false; setTimeout(ctHoiLanDau, 3500); } else ctHoiLanDau(); }
   }).catch(() => { tt.remove(); });
   return vung;
 }

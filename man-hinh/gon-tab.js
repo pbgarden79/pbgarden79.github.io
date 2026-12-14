@@ -154,7 +154,7 @@ function gonThem(vung, nd, ma, han, conHan) {
     tv: { ic: 'sach', mau: 'ht-vang', tieu: '📚 Thư viện hướng dẫn', co: typeof theThuVien === 'function', ngoaiTieu: true, tao: () => theThuVien(conHan) },
     hoi: { ic: 'nhan', mau: 'cam', tieu: '💬 Hỏi shop', co: true, tao: () => nutLienHe(nd.lienHe, ma, maCay) },
     tim: { ic: 'tim', mau: 'ht-vang', tieu: '🔎 Xem cây khác', co: true, ngoaiTieu: true, tao: () => theNhapMa(nd, '🔎 Xem cây khác') },
-    rieng: { ic: 'khoa', tieu: '🔒 Quyền riêng tư', co: true, tao: () => h('div', {}, h('p', { class: 'nho' }, nd.dongY), theXoaDuLieu(nd)) },
+    rieng: { ic: 'khoa', tieu: '🔒 Quyền riêng tư', co: true, tao: () => h('div', {}, theXoaDuLieu(nd), h('p', { class: 'nho' }, nd.dongY)) }, // rà soát V6: nút "Xóa dữ liệu của tôi" lên đầu tấm, chữ không đổi
     nk: { ic: 'sach', tieu: '📒 Nhật ký chăm cây', co: typeof nkChu === 'function' && typeof nkDuLieu === 'function', tao: () => tmNhatKy(conHan) },
   };
   const tenM = k => gtBo(M[k].tieu);
