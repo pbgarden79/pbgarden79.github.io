@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Câu chữ màn HÔM NAY (man-hinh/hom-nay.js, bước 2 giao diện chuyên nghiệp). Sửa chữ ở đây, không cần đụng code. {nhiet} {so} {n} được thay bằng số. Ngưỡng nong_c / mua_mm_gio giống ngưỡng giao cây anh duyệt 24/11 (Apps Script A2b KHACH_CFG.GIAO). Lời nhắc thời tiết lấy từ 2 bài có nguồn trong huong-dan.json (mùa nắng nóng, mùa mưa). Thời tiết: MET Norway (miễn phí, CC BY 4.0, phải ghi công).",
+  "_ghi_chu": "Câu chữ màn HÔM NAY (man-hinh/hom-nay.js, bước 2 giao diện chuyên nghiệp). Sửa chữ ở đây, không cần đụng code. {nhiet} {so} {n} được thay bằng số. Ngưỡng nong_c / mua_mm_gio giống ngưỡng giao cây anh duyệt 24/11 (lời nhắc giao cây của shop). Lời nhắc thời tiết lấy từ 2 bài có nguồn trong huong-dan.json (mùa nắng nóng, mùa mưa). Thời tiết: MET Norway (miễn phí, CC BY 4.0, phải ghi công).",
   "nguong": { "nong_c": 33, "mua_mm_gio": 1, "gio_toi": 12 },
   "chao": {
     "sang": "Dạ chào buổi sáng anh/chị 🌿",
@@ -16,7 +16,7 @@
     "ghi_cong": "Dự báo: MET Norway (CC BY 4.0)"
   },
   "chon_tinh": {
-    "_ghi_chu": "Chọn tỉnh/thành cho thời tiết (man-hinh/chon-tinh.js). Anh DUYỆT nguyên văn 14/12/2026 (DE_XUAT_MAN_DAU_THOI_TIET.md mục 5, mẫu A). {ten} = tên tỉnh cũ.",
+    "_ghi_chu": "Chọn tỉnh/thành cho thời tiết (man-hinh/chon-tinh.js). Chủ shop duyệt nguyên văn 14/12/2026 (mẫu A). {ten} = tên tỉnh cũ.",
     "tieu_de": "Anh/chị xem thời tiết ở đâu ạ?",
     "tim": "Tìm tỉnh, thành phố…",
     "vi_tri": "Dùng vị trí của tôi",

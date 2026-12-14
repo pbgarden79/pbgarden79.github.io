@@ -216,7 +216,7 @@
         "**Đa búp đỏ (Ficus elastica)** ngoài tự nhiên cũng bắt đầu sống bám trên cây khác rồi mới thành cây lớn"
       ],
       "cham": {
-        "anh_sang": "Sáng nhiều, không nắng trực tiếp; lá đốm/trắng/hồng cần sáng hơn",
+        "anh_sang": "Sáng nhiều; nắng gắt thì che lưới cản nắng; lá đốm/trắng/hồng cần sáng hơn",
         "gia_the": "Đất tơi, nhiều mùn, thoát nước tốt",
         "tuoi": "Chờ đất mặt khô 2–3 cm mới tưới",
         "do_am": "Trung bình đến cao",
@@ -229,7 +229,7 @@
       "ten": "C. Sống ở tầng thấp, dưới tán rừng ẩm",
       "mo_ta": [
         "Dạ cây sống sát mặt đất, chỗ **râm mát, ẩm, đất nhiều mùn lá mục**. Ánh sáng chỉ lọt qua kẽ lá ạ.",
-        "Dạ ở nhà cây hợp chỗ **sáng dịu, không nắng trực tiếp**, đất **giữ ẩm đều nhưng thoát nước tốt**, không khí ẩm ạ."
+        "Dạ ở nhà cây hợp chỗ **sáng dịu**, nắng gắt thì **che lưới cản nắng**; đất **giữ ẩm đều nhưng thoát nước tốt**, không khí ẩm ạ."
       ],
       "vi_du": [
         "**Đuôi công (Calathea/Goeppertia)**, **Cầu nguyện (Maranta)**",
@@ -239,7 +239,7 @@
         "**Dương xỉ Boston (Nephrolepis)**, **Peperomia**"
       ],
       "cham": {
-        "anh_sang": "Sáng dịu, râm; nắng trực tiếp làm cháy lá",
+        "anh_sang": "Sáng dịu, râm; nắng gắt làm cháy lá, cần che lưới cản nắng",
         "gia_the": "Đất nhiều mùn, giữ ẩm đều mà thoát nước tốt",
         "tuoi": "Giữ ẩm đều, **không để khô kiệt**, cũng không sũng",
         "do_am": "Cao",
@@ -553,7 +553,7 @@
     "bieu_tuong": "🔥",
     "ten": "Nắng nóng (chung cả nước, mùa hè)",
     "y": [
-      "Dạ tránh để cây sau cửa kính có **nắng chiều**, gần bếp, trên nóc tủ lạnh ạ.",
+      "Dạ chỗ sau cửa kính có **nắng chiều** thì che lưới cản nắng; không để cây gần bếp, trên nóc tủ lạnh ạ.",
       "Dạ phần lớn cây lá hợp tối đa khoảng **29°C** ạ. Trời nóng hơn thì để cây chỗ mát, thoáng, sờ đất thường hơn ạ.",
       "Dạ chi tiết cách tưới mùa nóng xem bài **\"Mùa nắng nóng\"** trong Thư viện ạ."
     ],
