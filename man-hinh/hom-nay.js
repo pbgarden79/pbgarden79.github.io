@@ -1,9 +1,11 @@
 // MÀN "HÔM NAY" (bước 2 giao diện chuyên nghiệp, 27/11/2026) – tab đầu tiên khi máy đã kích hoạt (app.js → veTrangTab).
 // Gồm: lời chào · thẻ thời tiết Nha Trang (MET Norway, miễn phí, không khóa) · "Việc hôm nay" (cây tới/quá hạn kiểm tra nước,
 // nút "Đã kiểm tra nước" gọi ghi_cham) · thanh tiến độ "Cây về nhà X ngày". Câu chữ: noi-dung/hom-nay.json.
-// Dữ liệu vườn: layVuon() + trangThaiCham() ở man-hinh/vuon.js. Không gửi dữ liệu khách ra ngoài (thời tiết chỉ gửi tọa độ Nha Trang).
+// Dữ liệu vườn: layVuon() + trangThaiCham() ở man-hinh/vuon.js. Không gửi dữ liệu khách ra ngoài: thời tiết chỉ gửi MET Norway tọa độ ĐIỂM ĐẠI DIỆN của tỉnh khách chọn (mặc định Nha Trang), không phải vị trí của khách.
 
-const HN_TOA_DO = { lat: 12.24, lon: 109.19 }; // Nha Trang (giống Apps Script 00_Config.gs)
+const HN_TOA_DO = { lat: 12.24, lon: 109.19 }; // Nha Trang (giống Apps Script 00_Config.gs) = tỉnh dự phòng
+// 14/12/2026 (đợt 1214b): khách chọn tỉnh ở man-hinh/chon-tinh.js (máy chỉ lưu MÃ tỉnh; tọa độ tra từ noi-dung/tinh-thanh.json qua ctTinh). Thiếu file đó → vẫn Nha Trang như cũ.
+const hnKhoa = () => (typeof ctKhoa === 'function' ? ctKhoa() : 'moi:khanh-hoa'); // khóa lựa chọn theo MÃ (không phải tọa độ)
 let _hnChu = null;
 function hnChu() {
   if (!_hnChu) _hnChu = fetch('/noi-dung/hom-nay.json', { cache: 'no-cache' }).then(r => r.json());
@@ -32,11 +34,14 @@ function manHinhHomNay(nd, ma, conHan) {
     + la({ x: -22, y: 210, w: 54, mau: '#b7ec8f', sau: .12, mo: .45, t: 11 })
     + la({ x: -30, y: 190, w: 70, mau: '#4fa82e', sau: -.1, mo: .7, ben: 'right', r0: -26, r1: -14 })
     + '<div class="hm-tren"><span class="tc-logo"><i><img src="/icon/bieu-tuong-trang.png?v=1112c" alt=""></i><span><b>Pb Garden 79</b></span></span>'
-    + '<span class="tc-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (typeof BT_NET !== 'undefined' ? BT_NET.ghim : '') + '</svg>Nha Trang</span></div>';
+    + (typeof ctNut === 'function' ? '' : '<span class="tc-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (typeof BT_NET !== 'undefined' ? BT_NET.ghim : '') + '</svg>Nha Trang</span>') + '</div>';
+  if (typeof ctNut === 'function') dau.querySelector('.hm-tren').append(ctNut()); // nút tên tỉnh (bấm để đổi) thay chip cố định
   dau.append(chao, tt, h('div', { class: 'hm-cho' }));
   hmTroi(dau, ''); // trời tạm theo giờ; có thời tiết thật thì đổi (theThoiTiet)
-  const mua = typeof hdmTheMua === 'function' ? hdmTheMua() : '';
-  vung.append(dau, h('div', { class: 'man-than hn-than hm-than' }, viec, goiY, mua));
+  // thẻ mùa ("Mùa mưa Nha Trang"…) là kiến thức riêng Nha Trang → chỉ hiện khi tỉnh đang xem là Khánh Hòa (anh duyệt 14/12/2026)
+  const theMua = () => (typeof hdmTheMua === 'function' && (typeof ctLaKhanhHoa !== 'function' || ctLaKhanhHoa())) ? hdmTheMua() : '';
+  const muaBox = h('div', { style: 'display:contents' }, theMua());
+  vung.append(dau, h('div', { class: 'man-than hn-than hm-than' }, viec, goiY, muaBox));
   if (typeof tcChieuSau === 'function') tcChieuSau(vung);
   hnChu().then(chu => {
     const gio = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
@@ -54,6 +59,15 @@ function manHinhHomNay(nd, ma, conHan) {
     }).catch(() => {}); // màn đã bị thay (vẽ lại khung tab) → thôi nghe
     ve();
     document.addEventListener('vuon-doi', ve); // vừa bấm "Đã kiểm tra nước" ở đâu đó → vẽ lại
+    // khách đổi tỉnh (chon-tinh.js): lấy dự báo nơi mới, đổi trời, đổi/ẩn thẻ mùa
+    document.addEventListener('tinh-doi', function doi() {
+      if (!vung.isConnected) return document.removeEventListener('tinh-doi', doi);
+      tt.replaceChildren(h('p', { class: 'nho' }, 'Đang tải thời tiết…'));
+      theThoiTiet(chu, tt);
+      muaBox.replaceChildren(theMua());
+      dau.classList.remove('mt-troi-doi'); void dau.offsetWidth; dau.classList.add('mt-troi-doi'); // trời chuyển cảnh nhẹ
+    });
+    if (typeof ctHoiLanDau === 'function') ctHoiLanDau(); // lần đầu mở app: hỏi tỉnh (1 lần, sau màn mở đầu)
   }).catch(() => { tt.remove(); });
   return vung;
 }
@@ -210,12 +224,15 @@ function theTienDo(nd, chu, ds, tatCa) {
 // ───────────── Thời tiết (MET Norway locationforecast, lưu tạm trên máy 30 phút để đỡ gọi nhiều) ─────────────
 async function layThoiTiet() {
   const KHOA = 'pb_thoi_tiet';
-  try { const c = JSON.parse(localStorage.getItem(KHOA) || 'null'); if (c && Date.now() - c.luc < 30 * 60e3) return c.ts; } catch (e) { /* bỏ qua */ }
-  const r = await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + HN_TOA_DO.lat + '&lon=' + HN_TOA_DO.lon,
+  let t = { lat: HN_TOA_DO.lat, lon: HN_TOA_DO.lon, khoa: 'moi:khanh-hoa' };
+  if (typeof ctTinh === 'function') { try { t = await ctTinh(); } catch (e) { /* giữ Nha Trang */ } } // tọa độ điểm đại diện tra từ tinh-thanh.json (không lưu trên máy)
+  const k = t.khoa; // khóa lưu tạm theo MÃ tỉnh: đổi tỉnh thì không hiện số của nơi cũ
+  try { const c = JSON.parse(localStorage.getItem(KHOA) || 'null'); if (c && c.k === k && Date.now() - c.luc < 30 * 60e3) return c.ts; } catch (e) { /* bỏ qua */ }
+  const r = await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + (+t.lat).toFixed(2) + '&lon=' + (+t.lon).toFixed(2),
     { referrerPolicy: 'strict-origin-when-cross-origin' }); // MET nhận diện trang qua địa chỉ gốc (trình duyệt không cho đặt User-Agent)
   if (!r.ok) throw new Error('met ' + r.status);
   const ts = ((await r.json()).properties || {}).timeseries || [];
-  try { localStorage.setItem(KHOA, JSON.stringify({ luc: Date.now(), ts })); } catch (e) { /* đầy bộ nhớ: bỏ qua */ }
+  try { localStorage.setItem(KHOA, JSON.stringify({ luc: Date.now(), k, ts })); } catch (e) { /* đầy bộ nhớ: bỏ qua */ }
   return ts;
 }
 
@@ -271,8 +288,10 @@ function hnBieuTuong(k) {
 function hnThu(iso) { return ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'][new Date(iso + 'T12:00:00Z').getUTCDay()]; }
 
 function theThoiTiet(chu, the) {
-  const c = chu.thoi_tiet;
+  const c = chu.thoi_tiet, khoa = hnKhoa();
+  the.dataset.k = khoa; // khách đổi tỉnh liên tiếp: kết quả của lần gọi cũ về muộn thì bỏ
   layThoiTiet().then(ts => {
+    if (the.dataset.k !== khoa) return;
     const s = tomTatThoiTiet(ts, chu.nguong);
     if (!s) throw new Error('trong');
     const loi = s.nong ? hnThay(c.nong, { nhiet: s.nongMax }) : s.mua ? c.mua : c.binh_thuong;
@@ -299,7 +318,7 @@ function theThoiTiet(chu, the) {
       mo);
     if (typeof demSo === 'function') demSo(the);
     hmTroi(the.closest('.man-xanh'), s.bt);
-  }).catch(() => the.replaceChildren(h('h3', {}, BTT(c.tieu_de)), h('p', { class: 'nho' }, c.loi)));
+  }).catch(() => { if (the.dataset.k === khoa) the.replaceChildren(h('h3', {}, BTT(hnThay(c.tieu_de, { tinh: typeof ctNhan === 'function' && ctNhan() ? ctNhan() : 'Nha Trang' }))), h('p', { class: 'nho' }, c.loi)); });
 }
 
 // ───────────── Đợt A giao diện (08/12/2026): vòng nước · giọt rơi hóa ✓ · đầu xanh theo trời · chữ chào dính biểu tượng ─────────────

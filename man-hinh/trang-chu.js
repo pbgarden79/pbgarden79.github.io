@@ -113,16 +113,28 @@ function tcHienDan(goc) {
   ds.forEach(e => io.observe(e));
 }
 
-/** Nhiệt độ Nha Trang từ bộ đệm / hàm của hom-nay.js; không có hoặc lỗi thì ẩn chip. */
+/** Nhiệt độ của tỉnh khách chọn (mặc định Nha Trang) từ bộ đệm / hàm của hom-nay.js; không có hoặc lỗi thì ẩn chip.
+ *  14/12/2026 (đợt 1214b): chip là nút — bấm để đổi tỉnh (man-hinh/chon-tinh.js); khách đổi tỉnh thì cập nhật. */
 function tcThoiTiet(chip) {
   if (typeof layThoiTiet !== 'function') return;
-  layThoiTiet().then(ts => {
-    const t = (ts || []).find(x => Date.parse(x.time) >= Date.now() - 36e5) || (ts || [])[0];
-    const n = t && t.data && t.data.instant && t.data.instant.details && t.data.instant.details.air_temperature;
-    if (typeof n !== 'number') return;
-    chip.append(tcSvg('span', 'tc-ic', TC_MUA_IC), Math.round(n) + '° Nha Trang');
-    chip.hidden = false;
-  }).catch(() => {});
+  const khoa = () => (typeof ctKhoa === 'function' ? ctKhoa() : 'moi:khanh-hoa'); // khóa theo MÃ tỉnh (máy không lưu tọa độ)
+  const nhan = () => (typeof ctNhan === 'function' && ctNhan()) || 'Nha Trang';
+  const ve = () => {
+    const k = khoa();
+    layThoiTiet().then(ts => {
+      if (khoa() !== k) return; // khách vừa đổi tỉnh tiếp: bỏ kết quả cũ
+      const t = (ts || []).find(x => Date.parse(x.time) >= Date.now() - 36e5) || (ts || [])[0];
+      const n = t && t.data && t.data.instant && t.data.instant.details && t.data.instant.details.air_temperature;
+      if (typeof n !== 'number') return;
+      chip.replaceChildren(tcSvg('span', 'tc-ic', TC_MUA_IC), Math.round(n) + '° ' + nhan());
+      chip.hidden = false;
+    }).catch(() => {});
+  };
+  ve();
+  document.addEventListener('tinh-doi', function doi() {
+    if (!chip.isConnected) return document.removeEventListener('tinh-doi', doi);
+    chip.hidden = true; ve();
+  });
 }
 
 function veTrangChu(goc, nd) {
@@ -134,7 +146,7 @@ function veTrangChu(goc, nd) {
   });
 
   // ── ô đầu: ảnh Monstera Albo tràn màn + lá trôi + lời chào + nút quét ──
-  const chip = h('span', { class: 'tc-chip', hidden: '' });
+  const chip = typeof ctMoChon === 'function' ? h('button', { class: 'tc-chip mt-chip-doi', type: 'button', hidden: '', onclick: () => ctMoChon() }) : h('span', { class: 'tc-chip', hidden: '' });
   const dau = h('section', { class: 'man-xanh tc-dau' },
     h('div', { class: 'tc-a-anh', 'data-sau': '0.35' }, h('img', { src: '/anh/monstera-albo.jpg', alt: '', fetchpriority: 'high' })),
     h('div', { class: 'tc-a-phu' }),
@@ -179,8 +191,13 @@ function veTrangChu(goc, nd) {
 
   goc.append(dau, quet);
   if (typeof docPhien === 'function' && docPhien() && typeof manHinhVuon === 'function') goc.append(manHinhVuon(nd, '')); // máy có phiên: kệ vườn cũ ngay dưới ô quét
+  // thẻ "Mùa này / Mùa mưa Nha Trang" là kiến thức riêng Nha Trang → chỉ hiện khi tỉnh đang xem là Khánh Hòa (anh duyệt 14/12/2026)
+  const coMua = () => typeof ctLaKhanhHoa !== 'function' || ctLaKhanhHoa();
+  const muaBox = h('div', { style: coMua() ? 'display:contents' : 'display:none' }, h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Mùa này')), tcTheMua());
   goc.append(h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Cây shop đang chăm'), h('span', {}, 'Vuốt để xem ›')), dai,
-    h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Mùa này')), tcTheMua(),
+    muaBox,
     h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Tiện ích miễn phí')), luoi);
   tcHienDan(goc); tcChieuSau(goc); tcThoiTiet(chip);
+  document.addEventListener('tinh-doi', function doi() { if (!muaBox.isConnected) return document.removeEventListener('tinh-doi', doi); muaBox.style.display = coMua() ? 'contents' : 'none'; });
+  if (typeof ctHoiLanDau === 'function') ctHoiLanDau(); // lần đầu mở app: hỏi tỉnh (1 lần, sau màn mở đầu)
 }
