@@ -116,6 +116,7 @@ function manHinhHetHan(nd, han, moKichHoat) {
     h('h3', {}, BTT('🪴 Mua cây mới')),
     h('p', {}, 'Dạ mỗi cây mới có kèm mã kích hoạt, dùng thêm ' + g.mien_phi_ngay + ' ngày miễn phí ạ.'),
     h('button', { class: 'nut phu', onclick: moKichHoat }, 'Nhập mã của cây mới'),
-    h('h3', {}, BTT('⭐ Đăng ký gói')),
+    // 14/12/2026: anh duyệt tiêu đề A – đang chạy thử thì dùng chay_thu.tieu_de, tắt cờ thì về "⭐ Đăng ký gói"
+    h('h3', {}, BTT((chayThu && g.chay_thu.tieu_de) || '⭐ Đăng ký gói')),
     vung, bao);
 }

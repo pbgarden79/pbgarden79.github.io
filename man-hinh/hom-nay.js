@@ -68,7 +68,9 @@ function manHinhHomNay(nd, ma, conHan) {
       dau.classList.remove('mt-troi-doi'); void dau.offsetWidth; dau.classList.add('mt-troi-doi'); // trời chuyển cảnh nhẹ
     });
     // lần đầu mở app: hỏi tỉnh (1 lần, sau màn mở đầu). Vừa kích hoạt xong (rà soát V1) → chờ ~3,5 giây cho khách đọc lời chào trước
-    if (typeof ctHoiLanDau === 'function') { if (window.pbVuaKichHoat) { window.pbVuaKichHoat = false; setTimeout(ctHoiLanDau, 3500); } else ctHoiLanDau(); }
+    // 1214f: cờ là mốc giờ (app.js), chỉ tính trong 15 giây và luôn xóa ngay → không treo cờ nếu lần vẽ đầu lỗi thời tiết
+    const vuaKH = window.pbVuaKichHoat && Date.now() - window.pbVuaKichHoat < 15000; window.pbVuaKichHoat = 0;
+    if (typeof ctHoiLanDau === 'function') { if (vuaKH) setTimeout(ctHoiLanDau, 3500); else ctHoiLanDau(); }
   }).catch(() => { tt.remove(); });
   return vung;
 }
@@ -122,17 +124,20 @@ function hnTrangThai(c, cay) {
   return { t, con, mau: con < 0 ? 'tre' : con <= 1 ? 'sap' : 'ok', veNha: Math.max(0, hnSoNgay(c.kich_hoat, homNay())) };
 }
 
+// 1214f (L4, anh duyệt 14/12/2026): tới hẹn đúng ngày → mọi chỗ ghi "Hôm nay" (viết hoa chữ đầu, chữ gốc hom-nay.json → o_nay không đổi)
+const hnNay = s => { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); };
+
 /** Ô đếm ngày (xanh/cam/đỏ). */
 function oDemNgay(chu, s) {
   return h('div', { class: 'hn-o ' + s.mau },
     s.con === 0 ? h('b', {}, typeof bt === 'function' ? bt('nuoc', false, 'bt-nut') : '💧') : h('b', { 'data-dem': String(Math.abs(s.con)) }, String(Math.abs(s.con))),
-    h('span', {}, s.con === 0 ? chu.viec.o_nay : s.con < 0 ? chu.viec.o_tre : chu.viec.o_con));
+    h('span', {}, s.con === 0 ? hnNay(chu.viec.o_nay) : s.con < 0 ? chu.viec.o_tre : chu.viec.o_con));
 }
 
 /** Nhãn trạng thái "N ngày nữa / hôm nay / N ngày trễ" (cùng chữ với ô đếm, màu ok/sap/tre). */
 function hnNhan(chu, s) {
   const v = chu.viec;
-  return h('span', { class: 'hn-nhan ' + s.mau }, s.con === 0 ? v.o_nay : Math.abs(s.con) + ' ' + (s.con < 0 ? v.o_tre : v.o_con));
+  return h('span', { class: 'hn-nhan ' + s.mau }, s.con === 0 ? hnNay(v.o_nay) : Math.abs(s.con) + ' ' + (s.con < 0 ? v.o_tre : v.o_con));
 }
 
 /** Ảnh cây nhỏ vuông (ảnh thật nếu có, không thì biểu tượng trên nền xanh nhạt). */
@@ -151,7 +156,7 @@ function theViecHomNay(nd, chu, ds, conHan) {
     .filter(x => x.s.con <= 1 && x.s.t.cuoi !== homNay()).sort((a, b) => a.s.con - b.s.con);
   if (!can.length) return h('section', { class: 'the hm-trong' }, h('h3', {}, BTT(v.tieu_de)), h('p', { class: 'nho' }, v.khong_viec));
   const baoChung = h('p', { class: 'bao' });
-  const nhanNgay = x => x.s.con === 0 ? v.o_nay : Math.abs(x.s.con) + ' ' + (x.s.con < 0 ? v.o_tre : v.o_con);
+  const nhanNgay = x => x.s.con === 0 ? hnNay(v.o_nay) : Math.abs(x.s.con) + ' ' + (x.s.con < 0 ? v.o_tre : v.o_con);
   /** Nút giọt nước: gọi ghi_cham (chỉ khi còn hạn); khi xong giọt rơi → ✓, vòng đầy lại (kt-day trên hop) + báo "đã ghi". lon = nút 76px của chân dung. */
   const lamNut = (x, khiXong, lon, hop) => {
     const nut = h('button', { class: (lon ? 'hm-giot-to' : 'hm-giot-nho') + ' hv-nay', type: 'button', 'aria-label': String(v.nut).replace(/^\S+\s/, '') }, h('span', { class: 'nc-ic' }, bt('nuoc')));

@@ -154,7 +154,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     huy.append(bt('nuoc', false, 'net'));
     return h('a', { class: 'vn-the ' + s.mau + (s.mau !== 'ok' ? ' can' : '') + (x.c.ma === ma ? ' dang-xem' : ''), href: '#vuon/' + encodeURIComponent(x.c.ma),
       'data-ma': x.c.ma, 'data-tim': (x.c.ma + vlTen(x.cay)).toUpperCase().replace(/[^A-Z0-9]/g, '') },
-      hinh, h('span', { class: 'kt-tt ' + s.mau }, h('i', {}), VL_TT[s.mau]),
+      hinh, h('span', { class: 'kt-tt ' + s.mau }, h('i', {}), s.con === 0 ? 'Hôm nay' : VL_TT[s.mau]), // 1214f L4: tới hẹn đúng ngày → "Hôm nay"
       h('span', { class: 'vn-ten' }, h('b', {}, vlTen(x.cay)), h('small', {}, x.c.ma + ' · ' + nhan)), huy);
   }
 

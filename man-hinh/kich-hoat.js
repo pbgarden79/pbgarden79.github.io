@@ -12,7 +12,12 @@ function manHinhKichHoat(nd, khiXong) {
   const tieuDe = h('h3', {}, '🔓 Mở phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày');
   const MO_TA = 'Dạ phần nâng cao có: nhắc lịch kiểm tra nước, nhật ký cây, gửi ảnh nhờ shop xem bệnh, ưu đãi thành viên ạ.'; // anh duyệt 03/12/2026
   const moTa = h('p', { class: 'nho' }, MO_TA);
-  const oDongY = h('label', { class: 'tich' }, dongY, h('span', {}, nd.dongY));
+  // 1214f (N2, anh duyệt 14/12/2026): cạnh ô tích chỉ 1 câu ngắn; "Xem đầy đủ" (ngoài label, không tự tích ô) mở toàn văn dong-y.md
+  const ln = nd.loiNhan || {};
+  const ngan = !!ln.dong_y_ngan;
+  const oDongY = h('div', {}, h('label', { class: 'tich' }, dongY, h('span', {}, ngan ? ln.dong_y_ngan : nd.dongY)),
+    ngan ? h('details', { class: 'gon dong-y-du' }, h('summary', {}, ln.dong_y_xem_du || 'Xem đầy đủ'),
+      typeof dongYKhoi === 'function' ? dongYKhoi(nd) : h('p', { class: 'nho' }, nd.dongY)) : '');
   const oUuDai = h('label', { class: 'tich' }, uuDai, h('span', {}, 'Nhận ưu đãi và tin chăm cây từ Pb Garden 79 (không bắt buộc).'));
   // nút dạng chữ gạch chân (kiểu nằm luôn ở đây để không phải sửa giao-dien.css)
   const doiChe = h('button', { type: 'button', style: 'background:none;border:0;padding:4px 0;font:inherit;color:var(--xanh-dam);text-decoration:underline;cursor:pointer;text-align:left' });

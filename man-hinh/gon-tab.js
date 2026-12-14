@@ -41,7 +41,14 @@ function gonGoiY(nd, ds, ma) {
 /** Tab Hôm nay (máy đã kích hoạt): đầu xanh + việc hôm nay + gợi ý (+ nhật ký chăm cây do app.js gọi nkGanHomNay ngay sau). */
 function gonHomNay(tab, nd, ma, conHan, theGiaHan) {
   gonKieu();
-  tab.append(manHinhHomNay(nd, ma, conHan));
+  const hn = manHinhHomNay(nd, ma, conHan);
+  tab.append(hn);
+  // 1214f (V5, anh duyệt 14/12/2026): hết hạn → dải mỏng ở đầu thân Hôm nay, bấm kéo tới thẻ gia hạn (#hom-nay/gia-han)
+  if (!conHan && nd.loiNhan && nd.loiNhan.het_han_dai) {
+    const dai = h('a', { class: 'hh-dai', href: '#hom-nay/gia-han' }, nd.loiNhan.het_han_dai);
+    dai.onclick = e => { if (location.hash === '#hom-nay/gia-han') { e.preventDefault(); const el = document.getElementById('gia-han'); if (el) el.scrollIntoView({ block: 'start' }); } };
+    hn.before(dai); // trên đầu xanh (trong .hn-than thì thẻ Việc hôm nay đè lên)
+  }
   if (typeof qtThe === 'function') tab.append(qtThe(nd, conHan)); // quà chăm cây (đang tắt: bat=false → không hiện)
   if (!conHan) tab.append(theGiaHan()); // hết hạn: thẻ gói vẫn nằm ở Hôm nay (nút "Xem cách gia hạn" kéo tới đây)
 }
@@ -154,7 +161,7 @@ function gonThem(vung, nd, ma, han, conHan) {
     tv: { ic: 'sach', mau: 'ht-vang', tieu: '📚 Thư viện hướng dẫn', co: typeof theThuVien === 'function', ngoaiTieu: true, tao: () => theThuVien(conHan) },
     hoi: { ic: 'nhan', mau: 'cam', tieu: '💬 Hỏi shop', co: true, tao: () => nutLienHe(nd.lienHe, ma, maCay) },
     tim: { ic: 'tim', mau: 'ht-vang', tieu: '🔎 Xem cây khác', co: true, ngoaiTieu: true, tao: () => theNhapMa(nd, '🔎 Xem cây khác') },
-    rieng: { ic: 'khoa', tieu: '🔒 Quyền riêng tư', co: true, tao: () => h('div', {}, theXoaDuLieu(nd), h('p', { class: 'nho' }, nd.dongY)) }, // rà soát V6: nút "Xóa dữ liệu của tôi" lên đầu tấm, chữ không đổi
+    rieng: { ic: 'khoa', tieu: '🔒 Quyền riêng tư', co: true, tao: () => h('div', {}, theXoaDuLieu(nd), typeof dongYKhoi === 'function' ? dongYKhoi(nd) : h('p', { class: 'nho' }, nd.dongY)) }, // 1214f V6: 5 tiêu đề đậm // rà soát V6: nút "Xóa dữ liệu của tôi" lên đầu tấm, chữ không đổi
     nk: { ic: 'sach', tieu: '📒 Nhật ký chăm cây', co: typeof nkChu === 'function' && typeof nkDuLieu === 'function', tao: () => tmNhatKy(conHan) },
   };
   const tenM = k => gtBo(M[k].tieu);
@@ -201,7 +208,7 @@ function gonThem(vung, nd, ma, han, conHan) {
     }
     if (typeof vpMo === 'function') {
       luoi.append(h('button', { class: 'tm-o vuon ngang', type: 'button', onclick: () => vpMo(nd) }, h('img', { class: 'tm-chau', src: '/hinh/game/cay-pink-princess.webp', alt: '', loading: 'lazy' }), bt('chau'),
-        h('span', {}, h('b', {}, 'Vườn cây của tôi'), h('small', {}, 'Ghi cây đang có ở nhà'))));
+        h('span', {}, h('b', {}, 'Cây nhà tôi'), h('small', {}, 'Ghi cây đang có ở nhà'))));
     }
     than.append(luoi);
 

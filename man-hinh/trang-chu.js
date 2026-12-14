@@ -183,7 +183,7 @@ function veTrangChu(goc, nd) {
   const gocCay = h('button', { class: 'tc-a-o lon', type: 'button', onclick: () => { if (typeof gcMo === 'function') gcMo(nd); } },
     tcSvg('span', 'tc-a-phong', '<img src="/hinh/game/cay-monstera-albo.webp" alt="" loading="lazy">'),
     h('b', {}, 'Góc cây của tôi'), h('small', {}, 'Bày thử cây vào góc nhà trước khi mua'));
-  const vuon = o('', TC_IC_VUON, 'Vườn cây của tôi', 'Ghi cây đang có ở nhà', () => { if (typeof vpMo === 'function') vpMo(nd); });
+  const vuon = o('', TC_IC_VUON, 'Cây nhà tôi', 'Ghi cây đang có ở nhà', () => { if (typeof vpMo === 'function') vpMo(nd); });
   const thuVien = o('', TC_IC_SACH, 'Thư viện hướng dẫn', 'Bài ngắn, có nguồn', () => tcMoThuVien());
   const nhan = h('a', { class: 'tc-a-o ngang cam', href: (nd.lienHe || {}).messenger || '#', target: '_blank', rel: 'noopener' },
     tcSvg('span', 'ic', TC_IC_MESS), h('span', {}, h('b', {}, 'Nhắn Pb Garden 79'), h('small', {}, 'Messenger · Zalo · Instagram')), h('i', {}, '›'));

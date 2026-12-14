@@ -22,7 +22,7 @@ const vpHinh = k => '/hinh/game/cay-' + k.replace(/^philodendron-/, '') + '.webp
 
 /** Nút "🌿 Vườn cây của tôi". */
 function vpNut(nd, kieu) {
-  const b = h('button', { class: kieu || 'nut phu', type: 'button', onclick: () => vpMo(nd) }, '🌿 Vườn cây của tôi');
+  const b = h('button', { class: kieu || 'nut phu', type: 'button', onclick: () => vpMo(nd) }, '🌿 Cây nhà tôi');
   vpChu().then(C => { b.textContent = C.tieu_de; }).catch(() => {});
   return b;
 }
