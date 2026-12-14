@@ -1,68 +1,212 @@
 // THƯ VIỆN HƯỚNG DẪN: bài ngắn trong noi-dung/huong-dan.json (sửa chữ ở đó, không cần đụng code).
-// Bài "mien_phi": true → ai cũng đọc. Bài khác → mở khi còn hạn nâng cao 7 ngày hoặc gói; chưa mở thì chỉ hiện tên + 🔒,
-// bấm vào mới hiện 1 dòng nhắc nhẹ (không bật cửa sổ, không làm phiền).
-// Lối vào: app.js gọi theThuVien(conHan) ở trang chủ và cuối trang cây.
+// Bài "mien_phi": true → ai cũng đọc. Bài khác → mở khi còn hạn nâng cao 7 ngày hoặc gói; chưa mở thì thẻ xám + 🔒,
+// bài khóa gom cuối danh sách, phía trên có khung "🔒 Phần nâng cao" nói rõ cách mở (bấm bài khóa thì khung sáng lên).
+// Lối vào: app.js gọi theThuVien(conHan) ở trang chủ và cuối trang cây; trang-chu.js tìm thẻ bài theo lớp .tv3-the (giữ lớp này).
 //   conHan = true/false nếu đã biết hạn; bỏ trống = tự hỏi máy chủ (chỉ khi máy đã có phiên).
+// 1214e – mẫu A "Bầu trời mùa" (chủ shop duyệt 14/12/2026): khung đầu là bầu trời theo mùa đang tới ở tỉnh khách chọn (động nhẹ, tắt khi máy bật giảm chuyển động),
+// thẻ bài màu theo chủ đề + biểu tượng lớn, trang bài: các bước có biểu tượng trên đường chấm dọc, nguồn gom 1 dòng "📚 Nguồn tham khảo" bấm mới mở.
 function theThuVien(conHan) {
   thuVienKieu();
-  const the = h('section', { class: 'thu-vien tv3' }, h('h3', {}, BTT('📚 Thư viện hướng dẫn')), h('p', { class: 'nho' }, 'Đang tải…'));
+  const the = h('section', { class: 'thu-vien tv3 tva' }, h('h3', {}, BTT('📚 Thư viện hướng dẫn')), h('p', { class: 'nho' }, 'Đang tải…'));
   const hoiHan = conHan !== undefined ? Promise.resolve(!!conHan)
     : docPhien() ? goiHam('han_su_dung', {}, false).then(r => !!(r.ok && r.data && r.data >= homNay())).catch(() => false)
     : Promise.resolve(false);
   // kien-thuc.json (07/12/2026): dữ liệu cho các bài có "du_lieu" (kiểu sống, bảng họ…). Tải lỗi thì chỉ các bài đó thiếu phần ấy, thư viện vẫn chạy.
   const hoiKT = fetch('/noi-dung/kien-thuc.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
   const hoiSB = tvSauBenhJson();
-  Promise.all([fetch('/noi-dung/huong-dan.json', { cache: 'no-cache' }).then(r => r.json()), hoiHan, hoiKT, hoiSB]).then(([hd, mo, kt, sb]) => {
+  // danh sách tỉnh (chon-tinh.js) để biết tên nơi khách chọn; thiếu file / lỗi → bài mùa theo Nha Trang như cũ
+  const hoiCT = typeof ctTai === 'function' ? ctTai().catch(() => null) : Promise.resolve(null);
+  Promise.all([fetch('/noi-dung/huong-dan.json', { cache: 'no-cache' }).then(r => r.json()), hoiHan, hoiKT, hoiSB, hoiCT]).then(([hd, mo, kt, sb]) => {
     const cc = hd.cau_chu || {};
+    const phutChu = n => String(cc.phut || '{n} phút đọc').replace('{n}', n);
+    const buocChu = n => String(cc.so_buoc || '{n} bước').replace('{n}', n);
     the.textContent = '';
-    // Hướng C "Vườn sống" (đợt 3, 08/12/2026, anh duyệt mẫu): lưới thẻ bài 2 cột → chạm bài thì màn bài trượt vào từ phải, "‹ Thư viện" trượt về.
     const vung = h('div', {});
     the.append(vung);
+    let dangBai = null, dsDoc = [];
     const veLuoi = lui => {
-      const nhac = h('p', { class: 'tv3-nhac nho', hidden: '' }, cc.khoa || '');
-      // Hoàn thiện tổng thể đợt 1: thẻ đầu Thư viện dẫn sang "Cây nhà mình qua 4 mùa" (chỉ trong tab Thêm của máy đã kích hoạt; chữ = tiêu đề đã duyệt 07/12)
-      const theMua = document.body.classList.contains('co-tab') && typeof hdmDuLieu === 'function' ? h('a', { class: 'tv3-the ht-tv-mua hv-vao', href: '#them/bon-mua', style: '--i:0', onclick: e => { e.preventDefault(); location.hash = 'them/bon-mua'; } },
-        h('div', { class: 'tv3-anh' }, h('span', { class: 'hv-lay' }, typeof bt === 'function' ? bt('nang') : '')), h('b', {}, 'Cây nhà mình qua 4 mùa')) : '';
-      const luoi = h('div', { class: 'tv3-luoi' }, theMua, ...(hd.bai || []).map((b, k) => {
-        const kh = !(mo || b.mien_phi);
-        const t = h('button', { type: 'button', class: 'tv3-the hv-vao' + (kh ? ' khoa-the' : ''), style: '--i:' + Math.min(k, 7) },
-          h('div', { class: 'tv3-anh' }, h('span', { class: kh ? '' : 'hv-lay' }, tvIcon(b.bieu_tuong)),
-            kh ? h('span', { class: 'tv3-kh', 'aria-label': 'Phần nâng cao' }, '🔒') : ''),
-          h('b', {}, b.tieu_de));
-        t.onclick = () => { // bài khóa: chỉ hiện 1 dòng nhắc nhẹ như cũ
-          if (kh) { nhac.hidden = false; nhac.scrollIntoView({ block: 'center', behavior: lui === 0 ? 'auto' : 'smooth' }); return; }
-          veBai(b);
-        };
+      dangBai = null;
+      const ds = tvSapXep(hd, mo);
+      dsDoc = ds.filter(x => !x.khoa).map(x => x.b);
+      const daXem = tvDaXem();
+      const dang = ds.find(x => x.dangMua && !x.khoa);
+      // khung bài khóa: luôn hiện câu cách mở (không phải bấm mới thấy)
+      const kh = ds.filter(x => x.khoa);
+      const khoi = kh.length ? h('div', { class: 'tva-khoa' }, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, '🔒'),
+        h('div', {}, h('b', {}, cc.nhom_khoa || 'Phần nâng cao'), h('p', {}, String(cc.cach_mo || cc.khoa || '').replace('{so}', kh.length)))) : '';
+      const sangKhoa = () => { if (!khoi) return; khoi.classList.remove('sang'); void khoi.offsetWidth; khoi.classList.add('sang'); khoi.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+      const theBai = x => {
+        const { b, khoa, tieu, thang, m } = x, soBuoc = (b.buoc || []).length;
+        const dong = khoa ? '🔒 ' + (cc.nhom_khoa || 'Phần nâng cao') : thang || (soBuoc ? buocChu(soBuoc) + ' · ' : '') + phutChu(tvPhut(b));
+        const t = h('button', { type: 'button', class: 'tv3-the tva-the ' + tvNhom(b, m) + (khoa ? ' khoa' : ''), 'data-ma': b.ma || '' },
+          h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, tvEmoji(b, m)), h('b', {}, tieu), h('em', {}, dong),
+          !khoa && daXem.includes(b.ma) ? h('span', { class: 'tva-nhan' }, '✓ ' + (cc.da_xem || 'Đã xem')) : '');
+        t.onclick = () => (khoa ? sangKhoa() : veBai(b));
         return t;
-      }));
-      const dau = h('div', { class: 'tv3-xanh' }, h('h3', {}, BTT(cc.tieu_de || '📚 Thư viện hướng dẫn')),
-        cc.gioi_thieu ? h('p', {}, cc.gioi_thieu) : '');
-      vung.replaceChildren(h('div', { class: lui ? 'c-vao-trai' : '' }, dau, luoi, nhac));
+      };
+      // Hoàn thiện tổng thể đợt 1: thẻ dẫn sang "Cây nhà mình qua 4 mùa" (chỉ trong tab Thêm của máy đã kích hoạt; chữ = tiêu đề đã duyệt 07/12)
+      const theMua = document.body.classList.contains('co-tab') && typeof hdmDuLieu === 'function'
+        ? h('a', { class: 'tv3-the tva-the tva-n-nang ht-tv-mua', href: '#them/bon-mua', onclick: e => { e.preventDefault(); location.hash = 'them/bon-mua'; } },
+          h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, '☀️'), h('b', {}, 'Cây nhà mình qua 4 mùa'), h('em', {}, '›')) : '';
+      // bài đang vào mùa ở tỉnh khách chọn: thẻ kính nằm trong khung trời (lớp tv3-the để trang chủ vẫn tìm được bài)
+      const theDang = dang ? h('button', { type: 'button', class: 'tv3-the tva-mua ' + tvNhom(dang.b, dang.m), 'data-ma': dang.b.ma || '', onclick: () => veBai(dang.b) },
+        h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, tvEmoji(dang.b, dang.m)),
+        h('span', {}, h('small', {}, cc.dang_mua || 'Đang vào mùa'), h('b', {}, dang.tieu), dang.thang ? h('em', {}, dang.thang) : ''),
+        h('i', { 'aria-hidden': 'true' }, '›')) : '';
+      const tieuDe = String(cc.tieu_de || '📚 Thư viện hướng dẫn').replace(/^📚\s*/u, '');
+      const dau = h('div', { class: 'tva-troi' + (dang ? ' co-mua' : '') }, tvTroi(dang ? tvTroiLoai(dang.m.loai) : 'chung'),
+        h('h3', {}, tieuDe), cc.gioi_thieu_ngan || cc.gioi_thieu ? h('p', { class: 'tva-gt' }, cc.gioi_thieu_ngan || cc.gioi_thieu) : '',
+        typeof ctNut === 'function' ? h('div', { class: 'tva-tinh' }, ctNut()) : '', theDang);
+      const moi = ds.filter(x => !x.khoa && x !== dang);
+      vung.replaceChildren(h('div', { class: lui ? 'c-vao-trai' : '' }, dau, h('div', { class: 'tva-luoi' }, theMua, ...moi.map(theBai), khoi, ...kh.map(theBai))));
     };
     const veBai = b => {
-      const quay = h('button', { type: 'button', class: 'tv3-lui' }, '‹ Thư viện');
-      quay.onclick = () => { veLuoi(1); the.scrollIntoView({ block: 'start' }); };
-      const noi = [
-        b.gioi_thieu ? h('p', { class: 'tv3-gt' }, ...tvChu(b.gioi_thieu)) : '',
-        b.buoc ? h('ol', { class: 'tv3-buoc' }, ...b.buoc.map((s, k) => h('li', { class: 'hv-vao', style: '--i:' + (k + 1) }, h('i', {}, String(k + 1)), h('span', {}, s)))) : '',
+      dangBai = b;
+      tvGhiDaXem(b.ma);
+      const m = tvMuaCua(hd, b);
+      const tieu = m ? m.tieu : b.tieu_de, gt = m && m.gt ? m.gt : b.gioi_thieu;
+      const quay = h('button', { type: 'button', class: 'tva-lui' }, '‹ ' + (cc.ve_ngan || 'Thư viện'));
+      quay.onclick = () => { veLuoi(1); tvLenDau(the); };
+      const k = dsDoc.indexOf(b), ke = k >= 0 ? dsDoc[k + 1] : null;
+      const keMua = ke && tvMuaCua(hd, ke);
+      const nutKe = ke ? h('button', { type: 'button', class: 'tva-ke' }, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, tvEmoji(ke, keMua)),
+        h('span', {}, h('small', {}, cc.bai_ke || 'Bài kế tiếp'), h('b', {}, keMua ? keMua.tieu : ke.tieu_de)), h('i', { 'aria-hidden': 'true' }, '›')) : '';
+      if (nutKe) nutKe.onclick = () => veBai(ke);
+      const buoc = (b.buoc || []).map(tvTachIc), soBuoc = buoc.length;
+      const dau = h('div', { class: 'tva-dau' + (m ? '' : ' tva-dau-mau') }, m ? tvTroi(tvTroiLoai(m.loai)) : '',
+        quay, h('span', { class: 'tva-to tva-ic', 'aria-hidden': 'true' }, tvEmoji(b, m)),
+        h('h3', {}, tieu),
+        h('div', { class: 'tva-chip' }, m && m.thang ? h('span', {}, '🗓️ ' + m.thang) : '', h('span', {}, '⏱️ ' + phutChu(tvPhut(b, gt))), soBuoc ? h('span', {}, buocChu(soBuoc)) : ''));
+      vung.replaceChildren(h('div', { class: 'tv3-bai tva-bai c-vao-phai ' + tvNhom(b, m) }, dau,
+        gt ? h('p', { class: 'tva-gtb' }, ...tvChu(gt)) : '',
+        soBuoc ? h('ol', { class: 'tva-buoc' }, ...buoc.map((s, i) => h('li', {}, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, s.ic || '🌿'),
+          h('span', {}, h('i', {}, (i + 1) + '.'), ...tvChu(s.chu))))) : '',
         ...(b.phan || []).flatMap(p => tvPhan(p, kt, sb, mo, cc.khoa)),
-        b.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...b.nguon.flatMap((n, i) => [
-          i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : ''];
-      vung.replaceChildren(h('div', { class: 'tv3-bai c-vao-phai' },
-        h('div', { class: 'tv3-bai-anh' }, quay, h('span', { class: 'hv-lay' }, tvIcon(b.bieu_tuong))),
-        h('div', { class: 'tv3-tam' }, h('div', { class: 'c-tay' }), h('h3', {}, b.tieu_de), ...noi)));
-      the.scrollIntoView({ block: 'start' });
+        tvNguonGap(b, m, cc),
+        nutKe));
+      tvLenDau(the);
     };
+    // khách đổi tỉnh (ở đây hoặc màn Hôm nay) → vẽ lại tên + tháng bài mùa + khung trời; đang đọc bài thì để khi quay lại
+    document.addEventListener('tinh-doi', function doi() {
+      if (!the.isConnected) return document.removeEventListener('tinh-doi', doi);
+      if (!dangBai) veLuoi(0);
+    });
     veLuoi(0);
   }).catch(() => the.remove());
   return the;
 }
 
-/** Biểu tượng nét cho thẻ bài (từ emoji đầu `bieu_tuong` trong huong-dan.json); không có thì lá. */
-const TV_BT = { '💧': 'nuoc', '🌧': 'mua', '☀': 'nang', '🧪': 'phan', '🪴': 'chau', '🍃': 'la', '🌳': 'la', '📖': 'sach', '🏡': 'nha', '🗺': 'goc', '🛡': 'an', '🐛': 'kham' };
-function tvIcon(e) {
-  const k = Array.from(e || '')[0], n = TV_BT[k] || 'la';
-  return typeof bt === 'function' ? bt(n) : h('span', {}, e || '🌿');
+// ───────────── bài theo mùa (1214c) ─────────────
+// Tỉnh khách chọn ở chon-tinh.js (máy chỉ lưu MÃ tỉnh) → vùng khí hậu trong huong-dan.json → mua_theo_vung. Không đọc vị trí, không lưu gì thêm.
+// Vùng không có nguồn ghi tháng riêng ("chung") vẫn hiện bài mùa nhưng không ghi tháng.
+const tvMuaThang = () => { try { return +new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh', month: 'numeric' }).format(new Date()); } catch (e) { return new Date().getMonth() + 1; } };
+const tvTrongThang = (t, [tu, den]) => (tu <= den ? t >= tu && t <= den : t >= tu || t <= den);
+/** Tên nơi để ghép vào tiêu đề bài mùa: tên tỉnh đang chọn ("Nha Trang" nếu là Khánh Hòa mặc định). */
+function tvMuaNoi() {
+  return (typeof ctNhan === 'function' && ctNhan()) || 'Nha Trang';
+}
+/** Vùng khí hậu của tỉnh đang chọn (khóa "mã|tên tỉnh cũ" trước, rồi "mã"). Không có chon-tinh.js → Khánh Hòa. */
+function tvMuaVung(hd) {
+  const M = hd.mua_theo_vung;
+  if (!M || !M.vung) return null;
+  const s = typeof ctMa === 'function' ? ctMa() : { ma: 'khanh-hoa', cu: '' };
+  const k = (s.cu && M.tinh[s.ma + '|' + s.cu]) || M.tinh[s.ma] || 'chung';
+  return M.vung[k] || M.vung.chung || null;
+}
+/** Bài mùa (b.mua) theo vùng: { tieu, gt, nguon, dang } ; { an: true } nếu vùng không có mùa đó ; null nếu không phải bài mùa. */
+function tvMuaCua(hd, b) {
+  const M = hd.mua_theo_vung;
+  if (!b.mua || !M) return null;
+  const v = tvMuaVung(hd);
+  const e = v && v.bai && v.bai[b.mua];
+  if (!e) return { an: true };
+  const noi = tvMuaNoi(), mau = M.mau || {};
+  const thang = e.thang ? String(mau.thang || 'Khoảng tháng {tu}–{den}').replace('{tu}', e.thang[0]).replace('{den}', e.thang[1]) : '';
+  return {
+    loai: e.mau || b.mua, // mua | nang | kho_nong | kho | dong → màu thẻ, biểu tượng, khung trời
+    tieu: String(mau[e.mau || b.mua] || b.tieu_de).replace('{noi}', noi), // tháng hiện ở dòng nhỏ riêng để tiêu đề không bị ngắt giữa số tháng
+    thang,
+    gt: e.gt || '',
+    nguon: e.thang ? (v.nguon || []).map(k => (M.nguon || {})[k]).filter(Boolean) : [],
+    dang: !!(e.thang && tvTrongThang(tvMuaThang(), e.thang)),
+  };
+}
+/** Thứ tự thẻ: bài đang vào mùa lên đầu, còn lại giữ thứ tự trong json; bài mùa không thuộc vùng thì ẩn. */
+function tvSapXep(hd, mo) {
+  const ds = (hd.bai || []).map(b => {
+    const m = tvMuaCua(hd, b);
+    if (m && m.an) return null;
+    return { b, m, khoa: !(mo || b.mien_phi), tieu: m ? m.tieu : b.tieu_de, thang: m ? m.thang : '', dangMua: !!(m && m.dang) };
+  }).filter(Boolean);
+  return ds.filter(x => x.dangMua).concat(ds.filter(x => !x.dangMua));
+}
+/** "Đã xem": chỉ lưu mã bài trên máy khách (localStorage 'pb_tv_da_xem'), không gửi đi đâu. */
+function tvDaXem() {
+  try { const a = JSON.parse(localStorage.getItem('pb_tv_da_xem') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch (e) { return []; }
+}
+function tvGhiDaXem(ma) {
+  if (!ma) return;
+  const a = tvDaXem().filter(x => x !== ma);
+  a.push(ma);
+  try { localStorage.setItem('pb_tv_da_xem', JSON.stringify(a.slice(-40))); } catch (e) { /* máy không lưu được: bỏ qua */ }
+}
+/** Số phút đọc ước chừng (khoảng 180 chữ/phút, mỗi bảng/khối dữ liệu cộng 1 phút). */
+function tvPhut(b, gt) {
+  const y = p => (p.y || []).map(x => (typeof x === 'string' ? x : (x.chu || '') + ' ' + (x.con || []).join(' ')));
+  const chu = [gt || '', ...(b.buoc || []), ...(b.phan || []).flatMap(y)].join(' ').replace(/\*\*/g, '');
+  const khoi = (b.phan || []).filter(p => p.du_lieu).length;
+  return Math.max(1, Math.round(chu.split(/\s+/).filter(Boolean).length / 180) + khoi);
+}
+/** Đưa đầu Thư viện lên sát dưới thanh tiêu đề (thanh dính trên cùng ở máy chưa kích hoạt), không để mép thẻ phía trên ló ra.
+ *  Giữ chiều cao tối thiểu = màn hình trừ thanh tiêu đề để bài ngắn ở cuối trang vẫn cuộn lên đủ. */
+function tvLenDau(the) {
+  // Thư viện nằm trong tấm trượt có thanh cuộn riêng (tab Thêm của máy đã kích hoạt) → cuộn như cũ, không đặt chiều cao tối thiểu
+  for (let p = the.parentElement; p && p !== document.body; p = p.parentElement) {
+    const oy = getComputedStyle(p).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight) { the.style.minHeight = ''; return the.scrollIntoView({ block: 'start' }); }
+  }
+  const hd = document.querySelector('body > header');
+  const cs = hd && getComputedStyle(hd);
+  const cao = cs && cs.display !== 'none' && cs.position === 'sticky' ? hd.getBoundingClientRect().height : 0;
+  the.style.minHeight = Math.max(0, window.innerHeight - cao) + 'px';
+  window.scrollTo(0, Math.max(0, the.getBoundingClientRect().top + window.scrollY - cao));
+}
+
+// ───────────── mẫu A "Bầu trời mùa" (1214e) ─────────────
+/** Màu thẻ theo chủ đề bài (mã bài trong huong-dan.json); bài mùa theo loại mùa; bài mới chưa có trong bảng → xanh lá. */
+const TV_NHOM = { 'cham-nuoc-chau-tu-tuoi': 'nuoc', 'bon-phan-cay-la': 'dat', 'thay-chau': 'dat', 'lau-la-xoay-chau': 'la', 'cay-nhiet-doi-ngoai-rung': 'la',
+  'goc-rung-trong-nha': 'la', 'tra-cay-theo-ho': 'tra', 'cham-theo-vung-mien': 'tra', 'phong-benh-cho-cay': 'benh', 'sau-benh-hay-gap': 'benh' };
+const TV_MUA = { mua: ['mua', '🌧️'], nang: ['nang', '☀️'], kho_nong: ['nang', '☀️'], kho: ['kho', '🍂'], dong: ['dong', '❄️'] };
+const tvNhom = (b, m) => 'tva-n-' + (m && TV_MUA[m.loai] ? TV_MUA[m.loai][0] : TV_NHOM[b.ma] || 'la');
+const tvTroiLoai = l => (l === 'kho_nong' ? 'nang' : TV_MUA[l] ? l : 'chung');
+/** Tách emoji đầu câu ("💧 Tưới…" → { ic: '💧', chu: 'Tưới…' }); câu không có emoji → ic rỗng. */
+function tvTachIc(s) {
+  s = String(s == null ? '' : s);
+  let m = null;
+  try { m = s.match(new RegExp('^(\\p{Extended_Pictographic}(?:\\uFE0F|\\u200D\\p{Extended_Pictographic})*)\\s*', 'u')); } catch (e) { /* máy cũ không hỗ trợ \\p{…}: giữ nguyên câu */ }
+  return m ? { ic: m[1], chu: s.slice(m[0].length) } : { ic: '', chu: s };
+}
+/** Biểu tượng của bài: bài mùa theo loại mùa, bài khác lấy emoji đầu `bieu_tuong`. */
+const tvEmoji = (b, m) => (m && TV_MUA[m.loai] ? TV_MUA[m.loai][1] : tvTachIc(b.bieu_tuong).ic || '🌿');
+/** Khung trời động nhẹ (chỉ CSS): mua | nang | kho | dong | chung. Máy bật "giảm chuyển động" → đứng yên. */
+function tvTroi(loai) {
+  const t = h('div', { class: 'tva-canh tva-c-' + loai, 'aria-hidden': 'true' });
+  const i = (lop, kieu) => { const e = document.createElement('i'); e.className = lop; if (kieu) e.setAttribute('style', kieu); return e; };
+  if (loai === 'mua') { t.append(i('may m1'), i('may m2')); for (let k = 0; k < 18; k++) t.append(i('giot', 'left:' + (k * 37) % 100 + '%;animation-delay:' + ((k * 0.17) % 1.3).toFixed(2) + 's;animation-duration:' + (0.9 + (k % 4) * 0.15).toFixed(2) + 's;--y:' + (30 + (k * 53) % 190) + 'px')); }
+  else if (loai === 'nang' || loai === 'kho') t.append(i('mat'), i('tia'), i('may m2'));
+  else if (loai === 'dong') { for (let k = 0; k < 5; k++) t.append(i('gio', 'top:' + (18 + k * 15) + '%;animation-delay:' + (k * 0.7).toFixed(1) + 's')); t.append(i('may m1')); }
+  else t.append(i('la1'), i('la2'));
+  return t;
+}
+/** "📚 Nguồn tham khảo (n) ›" – bấm mới mở; gồm nguồn cách chăm + nguồn tháng mùa (góp ý chủ shop 14/12: nguồn thu gọn, khách cần thì bấm xem). */
+function tvNguonGap(b, m, cc) {
+  const ds1 = b.nguon || [], ds2 = (m && m.nguon) || [], n = ds1.length + ds2.length;
+  if (!n) return '';
+  const li = x => h('li', {}, h('a', { href: x.link, target: '_blank', rel: 'noopener' }, x.ten));
+  return h('details', { class: 'tva-nguon' },
+    h('summary', {}, h('span', { 'aria-hidden': 'true' }, '📚'), ' ' + (cc.nguon_gon || 'Nguồn tham khảo') + ' ', h('small', {}, '(' + n + ')'), h('i', { 'aria-hidden': 'true' }, '›')),
+    ds1.length ? h('ul', {}, ...ds1.map(li)) : '',
+    ds2.length ? h('div', {}, h('p', {}, (cc.nguon_thang || 'Tháng mùa theo') + ':'), h('ul', {}, ...ds2.map(li))) : '');
 }
 
 /** Chữ có **đậm** → mảng nút chữ/thẻ <strong> (không dùng innerHTML). */
@@ -313,30 +457,84 @@ function thuVienKieu() {
     + '.thu-vien .tvsb-tt{margin:8px 0;font-size:13.5px}'
     + '.thu-vien .tv-sb-nd{margin-top:8px}'
     + '.thu-vien.tv-sb{margin-top:10px}'
-    // ── hướng C đợt 3: lưới thẻ bài + màn bài ──
+    // ── 1214e mẫu A "Bầu trời mùa" (tiền tố tva-; lớp tv3/tv3-the/tv3-bai giữ cho trang-chu.js + giao-dien.css) ──
     + '.tv3{margin:12px 0}'
-    + '.tv3-xanh{position:relative;overflow:hidden;border-radius:24px;padding:16px 16px 56px;color:#fff;background:radial-gradient(120% 90% at 20% 0%,#1d7a45,#0e5a2c 55%,#083b1d)}'
-    + '.tv3-xanh h3{margin:0 0 4px;font-size:20px;font-weight:800;color:#fff}.tv3-xanh p{margin:0;font-size:13.5px;color:#d8ecd9}'
-    + '.tv3-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:-40px 0 0;position:relative;z-index:1}'
-    + '.tv3-the{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid var(--vien);border-radius:20px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(15,90,46,.5);-webkit-tap-highlight-color:transparent;transition:transform var(--td-nhanh) var(--dc-nay)}'
-    + '.tv3-the:active{transform:scale(.97)}'
-    + '.tv3-anh{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(160deg,#e5f4e4,#cfe8c6);color:var(--xanh-dam);overflow:hidden}'
-    + '.tv3-anh::before{content:"";position:absolute;width:90px;height:110px;right:-22px;bottom:-30px;background:#5fae3a;opacity:.14;border-radius:50% 0 50% 0;transform:rotate(-20deg)}'
-    + '.tv3-anh .bt{width:auto;height:auto;background:none;color:inherit}.tv3-anh svg{width:46px;height:46px}'
-    + '.tv3-kh{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.9);border-radius:999px;font-size:12px;padding:2px 7px}'
-    + '.tv3-the b{display:block;font-size:14px;line-height:1.3;padding:10px 12px 12px;color:var(--chu)}'
-    + '.tv3-the.khoa-the .tv3-anh{background:linear-gradient(160deg,#eeeee6,#e0e0d4);color:#8a9387}.tv3-the.khoa-the b{color:var(--nhat);font-weight:600}'
-    + '.tv3-nhac{background:#fff;border:1px solid var(--vien);border-radius:16px;padding:12px 14px;line-height:1.5;margin:12px 0 0}.tv3-nhac[hidden]{display:none}'
-    + '.tv3-bai{border-radius:24px;overflow:hidden}'
-    + '.tv3-bai-anh{position:relative;height:190px;display:grid;place-items:center;background:radial-gradient(120% 100% at 30% 0%,#2a8a52,#0e5a2c 60%,#083b1d);color:#fff;overflow:hidden}'
-    + '.tv3-bai-anh .bt{background:none;color:#fff;width:auto;height:auto}.tv3-bai-anh svg{width:72px;height:72px}'
-    + '.tv3-lui{all:unset;cursor:pointer;position:absolute;top:12px;left:12px;z-index:2;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--xanh-dam);font-size:14px;font-weight:700}'
-    + '.tv3-tam{position:relative;z-index:1;margin-top:-28px;background:var(--pb-kem,#f7f4ea);border-radius:28px 28px 24px 24px;padding:10px 14px 18px;animation:tamLen 560ms var(--dc-ra) 120ms both}'
-    + '.tv3-tam h3{margin:6px 0 6px;font-size:20px;line-height:1.25;color:var(--xanh-dam)}'
-    + '.tv3-gt{font-size:14.5px;line-height:1.5;margin:0 0 10px}'
-    + '.tv3-buoc{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}'
-    + '.tv3-buoc li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--vien);border-radius:16px;padding:11px 12px;font-size:14.5px;line-height:1.5}'
-    + '.tv3-buoc li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--xanh-dam);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center}'
+    + '.tva .tva-ic{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1;font-style:normal}'
+    + '.tva-n-nuoc{--tn:#2f7fc1;--tb:#e4f1fb}.tva-n-mua{--tn:#3f6799;--tb:#e3ebf6}.tva-n-nang{--tn:#c77d00;--tb:#fff1cf}.tva-n-kho{--tn:#b0682e;--tb:#f8e8d4}.tva-n-dong{--tn:#2f87a8;--tb:#dff1f7}'
+    + '.tva-n-dat{--tn:#8a5a2b;--tb:#f3e8dc}.tva-n-la{--tn:#25804a;--tb:#e3f3e2}.tva-n-tra{--tn:#6250c4;--tb:#ece8fb}.tva-n-benh{--tn:#bf4038;--tb:#fbe5e2}'
+    // khung trời đầu Thư viện
+    + '.tva-troi{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:18px 16px 16px;display:flex;flex-direction:column;box-shadow:0 18px 30px -22px rgba(14,60,40,.7)}'
+    + '.tva-troi.co-mua{min-height:280px}.tva-troi>*:not(.tva-canh){position:relative;z-index:1}'
+    + '.tva-troi h3{margin:0;color:#fff;font-size:24px;font-weight:800;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.18)}'
+    + '.tva-gt{margin:4px 0 12px;font-size:14.5px;line-height:1.45;color:#fff;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.2)}'
+    + '.tva-tinh{margin:0 0 12px}'
+    + '.tva-mua{all:unset;box-sizing:border-box;cursor:pointer;margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.9);color:var(--chu);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-tap-highlight-color:transparent}'
+    + '.tva-mua .tva-ic{flex:none;font-size:40px;width:56px;height:56px;display:grid;place-items:center;border-radius:18px;background:var(--tb)}'
+    + '.tva-mua>span:nth-child(2){flex:1;min-width:0}.tva-mua small{display:inline-block;font-size:12px;font-weight:800;color:#5a4300;background:#f6d365;border-radius:999px;padding:2px 9px}'
+    + '.tva-mua b{display:block;font-size:16.5px;line-height:1.25;margin:4px 0 2px;color:var(--xanh-dam)}.tva-mua em{font-style:normal;font-size:13.5px;color:var(--pb-chu-phu,#5f6f62);font-weight:600}'
+    + '.tva-mua>i{font-style:normal;font-size:28px;color:var(--xanh-dam)}.tva-mua:active{transform:scale(.98)}'
+    // lưới thẻ màu theo chủ đề
+    + '.tva-luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}'
+    + '.tva-the{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 12px 12px;border-radius:22px;background:var(--tb);min-height:150px;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .15s}'
+    + '.tva-the::after{content:"";position:absolute;right:-26px;bottom:-34px;width:96px;height:96px;border-radius:50%;background:var(--tn);opacity:.09;pointer-events:none}'
+    + '.tva-the .tva-ic{font-size:32px;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 6px 14px -8px var(--tn)}'
+    + '.tva-the b{font-size:15px;line-height:1.3;color:#1d2a22;overflow-wrap:anywhere}'
+    + '.tva-the em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--tn);margin-top:auto}'
+    + '.tva-nhan{position:absolute;right:10px;top:12px;font-size:11.5px;font-weight:800;background:#fff;color:var(--tn);border-radius:999px;padding:2px 8px}'
+    + '.tva-the.khoa{background:#efeee8}.tva-the.khoa .tva-ic{filter:grayscale(1);opacity:.6;box-shadow:none}.tva-the.khoa b{color:#7a837a}.tva-the.khoa em{color:#8a918a}'
+    + '.tva-the:active{transform:scale(.97)}a.tva-the{text-decoration:none}'
+    + '.tva-khoa{grid-column:1/-1;margin-top:4px;border:1.5px dashed #c9cfc3;border-radius:18px;background:#fff;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}'
+    + '.tva-khoa .tva-ic{font-size:26px}.tva-khoa b{display:block;color:var(--xanh-dam);font-size:15.5px;margin-bottom:2px}.tva-khoa p{margin:0;font-size:14px;line-height:1.5}'
+    + '.tva-khoa.sang{animation:tvSang 1.4s ease-out}'
+    + '@keyframes tvSang{0%{box-shadow:0 0 0 0 rgba(242,207,91,.9);border-color:#d9a21b}100%{box-shadow:0 0 0 14px rgba(242,207,91,0)}}'
+    // trang bài
+    + '.tva-dau{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:14px 16px 18px;min-height:220px;display:flex;flex-direction:column}'
+    + '.tva-dau>*:not(.tva-canh){position:relative;z-index:1}'
+    + '.tva-dau-mau{background:var(--tn);background:linear-gradient(160deg,var(--tn),color-mix(in srgb,var(--tn) 55%,#000))}'
+    + '.tva-lui{all:unset;cursor:pointer;align-self:flex-start;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--xanh-dam);font-weight:700;font-size:15px;-webkit-tap-highlight-color:transparent}'
+    + '.tva-dau .tva-to{position:absolute;right:14px;top:10px;font-size:64px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25));animation:tvaNoi 4s ease-in-out infinite}'
+    + '@keyframes tvaNoi{50%{transform:translateY(-6px)}}'
+    + '.tva-dau h3{margin:auto 0 8px;color:#fff;font-size:23px;line-height:1.22;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.25)}'
+    + '.tva-chip{display:flex;flex-wrap:wrap;gap:6px}.tva-chip span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.9);color:#1f2a22}'
+    + '.tva-gtb{margin:14px 2px 6px;font-size:16px;line-height:1.5}'
+    + '.tva-buoc{list-style:none;margin:6px 0 0;padding:0;position:relative}'
+    + '.tva-buoc::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:2.5px dotted var(--tn);border-left-color:color-mix(in srgb,var(--tn) 45%,#fff)}'
+    + '.tva-buoc li{position:relative;display:flex;gap:12px;align-items:center;padding:6px 0}'
+    + '.tva-buoc li>.tva-ic{flex:none;font-size:28px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--tb);border:2.5px solid #fff;box-shadow:0 0 0 1.5px var(--tn);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--tn) 35%,#fff)}'
+    + '.tva-buoc li>span:last-child{flex:1;min-width:0;background:#fff;border-radius:16px;padding:10px 12px;font-size:15.5px;line-height:1.42;border:1px solid var(--vien)}'
+    + '.tva-buoc li>span:last-child>i{font-style:normal;font-weight:800;color:var(--tn);margin-right:4px}'
+    // nguồn thu gọn
+    + '.tva-nguon{margin:14px 0 0;background:#fff;border:1px solid var(--vien);border-radius:16px;overflow:hidden}'
+    + '.tva .tva-nguon>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;font-weight:700;font-size:15px;color:var(--xanh-dam)}'
+    + '.tva .tva-nguon>summary::-webkit-details-marker{display:none}.tva .tva-nguon>summary::after{display:none;content:none}'
+    + '.tva-nguon summary small{font-weight:600;color:var(--pb-chu-phu,#6a786c)}'
+    + '.tva-nguon summary i{margin-left:auto;font-style:normal;font-size:22px;transition:transform .2s}.tva-nguon[open] summary i{transform:rotate(90deg)}'
+    + '.tva-nguon ul{margin:0;padding:0 14px 10px 30px;font-size:13.5px;line-height:1.5}.tva-nguon li{margin:4px 0;overflow-wrap:anywhere}.tva-nguon a{color:var(--xanh)}'
+    + '.tva-nguon p{margin:6px 14px 2px;font-size:13px;font-weight:700;color:var(--pb-chu-phu,#6a786c)}'
+    // bài kế tiếp
+    + '.tva-ke{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border-radius:18px;background:var(--xanh-dam);color:#fff;-webkit-tap-highlight-color:transparent}'
+    + '.tva-ke .tva-ic{flex:none;font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:rgba(255,255,255,.14);border-radius:14px}'
+    + '.tva-ke>span:nth-child(2){flex:1;min-width:0}.tva-ke small{display:block;font-size:12.5px;color:#cfe8c6;font-weight:600}.tva-ke b{display:block;font-size:15px;line-height:1.3;color:#fff}'
+    + '.tva-ke>i{font-style:normal;font-size:26px}.tva-ke:active{transform:scale(.98)}'
+    // cảnh trời động nhẹ (chỉ CSS)
+    + '.tva-canh{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}'
+    + '.tva-c-mua{background:linear-gradient(180deg,#4f6f90,#7d99b5 55%,#a9bfd1)}.tva-c-nang{background:linear-gradient(180deg,#2a86d1,#6bb9ec 55%,#ffe7a3)}'
+    + '.tva-c-kho{background:linear-gradient(180deg,#d98c45,#f0c07f 55%,#fae6bf)}.tva-c-dong{background:linear-gradient(180deg,#5f7f9b,#9db6ca 55%,#dce8f0)}'
+    + '.tva-c-chung{background:radial-gradient(120% 100% at 20% 0%,#2a8a52,#0e5a2c 60%,#083b1d)}'
+    + '.tva-canh .may{position:absolute;width:150px;height:46px;border-radius:40px;background:rgba(255,255,255,.75);filter:blur(1px);animation:tvaMay 18s linear infinite}'
+    + '.tva-canh .may::before{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:inherit;left:28px;top:-34px}'
+    + '.tva-canh .m1{top:26px;left:-40px}.tva-canh .m2{top:70px;left:55%;transform:scale(.7);opacity:.8;animation-duration:26s}'
+    + '.tva-c-mua .may{background:rgba(226,234,242,.8)}'
+    + '.tva-canh .giot{position:absolute;top:-20px;width:2px;height:16px;border-radius:2px;background:rgba(255,255,255,.55);animation:tvaGiot 1.1s linear infinite}'
+    + '.tva-canh .mat{position:absolute;right:26px;top:22px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff6c9,#ffd23f 60%,#ffb703);box-shadow:0 0 40px 12px rgba(255,214,90,.55)}'
+    + '.tva-canh .tia{position:absolute;right:-9px;top:-13px;width:128px;height:128px;border-radius:50%;background:repeating-conic-gradient(rgba(255,240,170,.45) 0 8deg,transparent 8deg 30deg);animation:tvaQuay 30s linear infinite;-webkit-mask:radial-gradient(circle,transparent 34px,#000 35px,transparent 64px);mask:radial-gradient(circle,transparent 34px,#000 35px,transparent 64px)}'
+    + '.tva-canh .gio{position:absolute;left:-40%;width:45%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:tvaGio 4.2s ease-in-out infinite}'
+    + '.tva-canh .la1,.tva-canh .la2{position:absolute;width:110px;height:150px;background:#5fae3a;opacity:.18;border-radius:50% 0 50% 0;right:-30px;bottom:-60px;transform:rotate(-24deg);animation:tvaLac 6s ease-in-out infinite}'
+    + '.tva-canh .la2{right:auto;left:-40px;bottom:-80px;transform:rotate(30deg);animation-delay:-3s}'
+    + '@keyframes tvaMay{from{translate:0}to{translate:120vw}}@keyframes tvaGiot{from{transform:translateY(0)}to{transform:translateY(300px)}}'
+    + '@keyframes tvaQuay{to{transform:rotate(360deg)}}@keyframes tvaGio{0%{transform:translateX(0);opacity:0}30%{opacity:1}100%{transform:translateX(320%);opacity:0}}@keyframes tvaLac{50%{rotate:6deg}}'
+    // máy bật "giảm chuyển động": trời đứng yên (giọt mưa, gió vẫn hiện tại chỗ), không nhấp nháy
+    + '@media (prefers-reduced-motion:reduce){.tva-canh *,.tva-dau .tva-to{animation:none!important}.tva-canh .giot{transform:translateY(var(--y,80px))}.tva-canh .gio{opacity:.9;transform:translateX(120%)}.tva-khoa.sang{animation:none;border-color:#d9a21b}}'
     + '.tv3-bai.c-vao-phai{animation:ctVaoPhai 340ms var(--dc-ra) backwards}.tv3 .c-vao-trai{animation:ctVaoTrai 340ms var(--dc-ra) backwards}';
   document.head.append(s);
 }

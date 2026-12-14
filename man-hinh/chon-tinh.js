@@ -1,4 +1,4 @@
-// CHỌN TỈNH/THÀNH CHO THỜI TIẾT (đợt 1214b; anh duyệt mẫu A + câu chữ 14/12/2026, xem DE_XUAT_MAN_DAU_THOI_TIET.md).
+// CHỌN TỈNH/THÀNH CHO THỜI TIẾT (đợt 1214b; chủ shop duyệt mẫu A + câu chữ 14/12/2026). Thư viện dùng chung lựa chọn này để chọn bài theo mùa.
 // - Lưu TRÊN MÁY KHÁCH (localStorage 'pb_tinh') CHỈ MÃ: mã tỉnh mới (vd 'khanh-hoa') + tên tỉnh CŨ đại diện nếu khách chọn qua vị trí / gõ tên cũ (vd 'Phan Rang').
 //   KHÔNG lưu tọa độ nào: tọa độ điểm đại diện luôn tra từ noi-dung/tinh-thanh.json. Vị trí chính xác của máy (GPS) KHÔNG được ghi vào bất kỳ chỗ lưu nào (kể cả tạm):
 //   nó chỉ nằm trong biến cục bộ của ctViTri để tìm điểm tỉnh cũ gần nhất rồi bỏ. Chỉ tọa độ điểm đại diện của tỉnh được gửi MET Norway lấy dự báo (như trước giờ gửi Nha Trang).
@@ -117,7 +117,8 @@ function ctViTri(nut) {
 /** Danh sách kết quả khi khách gõ: tên tỉnh mới (hoặc nhãn "Nha Trang") + tên tỉnh cũ / thành phố cũ → mỗi dòng kèm điểm tỉnh cũ (c) để lấy dự báo. */
 function ctTim(D, q) {
   const k = ctBoDau(q).trim(), kq = [], co = new Set();
-  const them = (m, c, gom) => { const id = m.ma + '|' + (c ? c[2] + ',' + c[3] : ''); if (!co.has(id)) { co.add(id); kq.push({ m, c, gom }); } };
+  // điểm tỉnh cũ trùng điểm đại diện của tỉnh mới (vd "Nha Trang" = điểm Khánh Hòa) → cùng một dòng, không hiện 2 lần (sửa 1214c)
+  const them = (m, c, gom) => { const rieng = c && (c[2] !== m.lat || c[3] !== m.lon); const id = m.ma + '|' + (rieng ? c[2] + ',' + c[3] : ''); if (!co.has(id)) { co.add(id); kq.push({ m, c, gom }); } };
   D.moi.forEach(m => { if (ctBoDau(m.ten).includes(k) || (m.ghi && ctBoDau(m.ghi).includes(k))) them(m, null, ''); });
   D.cu.forEach(c => {
     const m = D.moi.find(x => x.ma === c[1]);
