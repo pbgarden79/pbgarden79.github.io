@@ -7,13 +7,28 @@
     "toi": "Dạ chào buổi tối anh/chị 🌿"
   },
   "thoi_tiet": {
-    "tieu_de": "📍 Thời tiết Nha Trang",
+    "tieu_de": "📍 Thời tiết {tinh}",
     "nong": "Dạ hôm nay trời nắng nóng tới {nhiet}°C ạ. Đất khô nhanh hơn, anh/chị để ý mực nước bể chậu thường hơn và dời cây khỏi chỗ nắng chiều hắt qua cửa kính giúp shop nhé.",
     "mua": "Dạ sắp có mưa ạ. Trời ẩm thì cây uống ít nước hơn, anh/chị sờ đất trước khi châm bể, nước đọng ở đĩa lót thì đổ đi giúp shop nhé.",
     "binh_thuong": "Dạ thời tiết hôm nay dễ chịu, anh/chị cứ chăm cây như bình thường ạ.",
     "xem_them": "Xem thêm bài mùa nắng nóng / mùa mưa ở tab Thêm → Thư viện hướng dẫn.",
     "loi": "Dạ chưa tải được dự báo thời tiết, anh/chị thử lại sau ạ.",
     "ghi_cong": "Dự báo: MET Norway (CC BY 4.0)"
+  },
+  "chon_tinh": {
+    "_ghi_chu": "Chọn tỉnh/thành cho thời tiết (man-hinh/chon-tinh.js). Anh DUYỆT nguyên văn 14/12/2026 (DE_XUAT_MAN_DAU_THOI_TIET.md mục 5, mẫu A). {ten} = tên tỉnh cũ.",
+    "tieu_de": "Anh/chị xem thời tiết ở đâu ạ?",
+    "tim": "Tìm tỉnh, thành phố…",
+    "vi_tri": "Dùng vị trí của tôi",
+    "vi_tri_phu": "Dạ app chỉ dùng để chọn tỉnh gần nhất, không lưu lại vị trí ạ.",
+    "mien": { "bac": "Miền Bắc", "trung": "Miền Trung", "nam": "Miền Nam" },
+    "khong_thay": "Dạ chưa thấy tỉnh này, anh/chị thử gõ tên khác giúp shop nhé ạ.",
+    "gom": "gồm {ten}",
+    "hoi_tieu_de": "Dạ anh/chị ở tỉnh nào ạ?",
+    "hoi_noi_dung": "Dạ app xin phép dùng vị trí của máy anh/chị để chọn tỉnh gần nhất, rồi nhớ tên tỉnh để lần sau mở là thấy ngay thời tiết ạ. Vị trí chính xác chỉ nằm trong máy, app không lưu và không gửi đi.",
+    "hoi_chon": "Chọn tỉnh, thành phố",
+    "hoi_sau": "Để sau, cứ hiện Nha Trang ạ",
+    "tu_choi": "Dạ máy chưa cho app biết vị trí, anh/chị chọn tỉnh giúp shop nhé ạ."
   },
   "viec": {
     "tieu_de": "✅ Việc hôm nay",

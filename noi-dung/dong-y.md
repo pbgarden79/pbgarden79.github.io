@@ -5,3 +5,5 @@ Dạ khi anh/chị bấm "Gửi ảnh cho shop", ảnh và ghi chú được g�
 Dạ Pb Garden 79 đếm ẩn danh số lượt dùng app để làm app tốt hơn, không biết anh/chị là ai ạ.
 
 Dạ app chỉ dùng camera khi anh/chị quét mã trên thẻ cây hoặc chụp ảnh cây. Quét mã thì app không lưu ảnh. Ảnh nhật ký chăm cây chỉ lưu trên máy của anh/chị. Ảnh chỉ rời khỏi máy khi anh/chị tự bấm gửi cho shop, như đoạn trên đã nói ạ.
+
+Dạ nếu anh/chị bấm "Dùng vị trí của tôi", app chỉ dùng vị trí của máy để chọn tỉnh gần nhất. Vị trí chính xác không được lưu và không gửi đi; app chỉ nhớ tên tỉnh trên máy của anh/chị, để lần sau mở là thấy ngay thời tiết ạ. Để lấy dự báo, app gửi cho dịch vụ thời tiết MET Norway tọa độ một điểm đại diện của tỉnh (không phải vị trí chính xác của anh/chị) ạ.
