@@ -148,7 +148,7 @@ function veTrangChu(goc, nd) {
   // ── ô đầu: ảnh Monstera Albo tràn màn + lá trôi + lời chào + nút quét ──
   const chip = typeof ctMoChon === 'function' ? h('button', { class: 'tc-chip mt-chip-doi', type: 'button', hidden: '', onclick: () => ctMoChon() }) : h('span', { class: 'tc-chip', hidden: '' });
   const dau = h('section', { class: 'man-xanh tc-dau' },
-    h('div', { class: 'tc-a-anh', 'data-sau': '0.35' }, h('img', { src: '/anh/monstera-albo.jpg', alt: '', fetchpriority: 'high' })),
+    h('div', { class: 'tc-a-anh', 'data-sau': '0.35' }, h('img', { src: '/anh/vuon-hac-cam.jpg', alt: '', fetchpriority: 'high', style: 'object-position:50% 0%' })), // 1215a: ảnh đại diện Fanpage ban đầu, cây Hạc cam đột biến làm tâm (anh duyệt 14/12)
     h('div', { class: 'tc-a-phu' }),
     ...[
       ['left:-18px;top:120px;opacity:.55', '0.15', { w: 70, hh: 90, st: '--t:11s;--dx:8px;--dy:10px', p: TC_LA_P + '#7ccb55"/><path d="M35 8v76" stroke="#0e5a2c" stroke-width="2" opacity=".5"/>' }],
