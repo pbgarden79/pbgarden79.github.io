@@ -5,11 +5,12 @@
   "nam": { "ten": "Gói năm", "gia": "249.000đ/năm", "moi_ngay": "chưa tới 700đ mỗi ngày", "nhan": "Tiết kiệm nhất", "so_tien": 249000 },
   "thanh_toan": "Dạ shop đang hoàn thiện thanh toán bằng mã QR. Anh/chị nhắn shop để đăng ký gói giúp shop nhé ạ.",
 
-  "_ghi_chu_chay_thu": "Đợt dùng thử miễn phí 01/01–15/02/2027. bat = true: ẩn giá gói + mã QR chuyển khoản ở MỌI chỗ (thẻ gia hạn Hôm nay, Xem gói ở Thêm), hiện câu bên dưới + nút Hỏi shop. Sau 15/02 muốn thu gói lại: đổi bat thành false. Câu anh DUYỆT nguyên văn 14/12/2026.",
+  "_ghi_chu_chay_thu": "Đợt dùng thử miễn phí 01/01–15/02/2027. bat = true: ẩn giá gói + mã QR chuyển khoản ở MỌI chỗ (thẻ gia hạn Hôm nay, Xem gói ở Thêm), hiện câu bên dưới + nút Hỏi shop. Sau 15/02 muốn thu gói lại: đổi bat thành false. Câu anh DUYỆT nguyên văn 14/12/2026. tieu_de (anh duyệt phương án A 14/12/2026) thay '⭐ Đăng ký gói' ở màn Hết hạn khi bat = true.",
   "chay_thu": {
     "bat": true,
     "cau": "Dạ đợt dùng thử đang miễn phí, anh/chị nhắn shop để được gia hạn ạ",
-    "nut": "Hỏi shop"
+    "nut": "Hỏi shop",
+    "tieu_de": "🌿 Đợt dùng thử miễn phí"
   },
 
   "_ghi_chu_chuyen_khoan": "ANH TỰ ĐIỀN 3 ô dưới (Claude không gõ số tài khoản). ngan_hang = mã ngân hàng theo VietQR, ví dụ VCB, MB, TCB, ACB, BIDV, ICB (VietinBank), VBA (Agribank), TPB, VPB… so_tai_khoan = chỉ chữ số. chu_tai_khoan = tên in hoa không dấu đúng như trên thẻ. Còn trống ô nào thì app tự hiện câu 'nhắn shop' như cũ. File này công khai trên GitHub — số tài khoản nhận tiền vốn để khách thấy nên không sao, nhưng KHÔNG ghi gì khác.",

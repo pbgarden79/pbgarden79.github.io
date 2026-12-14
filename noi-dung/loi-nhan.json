@@ -7,7 +7,7 @@
   "sai_ma": "Dạ số điện thoại hoặc mã kích hoạt chưa đúng ạ. Anh/chị kiểm tra lại mã in trên thẻ chăm giúp shop nhé.",
   "khoi_phuc_sai": "Dạ shop chưa tìm thấy thẻ đã kích hoạt với số điện thoại và mã này ạ. Anh/chị kiểm tra lại mã in trên thẻ chăm, hoặc nhắn shop để được hỗ trợ ạ.",
   "khoi_phuc_xong": "Dạ đã khôi phục xong trên máy này ạ. Hạn dùng của anh/chị vẫn giữ nguyên như trước.",
-  "goi_y_cai_app": "Dạ để lần sau mở nhanh và không bị hỏi lại mã, anh/chị thêm app ra màn hình chính điện thoại nhé (hướng dẫn ở cuối trang) ạ.",
+  "goi_y_cai_app": "Dạ để lần sau mở nhanh và không bị hỏi lại mã, anh/chị thêm app ra màn hình chính điện thoại nhé (hướng dẫn ở mục Thêm) ạ.",
   "he_thong_cham": "Dạ hệ thống đang chậm nên phần nâng cao tạm chưa hiện. Anh/chị tải lại sau ít phút giúp shop ạ.",
   "loi_mang":"Dạ mất kết nối rồi ạ. Anh/chị kiểm tra mạng rồi thử lại giúp shop nhé ạ.",
   "khong_thay_ma": "Dạ shop chưa tìm thấy mã cây này ạ. Anh/chị xem lại mã in trên thẻ chăm, hoặc nhắn shop để shop kiểm tra giúp ạ.",
@@ -17,5 +17,11 @@
   "xoa_canh_bao": "Dạ xóa thì mất hết: tên, nhật ký chăm cây, góc cây và danh sách cây ở nhà đã lưu, đánh giá/chấm sao, ảnh đã hỏi shop và yêu cầu gia hạn — không thể khôi phục lại ạ. Mã cây, gói đang dùng và quà đã nhận (nếu còn) vẫn giữ nguyên để anh/chị dùng tiếp ạ. Anh/chị có chắc muốn xóa không?",
   "mo_lai_may": "Dạ nếu anh/chị đã dùng app rồi, mình nhập lại mã cây in trên thẻ ở bên dưới, rồi chọn \"Khôi phục trên máy này\" bằng số điện thoại cũ là vào lại được cây của mình ạ.",
   "xoa_dang_xoa": "Dạ, đang xóa…",
-  "xoa_xong": "Dạ đã xóa xong dữ liệu cá nhân, nhật ký chăm cây và góc cây đã lưu của anh/chị rồi ạ. Mã cây và gói đang dùng (nếu còn) vẫn giữ nguyên ạ."
+  "xoa_xong": "Dạ đã xóa xong dữ liệu cá nhân, nhật ký chăm cây và góc cây đã lưu của anh/chị rồi ạ. Mã cây và gói đang dùng (nếu còn) vẫn giữ nguyên ạ.",
+  "_ghi_chu_1214f": "Anh duyệt 14/12/2026 ('Duyệt hết theo đề xuất'): dong_y_ngan = câu cạnh ô tích ở màn Kích hoạt (N2), bấm dong_y_xem_du mở toàn văn dong-y.md. huong_dan_lan_dau + nut_kich_hoat_ngay = dải hướng dẫn trên trang cây khi máy CHƯA kích hoạt (N3). het_han_dai = dải đầu Hôm nay khi hết hạn (V5).",
+  "dong_y_ngan": "Tôi đồng ý cho Pb Garden 79 lưu số điện thoại và thông tin cây tôi đã mua để mở phần nâng cao, nhắc chăm cây và bảo hành.",
+  "dong_y_xem_du": "Xem đầy đủ",
+  "huong_dan_lan_dau": "👋 Dạ đây là cách chăm cây của anh/chị. Anh/chị kích hoạt mã trên thẻ để shop nhắc lịch kiểm tra nước và xem ảnh cây giúp, miễn phí {ngay} ngày ạ.",
+  "nut_kich_hoat_ngay": "🔓 Kích hoạt ngay",
+  "het_han_dai": "Dạ phần nâng cao đã hết hạn ạ. Anh/chị xem cách tiếp tục ›"
 }
