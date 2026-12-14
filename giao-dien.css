@@ -1334,3 +1334,20 @@ body.co-tab { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 /* V4: mã cây sai → không hiện thẻ "Cài app ra màn hình chính" trên màn lỗi */
 body.ma-sai .vo-cai-app { display: none; }
 /* L1: vùng chạm 44px nằm trực tiếp trong man-hinh/vuon-luoi.js (.vl-lui, .vl-seg) và man-hinh/goc-cay.js (.gc-chip) */
+
+/* ===== 1214f (rà soát N2, N3, V5, V6 – anh duyệt 14/12/2026) ===== */
+/* N3: dải hướng dẫn lần đầu trên trang cây (máy chưa kích hoạt), nằm cuối .cq-chu (dưới tên cây, trong ô ảnh đầu trang) */
+.hd-lan-dau { position: relative; z-index: 2; margin: 12px 0 0; padding: 12px 14px; border-radius: 14px;
+  background: var(--pb-nen-xanh); border: 1px solid var(--pb-choi); color: var(--pb-chu); font-size: 15px; line-height: 1.45; }
+.hd-lan-dau p { margin: 0; color: var(--pb-chu); }
+.hd-lan-dau .nut { margin-top: 10px; width: 100%; }
+/* N2: "Xem đầy đủ" lời đồng ý (ngoài ô tích) */
+.dong-y-du { margin: -4px 0 10px 34px; }
+.dong-y-du > summary { color: var(--pb-rung); text-decoration: underline; cursor: pointer; min-height: 44px; display: flex; align-items: center; list-style: none; }
+.dong-y-du > summary::-webkit-details-marker { display: none; }
+/* V6: tiêu đề đậm từng ý trong lời đồng ý / Quyền riêng tư */
+.dong-y p { margin: 0 0 10px; }
+.dong-y strong { color: var(--pb-chu); }
+/* V5: dải mỏng đầu Hôm nay khi hết hạn */
+.hh-dai { display: flex; align-items: center; min-height: 44px; margin: 8px 12px 10px; padding: 10px 14px; border-radius: 12px; position: relative; z-index: 3;
+  background: var(--sap-nen); color: var(--sap); font-weight: 600; text-decoration: none; }

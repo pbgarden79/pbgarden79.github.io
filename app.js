@@ -36,7 +36,17 @@ async function napNoiDung() {
   const lay = layNoiDungMotFile;
   const [cay, combo, goi, loiNhan, lienHe, dongY, sauBan] = await Promise.all(
     ['cay.json', 'combo.json', 'goi.json', 'loi-nhan.json', 'lien-he.json', 'dong-y.md', 'sau-ban.json'].map(lay));
-  return { cay, combo, goi, loiNhan, lienHe, dongY: dongY.trim(), sauBan };
+  // 1214f (V6): dong-y.md có 5 tiêu đề dạng **…** → nd.dongY bỏ dấu ** (chỗ cũ hiện chữ thường), dongYKhoi() vẽ tiêu đề đậm
+  return { cay, combo, goi, loiNhan, lienHe, dongY: dongY.trim().replace(/\*\*/g, ''), dongYGoc: dongY.trim(), sauBan };
+}
+
+/** Toàn văn dong-y.md: mỗi đoạn 1 khối, dòng **…** đầu đoạn thành tiêu đề đậm. Chữ qua textContent, không chèn HTML. */
+function dongYKhoi(nd) {
+  const goc = nd.dongYGoc || nd.dongY || '';
+  return h('div', { class: 'dong-y' }, goc.split(/\r?\n\s*\r?\n/).map(doan => {
+    const dong = doan.split(/\r?\n/), m = /^\*\*(.+)\*\*$/.exec(dong[0].trim());
+    return h('p', { class: 'nho' }, m ? [h('strong', {}, m[1]), h('br', {}), dong.slice(1).join(' ')] : doan.replace(/\*\*/g, ''));
+  }));
 }
 
 /** Thẻ nhập mã cây in trên thẻ chăm (trang chủ, và tab Thêm). */
@@ -98,7 +108,7 @@ function loiChaoKichHoat(nd, han, khoiPhuc) {
 function veTrangTab(goc, nd, ma, han, loiChao) {
   const conHan = han >= homNay();
   const t = khungTab(goc).vung;
-  if (loiChao) window.pbVuaKichHoat = true; // rà soát V1: vừa kích hoạt/khôi phục → hom-nay.js dời tấm hỏi tỉnh ~3,5 giây
+  if (loiChao) window.pbVuaKichHoat = Date.now(); // 1214f: mốc giờ, hom-nay.js chỉ tính trong 15 giây. Rà soát V1: vừa kích hoạt/khôi phục → hom-nay.js dời tấm hỏi tỉnh ~3,5 giây
   const daKichHoat = (hanMoi, khoiPhuc) => { layVuon(true); veTrangTab(goc, nd, ma, hanMoi, loiChaoKichHoat(nd, hanMoi, khoiPhuc)); };
   if (loiChao) t['hom-nay'].append(h('p', { class: 'bao xanh' }, loiChao));
   // Gợi ý cài app ra màn hình chính (ít bị mất phiên): chỉ khi thẻ "Cài app" của cai-app.js đang hiện cuối trang
@@ -170,7 +180,7 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
   t.them.append(h('section', { class: 'the' }, h('h3', {}, BTT('💬 Hỏi shop')), nutLienHe(nd.lienHe, ma, ma && nd.combo[ma].cay)),
     theNhapMa(nd, '🔎 Xem cây khác'),
     h('section', { class: 'the' }, h('details', { class: 'gon' }, h('summary', {}, BTT('🔒 Quyền riêng tư')),
-      theXoaDuLieu(nd), h('p', { class: 'nho' }, nd.dongY))));
+      theXoaDuLieu(nd), dongYKhoi(nd))));
   }
 }
 
@@ -236,6 +246,14 @@ function veTrangCu(goc, nd, ma, han) {
       : '⭐ Phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày'),
     h('p', {}, 'Nhắc lịch kiểm tra nước, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên.'),
     h('button', { class: 'nut', onclick: hienKichHoat }, BTT('🔓 Kích hoạt bằng mã trên thẻ', 'nut'))));
+  // 1214f (N3, anh duyệt 14/12/2026): máy CHƯA kích hoạt → dải hướng dẫn ngay màn đầu (dưới tên cây), nút mở luôn form kích hoạt
+  if (!han && nd.loiNhan.huong_dan_lan_dau) {
+    const dai = h('div', { class: 'hd-lan-dau' }, h('p', {}, nd.loiNhan.huong_dan_lan_dau.replace('{ngay}', nd.goi.mien_phi_ngay)),
+      h('button', { class: 'nut', type: 'button', onclick: () => { hienKichHoat(); setTimeout(() => vung.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); } },
+        BTT(nd.loiNhan.nut_kich_hoat_ngay || '🔓 Kích hoạt ngay', 'nut')));
+    const chu = cb.querySelector('.cq-chu');
+    if (chu) chu.append(dai); else (thanCb || cb).prepend(dai); // trong .cq-chu: giữ khoảng đệm dưới cho 5 nút tròn + dòng ghi ảnh
+  }
   if (typeof manHinhVanDe === 'function') { // "Cây có vấn đề?" ngay dưới cách chăm (man-hinh/van-de.js); vừa kích hoạt xong thì hiện đủ
     let vd = manHinhVanDe(nd, ma, !!(han && han >= homNay()));
     thanCb.append(vd);
