@@ -211,6 +211,8 @@ function theXoaDuLieu(nd) {
 function veTrangCu(goc, nd, ma, han) {
   goc.textContent = '';
   if (!ma) { // vào thẳng trang chủ (không quét QR) → cho nhập mã cây in trên thẻ
+    // 1215a: bật trang chủ "Cửa vườn" (anh chọn hướng A 08/12, anh "Bật Cửa vườn 15/12"); thiếu trang-chu.js thì dùng trang cũ bên dưới
+    if (typeof veTrangChu === 'function') return veTrangChu(goc, nd);
     if (docPhien()) goc.append(manHinhVuon(nd, '')); // có phiên: hiện vườn trước ô nhập mã
     goc.append(theNhapMa(nd));
     if (typeof gcTheTrangChu === 'function') { // Bước 6: thẻ Góc cây cho mọi người (man-hinh/goc-cay.js)
