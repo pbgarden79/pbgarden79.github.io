@@ -67,7 +67,9 @@ async function khoiDong() {
   }
   if (ma && (!nd.combo[ma] || !nd.cay[nd.combo[ma].cay])) {
     goc.textContent = '';
-    goc.append(h('section', { class: 'the' }, h('h2', {}, 'Pb Garden 79'), h('p', {}, nd.loiNhan.khong_thay_ma), nutLienHe(nd.lienHe)));
+    document.body.classList.add('ma-sai'); // rà soát V4: màn lỗi không hiện thẻ "Cài app" (CSS body.ma-sai .vo-cai-app)
+    goc.append(h('section', { class: 'the' }, h('h2', {}, 'Pb Garden 79'), h('p', {}, nd.loiNhan.khong_thay_ma), nutLienHe(nd.lienHe)),
+      theNhapMa(nd, '🔎 Xem cây khác')); // rà soát V4: ô nhập lại mã (chữ có sẵn, đã duyệt)
     return;
   }
   // Đã có phiên trên máy này → hỏi hạn dùng. Có hạn (còn hoặc hết) = đã kích hoạt → khung 4 tab; chưa → trang cũ.
@@ -96,6 +98,7 @@ function loiChaoKichHoat(nd, han, khoiPhuc) {
 function veTrangTab(goc, nd, ma, han, loiChao) {
   const conHan = han >= homNay();
   const t = khungTab(goc).vung;
+  if (loiChao) window.pbVuaKichHoat = true; // rà soát V1: vừa kích hoạt/khôi phục → hom-nay.js dời tấm hỏi tỉnh ~3,5 giây
   const daKichHoat = (hanMoi, khoiPhuc) => { layVuon(true); veTrangTab(goc, nd, ma, hanMoi, loiChaoKichHoat(nd, hanMoi, khoiPhuc)); };
   if (loiChao) t['hom-nay'].append(h('p', { class: 'bao xanh' }, loiChao));
   // Gợi ý cài app ra màn hình chính (ít bị mất phiên): chỉ khi thẻ "Cài app" của cai-app.js đang hiện cuối trang
@@ -167,7 +170,7 @@ function veTrangTab(goc, nd, ma, han, loiChao) {
   t.them.append(h('section', { class: 'the' }, h('h3', {}, BTT('💬 Hỏi shop')), nutLienHe(nd.lienHe, ma, ma && nd.combo[ma].cay)),
     theNhapMa(nd, '🔎 Xem cây khác'),
     h('section', { class: 'the' }, h('details', { class: 'gon' }, h('summary', {}, BTT('🔒 Quyền riêng tư')),
-      h('p', { class: 'nho' }, nd.dongY), theXoaDuLieu(nd))));
+      theXoaDuLieu(nd), h('p', { class: 'nho' }, nd.dongY))));
   }
 }
 

@@ -964,7 +964,7 @@ body.co-tab { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .hm-do .bt.nc-ic-tt svg { width: 20px; height: 20px; }
 .hm-du { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 6px; width: calc(100% - 32px); margin: 16px 16px 0; align-items: stretch; -webkit-tap-highlight-color: transparent; }
 .hm-du > span.hm-d { flex: 1; text-align: center; padding: 8px 2px 7px; border-radius: 16px; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  font-size: 12px; color: #e6f4ea; border: 1px solid rgba(255,255,255,.14); }
+  font-size: 13px; color: #e6f4ea; border: 1px solid rgba(255,255,255,.14); }
 .hm-du b { display: block; font-size: 16px; color: #fff; margin-top: 2px; }
 .hm-du .hm-d .bt { display: block; margin: 3px auto 0; width: 20px; height: 20px; }
 .hm-du .hm-d .bt svg { width: 20px; height: 20px; }
@@ -996,7 +996,7 @@ body.co-tab { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .hm-chan > a .vl-anh, .hm-av > a .vl-anh { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
 .hm-chan > a .vl-anh img, .hm-av > a .vl-anh img { width: 100%; height: 100%; object-fit: cover; }
 .hm-chan .kt-tt { position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); z-index: 2; white-space: nowrap; }
-.hm-viec small.hm-nhom { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4fa82e; margin-top: 6px; }
+.hm-viec small.hm-nhom { display: block; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #4fa82e; margin-top: 6px; }
 .hm-viec h3 { margin: 4px 0 2px; font-size: 24px; font-weight: 800; color: var(--pb-rung, #0e5a2c); letter-spacing: -.02em; }
 .hm-viec .hm-ma { font-size: 13.5px; color: var(--pb-chu-phu, #5a6a5c); }
 .hm-cau { margin: 14px 0 0; padding: 12px 14px; border-radius: 18px; background: #eef6fb; text-align: left; display: flex; gap: 10px; align-items: flex-start; }
@@ -1108,10 +1108,10 @@ body.co-tab { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .vn-hinh img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vn-bt { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 40px; font-size: 56px; }
 .vn-the:not(.them)::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(5,30,14,.85)); pointer-events: none; }
-.vn-the .kt-tt { position: absolute; left: 10px; top: 10px; z-index: 2; font-size: 11.5px; padding: 4px 9px 4px 7px; }
+.vn-the .kt-tt { position: absolute; left: 10px; top: 10px; z-index: 2; font-size: 13px; padding: 4px 9px 4px 7px; }
 .vn-ten { position: absolute; left: 12px; right: 56px; bottom: 12px; z-index: 2; }
 .vn-ten b { display: block; font-size: 16px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; margin: 0; }
-.vn-ten small { display: block; font-size: 12px; opacity: .88; margin-top: 2px; }
+.vn-ten small { display: block; font-size: 13px; opacity: .88; margin-top: 2px; }
 .vn-huy { position: absolute; right: 8px; bottom: 8px; z-index: 2; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.95); display: grid; place-items: center; color: #2f7fc1; }
 .vn-huy .kt-vong { position: absolute; inset: 2px; width: 38px; height: 38px; }
 .vn-huy .bt { position: relative; width: 17px; height: 17px; background: none; border-radius: 0; color: #2f7fc1; }
@@ -1169,7 +1169,7 @@ body.co-tab { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 @keyframes tmVong { from { stroke-dashoffset: 201; } }
 .tm-vong b { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 26px; font-weight: 800; line-height: 1; }
 .tm-vong b span { display: flex; flex-direction: column; align-items: center; line-height: 1; }
-.tm-vong b small { display: block; font-size: 10.5px; font-weight: 700; color: #cfe9c2; margin-top: 2px; }
+.tm-vong b small { display: block; font-size: 12px; font-weight: 700; color: #cfe9c2; margin-top: 2px; }
 .tm-vong.so-3 b { font-size: 21px; }
 .tm-vong.so-4 b { font-size: 16px; }
 .tm-vong.vo-han b { font-size: 34px; }
@@ -1314,3 +1314,23 @@ body.co-tab { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .mt-bao { position: fixed; left: 50%; bottom: 26px; z-index: 90; transform: translate(-50%, 20px); opacity: 0; background: #10261a; color: #fff; padding: 10px 16px; border-radius: 16px; font-size: 14px; line-height: 1.4; max-width: calc(100vw - 32px); text-align: center; transition: opacity .2s, transform .2s; pointer-events: none; }
 .mt-bao.mo { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .mt-troi-doi { animation: none; } .mt-tam, .mt-tam.mo, .mt-man, .mt-bao { transition: none; } }
+
+/* ── RÀ SOÁT TRẢI NGHIỆM 1214d (14/12/2026): V2 Hôm nay gọn, V4 mã sai, L1 vùng chạm 44px ── */
+/* V2: nút giọt "Đã kiểm tra nước" nằm trong màn đầu ở khổ 375×667 (thu trời + chân dung, nút đứng trước câu 💧; chữ không đổi) */
+.man-xanh.hm-dau { min-height: 0; }
+.man-xanh.hm-dau > .hm-chao { padding-top: 10px; }
+.hm-chao h2 { font-size: 22px; max-width: 340px; margin-top: 2px; }
+.hm-do { padding-top: 6px; }
+.hm-do b { font-size: 56px; }
+.hm-du { margin-top: 10px; }
+.hm-du > span.hm-d { padding: 6px 2px 5px; }
+.hm-cho { height: 84px; }
+.hm-viec { margin-top: -36px; display: flex; flex-direction: column; }
+.hm-chan { width: 136px; height: 136px; top: -36px; margin-bottom: -30px; }
+.hm-viec > .hm-giot-to, .hm-viec > .hm-nho { order: 1; }
+.hm-viec > .hm-cau { order: 2; }
+.hm-viec > .ht-nguon, .hm-viec > .bao, .hm-viec > .vd-khoa { order: 3; }
+.hm-giot-to { margin-top: 12px; }
+/* V4: mã cây sai → không hiện thẻ "Cài app ra màn hình chính" trên màn lỗi */
+body.ma-sai .vo-cai-app { display: none; }
+/* L1: vùng chạm 44px nằm trực tiếp trong man-hinh/vuon-luoi.js (.vl-lui, .vl-seg) và man-hinh/goc-cay.js (.gc-chip) */
