@@ -4,7 +4,9 @@
 function manHinhHetHan(nd, han, moKichHoat) {
   const g = nd.goi, c = g.cau_chu || {}, ck = g.chuyen_khoan || {};
   const maCay = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const coQR = !!(ck.ngan_hang && ck.so_tai_khoan && ck.chu_tai_khoan);
+  // Đợt chạy thử miễn phí (goi.json → chay_thu.bat, 14/12/2026): không hiện giá, không tạo mã QR, chỉ câu đã duyệt + nút Hỏi shop
+  const chayThu = !!(g.chay_thu && g.chay_thu.bat && g.chay_thu.cau);
+  const coQR = !chayThu && !!(ck.ngan_hang && ck.so_tai_khoan && ck.chu_tai_khoan);
   const thay = (s, d) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (d[k] !== undefined ? d[k] : m));
   const tien = n => Number(n).toLocaleString('vi-VN') + 'đ';
   const vung = h('div', {});
@@ -96,7 +98,9 @@ function manHinhHetHan(nd, han, moKichHoat) {
       h('button', { class: 'nut phu', onclick: veChonGoi }, c.nut_doi_goi));
   };
 
-  veChonGoi();
+  if (chayThu) vung.append(h('p', {}, g.chay_thu.cau),
+    h('a', { class: 'nut', href: nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 ' + (g.chay_thu.nut || 'Hỏi shop'), 'nut')));
+  else veChonGoi();
   // Vào lại trang: có yêu cầu đang chờ / bị từ chối gần đây → hiện luôn trạng thái
   if (coQR && !window.pbThuHetHan) goiHam('gia_han_cua_toi', {}, false).then(y => {
     if (!y.ok || !y.data) return;

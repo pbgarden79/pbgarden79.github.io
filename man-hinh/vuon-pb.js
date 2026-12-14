@@ -60,7 +60,9 @@ async function vpMo(nd) {
     const co = DS.filter(k => combo.includes(k) || nha.includes(k));
     const chua = DS.filter(k => !co.includes(k));
     const phan = [dau(), h('p', { class: 'nho' }, C.gioi_thieu)];
-    if (!tt.co && !tt.chu_shop && typeof tkMoForm === 'function') {
+    // 14/12/2026 (rà soát N1): tài khoản PIN đang TẠM ẨN theo hướng B → không hiện dòng mời "Tạo tài khoản". Bật lại: đổi false → true (sửa chữ tai-khoan.json trước, anh duyệt).
+    const moiTaoTaiKhoan = false;
+    if (moiTaoTaiKhoan && !tt.co && !tt.chu_shop && typeof tkMoForm === 'function') {
       const nutTao = h('button', { class: 'vp-link', type: 'button', onclick: () => { quayLai(); tkMoForm(nd, 'tao'); } }, 'Tạo tài khoản');
       tkChu().then(T => { nutTao.textContent = T.nut_tao; }).catch(() => {});
       phan.push(h('div', { class: 'bao' }, C.luu_tren_may, ' ', nutTao));

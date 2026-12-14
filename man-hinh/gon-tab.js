@@ -115,7 +115,11 @@ function gonThem(vung, nd, ma, han, conHan) {
   const g = nd.goi || {};
 
   // ── Gói (Xem gói): các dòng gói tháng/năm + nút nhắn shop (giống cũ) ──
-  const dongGoi = () => [...['thang', 'nam'].filter(k => g[k]).map(k => h('div', { class: 'gt-goi-dong' }, h('b', {}, g[k].ten), h('span', {}, g[k].gia), h('small', {}, g[k].moi_ngay))),
+  // Đợt chạy thử miễn phí (goi.json → chay_thu.bat, 14/12/2026): thay các dòng giá bằng câu đã duyệt + nút Hỏi shop
+  const chayThu = !!(g.chay_thu && g.chay_thu.bat && g.chay_thu.cau);
+  const dongGoi = () => chayThu ? [h('p', {}, g.chay_thu.cau),
+    h('a', { class: 'ht-nut', href: nd.lienHe && nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 ' + (g.chay_thu.nut || 'Hỏi shop'), 'nut'))]
+    : [...['thang', 'nam'].filter(k => g[k]).map(k => h('div', { class: 'gt-goi-dong' }, h('b', {}, g[k].ten), h('span', {}, g[k].gia), h('small', {}, g[k].moi_ngay))),
     h('a', { class: 'ht-nut vien', href: nd.lienHe && nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 Nhắn shop', 'nut'))];
   const bangGoi = coTam ? null : h('section', { class: 'ht-the gt-goi-bang', hidden: '' }, ...dongGoi());
   const moGoi = () => { if (coTam) tmTam(true, h('h3', {}, BTT('⭐ Gói của tôi')), h('div', { class: 'tm-noi' }, ...dongGoi())); else bangGoi.hidden = !bangGoi.hidden; };
