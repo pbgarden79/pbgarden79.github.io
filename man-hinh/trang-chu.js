@@ -194,7 +194,11 @@ function veTrangChu(goc, nd) {
   // thẻ "Mùa này / Mùa mưa Nha Trang" là kiến thức riêng Nha Trang → chỉ hiện khi tỉnh đang xem là Khánh Hòa (anh duyệt 14/12/2026)
   const coMua = () => typeof ctLaKhanhHoa !== 'function' || ctLaKhanhHoa();
   const muaBox = h('div', { style: coMua() ? 'display:contents' : 'display:none' }, h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Mùa này')), tcTheMua());
-  goc.append(h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Cây shop đang chăm'), h('span', {}, 'Vuốt để xem ›')), dai,
+  // 1215b (anh thử iPhone 15/12): vuốt tới thẻ cuối thì ẩn "Vuốt để xem ›", vuốt ngược lại thì hiện lại
+  const goiVuot = h('span', { class: 'tc-goi-vuot' }, 'Vuốt để xem ›');
+  const xemCuoi = () => goiVuot.classList.toggle('an', dai.scrollLeft + dai.clientWidth >= dai.scrollWidth - 12);
+  dai.addEventListener('scroll', xemCuoi, { passive: true });
+  goc.append(h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Cây shop đang chăm'), goiVuot), dai,
     muaBox,
     h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Tiện ích miễn phí')), luoi);
   tcHienDan(goc); tcChieuSau(goc); tcThoiTiet(chip);
