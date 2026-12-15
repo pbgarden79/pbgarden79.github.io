@@ -1360,3 +1360,18 @@ body.ma-sai .vo-cai-app { display: none; }
 /* "Vuốt để xem ›" ẩn khi đã vuốt tới thẻ cuối */
 .tc-goi-vuot { transition: opacity .25s; }
 .tc-goi-vuot.an { opacity: 0; }
+
+/* ===== Thư viện màn riêng ở trang đầu (anh chọn Cách 1, 15/12/2026) – man-hinh/trang-chu.js tcMoThuVien ===== */
+.tc-tvm { position: fixed; inset: 0; z-index: 65; background: var(--pb-kem); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  visibility: hidden; transform: translateX(100%); transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s .3s; touch-action: manipulation; }
+.tc-tvm.mo { visibility: visible; transform: none; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+html.tc-tvm-khoa, html.tc-tvm-khoa body { overflow: hidden; }
+.tc-tvm-dau { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 4px; padding: calc(8px + env(safe-area-inset-top)) 8px 8px;
+  background: rgba(251,248,241,.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--pb-vien); }
+.tc-tvm-lui { all: unset; cursor: pointer; min-height: 44px; padding: 0 12px; display: flex; align-items: center; border-radius: 12px; font-weight: 700; font-size: 16px; color: var(--pb-rung); }
+.tc-tvm-lui:active { background: var(--pb-nen-xanh); }
+.tc-tvm-dau b { font-size: 17px; color: var(--pb-chu); }
+.tc-tvm-than { padding: 12px 16px calc(32px + env(safe-area-inset-bottom)); }
+.tc-tvm .tva-troi > h3 { display: none; } /* tiêu đề đã có ở thanh trên */
+.tc-tvm .tva-lui { display: none; } /* PA1 anh chọn 15/12: chỉ giữ "‹ Quay lại" ở thanh trên */
+@media (prefers-reduced-motion: reduce) { .tc-tvm, .tc-tvm.mo { transition: none; } }
