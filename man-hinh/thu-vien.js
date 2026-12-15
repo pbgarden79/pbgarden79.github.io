@@ -438,6 +438,7 @@ function thuVienKieu() {
   s.textContent = '.thu-vien details.bai{border-top:1px solid var(--vien)}'
     + '.thu-vien details.bai:last-child{border-bottom:0}'
     + '.thu-vien summary{padding:11px 0;font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;color:var(--xanh-dam)}'
+    + '.thu-vien summary{min-height:44px;box-sizing:border-box}' // L1 16/12: vùng chạm ≥ 44px
     + '.thu-vien summary::-webkit-details-marker{display:none}'
     + '.thu-vien summary::after{content:"›";margin-left:auto;font-size:20px;line-height:1;transition:transform .2s;color:var(--nhat)}'
     + '.thu-vien details[open] summary::after{transform:rotate(90deg)}'
@@ -458,6 +459,7 @@ function thuVienKieu() {
     + '.thu-vien .tv-bang th{background:var(--xanh-dam);color:#fff;font-weight:600}'
     + '.thu-vien .tv-vung-hang{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}'
     + '.thu-vien .tv-vung-nut{font:inherit;padding:10px 8px;border:1.5px solid var(--xanh);border-radius:12px;background:#fff;color:var(--xanh-dam);font-weight:600;cursor:pointer}'
+    + '.thu-vien .tv-vung-nut{min-height:44px}' // L1 16/12
     + '.thu-vien .tv-vung-nut[aria-pressed=true]{background:var(--xanh-dam);border-color:var(--xanh-dam);color:#fff}'
     + '.thu-vien .tv-vung-nd h5{margin:10px 0 2px;font-size:15px;color:var(--xanh-dam)}'
     + '.thu-vien .tv-fig{margin:8px 0 10px}'
@@ -492,7 +494,7 @@ function thuVienKieu() {
     + '.thu-vien details.tvsb-ng{margin:8px 0 0}'
     + '.thu-vien details.tvsb-ng>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--xanh);list-style:none;gap:4px}'
     + '.thu-vien details.tvsb-ng>summary::-webkit-details-marker{display:none}'
-    + '.thu-vien details.tvsb-ng>summary{display:inline-flex}.thu-vien details.tvsb-ng>summary::after{margin-left:2px}'
+    + '.thu-vien details.tvsb-ng>summary{display:inline-flex;min-height:44px}.thu-vien details.tvsb-ng>summary::after{margin-left:2px}'
     + '.thu-vien ul.tvsb-ng-ds{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45}'
     + '.thu-vien ul.tvsb-ng-ds li{margin:3px 0;overflow-wrap:anywhere}'
     + '.thu-vien .tvsb-tt{margin:8px 0;font-size:13.5px}'
@@ -532,7 +534,7 @@ function thuVienKieu() {
     + '.tva-dau{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:14px 16px 18px;min-height:220px;display:flex;flex-direction:column}'
     + '.tva-dau>*:not(.tva-canh){position:relative;z-index:1}'
     + '.tva-dau-mau{background:var(--tn);background:linear-gradient(160deg,var(--tn),color-mix(in srgb,var(--tn) 55%,#000))}'
-    + '.tva-lui{all:unset;cursor:pointer;align-self:flex-start;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--xanh-dam);font-weight:700;font-size:15px;-webkit-tap-highlight-color:transparent}'
+    + '.tva-lui{all:unset;cursor:pointer;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--xanh-dam);font-weight:700;font-size:15px;-webkit-tap-highlight-color:transparent}'
     + '.tva-dau .tva-to{position:absolute;right:14px;top:10px;font-size:64px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25));animation:tvaNoi 4s ease-in-out infinite}'
     + '@keyframes tvaNoi{50%{transform:translateY(-6px)}}'
     + '.tva-dau h3{margin:auto 0 8px;color:#fff;font-size:23px;line-height:1.22;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.25)}'

@@ -218,7 +218,7 @@ function nkKieu() {
 .hn-than .gs-dau h3 { font-size: 14px; font-weight: 600; color: var(--pb-chu-phu, #5a6a5c); }
 .hn-than .gs-cap { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; }
 .hn-than .gs-the .nut { margin-top: 12px; }
-.gt-nk-dau { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; width: 100%; margin-bottom: 8px; -webkit-tap-highlight-color: transparent; }
+.gt-nk-dau { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; display: flex; align-items: center; width: 100%; margin-bottom: 8px; -webkit-tap-highlight-color: transparent; }
 .gt-nk-dau h3 { margin: 0; flex: 1; }
 .gt-mui { margin-left: auto; font-size: 18px; line-height: 1; color: var(--pb-chu-phu, #5a6a5c); }
 .dauvet { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -229,7 +229,10 @@ function nkKieu() {
 .gs-thanh span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f4b400, #7bc043); transition: width .5s; }
 .gs-moi { background: var(--ok-nen); color: var(--xanh-dam); border-radius: 10px; padding: 6px 10px; font-weight: 600; font-size: 14px; }
 .gs-viec { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--vien); }
-.gs-viec .nut { width: auto; padding: 6px 12px; font-size: 14px; }
+.gs-viec .nut { width: auto; padding: 6px 12px; font-size: 14px; min-height: 44px; min-width: 44px; }
+.gs-the .hang-nut > .nut { min-height: 44px; }
+a.nut-chu[href="#hom-nay"] { min-height: 44px; min-width: 44px; box-sizing: border-box; }
+.gs-mua summary { min-height: 44px; box-sizing: border-box; padding: 10px 0; }
 .gs-luoi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
 .gs-hh { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; background: #fff; border: 1px solid var(--vien); border-radius: 14px; padding: 10px 8px; }
 .gs-hh img { width: 76px; height: 76px; object-fit: contain; }
@@ -267,7 +270,7 @@ function nkKieu() {
 .gs-mua { margin: 8px 0 4px; }
 .gs-mua summary { cursor: pointer; color: var(--xanh-dam); font-weight: 600; }
 .gs-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-.gs-chip { border: 1.5px solid var(--vien); background: #fff; border-radius: 99px; padding: 5px 12px; font-size: 13.5px; cursor: pointer; color: inherit; font-family: inherit; }
+.gs-chip { min-height: 44px; border: 1.5px solid var(--vien); background: #fff; border-radius: 99px; padding: 5px 12px; font-size: 13.5px; cursor: pointer; color: inherit; font-family: inherit; }
 .nk-moc-dong { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--vien); }
 .nk-moc-dong:first-child { border-top: 0; }
 .nk-moc-dong .nho, .nk-moc-dong .gs-tt { display: block; }
