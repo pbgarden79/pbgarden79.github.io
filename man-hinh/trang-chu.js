@@ -69,15 +69,55 @@ function tcXemCay(nd, c) {
     lh ? h('a', { class: 'nut', href: lh, target: '_blank', rel: 'noopener' }, BTT('💬 Hỏi shop về cây này', 'nut')) : '');
 }
 
-/** Mở Thư viện ngay dưới trang chủ (dùng theThuVien có sẵn); tenBai: mở luôn bài có tên chứa chữ này. */
+/** Thư viện mở thành MÀN RIÊNG phủ toàn màn (anh chọn "Cách 1 màn riêng" 15/12/2026), không nối dài trang đầu.
+ *  "‹ Quay lại" + tiêu đề trên cùng; bên trong là theThuVien() có sẵn (chọn tỉnh, bài mùa, lưới bài; mở bài có "‹ Thư viện").
+ *  Lịch sử trình duyệt: mở màn = 1 bước, mở bài = 1 bước → vuốt mép trái iPhone / nút Back lùi đúng màn. Đóng thì trang đầu giữ nguyên chỗ cuộn.
+ *  tenBai: mở luôn bài có tên chứa chữ này. */
+let _tcTv = null;
+// Tải lại trang khi đang mở Thư viện: trình duyệt giữ state cũ → xóa để không còn bước Back "chết". Chỉ đổi state, không đổi địa chỉ/hash.
+try { if (history.state && history.state.tcTv) history.replaceState(null, ''); } catch (e) { /* bỏ qua */ }
 function tcMoThuVien(tenBai) {
   if (typeof theThuVien !== 'function') return;
-  let cho = document.getElementById('tc-thu-vien');
-  if (!cho) { cho = h('div', { id: 'tc-thu-vien' }); document.getElementById('app').append(cho); cho.append(theThuVien()); }
-  cho.scrollIntoView({ block: 'start', behavior: tcGiam() ? 'auto' : 'smooth' });
+  if (!_tcTv) {
+    const man = h('div', { class: 'tc-tvm', role: 'dialog', 'aria-label': 'Thư viện hướng dẫn' });
+    const than = h('div', { class: 'tc-tvm-than' }, theThuVien());
+    const dong = () => {
+      man.classList.remove('mo');
+      document.documentElement.classList.remove('tc-tvm-khoa');
+      window.scrollTo(0, _tcTv.y); // giữ chỗ cuộn cũ của trang đầu
+    };
+    const lui = () => { if (history.state && history.state.tcTv) history.back(); else dong(); };
+    man.append(h('div', { class: 'tc-tvm-dau' }, h('button', { class: 'tc-tvm-lui', type: 'button', onclick: lui }, '‹ Quay lại'), h('b', {}, 'Thư viện hướng dẫn')), than);
+    // trong màn: bấm "‹ Thư viện" của bài → lùi lịch sử (popstate sẽ vẽ lại danh sách); mở bài → thêm 1 bước lịch sử
+    man.addEventListener('click', e => {
+      const n = e.target.closest && e.target.closest('.tva-lui');
+      if (n && !n.dataset.tcTu && history.state && history.state.tcTv === 2) { e.stopPropagation(); e.preventDefault(); history.back(); }
+    }, true);
+    new MutationObserver(() => {
+      const coBai = !!than.querySelector('.tv3-bai');
+      if (coBai && man.classList.contains('mo')) {
+        if (!(history.state && history.state.tcTv === 2)) history.pushState({ tcTv: 2 }, '');
+        man.scrollTop = 0;
+      }
+    }).observe(than, { childList: true, subtree: true });
+    addEventListener('popstate', () => {
+      const s = history.state && history.state.tcTv;
+      if (!man.classList.contains('mo')) return;
+      if (!s) return dong();
+      if (s === 1 && than.querySelector('.tv3-bai')) { const n = than.querySelector('.tva-lui'); if (n) { n.dataset.tcTu = '1'; n.click(); } man.scrollTop = 0; }
+    });
+    document.body.append(man);
+    _tcTv = { man, than, y: 0 };
+  }
+  const { man, than } = _tcTv;
+  _tcTv.y = window.scrollY;
+  history.pushState({ tcTv: 1 }, '');
+  document.documentElement.classList.add('tc-tvm-khoa');
+  man.classList.add('mo');
+  man.scrollTop = 0;
   if (!tenBai) return;
   let n = 0; const t = setInterval(() => {
-    const b = Array.from(cho.querySelectorAll('.tv3-the')).find(x => x.textContent.toLowerCase().includes(tenBai));
+    const b = Array.from(than.querySelectorAll('.tv3-the')).find(x => x.textContent.toLowerCase().includes(tenBai));
     if (b) { clearInterval(t); b.click(); } else if (++n > 30) clearInterval(t);
   }, 100);
 }
