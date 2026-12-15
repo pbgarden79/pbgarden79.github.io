@@ -1351,3 +1351,12 @@ body.ma-sai .vo-cai-app { display: none; }
 /* V5: dải mỏng đầu Hôm nay khi hết hạn */
 .hh-dai { display: flex; align-items: center; min-height: 44px; margin: 8px 12px 10px; padding: 10px 14px; border-radius: 12px; position: relative; z-index: 3;
   background: var(--sap-nen); color: var(--sap); font-weight: 600; text-decoration: none; }
+
+/* ===== 1215b (anh thử iPhone 15/12) ===== */
+/* Không phải tràn ngang (đo: scrollWidth = bề rộng màn ở 375/390; #app đã clip). Ảnh anh chụp chữ to ~1,4 lần = Safari PHÓNG TO do chạm 2 lần nhanh → tắt phóng to khi chạm 2 lần CHỈ ở trang đầu Cửa vườn; vẫn phóng bằng 2 ngón được, không đụng overflow */
+#app:has(> .tc-dau), .tc-tam, .tc-man { touch-action: manipulation; }
+/* dải cây vuốt ngang: vuốt quá đầu/cuối không kéo theo cả trang */
+.tc-dai { overscroll-behavior-x: contain; }
+/* "Vuốt để xem ›" ẩn khi đã vuốt tới thẻ cuối */
+.tc-goi-vuot { transition: opacity .25s; }
+.tc-goi-vuot.an { opacity: 0; }
