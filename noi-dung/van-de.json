@@ -43,6 +43,7 @@
   "dau_hieu": [
     {
       "ma": "vang-la", "bieu_tuong": "🍂", "ten": "Vàng lá", "mien_phi": true,
+      "anh": { "file": "anh/benh/that-vang-la.webp", "mo_ta": "Lá cây vàng thẫm, đã xỉn đen ở nửa lá", "cau": "📷 Ảnh thật: Pb Garden 79 · bấm để xem lớn", "tac_gia": "Pb Garden 79" },
       "nguyen_nhan": [
         "Tưới nhiều quá, đất lúc nào cũng ẩm (hay gặp nhất)",
         "Thiếu sáng, hoặc lâu ngày chưa bón phân",
@@ -62,6 +63,7 @@
     },
     {
       "ma": "ru-la", "bieu_tuong": "🥀", "ten": "Lá rũ, héo", "mien_phi": true,
+      "anh": { "file": "anh/benh/that-ru-la.webp", "mo_ta": "Tai hươu gắn ván có lá bị rũ, vàng", "cau": "📷 Ảnh thật: Pb Garden 79 · bấm để xem lớn", "tac_gia": "Pb Garden 79" },
       "nguyen_nhan": [
         "Đất khô quá lâu, cây thiếu nước",
         "Ngược lại, tưới nhiều làm rễ thiếu không khí và bị úng – đất còn ướt mà cây vẫn rũ là dấu hiệu cần chú ý",
@@ -78,6 +80,7 @@
     },
     {
       "ma": "chay-mep", "bieu_tuong": "🤎", "ten": "Mép, chóp lá cháy nâu", "mien_phi": true,
+      "anh": { "file": "anh/benh/that-chay-mep.webp", "mo_ta": "Lá cháy mép vàng nâu", "cau": "📷 Ảnh thật: Pb Garden 79 · bấm để xem lớn", "tac_gia": "Pb Garden 79" },
       "nguyen_nhan": [
         "Không khí nóng, khô; gió máy lạnh hoặc quạt thổi thẳng vào cây",
         "Tưới thất thường, lúc khô kiệt lúc sũng nước",
@@ -97,6 +100,7 @@
     },
     {
       "ma": "la-nho", "bieu_tuong": "🌱", "ten": "Lá nhỏ, nhạt màu, thân vươn dài", "mien_phi": false,
+      "anh": { "file": "anh/benh/that-la-nho.webp", "mo_ta": "Lá nhạt màu, xanh vàng", "cau": "📷 Ảnh thật: Pb Garden 79 · bấm để xem lớn", "tac_gia": "Pb Garden 79" },
       "nguyen_nhan": [
         "Thiếu sáng – cây vươn dài để tìm ánh sáng",
         "Lâu ngày chưa bón phân"
@@ -113,6 +117,7 @@
     },
     {
       "ma": "dom-la", "bieu_tuong": "☀️", "ten": "Lá có đốm, mảng cháy bạc màu", "mien_phi": false,
+      "anh": { "file": "anh/benh/that-dom-la.webp", "mo_ta": "Lá Monstera cháy mảng trắng, bạc màu", "cau": "📷 Ảnh thật: Pb Garden 79 · bấm để xem lớn", "tac_gia": "Pb Garden 79" },
       "nguyen_nhan": [
         "Nắng chiếu thẳng quá nhiều (lá màu hồng, trắng càng dễ cháy)",
         "Dời cây từ chỗ râm ra chỗ nắng đột ngột",

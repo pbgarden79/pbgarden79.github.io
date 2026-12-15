@@ -6,6 +6,7 @@
   "benh": [
     {
       "ma": "thoi-nhun",
+      "anh": { "file": "anh/benh/thoi-nhun.webp", "mo_ta": "lá lan bị thối nhũn, úng nước do vi khuẩn Erwinia", "cau": "Ảnh minh họa: lá lan bị thối nhũn do vi khuẩn Erwinia. Ảnh: Scot Nelson, CC0", "tac_gia": "Scot Nelson", "giay_phep": "CC0", "trang": "https://commons.wikimedia.org/wiki/File:Bacterial_leaf_blight_orchid_caused_by_Erwinia_sp._(5833345620).jpg" },
       "bieu_tuong": "🦠",
       "ten": "Thối nhũn do vi khuẩn (Erwinia/Pectobacterium)",
       "nhan_biet": "Dạ chỗ bệnh mềm nhũn, úng nước, có **mùi hôi tanh**; đốm lan nhanh, giữa đốm có thể rụng thủng ạ.",
@@ -26,6 +27,7 @@
     },
     {
       "ma": "dom-la-vi-khuan",
+      "anh": { "file": "anh/benh/dom-la-vi-khuan.webp", "mo_ta": "Mép lá Anthurium có vết nâu viền vàng do vi khuẩn Xanthomonas", "cau": "Ảnh minh họa: lá Anthurium bị đốm lá do vi khuẩn Xanthomonas. Ảnh: Scot Nelson, CC0", "tac_gia": "Scot Nelson", "giay_phep": "CC0", "trang": "https://commons.wikimedia.org/wiki/File:Anthurium_blight_(22155728349).jpg" },
       "bieu_tuong": "🟡",
       "ten": "Đốm lá do vi khuẩn (Xanthomonas…)",
       "nhan_biet": "Dạ đốm úng nước hoặc nâu đen, **có viền vàng**, thường bắt đầu từ mép lá rồi lan nhanh ạ.",
@@ -92,6 +94,7 @@
     },
     {
       "ma": "phan-trang",
+      "anh": { "file": "anh/benh/phan-trang.webp", "mo_ta": "Lá thu hải đường phủ lớp bột trắng do phấn trắng", "cau": "Ảnh minh họa: lá thu hải đường bị phấn trắng. Ảnh: Scot Nelson, CC0", "tac_gia": "Scot Nelson", "giay_phep": "CC0", "trang": "https://commons.wikimedia.org/wiki/File:Begonia_Powdery_mildew_(16112475571).jpg" },
       "bieu_tuong": "⚪",
       "ten": "Phấn trắng",
       "nhan_biet": "Dạ lớp bột trắng như phấn trên mặt lá (hay gặp ở Thu hải đường) ạ.",
@@ -150,6 +153,7 @@
   "sau": [
     {
       "ma": "rep-sap",
+      "anh": { "file": "anh/benh/rep-sap.webp", "mo_ta": "Cụm bông trắng rệp sáp trên lá Clivia", "cau": "Ảnh minh họa: lá Clivia bị rệp sáp. Ảnh: Sinikka Halme, CC BY-SA 4.0", "tac_gia": "Sinikka Halme", "giay_phep": "CC BY-SA 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Citrus_mealybug_Planococcus_citrus_on_Clivia_miniata_01.jpg" },
       "bieu_tuong": "🤍",
       "ten": "Rệp sáp",
       "nhan_biet": "Cụm bông trắng ở nách lá, mặt dưới lá, sát gốc; lá dính",
@@ -195,6 +199,7 @@
     },
     {
       "ma": "rep-vay",
+      "anh": { "file": "anh/benh/rep-vay.webp", "mo_ta": "Rệp vảy bám thân cây", "cau": "Ảnh minh họa: rệp vảy bám thân cây. Ảnh: Frederick Depuydt, CC BY-SA 4.0", "tac_gia": "Frederick Depuydt", "giay_phep": "CC BY-SA 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Scale_insect_on_Sarracenia_leaf.jpg" },
       "bieu_tuong": "🟫",
       "ten": "Rệp vảy",
       "nhan_biet": "Vảy nhỏ bám chặt thân, lá; có loại tiết dịch dính",
@@ -217,6 +222,7 @@
     },
     {
       "ma": "bo-tri",
+      "anh": { "file": "anh/benh/bo-tri.webp", "mo_ta": "Bọ trĩ trên hoa", "cau": "Ảnh minh họa: bọ trĩ trên hoa. Ảnh: Jesse Rorabaugh, CC0", "tac_gia": "Jesse Rorabaugh", "giay_phep": "CC0", "trang": "https://commons.wikimedia.org/wiki/File:Frankliniella_occidentalis_14827630.jpg" },
       "bieu_tuong": "⚡",
       "ten": "Bọ trĩ",
       "nhan_biet": "Lá có vệt bạc, chấm đen li ti, lá non xoăn",
@@ -236,6 +242,7 @@
     },
     {
       "ma": "ruoi-nam",
+      "anh": { "file": "anh/benh/ruoi-nam.webp", "mo_ta": "Bẫy dính vàng có nhiều ruồi nấm cắm trong chậu cây", "cau": "Ảnh minh họa: bẫy dính vàng bắt ruồi nấm trên chậu cây. Ảnh: Ich, CC BY-SA 4.0", "tac_gia": "Ich", "giay_phep": "CC BY-SA 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Gelbsticker_mit_Trauerm%C3%BCcken.jpg" },
       "bieu_tuong": "🦟",
       "ten": "Ruồi nấm",
       "nhan_biet": "Ruồi nhỏ đen bay quanh mặt chậu; ấu trùng có thể ăn rễ",
@@ -259,6 +266,7 @@
     },
     {
       "ma": "rep-muoi",
+      "anh": { "file": "anh/benh/rep-muoi.webp", "mo_ta": "Rệp muội có cánh trên lá", "cau": "Ảnh minh họa: rệp muội có cánh trên lá. Ảnh: Scott Bauer (USDA ARS), phạm vi công cộng", "tac_gia": "Scott Bauer (USDA ARS)", "giay_phep": "Phạm vi công cộng", "trang": "https://commons.wikimedia.org/wiki/File:Myzus_persicae.jpg" },
       "bieu_tuong": "🐜",
       "ten": "Rệp muội",
       "nhan_biet": "Rệp nhỏ bám ngọn non, lá vàng, xoăn, dính",
