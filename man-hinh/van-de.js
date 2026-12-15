@@ -23,6 +23,7 @@ function veVanDe(khung, vd, nd, ma, du) {
     chiTiet.textContent = '';
     if (!mo) return;
     chiTiet.append(
+      typeof abAnh === 'function' ? abAnh(d.anh, 'nho') : '', // 14/12/2026: ảnh thật shop (thu-vien.js → abAnh)
       ...danhSach(cc.nguyen_nhan, d.nguyen_nhan),
       ...danhSach(cc.nen_lam, d.nen_lam),
       d.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...d.nguon.flatMap((n, i) => [

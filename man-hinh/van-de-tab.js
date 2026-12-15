@@ -99,7 +99,8 @@ function manHinhVanDeTab(nd, ma, conHan) {
     }
     const khoi = (lop, tieuDe, mang) => mang && mang.length
       ? h('div', { class: 'vdt-khoi ' + lop }, h('h3', {}, tieuDe), h('ul', { class: 'cham' }, ...mang.map(x => h('li', {}, x)))) : '';
-    the.append(khoi('nn', cc.nguyen_nhan, d.nguyen_nhan), khoi('nl', cc.nen_lam, d.nen_lam),
+    the.append(typeof abAnh === 'function' ? abAnh(d.anh, 'nho') : '', // 14/12/2026: ảnh thật shop (thu-vien.js → abAnh), thiếu `anh` thì không vẽ
+      khoi('nn', cc.nguyen_nhan, d.nguyen_nhan), khoi('nl', cc.nen_lam, d.nen_lam),
       d.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...d.nguon.flatMap((n, i) => [
         i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : '',
       // 07/12/2026: dấu hiệu Có côn trùng / Lá có đốm → nút mở nội dung sâu bệnh cụ thể (man-hinh/thu-vien.js → nutSauBenh)

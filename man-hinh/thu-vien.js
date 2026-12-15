@@ -252,11 +252,52 @@ function tvsbBuoc(ds) {
   return h('ol', { class: 'tvsb-buoc' }, ...ds.map((c, i) => h('li', {}, h('i', {}, String(i + 1)), h('span', {}, ...tvChu(c)))));
 }
 
-/** Thẻ dọc cho 1 bệnh / 1 sâu: nhận biết, (vì sao), cách trị đủ bước (thiếu thì dùng xử lý cũ), ghi thêm, nguồn gập. */
+/** ẢNH cho thẻ bệnh/sâu và dấu hiệu (14/12/2026, anh duyệt "Duyệt hết"; tiền tố ab-). Dùng chung với van-de-tab.js + van-de.js.
+ *  a = { file, mo_ta, cau, tac_gia, giay_phep, trang } trong sau-benh.json / van-de.json (không có `anh` → không vẽ gì).
+ *  kieu 'to' = ảnh to đầu thẻ (kiểu A, thẻ sâu/bệnh); 'nho' = ảnh nhỏ cạnh chữ (kiểu B, dấu hiệu). Bấm ảnh → xem lớn, bấm lại để đóng.
+ *  `cau` = câu ghi công anh duyệt nguyên văn: ảnh mạng "Ảnh minh họa: … Ảnh: <tác giả>, <giấy phép>"; ảnh shop "📷 Ảnh thật: Pb Garden 79 · bấm để xem lớn". */
+function abKieu() {
+  if (document.getElementById('kieu-anh-benh')) return;
+  const s = document.createElement('style');
+  s.id = 'kieu-anh-benh';
+  s.textContent = '.ab-to{margin:0 0 8px}'
+    + '.ab-nut{display:block;width:100%;padding:0;border:0;background:#eef3ea;border-radius:14px;overflow:hidden;cursor:zoom-in;font:inherit}'
+    + '.ab-to .ab-nut img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}'
+    + '.ab-cap{margin:4px 0 0;font-size:12px;line-height:1.4;color:var(--nhat,#5b6b60)}'
+    + '.ab-nho{display:flex;gap:12px;align-items:flex-start;margin:6px 0 10px}'
+    + '.ab-nho .ab-nut{width:96px;height:96px;flex:none}'
+    + '.ab-nho .ab-nut img{display:block;width:96px;height:96px;object-fit:cover}'
+    + '.ab-nho .ab-cap{margin:0;font-size:13px;align-self:center}'
+    + '.ab-lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;color:#fff;text-align:center;font-size:13px;line-height:1.4;cursor:zoom-out}'
+    + '.ab-lb img{max-width:96vw;max-height:76vh;border-radius:8px;margin-bottom:10px;object-fit:contain}'
+    + '.ab-lb em{display:block;margin-top:6px;font-style:normal;opacity:.7}';
+  document.head.appendChild(s);
+}
+function abPhongTo(a) {
+  const dong = () => { lb.remove(); document.removeEventListener('keydown', phim); };
+  const phim = e => { if (e.key === 'Escape') dong(); };
+  const lb = h('div', { class: 'ab-lb', role: 'dialog', 'aria-label': a.mo_ta || 'Ảnh', onclick: dong },
+    h('img', { src: '/' + a.file, alt: a.mo_ta || '' }), h('div', {}, a.cau || ''), h('em', {}, 'Bấm để đóng'));
+  document.addEventListener('keydown', phim);
+  document.body.appendChild(lb);
+}
+function abAnh(a, kieu) {
+  if (!a || !a.file) return '';
+  abKieu();
+  const img = h('img', { src: '/' + a.file, alt: a.mo_ta || '', loading: 'lazy' });
+  const nut = h('button', { class: 'ab-nut', type: 'button', 'aria-label': 'Xem ảnh lớn', onclick: () => abPhongTo(a) }, img);
+  const cau = h('p', { class: 'ab-cap' }, a.cau || '');
+  const khung = kieu === 'nho' ? h('div', { class: 'ab-nho' }, nut, cau) : h('figure', { class: 'ab-to' }, nut, cau);
+  img.addEventListener('error', () => khung.remove()); // thiếu file ảnh → bỏ khung, chữ vẫn hiện
+  return khung;
+}
+
+/** Thẻ dọc cho 1 bệnh / 1 sâu: ảnh (nếu có), nhận biết, (vì sao), cách trị đủ bước (thiếu thì dùng xử lý cũ), ghi thêm, nguồn gập. */
 function tvsbThe(x, nhanTri, nhanNguon) {
   const dong = (nhan, chu) => chu ? h('p', { class: 'tvsb-dong' }, h('strong', {}, nhan + ': '), ...tvChu(chu)) : '';
   return h('div', { class: 'tvsb-the' },
     h('h5', {}, (x.bieu_tuong || '') + ' ' + x.ten),
+    abAnh(x.anh, 'to'),
     dong('Nhận biết', x.nhan_biet), dong('Vì sao', x.vi_sao),
     x.cach_tri && x.cach_tri.length ? h('div', {}, h('p', { class: 'tvsb-tri' }, nhanTri + ':'), tvsbBuoc(x.cach_tri)) : dong('Xử lý', x.xu_ly),
     ...(x.ghi_them || []).map(g => h('p', { class: 'tvsb-dong' }, ...tvChu(g))),
