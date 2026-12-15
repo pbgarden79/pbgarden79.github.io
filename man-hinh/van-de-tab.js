@@ -16,6 +16,10 @@ function manHinhVanDeTab(nd, ma, conHan) {
   if (typeof vlKieu === 'function') vlKieu(); // .vl-anh, .cham-sk
   const vung = h('div', { class: 'vdt' }, h('p', { class: 'nho' }, 'Đang tải…'));
   let vd = null, ds = null;
+  // V3 (rà soát 0101, anh duyệt 15/12): ô thứ 9 "Không rõ – gửi ảnh cho shop" → khách chưa biết cây bị gì vẫn gửi ảnh được.
+  // Không thêm vào van-de.json/dau_hieu (dùng chung với trang cũ van-de.js); chỉ tab này vẽ. Cây c.ngoai (xem thử) không có ô này.
+  const KHONG_RO = 'khong-ro';
+  const dhKhongRo = () => ({ ma: KHONG_RO, ten: (vd.cau_chu.tab || {}).dh_khong_ro || 'Không rõ – gửi ảnh cho shop', bieu_tuong: '📷', mien_phi: true, khong_ro: true });
   const diaChi = () => {
     const p = location.hash.slice(1).split('/');
     return p[0] === 'van-de' ? { cay: decodeURIComponent(p[1] || '').toUpperCase(), dh: decodeURIComponent(p[2] || '') } : null;
@@ -25,7 +29,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     const d = diaChi() || { cay: '', dh: '' };
     // cây đang chọn: theo địa chỉ → mã mở bằng ?c= → vườn chỉ 1 cây
     const c = ds.find(x => x.ma.toUpperCase() === d.cay) || ds.find(x => x.ma === ma) || (ds.length === 1 ? ds[0] : null);
-    const dh = c && vd.dau_hieu.find(x => x.ma === d.dh);
+    const dh = c && (vd.dau_hieu.find(x => x.ma === d.dh) || (d.dh === KHONG_RO && !c.ngoai ? dhKhongRo() : null));
     vung.replaceChildren(...(dh ? veKetQua(c, dh) : veChon(c)));
   };
   const nap = moi => layVuon(moi).then(d => {
@@ -79,6 +83,8 @@ function manHinhVanDeTab(nd, ma, conHan) {
       luoi.append(h('a', { class: 'vdt-dh' + (khoa ? ' khoa' : ''), href: '#van-de/' + encodeURIComponent(c.ma) + '/' + d.ma },
         h('i', { 'aria-hidden': 'true' }, d.bieu_tuong), h('span', {}, d.ten), khoa ? h('em', { 'aria-label': T.khoa_nho }, '🔒') : ''));
     });
+    if (!c.ngoai) { const k = dhKhongRo(); // V3: ô thứ 9, chiếm cả hàng cho dễ thấy
+      luoi.append(h('a', { class: 'vdt-dh vdt-dh-kr', href: '#van-de/' + encodeURIComponent(c.ma) + '/' + k.ma }, h('i', { 'aria-hidden': 'true' }, k.bieu_tuong), h('span', {}, k.ten))); }
     b2.append(luoi);
     if (soKhoa) b2.append(h('p', { class: 'nho vd-khoa' }, cc.khoa.replace('{n}', soKhoa)));
     b2.append(h('p', { class: 'nho' }, cc.ghi_chu));
@@ -99,17 +105,19 @@ function manHinhVanDeTab(nd, ma, conHan) {
     }
     const khoi = (lop, tieuDe, mang) => mang && mang.length
       ? h('div', { class: 'vdt-khoi ' + lop }, h('h3', {}, tieuDe), h('ul', { class: 'cham' }, ...mang.map(x => h('li', {}, x)))) : '';
-    the.append(typeof abAnh === 'function' ? abAnh(d.anh, 'nho') : '', // 14/12/2026: ảnh thật shop (thu-vien.js → abAnh), thiếu `anh` thì không vẽ
-      khoi('nn', cc.nguyen_nhan, d.nguyen_nhan), khoi('nl', cc.nen_lam, d.nen_lam),
-      d.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...d.nguon.flatMap((n, i) => [
-        i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : '',
-      // 07/12/2026: dấu hiệu Có côn trùng / Lá có đốm → nút mở nội dung sâu bệnh cụ thể (man-hinh/thu-vien.js → nutSauBenh)
-      (d.ma === 'con-trung' || d.ma === 'dom-la') && typeof nutSauBenh === 'function' ? nutSauBenh(conHan) : '');
     // BƯỚC 5 (28/11): khách chụp ảnh → lưu Supabase Storage (bucket hoi-anh, riêng tư, 30 ngày) → Apps Script báo Telegram
     // kèm ảnh → anh tự gõ /hoianh <số> <câu trả lời> → khách nhận trong app (napDs() đọc lại). c.ngoai (xem thử/chủ shop xem
     // loại chưa mua) → không phải cây của khách này, ẩn hẳn khung gửi ảnh.
     const guiAnh = c.ngoai ? '' : veGuiAnh(c, d);
-    the.append(guiAnh, h('p', { class: 'vd-hoi' }, cc.hoi_shop), nutLienHe(nd.lienHe, c.ma, c.cay), h('p', { class: 'nho' }, cc.ghi_chu));
+    // V3 (15/12): khung gửi ảnh đặt NGAY DƯỚI "Việc nên làm" (trước nguồn), nút gửi là nút chính.
+    the.append(typeof abAnh === 'function' ? abAnh(d.anh, 'nho') : '', // 14/12/2026: ảnh thật shop (thu-vien.js → abAnh), thiếu `anh` thì không vẽ
+      khoi('nn', cc.nguyen_nhan, d.nguyen_nhan), khoi('nl', cc.nen_lam, d.nen_lam), guiAnh,
+      d.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...d.nguon.flatMap((n, i) => [
+        i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : '',
+      // 07/12/2026: dấu hiệu Có côn trùng / Lá có đốm → nút mở nội dung sâu bệnh cụ thể (man-hinh/thu-vien.js → nutSauBenh)
+      (d.ma === 'con-trung' || d.ma === 'dom-la') && typeof nutSauBenh === 'function' ? nutSauBenh(conHan) : '');
+    // V3 (c): đã có khung gửi ảnh trong app thì bỏ câu "gửi shop qua Messenger" (2 cách gửi ảnh chồng nhau); vẫn giữ nút Hỏi shop.
+    the.append(guiAnh ? '' : h('p', { class: 'vd-hoi' }, cc.hoi_shop), nutLienHe(nd.lienHe, c.ma, c.cay), h('p', { class: 'nho' }, cc.ghi_chu));
     return [lui, the];
   }
 
@@ -128,7 +136,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     const khay = h('div', { class: 'vdt-ga-khay' });
     const bao = h('p', { class: 'nho' });
     const huongDan = h('p', { class: 'nho' }, T.gui_huong_dan);
-    const nutMo = h('button', { class: 'nut phu', type: 'button' }, BTT(T.nut_gui_anh, 'nut'));
+    const nutMo = h('button', { class: 'nut', type: 'button' }, BTT(T.nut_gui_anh, 'nut')); // V3: nút chính (màu đặc)
     const nutThem = h('button', { class: 'nut phu', type: 'button', hidden: '' });
     const nutGui = h('button', { class: 'nut', type: 'button', hidden: '' }, T.gui_nut_xong);
     const nutHuy = h('button', { class: 'nut phu', type: 'button', hidden: '' }, T.gui_huy);
@@ -177,11 +185,12 @@ function manHinhVanDeTab(nd, ma, conHan) {
       resetForm();
       const gio = gioVN();
       bao.className = 'bao xanh'; bao.textContent = T.gui_da_gui + (gio < 8 || gio >= 21 ? ' ' + T.gui_ngoai_gio : '');
+      nutMo.className = 'nut phu'; // L6: gửi xong, câu xác nhận nằm TRÊN, nút gửi lùi thành nút phụ để khách khỏi tưởng chưa gửi
       napDs();
     };
 
     const napDs = () => napDsAnh(c, false).then(ns => dsHop.replaceChildren(...ns));
-    vungGa.append(dsHop, huongDan, h('p', { class: 'nho vdt-ga-rt' }, T.gui_rieng_tu), nutMo, chon, khay, nutThem, ghiChu, nutGui, nutHuy, bao);
+    vungGa.append(dsHop, huongDan, h('p', { class: 'nho vdt-ga-rt' }, T.gui_rieng_tu), bao, nutMo, chon, khay, nutThem, ghiChu, nutGui, nutHuy); // L6: `bao` lên trên nút
     napDs();
     return vungGa;
   }
@@ -223,7 +232,8 @@ function manHinhVanDeTab(nd, ma, conHan) {
         const xong = x.trang_thai === 'da_tra_loi';
         const o = h('div', { class: 'vdt-ga-o' }, h('p', { class: 'nho' }, (xong ? '✅ ' : '⏳ ') + x.gui_luc + ' · ' + (x.so_anh || 1) + ' ảnh' + (x.ghi_chu ? ' · ' + x.ghi_chu : '')));
         if (!xong) { o.append(h('p', { class: 'nho' }, T.gui_cho_tra_loi)); return o; }
-        o.append(h('p', { class: 'vdt-ga-tl' }, h('b', {}, T.kq_tieu_de), ' ', x.tra_loi));
+        // L7: khối "Shop nhận định" (khoiTraLoiAnh, chiTraLoi) đã có tiêu đề → không lặp nhãn trong ô
+        o.append(h('p', { class: 'vdt-ga-tl' }, ...(chiTraLoi ? [] : [h('b', {}, T.kq_tieu_de), ' ']), x.tra_loi));
         if (x.nguon_tl === 'ai_duyet') o.append(h('p', { class: 'nho' }, T.kq_ai));
         if (x.nguon_tl === 'shop_xem') o.append(nutLienHe(nd.lienHe, c.ma, c.cay));
         const the = (x.ma_benh || []).map(m => theBenhAnh(sb, m)).filter(Boolean);
@@ -305,6 +315,10 @@ function vdtKieu() {
     + '.vdt-ga-khay{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.vdt-ga-o1{position:relative}'
     + '.vdt-ga-xem{width:96px;height:96px;border-radius:12px;display:block;object-fit:cover}'
     + '.vdt-ga-x{position:absolute;top:-6px;right:-6px;width:26px;height:26px;margin:0!important;padding:0;border:0;border-radius:50%;background:#333;color:#fff;font-size:13px;line-height:26px}'    + '.vdt-ga-ghichu{width:100%;border:1.5px solid var(--vien);border-radius:10px;padding:8px;font:inherit;margin:8px 0;box-sizing:border-box}'
-    + '.vdt-ga button{margin:4px 8px 4px 0}.vdt-ga-rt{margin:2px 0 8px}';
+    + '.vdt-ga button{margin:4px 8px 4px 0}.vdt-ga-rt{margin:2px 0 8px}'
+    // V3: ô "Không rõ" chiếm cả hàng; L1: vùng chạm ≥ 44px cho "‹ Chọn dấu hiệu khác" và nút ✕ bỏ ảnh
+    + '.vdt-dh-kr{grid-column:1/-1;background:#fff;border-color:var(--pb-rung,#0e5a2c);border-style:dashed}'
+    + '.vdt>.vl-lui{display:inline-flex;align-items:center;min-height:44px}'
+    + '.vdt-ga-x::after{content:"";position:absolute;inset:-9px}';
   document.head.append(s);
 }

@@ -168,6 +168,8 @@ function gonThem(vung, nd, ma, han, conHan) {
   const kieuBt = (mm, ic) => bt(ic || mm.ic, mm.mau === 'cam', mm.mau && mm.mau !== 'cam' ? mm.mau : '');
   const moMuc = k => {
     const mm = M[k]; if (!mm || !mm.co) return;
+    // L5 (rà soát 0101, 15/12): "Nhờ shop khám cây" sang thẳng mục Cây có vấn đề?, bỏ tấm trung gian
+    if (k === 'kham') { location.hash = 'van-de' + (ma ? '/' + encodeURIComponent(ma) : ''); return; }
     if (!coTam) return;
     const noi = h('div', { class: 'tm-noi' });
     tmTam(true, mm.ngoaiTieu ? '' : h('h3', {}, BTT(mm.tieu)), noi);
