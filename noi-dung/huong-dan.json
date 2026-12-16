@@ -953,17 +953,49 @@
       "mien_phi": true,
       "phan": [
         {
+          "tieu_de": "Khi mới mua cây về",
+          "hinh": [
+            "🛒",
+            "🔍",
+            "🪴"
+          ],
           "y": [
-            "Dạ **cây mới mua về để riêng khoảng 6 tuần**, mỗi tuần soi mặt dưới lá rồi mới xếp chung với các cây khác ạ.",
-            "Dạ dùng **giá thể đóng bao sạch**, không trộn đất vườn; chậu cũ dùng lại thì cọ rửa sạch, ngâm nước có pha thuốc tẩy (javel) rồi rửa lại ạ.",
-            "Dạ **lau kéo bằng cồn** trước và sau mỗi lần cắt tỉa, nhất là khi vừa cắt cây bệnh ạ.",
-            "Dạ **tưới đúng kiểu sống của cây** (xem bài \"Tạo góc rừng trong nhà\"): tưới vào gốc, buổi sáng; không để lá ướt qua đêm, không để nước đọng ở đĩa ạ.",
+            {
+              "chu": "Dạ **cây mới mua về để riêng khoảng 6 tuần**, mỗi tuần soi mặt dưới lá rồi mới xếp chung với các cây khác ạ.",
+              "sao": true
+            },
+            "Dạ dùng **giá thể đóng bao sạch**, không trộn đất vườn; chậu cũ dùng lại thì cọ rửa sạch, ngâm nước có pha thuốc tẩy (javel) rồi rửa lại ạ."
+          ]
+        },
+        {
+          "tieu_de": "Chăm mỗi ngày",
+          "hinh": [
+            "💧",
+            "🌬️",
+            "☀️"
+          ],
+          "y": [
+            {
+              "chu": "Dạ **tưới đúng kiểu sống của cây** (xem bài \"Tạo góc rừng trong nhà\"): tưới vào gốc, buổi sáng; không để lá ướt qua đêm, không để nước đọng ở đĩa ạ.",
+              "sao": true
+            },
             "Dạ **không để cây dính mưa**, không để chậu sát nền đất ngoài sân ạ.",
             "Dạ **để các chậu cách nhau cho thoáng gió**, nhất là mùa mưa và mùa nồm ạ.",
-            "Dạ **giữ cây khỏi lạnh** (miền Bắc, vùng cao): cây bị lạnh yếu đi, dễ bệnh đốm lá do vi khuẩn ạ.",
-            "Dạ **lau lá 2–3 tuần một lần** (đã có bài \"Lau lá và xoay chậu\"), vừa sạch bụi vừa kịp phát hiện sâu sớm ạ.",
             "Dạ **bón phân vừa đủ**: thiếu phân thì cây yếu, dễ bệnh đốm lá; thừa đạm lại dễ bị rệp sáp, bọ trĩ ạ.",
             "Dạ **giữ cây khỏe**: đúng sáng, đúng nước. Cây bị stress (khô hạn, thiếu sáng) dễ bị sâu hại hơn ạ."
+          ]
+        },
+        {
+          "tieu_de": "Khi cắt tỉa, lau lá, trời lạnh",
+          "hinh": [
+            "✂️",
+            "🍃",
+            "❄️"
+          ],
+          "y": [
+            "Dạ **lau kéo bằng cồn** trước và sau mỗi lần cắt tỉa, nhất là khi vừa cắt cây bệnh ạ.",
+            "Dạ **lau lá 2–3 tuần một lần** (đã có bài \"Lau lá và xoay chậu\"), vừa sạch bụi vừa kịp phát hiện sâu sớm ạ.",
+            "Dạ **giữ cây khỏi lạnh** (miền Bắc, vùng cao): cây bị lạnh yếu đi, dễ bệnh đốm lá do vi khuẩn ạ."
           ]
         }
       ],
@@ -1000,7 +1032,8 @@
           "ten": "ĐH Florida (UF/IFAS): EP103 – tổn thương do lạnh ở cây lá nhiệt đới",
           "link": "https://edis.ifas.ufl.edu/publication/EP103"
         }
-      ]
+      ],
+      "_ghi_chu_mau2": "16/12/2026 Mẫu 2 (anh duyệt NHAP_CHU_MOI A2): 10 ý giữ nguyên văn, gom 3 bước; sao=true là khung ⭐; hinh = biểu tượng minh họa."
     },
     {
       "ma": "sau-benh-hay-gap",
