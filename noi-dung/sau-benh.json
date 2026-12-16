@@ -51,6 +51,7 @@
     },
     {
       "ma": "than-thu",
+      "anh": { "file": "anh/benh/than-thu.webp", "mo_ta": "Lá cây hoa cảnh spider lily có nhiều đốm nâu đỏ do nấm Colletotrichum", "cau": "Ảnh minh họa: lá cây hoa cảnh spider lily bị đốm lá do nấm Colletotrichum. Ảnh: Scot Nelson, CC0", "tac_gia": "Scot Nelson", "giay_phep": "CC0", "trang": "https://www.flickr.com/photos/scotnelson/41234263922/" },
       "bieu_tuong": "🟤",
       "ten": "Thán thư, đốm lá do nấm (Colletotrichum…)",
       "nhan_biet": "Dạ đốm nâu vàng, mép đốm vàng, trong đốm có **chấm đen nhỏ** xếp thành vòng ạ.",
@@ -114,6 +115,7 @@
     },
     {
       "ma": "thoi-re",
+      "anh": { "file": "anh/benh/thoi-re.webp", "mo_ta": "Bộ rễ cây trồng chậu bị thối rễ, rễ nâu và mềm", "cau": "Ảnh minh họa: bộ rễ cây trồng chậu bị thối rễ (rễ nâu, mềm). Ảnh: Scot Nelson, CC0", "tac_gia": "Scot Nelson", "giay_phep": "CC0", "trang": "https://www.flickr.com/photos/scotnelson/9133031134/" },
       "bieu_tuong": "🟫",
       "ten": "Thối rễ, thối gốc (Pythium, Phytophthora, Rhizoctonia, Fusarium)",
       "ghi_them": [
@@ -144,6 +146,7 @@
     },
     {
       "ma": "thoi-non",
+      "anh": { "file": "anh/benh/thoi-non.webp", "mo_ta": "Nõn cây dứa bị thối nõn do Phytophthora, tâm cây chuyển nâu", "cau": "Ảnh minh họa: nõn cây dứa bị thối nõn do Phytophthora. Ảnh: Scot Nelson, CC0", "tac_gia": "Scot Nelson", "giay_phep": "CC0", "trang": "https://commons.wikimedia.org/wiki/File:Pineapple_Phytophthora_heart_rot2_(5829871682).jpg" },
       "bieu_tuong": "🌱",
       "ten": "Thối nõn, thối gốc",
       "nhan_biet": "Dạ nõn hoặc gốc chuyển đen, mềm nhũn, có mùi hôi, quanh đó có đốm ướt ạ.",
@@ -171,6 +174,7 @@
     },
     {
       "ma": "chay-nang",
+      "anh": { "file": "anh/benh/chay-nang.webp", "mo_ta": "Lá cao su (Ficus elastica) có mảng cháy nâu bạc do nắng", "cau": "Ảnh minh họa: lá cao su (Ficus elastica) bị cháy nắng. Ảnh: Secretlondon, CC BY-SA 4.0", "tac_gia": "Secretlondon", "giay_phep": "CC BY-SA 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Sunburnt_rubber_plant_leaf_aug_21.jpg" },
       "bieu_tuong": "☀️",
       "ten": "Cháy nắng (thừa sáng)",
       "nhan_biet": "Dạ lá bạc màu hoặc cháy khô sau khi bị nắng trực tiếp, hoặc nắng gắt sau cửa kính ạ.",
@@ -245,6 +249,7 @@
     },
     {
       "ma": "nhen-do",
+      "anh": { "file": "anh/benh/nhen-do.webp", "mo_ta": "Mặt dưới lá pepino có nhện đỏ và vệt lá nhạt do nhện hút", "cau": "Ảnh minh họa: mặt dưới lá pepino bị nhện đỏ. Ảnh: Toby Young, CC BY-SA 4.0", "tac_gia": "Toby Young", "giay_phep": "CC BY-SA 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Spider_mites_on_a_pepino_leaf.png" },
       "bieu_tuong": "🔴",
       "ten": "Nhện đỏ",
       "nhan_biet": "Lá lốm đốm chấm nhạt, có tơ mảnh; giũ lá trên giấy trắng thấy chấm li ti bò",
@@ -356,6 +361,7 @@
     },
     {
       "ma": "bo-duoi-bat",
+      "anh": { "file": "anh/benh/bo-duoi-bat.webp", "mo_ta": "Bọ đuôi bật chụp cận", "cau": "Ảnh minh họa: bọ đuôi bật. Ảnh: NY State IPM Program at Cornell University, CC BY 2.0", "tac_gia": "NY State IPM Program at Cornell University", "giay_phep": "CC BY 2.0", "trang": "https://commons.wikimedia.org/wiki/File:Springtail_(10069375153).jpg" },
       "bieu_tuong": "🐛",
       "ten": "Bọ đuôi bật",
       "nhan_biet": "Con rất nhỏ, không cánh, nhảy trên giá thể ẩm",
