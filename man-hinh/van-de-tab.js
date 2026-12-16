@@ -258,7 +258,9 @@ function manHinhVanDeTab(nd, ma, conHan) {
  *  App không có thông báo đẩy → khách mở app là thấy. Khách mở xem câu trả lời (napDsAnh gọi hoi_anh_da_xem) → sự kiện 'hoi-anh-doi' → thẻ + chấm tự tắt.
  *  goc = vùng tab Hôm nay. Máy chủ chưa có hàm / xem thử không có phiên → im lặng, không hiện gì. */
 function hoiAnhMoiHomNay(goc) {
-  const the = h('section', { class: 'the vdt-moi', hidden: '' });
+  const the = h('section', { class: 'the vdt-moi vdtm-trong', hidden: '' });
+  // Sửa thanh trống viền xanh trên đầu Hôm nay (16/12/2026): thẻ không có nội dung thì luôn ẩn, bất kể cờ hidden (CSS giao-dien.css chỉ kiểm :not([hidden]))
+  if (!document.getElementById('kieu-vdt-moi')) { const st = document.createElement('style'); st.id = 'kieu-vdt-moi'; st.textContent = '.vdtm-trong:empty,.vdtm-trong:not([hidden]):empty{display:none!important}'; document.head.append(st); }
   goc.prepend(the);
   const lam = () => {
     if (!the.isConnected) { document.removeEventListener('hoi-anh-doi', lam); return; }
