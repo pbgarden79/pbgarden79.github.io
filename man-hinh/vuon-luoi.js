@@ -127,8 +127,10 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     // Ghi công ảnh (bắt buộc theo giấy phép CC): tác giả + giấy phép từng ảnh loại cây đang hiện
     // Vườn 2D: lưới chỉ hiện hình vẽ → ghi nguồn hình vẽ (ảnh chụp + ghi công vẫn ở Chi tiết cây)
     const anh = [...new Set(muc.map(x => x.c.cay))].map(k => nd.cay[k].anh).filter(a => a && a.tac_gia && a.giay_phep !== 'ảnh của shop');
-    if (anh.length) the.append(h('p', { class: 'vl-ghi-cong' }, L.ghi_cong_anh + ' – ', ...anh.flatMap((a, i) => [
-      i ? ' · ' : '', a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' }, a.tac_gia + ' (' + a.giay_phep + ')') : a.tac_gia + ' (' + a.giay_phep + ')'])));
+    // Mẫu đồng bộ gói 16/12/2026: gọn 1 hàng cao 44px "Nguồn ảnh minh họa ›" + "Xem chi tiết"; bấm mới mở đủ ghi công (chữ ghi công cũ giữ nguyên, bắt buộc theo giấy phép CC)
+    if (anh.length) the.append(h('details', { class: 'vl-gc' }, h('summary', {}, h('span', {}, 'Nguồn ảnh minh họa ›'), h('u', {}, 'Xem chi tiết')),
+      h('p', { class: 'vl-ghi-cong' }, L.ghi_cong_anh + ' – ', ...anh.flatMap((a, i) => [
+        i ? ' · ' : '', a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' }, a.tac_gia + ' (' + a.giay_phep + ')') : a.tac_gia + ' (' + a.giay_phep + ')']))));
     if (tim) loc();
     return goc;
   }
@@ -338,6 +340,7 @@ function vlKieu() {
     + '.vl-seg button[aria-selected="true"]{background:#fff;color:var(--xanh-dam);box-shadow:0 1px 4px rgba(0,0,0,.1)}'
     + '.vl-ph[hidden]{display:none}.vl-ph .vl-nuoc{border-top:0;margin-top:4px;padding-top:0}.vl-nut-nuoc{width:100%;min-height:50px;font-size:16px}'
     + '.vl-chan{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;margin:16px 0 4px;font-size:13px}'
+    + '.vl-gc{margin-top:4px}.vl-gc>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none;font-size:13px;color:var(--nhat)}.vl-gc>summary::after{display:none!important}.vl-gc>summary::-webkit-details-marker{display:none}.vl-gc>summary u{font-size:15px;color:var(--pb-rung,#0e5a2c);white-space:nowrap}'
     + '.vl-nguon{width:100%;text-align:center}.vl-nguon>summary{display:inline-flex;color:var(--nhat);cursor:pointer;list-style:none}.vl-nguon>summary::after{display:none!important}.vl-nguon>summary::-webkit-details-marker{display:none}'
     + '.vl-loi-nho{color:var(--xanh-dam);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px}.vl-loi-nho .bt-t{gap:6px}.vl-loi-nho .bt{width:22px;height:22px;border-radius:7px}.vl-loi-nho .bt svg{width:14px;height:14px}'
     + '.vl-hoi-nho{text-align:center}'
