@@ -304,6 +304,13 @@ function tvsbThe(x, nhanTri, nhanNguon) {
     tvsbNguon(x.nguon, nhanNguon));
 }
 
+/** Câu an toàn của từng thuốc (khóa an_toan trong sau-benh.json, nguyên văn đã duyệt). Dùng lại kiểu có sẵn tv-canhbao, không thêm màu/CSS. */
+function tvsbAnToan(r) {
+  const ds = (r && r.an_toan) || [];
+  if (!ds.length) return '';
+  return h('div', { class: 'tv-canhbao' }, ...ds.map(a => h('p', { class: 'tvsb-dong' }, h('strong', {}, a.ten + ': '), a.cau)));
+}
+
 /** Bài sâu bệnh. mo = còn hạn nâng cao / có gói: phần thuốc chỉ mở khi mo; câu cảnh báo LUÔN hiện đầu phần thuốc. */
 function tvSauBenh(sb, mo, khoa) {
   if (!sb || !sb.benh) return [];
@@ -326,7 +333,8 @@ function tvSauBenh(sb, mo, khoa) {
     const thanThuoc = mo ? [...t.hang.map(r => h('div', { class: 'tvsb-the tvsb-thuoc' },
       h('h5', {}, r.van_de),
       h('p', { class: 'tvsb-dong' }, h('strong', {}, r.hoat_chat.map(x => x.ten).join(', ')), r.chu_thich ? ' ' + r.chu_thich : ''),
-      r.cach_dung ? h('p', { class: 'tvsb-dong' }, h('strong', {}, (t.cach_dung_nhan || 'Cách dùng') + ': '), r.cach_dung) : '')), soTT()]
+      r.cach_dung ? h('p', { class: 'tvsb-dong' }, h('strong', {}, (t.cach_dung_nhan || 'Cách dùng') + ': '), r.cach_dung) : '',
+      (typeof tvsbAnToan === 'function') ? tvsbAnToan(r) : '')), soTT()]
       : [h('p', { class: 'nho' }, sb.khoa_thuoc || khoa || '')];
     // câu cảnh báo nằm TRONG nút gập, luôn ở đầu khi mở (anh duyệt 07/12/2026); khách chưa có gói mở ra thấy cảnh báo + câu khóa
     ra.push(h('div', { class: 'tv-thuoc' },
