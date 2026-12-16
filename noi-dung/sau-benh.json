@@ -141,6 +141,74 @@
         "Tưới ít lại; kê chậu cao, không chạm đất",
         "Thối do Phytophthora → xem “Khi nào cần thuốc?”"
       ]
+    },
+    {
+      "ma": "thoi-non",
+      "bieu_tuong": "🌱",
+      "ten": "Thối nõn, thối gốc",
+      "nhan_biet": "Dạ nõn hoặc gốc chuyển đen, mềm nhũn, có mùi hôi, quanh đó có đốm ướt ạ.",
+      "xu_ly": "Dạ anh/chị ngừng tưới, cắt bỏ phần nõn và gốc đen nhũn bằng kéo đã lau cồn, rồi để chỗ thoáng, bóng râm một phần, không quá tối ạ. Không xịt nước vào nõn ạ.",
+      "ghi_them": [
+        "Dạ cây ổ rồng thì anh/chị chờ cây hơi héo mới tưới lại ạ."
+      ],
+      "nguon": [
+        {
+          "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+          "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS): Staghorn fern (Ổ rồng)",
+          "link": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/staghorn-fern/"
+        }
+      ],
+      "cach_tri": [
+        "Ngừng tưới; chờ giá thể khô, cầm nhẹ tay",
+        "Cắt bỏ phần nõn, gốc đen nhũn bằng kéo lau cồn",
+        "Giảm ẩm, thông gió; để chỗ bóng râm một phần, không quá tối (thiếu sáng làm bệnh nặng thêm)",
+        "Không xịt nước, dầu, xà phòng vào nõn",
+        "Ngày 7 vẫn lan → xem “Khi nào cần thuốc?” (thối rễ, thối gốc); vẫn lan nữa thì nhắn shop"
+      ]
+    },
+    {
+      "ma": "chay-nang",
+      "bieu_tuong": "☀️",
+      "ten": "Cháy nắng (thừa sáng)",
+      "nhan_biet": "Dạ lá bạc màu hoặc cháy khô sau khi bị nắng trực tiếp, hoặc nắng gắt sau cửa kính ạ.",
+      "xu_ly": "Dạ anh/chị dời cây khỏi nắng trực tiếp. Muốn cho cây sáng hơn thì tăng từ từ ạ. Phần lá đã bạc hoặc cháy sẽ không xanh lại, anh/chị cắt bỏ khi lá khô hẳn ạ. Đây là lỗi chăm sóc, không cần phun thuốc ạ.",
+      "nguon": [
+        {
+          "ten": "ĐH Clemson (HGIC): Indoor Plants – Cleaning, Fertilizing, Containers, Light Requirements",
+          "link": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/"
+        }
+      ],
+      "cach_tri": [
+        "Dời cây khỏi nắng trực tiếp, khỏi chỗ sau cửa kính nắng gắt",
+        "Muốn cho cây sáng hơn thì tăng từ từ mỗi lần đổi chỗ",
+        "Cắt phần lá bạc, cháy khi lá khô hẳn",
+        "Không cần phun thuốc"
+      ]
+    },
+    {
+      "ma": "thieu-sang",
+      "bieu_tuong": "🌑",
+      "ten": "Thiếu sáng",
+      "nhan_biet": "Dạ cây vươn dài, thưa lá, lá nhạt màu hoặc mất đốm ạ.",
+      "xu_ly": "Dạ anh/chị dời dần ra chỗ sáng gián tiếp, tăng từ từ, hoặc đưa vào phòng trồng có đèn ạ. Chỗ thiếu sáng dễ kèm úng nên anh/chị giảm tưới ạ. Cành vươn dài thì cắt sau khi cây đã ở chỗ sáng và có lá mới khỏe ạ.",
+      "nguon": [
+        {
+          "ten": "ĐH Clemson (HGIC): Indoor Plants – Cleaning, Fertilizing, Containers, Light Requirements",
+          "link": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/"
+        },
+        {
+          "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
+          "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+        }
+      ],
+      "cach_tri": [
+        "Dời dần ra chỗ sáng gián tiếp, tăng từ từ; hoặc đưa vào phòng trồng có đèn",
+        "Giảm tưới (thiếu sáng dễ kèm úng)",
+        "Cắt cành vươn dài sau khi cây đã ở chỗ sáng và có lá mới khỏe"
+      ]
     }
   ],
   "sau_tieu_de": "Sâu hại",
@@ -285,6 +353,24 @@
         "Lau hoặc xịt nước rửa trôi rệp",
         "Bảng thuốc chưa có mục rệp muội → nhắn shop"
       ]
+    },
+    {
+      "ma": "bo-duoi-bat",
+      "bieu_tuong": "🐛",
+      "ten": "Bọ đuôi bật",
+      "nhan_biet": "Con rất nhỏ, không cánh, nhảy trên giá thể ẩm",
+      "xu_ly": "Dạ loại này ăn chất mục, hiếm khi hại cây nên không cần thuốc ạ. Anh/chị chỉ cần giảm tưới, để giá thể khô giữa 2 lần tưới và đổ nước đĩa lót ạ.",
+      "nguon": [
+        {
+          "ten": "ĐH California (UC IPM): Springtails",
+          "link": "https://ipm.ucanr.edu/home-and-landscape/springtails/"
+        }
+      ],
+      "cach_tri": [
+        "Giảm tưới, để giá thể khô giữa 2 lần tưới",
+        "Đổ nước đĩa lót, kiểm tra lỗ thoát nước",
+        "Không cần dùng thuốc"
+      ]
     }
   ],
   "sau_chung": [
@@ -329,7 +415,13 @@
             "link": "https://ipm.ucanr.edu/home-and-landscape/scales/"
           }
         ],
-        "cach_dung": "Phun ướt đều cả mặt dưới lá, lặp lại theo nhãn; không phun lúc nắng gắt"
+        "cach_dung": "Phun ướt đều cả mặt dưới lá, lặp lại theo nhãn; không phun lúc nắng gắt",
+        "an_toan": [
+          {
+            "ten": "Dầu khoáng",
+            "cau": "Dạ anh/chị phun chỗ râm và để lá khô rồi mới ra nắng ạ. Dầu làm vườn ít gây hại dương xỉ, nhưng cây ổ rồng anh/chị vẫn nên thử 1 lá trước ạ."
+          }
+        ]
       },
       {
         "van_de": "Nhện đỏ, bọ trĩ, rệp sáp",
@@ -353,7 +445,13 @@
             "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
           }
         ],
-        "cach_dung": "Phun kỹ mặt dưới lá; lặp lại theo nhãn"
+        "cach_dung": "Phun kỹ mặt dưới lá; lặp lại theo nhãn",
+        "an_toan": [
+          {
+            "ten": "Azadirachtin (neem)",
+            "cau": "Dạ dầu neem từng gây ngộ độc ở mèo nên anh/chị không để mèo chạm vào lá còn ướt ạ. Anh/chị tránh để dính mắt và da, và để lá khô rồi mới ra nắng ạ."
+          }
+        ]
       },
       {
         "van_de": "Bọ trĩ",
@@ -376,7 +474,13 @@
             "link": "https://hgic.clemson.edu/factsheet/common-houseplant-insects-related-pests/"
           }
         ],
-        "cach_dung": "Phun lên lá và nụ; lặp lại theo nhãn"
+        "cach_dung": "Phun lên lá và nụ; lặp lại theo nhãn",
+        "an_toan": [
+          {
+            "ten": "Spinosad",
+            "cau": "Dạ thuốc này độc với ong nên anh/chị không phun lúc cây đang ra hoa hay nơi ong kiếm ăn, và để lá khô hẳn rồi mới đem cây vào nhà ạ. Anh/chị đeo găng, khẩu trang khi pha, để xa trẻ nhỏ và vật nuôi, rửa tay sạch sau khi làm ạ."
+          }
+        ]
       },
       {
         "van_de": "Đốm lá vi khuẩn; làm chậm thối nhũn",
@@ -405,7 +509,13 @@
             "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
           }
         ],
-        "cach_dung": "Phun theo nhãn; chỉ làm chậm lây, không chữa khỏi"
+        "cach_dung": "Phun theo nhãn; chỉ làm chậm lây, không chữa khỏi",
+        "an_toan": [
+          {
+            "ten": "Gốc đồng",
+            "cau": "Dạ thuốc này rất độc với cá nên anh/chị không phun gần hồ cá và không đổ ra cống ạ. Thú cưng mà nuốt phải có thể nguy hiểm, nên anh/chị để xa và đeo găng, kính khi pha ạ."
+          }
+        ]
       },
       {
         "van_de": "Đốm lá vi khuẩn (phòng)",
@@ -424,7 +534,13 @@
             "link": "https://edis.ifas.ufl.edu/publication/PP286"
           }
         ],
-        "cach_dung": "Phun theo nhãn"
+        "cach_dung": "Phun theo nhãn",
+        "an_toan": [
+          {
+            "ten": "Bacillus subtilis",
+            "cau": "Dạ khi pha anh/chị tránh hít bụi thuốc ạ. Anh/chị không phun nơi ong đang kiếm ăn ạ."
+          }
+        ]
       },
       {
         "van_de": "Đốm lá vi khuẩn, thán thư",
@@ -442,7 +558,13 @@
             "link": "https://edis.ifas.ufl.edu/publication/PP286"
           }
         ],
-        "cach_dung": "Phun theo nhãn"
+        "cach_dung": "Phun theo nhãn",
+        "an_toan": [
+          {
+            "ten": "Mancozeb",
+            "cau": "Dạ thuốc này có thể gây dị ứng da ở một số người nên anh/chị đeo găng, khẩu trang khi pha, để xa trẻ nhỏ và vật nuôi, rửa tay sạch sau khi làm ạ."
+          }
+        ]
       },
       {
         "van_de": "Đốm lá do nấm",
@@ -460,7 +582,13 @@
             "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
           }
         ],
-        "cach_dung": "Phun theo nhãn"
+        "cach_dung": "Phun theo nhãn",
+        "an_toan": [
+          {
+            "ten": "Chlorothalonil",
+            "cau": "Dạ thuốc này có thể làm kích ứng mắt, da và rất độc với cá nên anh/chị đeo găng, kính khi pha, không phun gần hồ cá và không đổ ra cống ạ."
+          }
+        ]
       },
       {
         "van_de": "Đốm lá Myrothecium",
@@ -478,7 +606,13 @@
             "link": "https://edis.ifas.ufl.edu/publication/PP286"
           }
         ],
-        "cach_dung": "Phun theo nhãn"
+        "cach_dung": "Phun theo nhãn",
+        "an_toan": [
+          {
+            "ten": "Fludioxonil",
+            "cau": "Dạ thuốc này rất độc với sinh vật dưới nước nên anh/chị không phun gần hồ cá và không đổ ra cống ạ. Anh/chị đeo găng khi pha, để xa trẻ nhỏ và vật nuôi ạ."
+          }
+        ]
       },
       {
         "van_de": "Thối rễ do Phytophthora",
@@ -511,7 +645,25 @@
             "link": "https://edis.ifas.ufl.edu/publication/PP286"
           }
         ],
-        "cach_dung": "Dùng theo nhãn, sau khi đã cắt rễ thối và thay giá thể"
+        "cach_dung": "Dùng theo nhãn, sau khi đã cắt rễ thối và thay giá thể",
+        "an_toan": [
+          {
+            "ten": "Metalaxyl / Metalaxyl-M",
+            "cau": "Dạ thuốc này có thể làm kích ứng mắt ở mức vừa nên anh/chị đeo găng và kính khi pha, để xa trẻ nhỏ và vật nuôi, rửa tay sạch sau khi làm ạ."
+          },
+          {
+            "ten": "Fosetyl-aluminium",
+            "cau": "Dạ thuốc này độc với cá nên anh/chị không phun gần hồ cá và không đổ ra cống ạ. Anh/chị đeo găng, khẩu trang khi pha và để vật nuôi tránh xa cho tới khi cây khô ạ."
+          },
+          {
+            "ten": "Phosphorous acid",
+            "cau": "Dạ khi xử lý anh/chị đeo găng tay, để xa trẻ nhỏ và vật nuôi, rửa tay sạch sau khi làm ạ."
+          },
+          {
+            "ten": "Dimethomorph",
+            "cau": "Dạ thuốc này độc với sinh vật dưới nước nên anh/chị không phun gần hồ cá và không đổ ra cống ạ. Anh/chị đeo găng khi pha, để xa trẻ nhỏ và vật nuôi ạ."
+          }
+        ]
       }
     ],
     "nguon_tt": [
