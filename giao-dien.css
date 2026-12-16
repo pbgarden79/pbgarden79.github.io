@@ -37,6 +37,8 @@ label.tich input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
 .anh-cay img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: #e5f4e4; border: 1.5px solid var(--vien); }
 .anh-cay figcaption { margin-top: 4px; font-size: 11px; line-height: 1.4; }
 .lien-he { margin-top: 12px; }
+/* L1 17/12: Fanpage · Instagram – vùng chạm ≥ 44px (chữ, màu giữ nguyên) */
+.lien-he .nho a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 6px; }
 .sau-ban { border-left: 4px solid var(--xanh); }
 .sao { display: flex; gap: 4px; margin: 6px 0; }
 .sao button { background: none; border: 0; font-size: 34px; line-height: 1; color: #e0a100; padding: 2px 4px; cursor: pointer; }
