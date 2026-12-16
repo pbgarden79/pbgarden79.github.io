@@ -79,9 +79,11 @@ function theThuVien(conHan) {
         h('div', { class: 'tva-chip' }, m && m.thang ? h('span', {}, '🗓️ ' + m.thang) : '', h('span', {}, '⏱️ ' + phutChu(tvPhut(b, gt))), soBuoc ? h('span', {}, buocChu(soBuoc)) : ''));
       vung.replaceChildren(h('div', { class: 'tv3-bai tva-bai c-vao-phai ' + tvNhom(b, m) }, dau,
         gt ? h('p', { class: 'tva-gtb' }, ...tvChu(gt)) : '',
-        soBuoc ? h('ol', { class: 'tva-buoc' }, ...buoc.map((s, i) => h('li', {}, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, s.ic || '🌿'),
-          h('span', {}, h('i', {}, (i + 1) + '.'), ...tvChu(s.chu))))) : '',
-        ...(b.phan || []).flatMap(p => tvPhan(p, kt, sb, mo, cc.khoa)),
+        // 1216e Mẫu 2 (anh duyệt 16/12): bước và phần thành số tròn 1-2-3; thiếu hàm mới thì vẽ như cũ
+        soBuoc ? (typeof tvM2Buoc === 'function' ? tvM2Buoc(buoc) : h('ol', { class: 'tva-buoc' }, ...buoc.map((s, i) => h('li', {}, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, s.ic || '🌿'),
+          h('span', {}, h('i', {}, (i + 1) + '.'), ...tvChu(s.chu)))))) : '',
+        ...(typeof tvM2Phan === 'function' ? (b.phan || []).map((p, i) => tvM2Phan(p, soBuoc + i + 1, kt, sb, mo, cc.khoa))
+          : (b.phan || []).flatMap(p => tvPhan(p, kt, sb, mo, cc.khoa))),
         tvNguonGap(b, m, cc),
         nutKe));
       tvLenDau(the);
@@ -308,7 +310,46 @@ function tvsbThe(x, nhanTri, nhanNguon) {
 function tvsbAnToan(r) {
   const ds = (r && r.an_toan) || [];
   if (!ds.length) return '';
-  return h('div', { class: 'tv-canhbao' }, ...ds.map(a => h('p', { class: 'tvsb-dong' }, h('strong', {}, a.ten + ': '), a.cau)));
+  return h('div', { class: 'tv-canhbao tv-at', role: 'note' }, ...ds.map(a => h('p', { class: 'tvsb-dong' }, h('strong', {}, a.ten + ': '), a.cau))); // 1216e: nền vàng ⚠, không thêm chữ
+}
+
+// ───────────── 1216e Mẫu 2 "trực quan" (anh duyệt 16/12/2026, NHAP_CHU_MOI.md A2/A4/B; tiền tố tvm2-, tvho-) ─────────────
+/** Một ý dạng thẻ; ý { chu, sao: true } = khung vàng ⭐ (ý quan trọng); { chu, con } giữ danh sách con. */
+function tvM2Y(y) {
+  if (typeof y === 'string') return h('div', { class: 'tvm2-y' }, ...tvChu(y));
+  return h('div', { class: 'tvm2-y' + (y && y.sao ? ' tvm2-sao' : '') }, ...tvChu(y && y.chu), y && y.con ? tvDanhSach(y.con) : '');
+}
+/** Bài có bước: mỗi bước = số tròn + thẻ có biểu tượng sẵn của bước (phóng to) + câu giữ nguyên. */
+function tvM2Buoc(buoc) {
+  return h('ol', { class: 'tvm2-ds' }, ...buoc.map((s, i) => h('li', { class: 'tvm2-b' }, h('span', { class: 'tvm2-so', 'aria-hidden': 'true' }, String(i + 1)),
+    h('div', { class: 'tvm2-y tvm2-yb' }, s.ic ? h('span', { class: 'tvm2-ic tva-ic', 'aria-hidden': 'true' }, s.ic) : '', h('span', {}, ...tvChu(s.chu))))));
+}
+/** Một phần của bài = 1 số tròn; có tiêu đề sẵn thì dùng đúng tiêu đề, không có thì chỉ số. Ý thành thẻ, khối dữ liệu vẽ như cũ. */
+function tvM2Phan(p, so, kt, sb, mo, khoa) {
+  const con = tvPhan(Object.assign({}, p, { tieu_de: '', y: null }), kt, sb, mo, khoa);
+  return h('section', { class: 'tvm2-b' }, h('span', { class: 'tvm2-so', 'aria-hidden': 'true' }, String(so)),
+    p.tieu_de ? h('h4', { class: 'tvm2-tieu' }, p.tieu_de) : h('div', { class: 'tvm2-tieu tvm2-trong' }),
+    p.hinh && p.hinh.length ? h('div', { class: 'tvm2-hinh' }, ...p.hinh.map(x => h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, x)), h('small', {}, 'hình minh họa')) : '',
+    ...(p.y || []).map(tvM2Y), ...con);
+}
+/** Bảng họ cây thành thẻ dọc: ô quê gốc (biểu tượng địa cầu theo châu, ảnh thật thêm sau), quê ngoài tự nhiên, kiểu sống A–D. Chữ lấy nguyên kien-thuc.json. */
+function tvHoThe(kt) {
+  const KS = {}; (kt.kieu_song || []).forEach(k => { KS[k.ma] = k; });
+  const cot = kt.ho.cot || [];
+  const qua = s => [/Mỹ/.test(s) && '🌎', /Phi/.test(s) && '🌍', /(Á|Úc|Thái Bình Dương|Đài Loan|Hải Nam|Vân Nam)/.test(s) && '🌏'].filter(Boolean);
+  const chuGiai = (kt.kieu_song || []).length ? h('div', { class: 'tvho-cg' }, ...kt.kieu_song.map(k => h('div', {}, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, k.bieu_tuong), h('span', {}, k.ten)))) : '';
+  return h('div', { class: 'tvho' }, chuGiai, ...kt.ho.hang.map(([ho, tb, que, ks]) => {
+    ks = String(ks || '');
+    const ma = [...new Set(ks.split('(')[0].match(/\b[A-D]\b/g) || [])], ghi = (ks.match(/\((.+)\)/) || [])[1];
+    const dc = qua(String(que || ''));
+    return h('div', { class: 'tvho-the' },
+      h('div', { class: 'tvho-anh', 'aria-hidden': 'true' }, ...(dc.length ? dc : ['🌏']).map(x => h('span', { class: 'tva-ic' }, x))),
+      h('div', { class: 'tvho-noi' }, h('h5', {}, ...tvChu(ho)), h('p', { class: 'tvho-tb' }, ...tvChu(tb)),
+        h('div', { class: 'tvho-hang' }, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, '📍'), h('div', {}, h('small', {}, ...tvChu(cot[2] || '')), h('span', {}, ...tvChu(que)))),
+        h('div', { class: 'tvho-hang' }, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, (KS[ma[0]] || {}).bieu_tuong || '🌿'),
+          h('div', {}, h('small', {}, ...tvChu(cot[3] || '')), ...ma.map(m => h('b', { class: 'tvho-ks' }, ((KS[m] || {}).bieu_tuong || '') + ' ' + m)),
+            ghi ? h('span', { class: 'tvho-ghi' }, ghi) : ''))));
+  }));
 }
 
 /** Bài sâu bệnh. mo = còn hạn nâng cao / có gói: phần thuốc chỉ mở khi mo; câu cảnh báo LUÔN hiện đầu phần thuốc. */
@@ -375,7 +416,7 @@ function tvPhan(p, kt, sb, mo, khoa) {
   else if (p.du_lieu === 'cham_kieu_song' && ks.length) {
     const cot = ks.map(k => k.bieu_tuong + ' ' + k.ten.split('(')[0].trim());
     ra.push(tvBang(['Yếu tố'].concat(cot), (kt.cham_cot || []).map(([kh, ten]) => [ten].concat(ks.map(k => (k.cham || {})[kh] || '')))));
-  } else if (p.du_lieu === 'ho' && kt && kt.ho) ra.push(tvBang(kt.ho.cot, kt.ho.hang));
+  } else if (p.du_lieu === 'ho' && kt && kt.ho) ra.push(typeof tvHoThe === 'function' ? tvHoThe(kt) : tvBang(kt.ho.cot, kt.ho.hang)); // 1216e: thẻ dọc
   else if (p.du_lieu === 'hinh_4_tang') ra.push(tvHinhTang(ks));
   else if (p.du_lieu === 'vung' && kt && kt.vung) ra.push(tvVung(kt.vung));
   else if (p.du_lieu === 'sau_benh') ra.push(...tvSauBenh(sb, mo, khoa));
@@ -586,6 +627,38 @@ function thuVienKieu() {
     + '@keyframes tvaQuay{to{transform:rotate(360deg)}}@keyframes tvaGio{0%{transform:translateX(0);opacity:0}30%{opacity:1}100%{transform:translateX(320%);opacity:0}}@keyframes tvaLac{50%{rotate:6deg}}'
     // máy bật "giảm chuyển động": trời đứng yên (giọt mưa, gió vẫn hiện tại chỗ), không nhấp nháy
     + '@media (prefers-reduced-motion:reduce){.tva-canh *,.tva-dau .tva-to{animation:none!important}.tva-canh .giot{transform:translateY(var(--y,80px))}.tva-canh .gio{opacity:.9;transform:translateX(120%)}.tva-khoa.sang{animation:none;border-color:#d9a21b}}'
-    + '.tv3-bai.c-vao-phai{animation:ctVaoPhai 340ms var(--dc-ra) backwards}.tv3 .c-vao-trai{animation:ctVaoTrai 340ms var(--dc-ra) backwards}';
+    + '.tv3-bai.c-vao-phai{animation:ctVaoPhai 340ms var(--dc-ra) backwards}.tv3 .c-vao-trai{animation:ctVaoTrai 340ms var(--dc-ra) backwards}'
+    // ── 1216e Mẫu 2 (màu theo HE_THONG_THIET_KE.md: xanh rừng #0E5A2C, chồi #7CCB55, viền #E8E4D8, nền xanh nhạt #EDF5E8, vàng "sắp tới hạn" #B26200/#FDF0D8) ──
+    + '.tvm2-ds{list-style:none;margin:10px 0 0;padding:0}'
+    + '.tvm2-b{position:relative;padding:0 0 4px 56px;margin:14px 0 0;min-width:0}'
+    + '.tvm2-b::before{content:"";position:absolute;left:21px;top:46px;bottom:-14px;width:3px;border-radius:2px;background:repeating-linear-gradient(#7CCB55 0 6px,transparent 6px 12px)}'
+    + '.tvm2-ds>.tvm2-b:last-child::before,section.tvm2-b:last-of-type::before{display:none}'
+    + '.tvm2-so{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0E5A2C;color:#fff;font-weight:800;font-size:18px;box-shadow:0 0 0 4px var(--pb-kem,#FBF8F1)}'
+    + '.thu-vien .tvm2-tieu{margin:0 0 6px;min-height:44px;display:flex;align-items:center;font-size:18px;line-height:1.3;font-weight:800;color:#0E5A2C}'
+    + '.tvm2-tieu.tvm2-trong{min-height:0;height:4px;margin:0}'
+    + '.tvm2-hinh{position:relative;height:112px;border-radius:18px;background:#EDF5E8;display:flex;align-items:center;justify-content:center;gap:12px;font-size:48px;margin:0 0 8px;overflow:hidden}'
+    + '.tvm2-hinh small{position:absolute;right:10px;bottom:6px;font-size:13px;color:#45564A}'
+    + '.tvm2-y{background:#fff;border:1px solid #E8E4D8;border-radius:16px;padding:12px 14px;margin:0 0 8px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}'
+    + '.tvm2-y strong{color:#0E5A2C}.tvm2-y ul.tv-ds{margin:6px 0 0}'
+    + '.tvm2-y.tvm2-sao{background:#FDF0D8;border:2px solid #B26200}.tvm2-y.tvm2-sao::before{content:"⭐";float:right;font-size:20px;margin:0 0 4px 8px}'
+    + '.tvm2-yb{display:flex;gap:12px;align-items:center}.tvm2-yb>span:last-child{min-width:0}'
+    + '.tvm2-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:var(--tb,#EDF5E8)}'
+    + '.tvm2-b .tv-khoi,.tvm2-b .tv-fig,.tvm2-b .tv-vung,.tvm2-b .tv-bang{margin-top:4px}'
+    // cảnh báo an toàn thuốc nền vàng ⚠ (không thêm chữ)
+    + '.thu-vien .tv-canhbao.tv-at{position:relative;margin:12px 0 4px;padding:12px 14px 12px 50px;background:#FDF0D8;border:2px solid #B26200;border-radius:14px}'
+    + '.thu-vien .tv-at::before{content:"⚠️";position:absolute;left:14px;top:10px;font-size:22px;line-height:1.2}'
+    + '.thu-vien .tv-at .tvsb-dong{font-size:15px;color:#1C2A1F}'
+    // thẻ họ cây dọc
+    + '.tvho-cg{display:grid;gap:8px;margin:6px 0 4px}.tvho-cg>div{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:14px;background:#fff;border:1px solid #E8E4D8;font-size:15px;line-height:1.35;color:#45564A}'
+    + '.tvho-cg .tva-ic{font-size:22px}'
+    + '.tvho-the{background:#fff;border:1px solid #E8E4D8;border-radius:20px;margin:12px 0 0;overflow:hidden;box-shadow:0 2px 10px rgba(14,90,44,.07)}'
+    + '.tvho-anh{height:96px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:44px;background:repeating-linear-gradient(135deg,#EDF5E8 0 14px,#E3F2E1 14px 28px);border-bottom:1px dashed #7CCB55}'
+    + '.tvho-noi{padding:14px 16px 16px}.thu-vien .tvho-noi h5{margin:0;font-size:18px;line-height:1.3;color:#0E5A2C}'
+    + '.tvho-tb{margin:4px 0 8px;font-size:16px;line-height:1.45;color:#45564A}'
+    + '.tvho-hang{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:16px;line-height:1.45}'
+    + '.tvho-hang>.tva-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#EDF5E8}'
+    + '.tvho-hang>div{min-width:0;overflow-wrap:anywhere}.tvho-hang small{display:block;font-size:13px;font-weight:700;color:#45564A}'
+    + '.tvho-ks{display:inline-flex;align-items:center;min-height:32px;padding:2px 10px;margin:4px 6px 0 0;border-radius:999px;background:#EDF5E8;color:#0E5A2C;font-weight:800}'
+    + '.tvho-ghi{display:block;margin-top:4px;color:#45564A}';
   document.head.append(s);
 }
