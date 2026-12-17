@@ -177,9 +177,9 @@ function _manDangNhapChu() {
   st.textContent = '.thanh-chu{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;max-width:560px;margin:8px auto 0;padding:6px 10px;'
     + 'background:#fff8e1;border:1px solid #f0d58a;border-radius:12px;font-size:13px;color:#6b4e00}'
     + '.thanh-chu span{flex:1 1 auto;font-weight:700}.thanh-chu.xem{background:#e8f1fb;border-color:#b5cdea;color:#1f4a78}'
-    + '.thanh-chu button{background:#fff;border:1px solid currentColor;border-radius:9px;padding:4px 9px;font:inherit;font-size:12px;color:inherit;cursor:pointer}'
+    + '.thanh-chu button{background:#fff;border:1px solid currentColor;border-radius:9px;padding:4px 9px;min-height:44px;font:inherit;font-size:12px;color:inherit;cursor:pointer}'
     + '.ds-cay-chu{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}.ds-cay-chu[hidden]{display:none}'
-    + '.ds-cay-chu a{background:#fff;border:1px solid currentColor;border-radius:14px;padding:4px 10px;color:inherit;text-decoration:none}'
+    + '.ds-cay-chu a{background:#fff;border:1px solid currentColor;border-radius:14px;padding:4px 10px;min-height:44px;display:inline-flex;align-items:center;color:inherit;text-decoration:none}'
     + '.ds-cay-chu a.dang{font-weight:700;background:#fdf0d8}'
     + '.vo-chu{max-width:560px;margin:0 auto;padding:8px 16px 24px}'
     + '.vo-chu input[type=email],.vo-chu input[type=password]{display:block;width:100%;margin-top:4px;padding:11px 12px;font-size:16px;border:1px solid #c9d4c4;border-radius:10px}';
