@@ -1377,3 +1377,15 @@ html.tc-tvm-khoa, html.tc-tvm-khoa body { overflow: hidden; }
 .tc-tvm .tva-troi > h3 { display: none; } /* tiêu đề đã có ở thanh trên */
 .tc-tvm .tva-lui { display: none; } /* PA1 anh chọn 15/12: chỉ giữ "‹ Quay lại" ở thanh trên */
 @media (prefers-reduced-motion: reduce) { .tc-tvm, .tc-tvm.mo { transition: none; } }
+
+/* ── 17/12/2026 L1 đợt 2: vùng chạm ≥ 44px (bộ kiểm tự động báo 25 mục). Chỉ min-height/padding/viền trong suốt; không đổi màu, chữ. ── */
+.tm-xem { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; border: 0 solid transparent; border-block-width: 3px; background-clip: padding-box; }
+.vd-nut { min-height: 44px; }
+.tc-chip.mt-chip-doi { min-height: 44px; border-block: 5.5px solid transparent; background-clip: padding-box; }
+.tc-a-quet button.tc-a-go { min-height: 44px; }
+.tc-mua a { min-height: 44px; box-sizing: border-box; border-block: 5px solid transparent; background-clip: padding-box; }
+.hang-nut > .nut { min-height: 44px; }
+.vdt-moi .vdt-moi-d .nut { min-height: 44px; }
+.ht-nguon-ct > summary { display: flex; align-items: center; min-height: 44px; }
+label.tich { min-height: 44px; box-sizing: border-box; padding: 12px 0; }
+figcaption a, .cq-ghi a { display: inline-block; padding: 15px 0; margin: -15px 0; } /* link ghi công ảnh: vùng chạm lớn hơn chữ, bố cục không đổi */
