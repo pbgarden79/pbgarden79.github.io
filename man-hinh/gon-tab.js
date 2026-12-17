@@ -212,7 +212,7 @@ function gonThem(vung, nd, ma, han, conHan) {
       const dongNk = hangDs('sach', tenM('nk'), '', () => moMuc('nk'));
       cuaToi.push(dongNk);
       Promise.all([nkChu(), nkDuLieu(false)]).then(([C, D]) => {
-        dongNk._phu.textContent = D && D.so_lan > 0 ? 'Đã kiểm tra nước ' + D.so_lan + ' lần, đúng hẹn ' + D.dung_hen + ' lần' : C.the.chua_co;
+        dongNk._phu.textContent = D && D.so_lan > 0 ? 'Đã kiểm tra nước ' + D.so_lan + ' lần, đúng hẹn ' + D.dung_hen + ' lần' : C.the.chua_co;
         dongNk._phu.hidden = !dongNk._phu.textContent;
       }).catch(() => {});
     }

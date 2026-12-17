@@ -9,7 +9,7 @@ function manHinhKichHoat(nd, khiXong) {
   const uuDai = h('input', { type: 'checkbox' });
   const bao = h('p', { class: 'bao', role: 'alert' });
   const nut = h('button', { class: 'nut' }, 'Mở phần nâng cao');
-  const tieuDe = h('h3', {}, '🔓 Mở phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày');
+  const tieuDe = h('h3', {}, '🔓 Mở phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày'); // 17/12: số + "ngày" không bị ngắt dòng
   const MO_TA = 'Dạ phần nâng cao có: nhắc lịch kiểm tra nước, nhật ký cây, gửi ảnh nhờ shop xem bệnh, ưu đãi thành viên ạ.'; // anh duyệt 03/12/2026
   const moTa = h('p', { class: 'nho' }, MO_TA);
   // 1214f (N2, anh duyệt 14/12/2026): cạnh ô tích chỉ 1 câu ngắn; "Xem đầy đủ" (ngoài label, không tự tích ô) mở toàn văn dong-y.md
@@ -29,7 +29,7 @@ function manHinhKichHoat(nd, khiXong) {
 
   const veChe = () => {
     bao.textContent = '';
-    tieuDe.textContent = khoiPhuc ? '🔁 Khôi phục trên máy này' : '🔓 Mở phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày';
+    tieuDe.textContent = khoiPhuc ? '🔁 Khôi phục trên máy này' : '🔓 Mở phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày';
     moTa.textContent = khoiPhuc
       ? 'Dạ nếu anh/chị đã kích hoạt rồi mà đổi máy, đổi trình duyệt hoặc lâu ngày không mở nên trang hỏi lại, anh/chị nhập đúng số điện thoại và mã trên thẻ để mở lại ạ. Hạn dùng vẫn giữ nguyên.'
       : MO_TA;
