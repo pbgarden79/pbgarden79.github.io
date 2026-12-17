@@ -7,8 +7,15 @@
 
 let _nkChu = null, _nkDL = null, _nkLang = null;
 const nkThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));
+/** Giữ số và đơn vị liền nhau (dấu cách không ngắt U+00A0) trong mọi chữ của file: "Đúng hẹn 3 lần", "đúng hẹn {d} lần" không rớt "lần" xuống dòng (18/12/2026, lỗi Android khổ 360). Không đổi chữ nhìn thấy. */
+function nkNoiLien(v) {
+  if (typeof v === 'string') return v.replace(/(\d|\{\w+\}) (ngày|giờ|phút|lần|cây)(?![\p{L}])/gu, '$1 $2');
+  if (Array.isArray(v)) return v.map(nkNoiLien);
+  if (v && typeof v === 'object') { const o = {}; Object.keys(v).forEach(k => { o[k] = nkNoiLien(v[k]); }); return o; }
+  return v;
+}
 function nkChu() {
-  if (!_nkChu) _nkChu = fetch('/noi-dung/nhat-ky-cham.json', { cache: 'no-cache' }).then(r => r.json());
+  if (!_nkChu) _nkChu = fetch('/noi-dung/nhat-ky-cham.json', { cache: 'no-cache' }).then(r => r.json()).then(nkNoiLien);
   return _nkChu;
 }
 /** Nhật ký của khách: { so_lan, dung_hen, chuoi, chuoi_max, moc[{ma, ngay}] } (null nếu chưa đăng nhập/lỗi). moi = đọc lại từ máy chủ. */

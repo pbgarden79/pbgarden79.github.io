@@ -545,7 +545,7 @@ function thuVienKieu() {
     + '.thu-vien details.tvsb-ng>summary::-webkit-details-marker{display:none}'
     + '.thu-vien details.tvsb-ng>summary{display:inline-flex;min-height:44px}.thu-vien details.tvsb-ng>summary::after{margin-left:2px}'
     + '.thu-vien ul.tvsb-ng-ds{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45}'
-    + '.thu-vien ul.tvsb-ng-ds li{margin:3px 0;overflow-wrap:anywhere}'
+    + '.thu-vien ul.tvsb-ng-ds li{margin:3px 0;overflow-wrap:anywhere}.thu-vien ul.tvsb-ng-ds li a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:3px 0}'
     + '.thu-vien .tvsb-tt{margin:8px 0;font-size:13.5px}'
     + '.thu-vien .tv-sb-nd{margin-top:8px}'
     + '.thu-vien.tv-sb{margin-top:10px}'
@@ -601,7 +601,7 @@ function thuVienKieu() {
     + '.tva .tva-nguon>summary::-webkit-details-marker{display:none}.tva .tva-nguon>summary::after{display:none;content:none}'
     + '.tva-nguon summary small{font-weight:600;color:var(--pb-chu-phu,#6a786c)}'
     + '.tva-nguon summary i{margin-left:auto;font-style:normal;font-size:22px;transition:transform .2s}.tva-nguon[open] summary i{transform:rotate(90deg)}'
-    + '.tva-nguon ul{margin:0;padding:0 14px 10px 30px;font-size:13.5px;line-height:1.5}.tva-nguon li{margin:4px 0;overflow-wrap:anywhere}.tva-nguon a{color:var(--xanh)}'
+    + '.tva-nguon ul{margin:0;padding:0 14px 10px 30px;font-size:13.5px;line-height:1.5}.tva-nguon li{margin:0;overflow-wrap:anywhere}.tva-nguon a{color:var(--xanh);display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:4px 0}'
     + '.tva-nguon p{margin:6px 14px 2px;font-size:13px;font-weight:700;color:var(--pb-chu-phu,#6a786c)}'
     // bài kế tiếp
     + '.tva-ke{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border-radius:18px;background:var(--xanh-dam);color:#fff;-webkit-tap-highlight-color:transparent}'
