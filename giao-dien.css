@@ -1389,3 +1389,93 @@ html.tc-tvm-khoa, html.tc-tvm-khoa body { overflow: hidden; }
 .ht-nguon-ct > summary { display: flex; align-items: center; min-height: 44px; }
 label.tich { min-height: 44px; box-sizing: border-box; padding: 12px 0; }
 figcaption a, .cq-ghi a { display: inline-block; padding: 15px 0; margin: -15px 0; } /* link ghi công ảnh: vùng chạm lớn hơn chữ, bố cục không đổi */
+
+/* ── HÔM NAY MỚI – PA2 lần 1 (anh duyệt 17/12/2026; man-hinh/hom-nay-pa2.js). Tiền tố pa2-. Chỉ dùng biến màu/cỡ chữ có sẵn, không thêm màu mới ── */
+.man-xanh.hm-dau.pa2-dau { padding-bottom: 70px; min-height: 0; }
+.man-than.hn-than.hm-than.pa2-than { margin-top: -52px; }
+.pa2-dai { all: unset; box-sizing: border-box; cursor: pointer; width: calc(100% - 24px); margin: 14px 12px 0; padding: 10px 10px; border-radius: 16px; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; align-items: center; gap: 8px; color: #fff; min-height: 48px; font-size: 14.5px; font-weight: 600; white-space: nowrap; -webkit-tap-highlight-color: transparent; position: relative; z-index: 1; }
+.pa2-dai .bt { background: none; color: #fff; width: 24px; height: 24px; }
+.pa2-dai .bt svg { width: 22px; height: 22px; }
+.pa2-dai b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.pa2-dai .pa2-ngay { margin-left: auto; display: flex; gap: 8px; }
+.pa2-dai .pa2-ngay span { display: inline-flex; gap: 4px; }
+.pa2-dai .pa2-am { display: inline-flex; align-items: center; gap: 4px; }
+.pa2-dai .pa2-am .bt { width: 20px; height: 20px; }
+.pa2-dai .pa2-am .bt svg { width: 18px; height: 18px; }
+.pa2-dai .pa2-mui { font-size: 20px; line-height: 1; opacity: .85; }
+.pa2-dai[aria-expanded="true"] .pa2-mui { transform: rotate(90deg); }
+.pa2-dai-nhac { margin: 10px 24px 0; color: #eaf6ec; font-size: var(--c-phu, 15px); line-height: 1.4; position: relative; z-index: 1; }
+.pa2-tt-vung > .pa2-dai-nhac:first-child { margin-top: 12px; }
+.pa2-mo { margin: 10px 12px 0; position: relative; z-index: 1; }
+.pa2-mo[hidden] { display: none; }
+.pa2-cay { padding: 14px; display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; }
+.pa2-anh { width: 92px; height: 92px; border-radius: 18px; overflow: hidden; background: var(--pb-nen-xanh, #e5f4e4); display: grid; place-items: center; font-size: 40px; }
+.pa2-anh img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pa2-anh .vl-anh { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.pa2-anh .vl-anh > span:first-child { font-size: 40px; }
+.pa2-cay h3 { font-size: 18px; line-height: 1.25; margin: 0 0 4px; font-weight: 800; }
+.pa2-ma { font-size: var(--c-nho, 13px); color: var(--nhat); margin-bottom: 6px; }
+.pa2-tt { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 12px; line-height: 1.3; font-size: 14px; font-weight: 700; background: var(--ok-nen); color: var(--ok); }
+.pa2-tt i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pa2-tt.sap { background: var(--sap-nen); color: var(--sap); }
+.pa2-tt.tre { background: var(--tre-nen); color: var(--tre); }
+.pa2-dem { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 15px; line-height: 1.3; color: var(--chu); }
+.pa2-vong { position: relative; flex: none; width: 44px; height: 44px; }
+.pa2-vong svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
+.pa2-vong circle { fill: none; stroke-width: 4; stroke-linecap: round; }
+.pa2-vong .nen { stroke: rgba(110,130,110,.25); }
+.pa2-vong .cung { stroke: #5fae3a; }
+.pa2-vong.sap .cung { stroke: #f0a63c; }
+.pa2-vong.tre .cung { stroke: #e0533d; }
+.pa2-vong.tre .nen { stroke: rgba(224,83,61,.3); }
+.pa2-vong b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; font-weight: 800; }
+.pa2-vong > .bt { position: absolute; inset: 0; margin: auto; background: none; width: auto; height: auto; color: var(--sap); display: grid; place-items: center; }
+.pa2-vong > .bt svg { transform: none; width: 22px; height: 22px; }
+.pa2-cay-nut { grid-column: 1 / -1; margin-top: 2px; }
+.pa2-cay-nut .ht-nut { margin: 0; font-family: inherit; }
+.pa2-cay-nut .bao:empty { display: none; }
+.pa2-cay-nut .bao { margin: 8px 0 0; }
+.pa2-nguon { grid-column: 1 / -1; margin: 0; }
+.pa2-lan { font-size: var(--c-nho, 13px); color: var(--nhat); margin: 8px 6px 0; }
+.pa2-vuon { margin-top: var(--q-k-the, 14px); }
+.pa2-vuon h3 { display: flex; justify-content: space-between; align-items: center; margin: 0 6px 8px; font-size: 16px; }
+.pa2-vuon h3 a { color: var(--pb-rung); text-decoration: none; font-size: 20px; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: flex-end; }
+.pa2-dai-cay { display: flex; gap: 10px; overflow-x: auto; padding: 0 2px 6px; }
+.pa2-o { flex: none; width: 132px; background: #fff; border-radius: 18px; box-shadow: var(--bong); padding: 10px; text-align: center; font-size: 14px; color: var(--chu); text-decoration: none; }
+.pa2-o .pa2-anh { width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; font-size: 26px; }
+.pa2-o .pa2-anh .vl-anh > span:first-child { font-size: 26px; }
+.pa2-o b { display: block; font-size: 14px; line-height: 1.25; min-height: 35px; }
+.pa2-o .pa2-tt { margin-top: 6px; font-size: 13px; padding: 3px 8px; white-space: nowrap; }
+.pa2-nc { display: flex; align-items: center; gap: 12px; margin-top: var(--q-k-the, 14px); padding: 14px; border-radius: var(--q-bo, 22px); background: linear-gradient(135deg, #fff4e2, #fdecd2); box-shadow: var(--bong); }
+.pa2-nc .pa2-vong { width: 52px; height: 52px; }
+.pa2-nc .pa2-vong .cung { stroke: #f0a63c; }
+.pa2-nc .pa2-vong .nen { stroke: rgba(240,166,60,.28); }
+.pa2-nc .pa2-vong b { font-size: 18px; line-height: 1; color: var(--sap); }
+.pa2-nc .pa2-vong b > span { display: flex; flex-direction: column; align-items: center; }
+.pa2-nc .pa2-vong b small { display: block; font-size: 10px; font-weight: 700; }
+.pa2-nc .pa2-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pa2-nc .pa2-tx-dau { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pa2-nc .pa2-tx b { font-size: 16px; white-space: nowrap; }
+.pa2-nc .pa2-tx > span { font-size: 15px; color: var(--nhat); line-height: 1.35; }
+.pa2-het { white-space: nowrap; }
+.pa2-nc .pa2-xem { flex: none; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 999px; background: #f26a1b; color: #fff; font-weight: 800; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: 0; font-family: inherit; cursor: pointer; }
+.pa2-nc.het { background: linear-gradient(135deg, #fff, #fdf0d8); }
+.pa2-hang { margin-top: var(--q-k-the, 14px); background: #fff; border-radius: var(--q-bo, 22px); box-shadow: var(--bong); padding: 0 14px; }
+.pa2-hang a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--vien); color: var(--chu); text-decoration: none; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.pa2-hang a:last-child { border-bottom: 0; }
+.pa2-hang .bt { width: 44px; height: 44px; border-radius: 14px; }
+.pa2-hang .bt svg { width: 24px; height: 24px; }
+.pa2-hang i { margin-left: auto; font-style: normal; font-size: 20px; color: #a9b4ab; }
+.pa2-trong { padding: 18px; text-align: center; }
+.pa2-trong p { margin: 0 0 12px; font-size: 16px; line-height: 1.45; }
+.pa2-hn .hm-than > .gt-goiy.hm-goiy { margin-top: 0; }
+.pa2-hang { margin-bottom: var(--q-k-the, 14px); }
+/* trang trí trời (hmTroi) dời lên góc phải trên, phía sau nút tỉnh, để không đè chữ lời chào và dải thời tiết (ảnh minh họa đã duyệt không có chỗ đè) */
+.pa2-dau .hm-mat { top: -16px; right: -6px; width: 70px; height: 70px; }
+.pa2-dau .hm-mat::before { inset: -30px; }
+.pa2-dau .hm-may { top: 0 !important; right: -34px !important; opacity: .4; }
+.pa2-dau .hm-may ~ .hm-may { display: none; }
+.pa2-dau .hm-trang { top: -4px; right: 10px; width: 46px; height: 46px; box-shadow: inset -11px 5px 0 0 #f3f0d8; }
+.pa2-dau .hm-trang::after { inset: -26px; }
+/* sửa lỗi có sẵn (bộ kiểm Android 360, chủ shop): "∞" ở vòng tab Thêm bị cắt đáy vì span overflow:hidden cao 34px cho chữ 34px */
+.tm-vong.vo-han b span { overflow: visible; line-height: 1.15; padding-bottom: 2px; }
