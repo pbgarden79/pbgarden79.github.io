@@ -51,5 +51,12 @@
     "toi_con": "Lần kiểm tra nước tới: {n} ngày nữa",
     "toi_tre": "Đã trễ kiểm tra nước {n} ngày",
     "xem_vuon": "Xem cả vườn ở tab Vườn"
+  },
+  "pa2": {
+    "_ghi_chu": "Chữ MỚI của tab Hôm nay bố cục PA2 (man-hinh/hom-nay-pa2.js). Anh duyệt nguyên văn 17/12/2026 (BAO_CAO_TUAN_PHIEN/duyet-chu-hom-nay-pa2-1712.md). {n} = số. \\u00a0 = khoảng trắng không ngắt, giữ 'kiểm tra nước' liền một dòng.",
+    "dem_con": "ngày nữa kiểm tra nước",
+    "dem_tre": "ngày trễ kiểm tra nước",
+    "lan_cuoi": "Lần chăm gần nhất: {n} ngày trước",
+    "lan_nay": "Lần chăm gần nhất: hôm nay"
   }
 }
