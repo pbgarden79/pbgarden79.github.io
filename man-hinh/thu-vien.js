@@ -337,6 +337,8 @@ function tvM2Phan(p, so, kt, sb, mo, khoa) {
 const TV_QUE_GOC = {
   my: { file: 'anh/que-goc/nam-my.webp', mo_ta: 'Rừng mưa Cuyabeno, Ecuador', cau: 'Ảnh minh họa: rừng mưa Cuyabeno, Ecuador. Ảnh: Fährtenleser, CC BY-SA 4.0' },
   dna: { file: 'anh/que-goc/dong-nam-a.webp', mo_ta: 'Rừng nhiệt đới ở đảo Koh Chang, Thái Lan', cau: 'Ảnh minh họa: rừng nhiệt đới ở đảo Koh Chang, Thái Lan. Ảnh: kallerna, CC BY-SA 4.0' },
+  cr: { file: 'anh/que-goc/costa-rica.webp', mo_ta: 'Rừng mưa ở Costa Rica', cau: 'Ảnh minh họa: rừng mưa ở Costa Rica. Ảnh: eflon, CC BY 2.0' },
+  br: { file: 'anh/que-goc/brazil.webp', mo_ta: 'Rừng ở Công viên bang Intervales, Brazil', cau: 'Ảnh minh họa: rừng ở Công viên bang Intervales, Brazil. Ảnh: Renato Gaiga, CC BY-SA 3.0' },
   phi: { file: 'anh/que-goc/nam-phi.webp', mo_ta: 'Rừng Dlinza ở KwaZulu-Natal, Nam Phi', cau: 'Ảnh minh họa: rừng Dlinza ở KwaZulu-Natal, Nam Phi. Ảnh: Bernard Dupont, CC BY-SA 2.0' },
   dl: { file: 'anh/que-goc/dai-loan.webp', mo_ta: 'Đài Loan', cau: 'Ảnh minh họa: Đài Loan. Ảnh: Wentao, CC BY 2.0' },
   vn: { file: 'anh/que-goc/van-nam.webp', mo_ta: 'Cangshan, Đại Lý, Vân Nam, Trung Quốc', cau: 'Ảnh minh họa: Cangshan, Đại Lý, Vân Nam, Trung Quốc. Ảnh: SarahDepper, CC BY 2.0' }
@@ -344,6 +346,10 @@ const TV_QUE_GOC = {
 function tvQueGocAnh(ho, que) {
   try {
     que = String(que || '');
+    // 1218e: 7 họ quê Mỹ chia 3 ảnh xen kẽ (anh duyệt 18/12/2026) để 2 thẻ liền nhau không trùng ảnh; họ khác theo vùng đầu của cột quê
+    const HO = [[/Hoàng tinh|Hồ tiêu/, 'my'], [/Ráy|Thu hải đường|Dương xỉ/, 'cr'], [/Ô rô|Dứa/, 'br']];
+    const xep = HO.find(([re]) => re.test(String(ho || '')));
+    if (xep && typeof abAnh === 'function') return abAnh(TV_QUE_GOC[xep[1]], 'to');
     const KH = [['phi', /^\s*Nam Phi\s*$/], ['my', /Mỹ/], ['dna', /Đông Nam Á|châu Á/], ['dl', /Đài Loan/], ['vn', /Vân Nam/]];
     let ma = null, vt = 1e9;
     KH.forEach(([m, re]) => { const x = que.search(re); if (x >= 0 && x < vt) { vt = x; ma = m; } });
