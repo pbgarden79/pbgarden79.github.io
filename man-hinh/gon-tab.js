@@ -41,16 +41,31 @@ function gonGoiY(nd, ds, ma) {
 /** Tab Hôm nay (máy đã kích hoạt): đầu xanh + việc hôm nay + gợi ý (+ nhật ký chăm cây do app.js gọi nkGanHomNay ngay sau). */
 function gonHomNay(tab, nd, ma, conHan, theGiaHan) {
   gonKieu();
-  const hn = manHinhHomNay(nd, ma, conHan);
+  // PA2 lần 1 (anh duyệt 17/12/2026): bố cục mới ở man-hinh/hom-nay-pa2.js. Thiếu file đó hoặc lỗi → chạy bố cục cũ bên dưới. Bố cục mới bỏ dải vàng "hết hạn" ở đầu (thẻ Phần nâng cao đã ghi hết hạn).
+  let hn = null, moi = false;
+  if (typeof pa2ManHinh === 'function' && typeof pa2TheCay === 'function') { try { hn = pa2ManHinh(nd, ma, conHan); moi = !!hn; } catch (e) { hn = null; moi = false; } }
+  if (!hn) hn = manHinhHomNay(nd, ma, conHan);
   tab.append(hn);
   // 1214f (V5, anh duyệt 14/12/2026): hết hạn → dải mỏng ở đầu thân Hôm nay, bấm kéo tới thẻ gia hạn (#hom-nay/gia-han)
-  if (!conHan && nd.loiNhan && nd.loiNhan.het_han_dai) {
+  if (!moi && !conHan && nd.loiNhan && nd.loiNhan.het_han_dai) {
     const dai = h('a', { class: 'hh-dai', href: '#hom-nay/gia-han' }, nd.loiNhan.het_han_dai);
     dai.onclick = e => { if (location.hash === '#hom-nay/gia-han') { e.preventDefault(); const el = document.getElementById('gia-han'); if (el) el.scrollIntoView({ block: 'start' }); } };
     hn.before(dai); // trên đầu xanh (trong .hn-than thì thẻ Việc hôm nay đè lên)
   }
   if (typeof qtThe === 'function') tab.append(qtThe(nd, conHan)); // quà chăm cây (đang tắt: bat=false → không hiện)
   if (!conHan) tab.append(theGiaHan()); // hết hạn: thẻ gói vẫn nằm ở Hôm nay (nút "Xem cách gia hạn" kéo tới đây)
+}
+
+/** Tấm "Gói của tôi" (Xem gói) cho thẻ Phần nâng cao ở tab Hôm nay (PA2): cùng chữ/dòng gói với tab Thêm (goi.json). Trả true nếu đã mở tấm. */
+function gtMoGoi(nd) {
+  if (typeof tmTam !== 'function' || typeof tcTam !== 'function') return false;
+  const g = nd.goi || {}, chayThu = !!(g.chay_thu && g.chay_thu.bat && g.chay_thu.cau);
+  const dong = chayThu ? [h('p', {}, g.chay_thu.cau),
+    h('a', { class: 'ht-nut', href: nd.lienHe && nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 ' + (g.chay_thu.nut || 'Hỏi shop'), 'nut'))]
+    : [...['thang', 'nam'].filter(k => g[k]).map(k => h('div', { class: 'gt-goi-dong' }, h('b', {}, g[k].ten), h('span', {}, g[k].gia), h('small', {}, g[k].moi_ngay))),
+    h('a', { class: 'ht-nut vien', href: nd.lienHe && nd.lienHe.messenger, target: '_blank', rel: 'noopener' }, BTT('💬 Nhắn shop', 'nut'))];
+  tmTam(true, h('h3', {}, BTT('⭐ Gói của tôi')), h('div', { class: 'tm-noi' }, ...dong));
+  return true;
 }
 
 /** Một dòng của danh sách tab Thêm: biểu tượng + tên (+ mô tả) + "›"; bấm mới mở nội dung (tạo khi mở lần đầu, trừ khi ngay=true). */
@@ -115,6 +130,7 @@ function tmNhatKy(conHan) {
  *  Bấm ô → tấm đáy kéo lên (tcTam). Mọi mục cũ giữ nguyên chức năng. */
 function gonThem(vung, nd, ma, han, conHan) {
   gonKieu();
+  window.pbHanTab = han; // thẻ Phần nâng cao của Hôm nay (hom-nay-pa2.js) đọc hạn ở đây (gonThem chạy ngay sau gonHomNay, cùng lần vẽ)
   const tab = vung, lop = h('div', { class: 'ht-lop' });
   tab.append(lop);
   const coTam = typeof tcTam === 'function';
