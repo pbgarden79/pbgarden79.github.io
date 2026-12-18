@@ -1479,3 +1479,9 @@ figcaption a, .cq-ghi a { display: inline-block; padding: 15px 0; margin: -15px 
 .pa2-dau .hm-trang::after { inset: -26px; }
 /* sửa lỗi có sẵn (bộ kiểm Android 360, chủ shop): "∞" ở vòng tab Thêm bị cắt đáy vì span overflow:hidden cao 34px cho chữ 34px */
 .tm-vong.vo-han b span { overflow: visible; line-height: 1.15; padding-bottom: 2px; }
+/* Bước R (anh duyệt 18/12/2026): thẻ "Shop đã trả lời ảnh" ở Hôm nay mới thu gọn còn 1 dòng (chữ + nút cũ giữ nguyên) */
+.pa2-co > .vdt-moi:not([hidden]) { margin: 8px 0; padding: 4px 6px 4px 14px; gap: 4px; border-radius: 16px; }
+.pa2-co > .vdt-moi .vdt-moi-d p { font-size: 14px; line-height: 1.3; }
+.pa2-co > .vdt-moi .vdt-moi-d p b { font-weight: 700; }
+/* thẻ gợi ý theo ngày (details) đóng: ẩn hẳn phần nội dung (WebKit vẫn tính khung cho phần đang gập → bộ kiểm báo "bị thanh menu đè" khi thẻ này nằm cuối trang) */
+details.gt-goiy:not([open]) > .gt-noi { display: none; }
