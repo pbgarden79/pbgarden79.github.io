@@ -53,7 +53,32 @@ function gonHomNay(tab, nd, ma, conHan, theGiaHan) {
     hn.before(dai); // trên đầu xanh (trong .hn-than thì thẻ Việc hôm nay đè lên)
   }
   if (typeof qtThe === 'function') tab.append(qtThe(nd, conHan)); // quà chăm cây (đang tắt: bat=false → không hiện)
-  if (!conHan) tab.append(theGiaHan()); // hết hạn: thẻ gói vẫn nằm ở Hôm nay (nút "Xem cách gia hạn" kéo tới đây)
+  // Bước R (anh duyệt 18/12/2026): bố cục mới → thẻ gia hạn KHÔNG còn ở cuối Hôm nay; mọi nút "Xem gói / Xem cách gia hạn" (#hom-nay/gia-han,
+  // ở Hôm nay, Thêm, Cây có vấn đề?) mở tấm "Gói của tôi" chứa đúng thẻ gia hạn cũ (theGiaHan của app.js). Không có tấm → như cũ.
+  window._pbTheGiaHan = conHan ? null : theGiaHan;
+  if (typeof tcDongTam === 'function') tcDongTam(); // vẽ lại cả trang (vd vừa kích hoạt mã mới trong tấm gia hạn) → đóng tấm cũ cho khỏi đè trang mới
+  if (moi) tab.classList.add('pa2-co'); else tab.classList.remove('pa2-co');
+  const coTam = typeof tmTam === 'function' && typeof tcTam === 'function';
+  if (!conHan) {
+    if (moi && coTam) gtNgheGiaHan();
+    else tab.append(theGiaHan()); // hết hạn: thẻ gói nằm ở cuối Hôm nay (bố cục cũ)
+  }
+}
+
+/** Mở tấm "Gói của tôi" có thẻ gia hạn (khi hết hạn). Trả true nếu đã mở. */
+function gtMoGiaHan() {
+  const tao = window._pbTheGiaHan;
+  if (!tao || typeof tmTam !== 'function' || typeof tcTam !== 'function') return false;
+  if (document.querySelector('.tc-tam.mo .tm-noi #gia-han')) return true; // tấm đang MỞ (tấm đóng chỉ gỡ lớp 'mo', nội dung cũ còn trong DOM)
+  tmTam(true, h('h3', {}, BTT('⭐ Gói của tôi')), h('div', { class: 'tm-noi' }, tao()));
+  return true;
+}
+
+/** Nghe địa chỉ #hom-nay/gia-han (nút ở tab Thêm / Cây có vấn đề? / Hôm nay): chưa có thẻ gia hạn trên trang thì mở tấm. Đăng ký 1 lần. */
+function gtNgheGiaHan() {
+  const xem = () => { const el = document.getElementById('gia-han'); if (location.hash === '#hom-nay/gia-han' && window._pbTheGiaHan && (!el || el.closest('.tc-tam'))) gtMoGiaHan(); }; // thẻ cũ nằm trong tấm đã đóng thì vẫn mở lại
+  if (!window._pbNgheGiaHan) { window._pbNgheGiaHan = true; window.addEventListener('hashchange', () => setTimeout(xem, 0)); } // sau các listener khác (tấm tự đóng khi đổi địa chỉ)
+  setTimeout(xem, 300); // mở app thẳng vào #hom-nay/gia-han
 }
 
 /** Tấm "Gói của tôi" (Xem gói) cho thẻ Phần nâng cao ở tab Hôm nay (PA2): cùng chữ/dòng gói với tab Thêm (goi.json). Trả true nếu đã mở tấm. */
@@ -157,7 +182,7 @@ function gonThem(vung, nd, ma, han, conHan) {
   vong.innerHTML = '<svg viewBox="0 0 74 74" aria-hidden="true"><circle class="nen" cx="37" cy="37" r="32"/><circle class="day" cx="37" cy="37" r="32"/></svg><b><span>' + (voHan ? '∞' : Math.floor(Number(n) || 0) + '<small>ngày</small>') + '</span></b>';
   const nutGoi = conHan
     ? h('button', { type: 'button', class: 'tm-xem', onclick: moGoi }, 'Xem gói')
-    : h('a', { class: 'tm-xem', href: '#hom-nay/gia-han', onclick: e => { e.preventDefault(); location.hash = 'hom-nay/gia-han'; } }, 'Xem gói');
+    : h('a', { class: 'tm-xem', href: '#hom-nay/gia-han', onclick: e => { e.preventDefault(); if (typeof gtMoGiaHan === 'function' && gtMoGiaHan()) return; location.hash = 'hom-nay/gia-han'; } }, 'Xem gói'); // Bước R 18/12: mở tấm gia hạn ngay tại tab Thêm
   dau.append(h('h2', {}, 'Thêm'), h('div', { class: 'tm-goi' }, vong,
     h('div', {}, h('b', {}, 'Phần nâng cao'), h('span', {}, voHan ? 'Chế độ chủ shop · không giới hạn' : conHan ? 'Còn ' + n + ' ngày · dùng đến hết ' + ngayVN(han) : 'Đã hết hạn ngày ' + ngayVN(han))), nutGoi));
   if (typeof tcChieuSau === 'function' && dau.querySelector('[data-sau]')) tcChieuSau(dau);
@@ -235,7 +260,7 @@ function gonThem(vung, nd, ma, han, conHan) {
     if (M.tv.co) hangTV = true;
     than.append(...nhomDs('Cây của tôi', cuaToi),
       ...nhomDs(GT_CHU.nhom_nhac, ['lich', 'cai'].filter(k => M[k].co).map(mucDs)),
-      ...nhomDs(GT_CHU.nhom_shop, ['kham', 'tv', 'hoi', 'tim'].filter(k => M[k].co).map(mucDs)));
+      ...nhomDs(GT_CHU.nhom_shop, ['tv', 'hoi', 'tim'].filter(k => M[k].co).map(mucDs))); // Bước R 18/12: bỏ dòng Nhờ shop khám cây (đã có tab Cây có vấn đề?)
     than.append(h('div', { class: 'gt-bang gl-rieng' }, mucDs('rieng')));
     choCai();
   } else {
@@ -243,7 +268,7 @@ function gonThem(vung, nd, ma, han, conHan) {
     const dong = {};
     const lay = k => (dong[k] = gtDong(M[k].ic, tenM(k), () => M[k].tao(), k === 'cai', M[k].mau));
     const nhacDs = ['lich', 'cai'].filter(k => M[k].co).map(lay);
-    const shopDs = ['kham', 'tv', 'hoi', 'tim'].filter(k => M[k].co).map(lay);
+    const shopDs = ['tv', 'hoi', 'tim'].filter(k => M[k].co).map(lay); // Bước R 18/12
     than.append(h('p', { class: 'gt-nhom' }, GT_CHU.nhom_nhac), h('div', { class: 'gt-bang' }, ...nhacDs), h('p', { class: 'gt-nhom' }, GT_CHU.nhom_shop), h('div', { class: 'gt-bang' }, ...shopDs),
       h('div', { class: 'gt-bang', style: 'margin-top:14px' }, lay('rieng')));
     dong.cai.hidden = true; M.cai.dong = dong.cai; hangTV = dong.tv || null;

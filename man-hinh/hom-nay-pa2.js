@@ -1,6 +1,7 @@
 // TAB "HÔM NAY" BỐ CỤC MỚI – PA2, lần 1 (anh Duy duyệt 17/12/2026, xem DE_XUAT_TAB_HOM_NAY_PA2.md + BAO_CAO_TUAN_PHIEN\duyet-chu-hom-nay-pa2-1712.md).
 // Thứ tự: đầu xanh (lời chào + 1 dải thời tiết) → thẻ cây của khách (ảnh, tên, trạng thái, đếm ngày) + "Lần chăm gần nhất" → dải "Vườn của tôi" (nhiều cây)
-//   → thẻ "Phần nâng cao" → 3 nút nhanh (3 hàng dọc) → các thẻ cũ giữ nguyên thứ tự (gợi ý theo ngày, Mùa mưa, nhật ký chăm cây do nkGanHomNay nối vào .hn-than).
+//   → thẻ "Phần nâng cao" (chỉ khi còn ≤ 3 ngày / hết hạn) → gợi ý theo ngày.
+//   Bước R (anh duyệt 18/12/2026, BAO_CAO_TUAN_PHIEN\de-xuat-hom-nay-tao-bao-1812.md): bỏ 3 nút nhanh, thẻ Mùa mưa, thẻ Nhật ký chăm cây (nhat-ky-cham.js tự bỏ khi thấy .pa2-hn), thẻ gia hạn cuối trang (→ tấm "Gói của tôi", gon-tab.js gtMoGiaHan).
 // Gắn ở gon-tab.js → gonHomNay (có kiểm typeof + try: thiếu file này hoặc lỗi thì chạy bố cục cũ). Dùng lại hàm của hom-nay.js / vuon.js / vuon-luoi.js / nang-cao.js, không đổi chúng.
 // CHỮ MỚI duy nhất (3 dòng, noi-dung/hom-nay.json → "pa2", anh duyệt nguyên văn 17/12): M1 "{n} ngày nữa kiểm tra nước", M2 "{n} ngày trễ kiểm tra nước", M3 "Lần chăm gần nhất: {n} ngày trước" / "…: hôm nay". Mọi chữ khác = chữ đã duyệt.
 // Giữ chữ liền: khoảng trắng không ngắt (U+00A0) trong "kiểm tra nước", "Mùa mưa … hơn ạ.". Không lưu tên khách. Không gửi dữ liệu mới ra ngoài (thời tiết = hàm cũ của hom-nay.js).
@@ -72,27 +73,24 @@ function pa2DaiVuon(chu, luoi, ds) {
       h('span', { class: 'pa2-tt ' + x.s.mau }, h('i', {}), nhan(x))))));
 }
 
-/** Thẻ "Phần nâng cao" (chuyển từ tab Thêm lên, giữ chữ; tab Thêm không đổi). han đọc từ window.pbHanTab do gonThem đặt (cùng lần vẽ tab). */
+/** Thẻ "Phần nâng cao" (giữ chữ). han đọc từ window.pbHanTab do gonThem đặt (cùng lần vẽ tab).
+ *  Bước R (anh duyệt 18/12/2026): Hôm nay CHỈ hiện thẻ này khi còn ≤ 3 ngày hoặc đã hết hạn (đủ ngày thì chỉ ở tab Thêm). */
 function pa2TheNangCao(nd, conHan) {
   const han = window.pbHanTab; if (!han) return '';
   const n = conHan ? soNgayConLai(han) : 0, voHan = conHan && n > 3650;
+  if (conHan && n > 3) return '';
   const day = Math.max(0, Math.min(n, 7)) / 7;
   const giua = h('b', {}, h('span', {}, voHan ? '∞' : String(Math.floor(n)), h('small', {}, voHan ? '' : 'ngày')));
   const phu = voHan ? 'Chế độ chủ shop · không giới hạn' : conHan ? ['Còn ' + n + ' ngày · ', h('span', { class: 'pa2-het' }, 'dùng đến hết ' + ngayVN(han))] : 'Đã hết hạn ngày ' + ngayVN(han);
   const xem = conHan
     ? h('button', { class: 'pa2-xem', type: 'button', onclick: () => { try { if (typeof gtMoGoi === 'function') gtMoGoi(nd); } catch (e) { /* bỏ qua */ } } }, 'Xem gói')
-    : h('a', { class: 'pa2-xem', href: '#hom-nay/gia-han', onclick: e => { e.preventDefault(); location.hash = 'hom-nay/gia-han'; const el = document.getElementById('gia-han'); if (el) el.scrollIntoView({ block: 'start' }); } }, 'Xem gói');
+    : h('a', { class: 'pa2-xem', href: '#hom-nay/gia-han', onclick: e => { // Bước R: thẻ gia hạn nằm trong tấm "Gói của tôi" (gon-tab.js → gtMoGiaHan); thiếu hàm thì kéo tới thẻ cũ
+      e.preventDefault();
+      try { if (typeof gtMoGiaHan === 'function' && gtMoGiaHan()) return; } catch (x) { /* về cách cũ */ }
+      location.hash = 'hom-nay/gia-han'; const el = document.getElementById('gia-han'); if (el) el.scrollIntoView({ block: 'start' });
+    } }, 'Xem gói');
   return h('section', { class: 'pa2-nc hv-vao' + (conHan ? '' : ' het'), style: '--i:3' }, pa2Vong('', day, giua, 52, 24),
     h('div', { class: 'pa2-tx' }, h('div', { class: 'pa2-tx-dau' }, h('b', {}, 'Phần nâng cao'), xem), h('span', {}, ...(Array.isArray(phu) ? phu : [phu]))));
-}
-
-/** 3 nút nhanh, 3 hàng dọc (anh chọn 17/12): Nhờ shop khám cây · Hỏi shop · Cây có vấn đề? */
-function pa2BaNut(nd, ma, maCay) {
-  const vd = '#van-de' + (ma ? '/' + encodeURIComponent(ma) : '');
-  const ref = ma ? [ma, maCay].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200) : '';
-  const lh = nd.lienHe || {}, mess = lh.messenger ? (ref ? lh.messenger + (lh.messenger.includes('?') ? '&' : '?') + 'ref=' + encodeURIComponent(ref) : lh.messenger) : '#';
-  const hang = (ic, cam, chu, href, ngoai) => h('a', Object.assign({ href }, ngoai ? { target: '_blank', rel: 'noopener' } : {}), bt(ic, cam), h('span', {}, chu), h('i', { 'aria-hidden': 'true' }, '›'));
-  return h('nav', { class: 'pa2-hang hv-vao', style: '--i:4', 'aria-label': 'Nhờ shop' }, hang('kham', true, 'Nhờ shop khám cây', vd), hang('nhan', false, 'Hỏi shop', mess, true), hang('la', false, 'Cây có vấn đề?', vd));
 }
 
 /** Dải thời tiết 1 hàng (nhiệt độ · giọt nước + độ ẩm · 2 ngày tới · ›); bấm mở 5 ngày. Dùng hàm cũ layThoiTiet/tomTatThoiTiet của hom-nay.js. */
@@ -136,30 +134,15 @@ function pa2ManHinh(nd, ma, conHan) {
   if (typeof ctNut === 'function') dau.querySelector('.hm-tren').append(ctNut());
   dau.append(chao, tt);
   hmTroi(dau, '');
-  const theMua = () => {
-    if (!(typeof hdmTheMua === 'function' && (typeof ctLaKhanhHoa !== 'function' || ctLaKhanhHoa()))) return '';
-    return hdmTheMua();
-  };
-  const muaBox = h('div', { style: 'display:contents' });
-  // thẻ Mùa mưa vẽ trễ (hdmTheMua thay chỗ giữ sau khi tải xong) → theo dõi rồi giữ "hơn ạ." liền một dòng (anh duyệt 17/12: chỉ khoảng trắng không ngắt, không đổi chữ)
-  try {
-    const giuLien = () => { // chỉ khớp khoảng trắng THƯỜNG (U+0020): "\s" trong JS khớp cả U+00A0 → sẽ lặp vô tận với MutationObserver. Chỉ gán khi chữ thật sự đổi.
-      {
-        muaBox.querySelectorAll('.ht-ph').forEach(e => { if (e.children.length) return; const cu = e.textContent, moi = cu.replace(/hơn\u0020ạ\./, 'hơn\u00a0ạ.'); if (moi !== cu) e.textContent = moi; });
-        muaBox.querySelectorAll('.ht-xem').forEach(e => { if (e.children.length) return; const cu = e.textContent, moi = cu.replace(/\u0020›$/, '\u00a0›'); if (moi !== cu) e.textContent = moi; }); // "mùa ›" không rớt dấu › xuống dòng riêng (360)
-      }
-    };
-    if (typeof MutationObserver === 'function') new MutationObserver(giuLien).observe(muaBox, { childList: true, subtree: true });
-  } catch (e) { /* bỏ qua: chỉ mất khoảng trắng không ngắt */ }
+  // Bước R (anh duyệt 18/12/2026): bỏ thẻ Mùa mưa khỏi Hôm nay (bài 4 mùa còn ở tab Thêm; Hôm nay chỉ còn lời nhắc thời tiết)
   const viec = h('div', { style: 'display:contents' }), goiY = h('div', {});
-  vung.append(dau, h('div', { class: 'man-than hn-than hm-than pa2-than' }, viec, goiY, muaBox));
+  vung.append(dau, h('div', { class: 'man-than hn-than hm-than pa2-than' }, viec, goiY));
   if (typeof tcChieuSau === 'function') tcChieuSau(vung);
   Promise.all([hnChu(), typeof vlChu === 'function' ? vlChu() : Promise.resolve({})]).then(([chu, vc]) => {
     const gio = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
     const loiChao = String(gio < 11 ? chu.chao.sang : gio < 18 ? chu.chao.chieu : chu.chao.toi).replace(/\s*\p{Extended_Pictographic}️?\s*$/u, '');
     chao.append(h('p', {}, hnThu(homNay()) + ', ' + ngayVN(homNay())), h('h2', {}, loiChao));
     pa2ThoiTiet(chu, tt);
-    muaBox.append(theMua());
     const luoi = vc.luoi || {}, ct = vc.chi_tiet || {};
     const moi = Object.assign({}, PA2_MAC, chu.pa2 || {}, { _chua: ct.chua_lan });
     const tt3 = { ok: ct.tt_ok || PA2_TT.ok, sap: ct.tt_sap || PA2_TT.sap, tre: ct.tt_tre || PA2_TT.tre };
@@ -176,7 +159,7 @@ function pa2ManHinh(nd, ma, conHan) {
         dom.push(pa2TheCay(nd, chu, moi, tt3, xs[0], conHan));
         if (xs.length > 1) dom.push(pa2DaiVuon(chu, luoi, xs.slice(1)));
       }
-      dom.push(pa2TheNangCao(nd, conHan), pa2BaNut(nd, xs[0] ? xs[0].c.ma : ma, xs[0] ? xs[0].c.cay : ''));
+      dom.push(pa2TheNangCao(nd, conHan)); // Bước R: bỏ 3 nút nhanh (đã có tab Cây có vấn đề? + tab Thêm)
       viec.replaceChildren(...dom.filter(Boolean));
       hmHien(vung);
       if (typeof gonGoiY === 'function') gonGoiY(nd, ds, ma).then(el => { goiY.replaceChildren(el || ''); if (el && el.classList) el.classList.add('tc-hien'); hmHien(vung); }).catch(() => {});
@@ -186,7 +169,6 @@ function pa2ManHinh(nd, ma, conHan) {
     document.addEventListener('tinh-doi', function doi() {
       if (!vung.isConnected) return document.removeEventListener('tinh-doi', doi);
       pa2ThoiTiet(chu, tt);
-      muaBox.replaceChildren(theMua());
       dau.classList.remove('mt-troi-doi'); void dau.offsetWidth; dau.classList.add('mt-troi-doi');
     });
     const vuaKH = window.pbVuaKichHoat && Date.now() - window.pbVuaKichHoat < 15000; window.pbVuaKichHoat = 0;

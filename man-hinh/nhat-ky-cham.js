@@ -71,12 +71,15 @@ function nkGanHomNay(tab, nd, conHan) {
   nkKieu();
   const the = h('div', { class: 'gs-goc' }), man = h('div', { class: 'gs-man', hidden: '' });
   const than = tab.querySelector('.hn-than'), chao = tab.querySelector('.hn-chao');
-  if (than) than.append(the); else if (chao) chao.after(the); else tab.prepend(the); // gọn tab: nhật ký nằm CUỐI .hn-than (sau Việc hôm nay + gợi ý theo ngày) // kiểu B: thẻ nằm đầu .hn-than (nổi trên mảng xanh)
+  // Bước R (anh duyệt 18/12/2026): bố cục Hôm nay mới (.pa2-hn) không còn thẻ nhật ký (đã có ở tab Thêm → Cây của tôi); màn #hom-nay/nhat-ky vẫn giữ
+  const boThe = !!tab.querySelector('.pa2-hn');
+  if (boThe) { /* không gắn thẻ */ } else if (than) than.append(the); else if (chao) chao.after(the); else tab.prepend(the); // gọn tab: nhật ký nằm CUỐI .hn-than (sau Việc hôm nay + gợi ý theo ngày) // kiểu B: thẻ nằm đầu .hn-than (nổi trên mảng xanh)
   tab.append(man);
   const moNK = () => location.hash.startsWith('#hom-nay/nhat-ky');
   const tomTat = (C, D) => D.so_lan > 0 ? nkThay(C.the.tom_tat, { n: D.so_lan, d: D.dung_hen }) : C.the.chua_co;
 
   const veThe = async moi => {
+    if (boThe) return; // Bước R: không vẽ thẻ ở Hôm nay mới (đỡ gọi dữ liệu)
     const [C, D] = await Promise.all([nkChu(), nkDuLieu(moi)]);
     if (!D) { the.replaceChildren(); return; }
     const mocHomNay = (D.moc || []).filter(x => x.ngay === homNay()).map(x => (C.moc.find(m => m.ma === x.ma) || {}).ten).filter(Boolean);
