@@ -332,6 +332,25 @@ function tvM2Phan(p, so, kt, sb, mo, khoa) {
     p.hinh && p.hinh.length ? h('div', { class: 'tvm2-hinh' }, ...p.hinh.map(x => h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, x)), h('small', {}, 'hình minh họa')) : '',
     ...(p.y || []).map(tvM2Y), ...con);
 }
+/** 1218c ẢNH QUÊ GỐC (anh duyệt 16/12/2026: A–D + E, F; câu ghi công nguyên văn NHAP_ANH_QUE_GOC_MYRO.md). Mỗi thẻ họ cây hiện 1 ảnh của vùng ĐẦU TIÊN trong cột "Quê ngoài tự nhiên"; vùng chưa có ảnh (châu Phi, Thái Bình Dương…) giữ biểu tượng địa cầu.
+ *  Ảnh Nam Phi chỉ dùng cho thẻ mà cột quê ghi đúng "Nam Phi" (Thiên điểu). Dùng chung abAnh() (bấm xem lớn, ảnh lỗi thì bỏ khung). Ảnh Úc không dùng, không tải. Kiểu dải cao 96px (khớp ô ảnh quê gốc từ 1216e). */
+const TV_QUE_GOC = {
+  my: { file: 'anh/que-goc/nam-my.webp', mo_ta: 'Rừng mưa Cuyabeno, Ecuador', cau: 'Ảnh minh họa: rừng mưa Cuyabeno, Ecuador. Ảnh: Fährtenleser, CC BY-SA 4.0' },
+  dna: { file: 'anh/que-goc/dong-nam-a.webp', mo_ta: 'Rừng nhiệt đới ở đảo Koh Chang, Thái Lan', cau: 'Ảnh minh họa: rừng nhiệt đới ở đảo Koh Chang, Thái Lan. Ảnh: kallerna, CC BY-SA 4.0' },
+  phi: { file: 'anh/que-goc/nam-phi.webp', mo_ta: 'Rừng Dlinza ở KwaZulu-Natal, Nam Phi', cau: 'Ảnh minh họa: rừng Dlinza ở KwaZulu-Natal, Nam Phi. Ảnh: Bernard Dupont, CC BY-SA 2.0' },
+  dl: { file: 'anh/que-goc/dai-loan.webp', mo_ta: 'Đài Loan', cau: 'Ảnh minh họa: Đài Loan. Ảnh: Wentao, CC BY 2.0' },
+  vn: { file: 'anh/que-goc/van-nam.webp', mo_ta: 'Cangshan, Đại Lý, Vân Nam, Trung Quốc', cau: 'Ảnh minh họa: Cangshan, Đại Lý, Vân Nam, Trung Quốc. Ảnh: SarahDepper, CC BY 2.0' }
+};
+function tvQueGocAnh(ho, que) {
+  try {
+    que = String(que || '');
+    const KH = [['phi', /^\s*Nam Phi\s*$/], ['my', /Mỹ/], ['dna', /Đông Nam Á|châu Á/], ['dl', /Đài Loan/], ['vn', /Vân Nam/]];
+    let ma = null, vt = 1e9;
+    KH.forEach(([m, re]) => { const x = que.search(re); if (x >= 0 && x < vt) { vt = x; ma = m; } });
+    return ma && typeof abAnh === 'function' ? abAnh(TV_QUE_GOC[ma], 'to') : '';
+  } catch (e) { return ''; }
+}
+
 /** Bảng họ cây thành thẻ dọc: ô quê gốc (biểu tượng địa cầu theo châu, ảnh thật thêm sau), quê ngoài tự nhiên, kiểu sống A–D. Chữ lấy nguyên kien-thuc.json. */
 function tvHoThe(kt) {
   const KS = {}; (kt.kieu_song || []).forEach(k => { KS[k.ma] = k; });
@@ -343,7 +362,7 @@ function tvHoThe(kt) {
     const ma = [...new Set(ks.split('(')[0].match(/\b[A-D]\b/g) || [])], ghi = (ks.match(/\((.+)\)/) || [])[1];
     const dc = qua(String(que || ''));
     return h('div', { class: 'tvho-the' },
-      h('div', { class: 'tvho-anh', 'aria-hidden': 'true' }, ...(dc.length ? dc : ['🌏']).map(x => h('span', { class: 'tva-ic' }, x))),
+      (typeof tvQueGocAnh === 'function' && tvQueGocAnh(ho, que)) || h('div', { class: 'tvho-anh', 'aria-hidden': 'true' }, ...(dc.length ? dc : ['🌏']).map(x => h('span', { class: 'tva-ic' }, x))),
       h('div', { class: 'tvho-noi' }, h('h5', {}, ...tvChu(ho)), h('p', { class: 'tvho-tb' }, ...tvChu(tb)),
         h('div', { class: 'tvho-hang' }, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, '📍'), h('div', {}, h('small', {}, ...tvChu(cot[2] || '')), h('span', {}, ...tvChu(que)))),
         h('div', { class: 'tvho-hang' }, h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, (KS[ma[0]] || {}).bieu_tuong || '🌿'),
@@ -652,6 +671,7 @@ function thuVienKieu() {
     + '.tvho-cg{display:grid;gap:8px;margin:6px 0 4px}.tvho-cg>div{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:14px;background:#fff;border:1px solid #E8E4D8;font-size:15px;line-height:1.35;color:#45564A}'
     + '.tvho-cg .tva-ic{font-size:22px}'
     + '.tvho-the{background:#fff;border:1px solid #E8E4D8;border-radius:20px;margin:12px 0 0;overflow:hidden;box-shadow:0 2px 10px rgba(14,90,44,.07)}'
+    + '.tvho-the .ab-to .ab-nut img{aspect-ratio:auto;height:96px}.tvho-the .ab-cap{padding:0 12px}' // 1218c: câu ghi công ảnh quê gốc không sát mép thẻ
     + '.tvho-anh{height:96px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:44px;background:repeating-linear-gradient(135deg,#EDF5E8 0 14px,#E3F2E1 14px 28px);border-bottom:1px dashed #7CCB55}'
     + '.tvho-noi{padding:14px 16px 16px}.thu-vien .tvho-noi h5{margin:0;font-size:18px;line-height:1.3;color:#0E5A2C}'
     + '.tvho-tb{margin:4px 0 8px;font-size:16px;line-height:1.45;color:#45564A}'
