@@ -27,7 +27,29 @@ function vpNut(nd, kieu) {
   return b;
 }
 
-async function vpMo(nd) {
+/** Mục "🏷️ Có ở shop" ở CUỐI tab Vườn (Bước R, anh duyệt 18/12/2026): các loại cây shop bán mà vườn chưa có, tranh vẽ MÀU TƯƠI + nhãn 🏷️,
+ *  câu giới thiệu mới đã duyệt (vuon-pb.json gioi_thieu). Bấm cây → mở màn Cây nhà tôi cũ ở trang cây đó; nút "Cây nhà tôi ›" mở cả màn.
+ *  coLoai = mã loại cây các combo trong vườn. Trả phần tử (nội dung vẽ khi tải xong chữ); lỗi thì để trống. */
+function vpCoOShop(nd, coLoai) {
+  vpKieu();
+  const vung = h('section', { class: 'vp-shop' });
+  vpChu().then(C => {
+    const DS = Object.keys(nd.cay).filter(k => k[0] !== '_' && nd.cay[k] && nd.cay[k].ten);
+    const nha = vpDocCayNha().map(x => x.cay);
+    const chua = DS.filter(k => !(coLoai || []).includes(k) && !nha.includes(k));
+    if (!chua.length) return;
+    const tenMan = String(C.tieu_de || '').replace(/^\p{Extended_Pictographic}️?\s*/u, '');
+    vung.replaceChildren(
+      h('div', { class: 'vp-shop-dau' }, h('h3', {}, C.nhom_shop), h('button', { class: 'vp-shop-mo', type: 'button', onclick: () => vpMo(nd) }, tenMan + ' ›')),
+      h('p', { class: 'nho' }, C.gioi_thieu),
+      h('div', { class: 'vp-shop-hang' }, ...chua.map(k => h('button', { class: 'vp-the', type: 'button', onclick: () => vpMo(nd, k) },
+        h('span', { class: 'vp-khung' }, h('img', { src: vpHinh(k), alt: '', loading: 'lazy', decoding: 'async' }), h('span', { class: 'vp-vuong-mien', 'aria-label': 'Có ở shop' }, '🏷️')),
+        h('b', {}, vpTenNgan(nd.cay[k])), h('span', { class: 'vp-nhan shop' }, String(C.nhom_shop).replace(/^🏷️?\s*/, ''))))));
+  }).catch(() => {});
+  return vung;
+}
+
+async function vpMo(nd, moCay) {
   const C = await vpChu();
   vpKieu();
   const tt = typeof tkTrangThai === 'function' ? await tkTrangThai(false) : { co: false };
@@ -117,6 +139,7 @@ async function vpMo(nd) {
   };
 
   veLuoi();
+  if (moCay && nd.cay[moCay]) veChiTiet(moCay); // mở thẳng trang 1 cây (bấm từ mục Có ở shop ở tab Vườn)
 }
 
 let _vpKieu = false;
@@ -135,7 +158,14 @@ html.vp-mo, html.vp-mo body { overflow: hidden; }
 .vp-the b { font-size: 14px; line-height: 1.25; }
 .vp-khung, .vp-anh-lon { position: relative; display: block; width: 100%; }
 .vp-khung img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
-.vp-chua img { filter: grayscale(.85); opacity: .5; }
+/* Bước R (anh duyệt 18/12/2026): cây "Có ở shop" hiện MÀU TƯƠI, phân biệt bằng nhãn 🏷️ (câu giới thiệu đã đổi theo) – bỏ lớp xám nhạt */
+.vp-shop { margin: 22px 2px 8px; }
+.vp-shop-dau { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vp-shop-dau h3 { margin: 0; font-size: 16px; }
+.vp-shop-mo { min-height: 44px; padding: 0 4px; background: none; border: 0; font: inherit; font-weight: 700; color: var(--pb-rung, #0e5a2c); cursor: pointer; }
+.vp-shop > p.nho { margin: 4px 0 10px; }
+.vp-shop-hang { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+.vp-shop-hang .vp-the { flex: none; width: 132px; scroll-snap-align: start; min-height: 44px; }
 .vp-vuong-mien { position: absolute; top: 2px; right: 4px; font-size: 26px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
 .vp-anh-lon { max-width: 300px; margin: 6px auto 0; }
 .vp-anh-lon img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }

@@ -86,7 +86,6 @@ function manHinhVuonLuoi(nd, ma, conHan) {
   function veLuoi() {
     const L = chu.luoi;
     const muc = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) }));
-    const soCan = muc.filter(x => x.s.con <= 0 && x.s.t.cuoi !== homNay()).length;
     // Kiểu "Nhà kính" (11/12/2026, anh duyệt 08/12): đầu xanh có khung kính + tia nắng + lá trôi + 3 chip đếm; ô tìm kiểu kính; lưới ảnh so le 2 cột (cột phải lệch xuống)
     const xanh = h('div', { class: 'man-xanh vn-dau' });
     vnThem(xanh, VN_KINH, '<div class="vn-tia"></div>');
@@ -97,11 +96,10 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     if (!muc.length) {
       xanh.append(h('p', {}, L.trong));
       the.append(h('div', { class: 'vn-luoi' }, h('div', { class: 'vn-cot' }, theThem())));
+      if (typeof vpCoOShop === 'function') { try { the.append(vpCoOShop(nd, [])); } catch (e) { /* bỏ qua */ } } // Bước R: mục Có ở shop cuối Vườn
       return goc;
     }
-    xanh.append(h('p', {}, soCan ? hnThay(L.co_viec, { n: soCan }) : L.tat_ca_on));
-    const dem = m => muc.filter(x => x.s.mau === m).length;
-    xanh.append(h('div', { class: 'vn-dem' }, ...['tre', 'sap', 'ok'].map(m => h('span', { class: m }, h('i', {}), dem(m) + ' ' + VL_TT[m]))));
+    // Bước R (anh duyệt 18/12/2026): bỏ câu đầu trang + 3 chip đếm (trễ/sắp/ổn) – Hôm nay đã nói cây nào cần kiểm tra; Vườn chỉ còn chip trên từng thẻ cây
     // Lưới ảnh THẬT của shop (hình vẽ AI, ô Đổi mùa, chú thích 🟢🟠🔴 đã bỏ từ đợt hoàn thiện 2). Hai cột so le: thẻ lẻ cột trái, thẻ chẵn cột phải
     const luoi = h('div', { class: 'vn-luoi' }), cotT = h('div', { class: 'vn-cot' }), cotP = h('div', { class: 'vn-cot' });
     luoi.append(cotT, cotP);
@@ -131,6 +129,8 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     if (anh.length) the.append(h('details', { class: 'vl-gc' }, h('summary', {}, h('span', {}, 'Nguồn ảnh minh họa ›'), h('u', {}, 'Xem chi tiết')),
       h('p', { class: 'vl-ghi-cong' }, L.ghi_cong_anh + ' – ', ...anh.flatMap((a, i) => [
         i ? ' · ' : '', a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' }, a.tac_gia + ' (' + a.giay_phep + ')') : a.tac_gia + ' (' + a.giay_phep + ')']))));
+    // Bước R (anh duyệt 18/12/2026): cuối Vườn có mục '🏷️ Có ở shop' (gộp màn Cây nhà tôi vào đây; lối vào cũ ở Hôm nay/Thêm đã bỏ) – vuon-pb.js
+    if (typeof vpCoOShop === 'function') { try { the.append(vpCoOShop(nd, muc.map(x => x.c.cay))); } catch (e) { /* bỏ qua */ } }
     if (tim) loc();
     return goc;
   }
@@ -231,7 +231,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       else {
         const nut = h('button', { class: 'nut vl-nut-nuoc hv-nay', type: 'button' }, BTT(v.nut, 'nut'));
         // Kiểu Nhà kính: cây cần xem / sắp tới hẹn → nút nằm trong thẻ xanh nước "Việc hôm nay" (đầu màn); cây còn ổn → nút ở phần Chăm sóc như cũ
-        const trongThe = s.mau !== 'ok';
+        const trongThe = false; // Bước R (anh duyệt 18/12/2026): bỏ thẻ xanh 'Việc hôm nay' (trùng Hôm nay) – nút luôn nằm ở phần Chăm sóc
         nut.onclick = async () => {
           nut.disabled = true; bao.className = 'bao'; bao.textContent = '';
           const r = await goiHam('ghi_cham', { p_ma: c.ma }, false);

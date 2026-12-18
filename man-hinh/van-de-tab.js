@@ -53,7 +53,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     const cay = nd.cay[c.cay], anh = vlAnhNho(cay);
     const im = anh.querySelector('img'); // lúc chờ ảnh: nền xanh nhạt, KHÔNG hiện emoji rồi mới nhảy sang ảnh
     if (im && !(im.complete && im.naturalWidth)) { anh.classList.add('cho'); const xong = () => anh.classList.remove('cho'); im.addEventListener('load', xong); im.addEventListener('error', xong); }
-    if (!c.ngoai && c.kich_hoat) anh.append(h('span', { class: 'cham-sk ' + hnTrangThai(c, cay).mau, 'aria-hidden': 'true' }));
+    // Bước R (anh duyệt 18/12/2026): bỏ chấm màu tình trạng tưới trên thẻ cây (trùng Hôm nay/Vườn; tab này chỉ để hỏi shop, gửi ảnh)
     return h('a', { class: 'vdt-cay' + (chon ? ' chon' : ''), href: '#van-de/' + encodeURIComponent(c.ma), 'aria-current': chon ? 'true' : null },
       anh, h('b', {}, vlTen(cay)), h('span', { class: 'nho' }, c.ma));
   };
