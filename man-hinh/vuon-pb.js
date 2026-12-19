@@ -37,8 +37,9 @@ function vpCoOShop(nd, coLoai) {
     const DS = Object.keys(nd.cay).filter(k => k[0] !== '_' && nd.cay[k] && nd.cay[k].ten);
     const nha = vpDocCayNha().map(x => x.cay);
     const chua = DS.filter(k => !(coLoai || []).includes(k) && !nha.includes(k));
-    if (!chua.length) return;
     const tenMan = String(C.tieu_de || '').replace(/^\p{Extended_Pictographic}️?\s*/u, '');
+    // 20/12 (rà an-ninh L2): vườn đã có đủ loại shop bán → vẫn giữ nút "Cây nhà tôi ›" (lối vào duy nhất của màn này)
+    if (!chua.length) { vung.replaceChildren(h('div', { class: 'vp-shop-dau' }, h('h3', {}, C.nhom_shop), h('button', { class: 'vp-shop-mo', type: 'button', onclick: () => vpMo(nd) }, tenMan + ' ›'))); return; }
     vung.replaceChildren(
       h('div', { class: 'vp-shop-dau' }, h('h3', {}, C.nhom_shop), h('button', { class: 'vp-shop-mo', type: 'button', onclick: () => vpMo(nd) }, tenMan + ' ›')),
       h('p', { class: 'nho' }, C.gioi_thieu),
@@ -71,7 +72,7 @@ async function vpMo(nd, moCay) {
 
   const the = (k, co, nhan) => {
     const c = nd.cay[k];
-    return h('button', { class: 'vp-the' + (co ? '' : ' vp-chua'), type: 'button', onclick: () => veChiTiet(k) },
+    return h('button', { class: 'vp-the', type: 'button', onclick: () => veChiTiet(k) },
       h('span', { class: 'vp-khung' }, h('img', { src: vpHinh(k), alt: '', loading: 'lazy', decoding: 'async' }), co ? '' : h('span', { class: 'vp-vuong-mien', 'aria-label': 'Có ở shop' }, '🏷️')),
       h('b', {}, vpTenNgan(c)),
       h('span', { class: 'vp-nhan' + (co ? '' : ' shop') }, nhan));
@@ -103,7 +104,7 @@ async function vpMo(nd, moCay) {
     const laCombo = combo.includes(k), laNha = nha.some(x => x.cay === k);
     const bao = h('p', { class: 'bao xanh', hidden: '' });
     const phan = [h('button', { class: 'nut phu vp-ve', type: 'button', onclick: veLuoi }, C.ve_vuon),
-      h('div', { class: 'vp-anh-lon' + (laCombo || laNha ? '' : ' vp-chua') }, h('img', { src: vpHinh(k), alt: ten }),
+      h('div', { class: 'vp-anh-lon' }, h('img', { src: vpHinh(k), alt: ten }),
         laCombo || laNha ? '' : h('span', { class: 'vp-vuong-mien' }, '🏷️')),
       h('h2', {}, (c.bieu_tuong || '🌿') + ' ' + c.ten),
       h('p', {}, h('span', { class: 'vp-nhan' + (laCombo || laNha ? '' : ' shop') }, laCombo ? C.nhan_combo : laNha ? C.nhan_nha : C.nhom_shop)),

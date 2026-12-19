@@ -201,7 +201,6 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     // Chăm sóc = 5 nút tròn (câu chữ nguyên từ cay.json) + nút "Đã kiểm tra nước"; Lịch = lần cuối/tới + lịch tháng; Ảnh = nhật ký ảnh.
     // Nguồn + Hỏi shop + Cây có vấn đề? thu thành 1 hàng nhỏ ở cuối. Không xóa chữ nào, chỉ gập lại.
     const bao = h('p', { class: 'bao' });
-    let theViec = null; // thẻ xanh nước "Việc hôm nay" (kiểu Nhà kính), có khi cây cần xem / sắp tới hẹn
 
     // — Phần Chăm sóc —
     const pCham = h('div', { class: 'vl-ph' });
@@ -230,8 +229,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       if (t.cuoi === homNay()) pCham.append(h('p', { class: 'bao xanh' }, C.da_hom_nay));
       else {
         const nut = h('button', { class: 'nut vl-nut-nuoc hv-nay', type: 'button' }, BTT(v.nut, 'nut'));
-        // Kiểu Nhà kính: cây cần xem / sắp tới hẹn → nút nằm trong thẻ xanh nước "Việc hôm nay" (đầu màn); cây còn ổn → nút ở phần Chăm sóc như cũ
-        const trongThe = false; // Bước R (anh duyệt 18/12/2026): bỏ thẻ xanh 'Việc hôm nay' (trùng Hôm nay) – nút luôn nằm ở phần Chăm sóc
+        // Bước R (anh duyệt 18/12/2026): bỏ thẻ xanh 'Việc hôm nay' (trùng Hôm nay) – nút luôn nằm ở phần Chăm sóc (20/12: gỡ nhánh cũ không còn dùng)
         nut.onclick = async () => {
           nut.disabled = true; bao.className = 'bao'; bao.textContent = '';
           const r = await goiHam('ghi_cham', { p_ma: c.ma }, false);
@@ -239,12 +237,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
           if (r.ok && r.data && r.data.ok) { if (typeof banGiot === 'function') banGiot(nut); bao.className = 'bao xanh'; bao.textContent = v.da_ghi; if (typeof nkSauCham === 'function') nkSauCham(r.data); await layVuon(true); setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 1400); }
           else { nut.disabled = false; bao.textContent = v.loi; }
         };
-        if (trongThe) {
-          const dongNuoc = (cay.cham.find(d => Array.from(d)[0] === '💧') || '').replace(/^\p{Extended_Pictographic}️?\s*/u, '');
-          theViec = h('div', { class: 'vn-viec' }, h('span', { class: 'vn-gon' }), h('span', { class: 'vn-gon' }),
-            h('small', {}, String(v.tieu_de).replace(/^\p{Extended_Pictographic}️?\s*/u, '')),
-            h('p', {}, h('b', {}, 'Dạ kiểm tra nước giúp cây nhé ạ.'), dongNuoc ? ' ' + dongNuoc : ''), nut, bao);
-        } else pCham.append(h('div', { class: 'vl-nuoc' }, nut, bao));
+        pCham.append(h('div', { class: 'vl-nuoc' }, nut, bao));
       }
     } else pCham.append(h('p', { class: 'vd-khoa' }, v.het_han));
 
@@ -272,7 +265,6 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       if (id === 'anh') veAnh();
     };
     PH.forEach(x => { x.nut = h('button', { type: 'button', role: 'tab', class: 'hv-nay', onclick: () => chonPh(x.id) }, x.ten); seg.append(x.nut); });
-    if (theViec) dau.after(theViec); // ngay dưới hàng 4 ô số, trước 3 nút chuyển
     than.append(seg, pCham, pLich, pAnh);
     chonPh(moPanel);
 

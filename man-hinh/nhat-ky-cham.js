@@ -106,7 +106,7 @@ function nkGanHomNay(tab, nd, conHan) {
       h('section', { class: 'the gs-the' }, h('div', { class: 'gs-dau' }, h('div', {}, h('b', { class: 'gs-cap' }, tomTat(C, D)))),
         D.chuoi >= 2 ? h('p', { class: 'nho' }, nkThay(C.the.chuoi, { k: D.chuoi })) : '')];
     if (D.mau) phan.push(h('p', { class: 'bao xanh' }, C.man.mau));
-    phan.push(nkHangNut(nd)); // "Vườn cây của tôi" + "Góc cây của tôi" thành 2 nút phụ nhỏ cạnh nhau (như thẻ ở Hôm nay)
+    // 20/12 (Bước R, rà an-ninh L2): bỏ 2 nút Cây nhà tôi / Góc cây ở màn nhật ký (Cây nhà tôi đã gộp vào cuối tab Vườn, Góc cây ở tab Thêm)
 
     // Việc hôm nay: cây tới hẹn / ngày mai / trễ
     const viec = h('section', { class: 'the' }, h('h3', {}, BTT(C.man.viec)));
