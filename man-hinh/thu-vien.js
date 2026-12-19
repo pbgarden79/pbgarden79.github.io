@@ -339,6 +339,7 @@ const TV_QUE_GOC = {
   dna: { file: 'anh/que-goc/dong-nam-a.webp', mo_ta: 'Rừng nhiệt đới ở đảo Koh Chang, Thái Lan', cau: 'Ảnh minh họa: rừng nhiệt đới ở đảo Koh Chang, Thái Lan. Ảnh: kallerna, CC BY-SA 4.0' },
   cr: { file: 'anh/que-goc/costa-rica.webp', mo_ta: 'Rừng mưa ở Costa Rica', cau: 'Ảnh minh họa: rừng mưa ở Costa Rica. Ảnh: eflon, CC BY 2.0' },
   br: { file: 'anh/que-goc/brazil.webp', mo_ta: 'Rừng ở Công viên bang Intervales, Brazil', cau: 'Ảnh minh họa: rừng ở Công viên bang Intervales, Brazil. Ảnh: Renato Gaiga, CC BY-SA 3.0' },
+  cm: { file: 'anh/que-goc/cameroon.webp', mo_ta: 'Rừng trong sương mù ở Ekom-Nkam, Cameroon', cau: 'Ảnh minh họa: rừng trong sương mù ở Ekom-Nkam, Cameroon. Ảnh: The Taxi Photographer, CC BY-SA 4.0' },
   phi: { file: 'anh/que-goc/nam-phi.webp', mo_ta: 'Rừng Dlinza ở KwaZulu-Natal, Nam Phi', cau: 'Ảnh minh họa: rừng Dlinza ở KwaZulu-Natal, Nam Phi. Ảnh: Bernard Dupont, CC BY-SA 2.0' },
   dl: { file: 'anh/que-goc/dai-loan.webp', mo_ta: 'Đài Loan', cau: 'Ảnh minh họa: Đài Loan. Ảnh: Wentao, CC BY 2.0' },
   vn: { file: 'anh/que-goc/van-nam.webp', mo_ta: 'Cangshan, Đại Lý, Vân Nam, Trung Quốc', cau: 'Ảnh minh họa: Cangshan, Đại Lý, Vân Nam, Trung Quốc. Ảnh: SarahDepper, CC BY 2.0' }
@@ -347,7 +348,7 @@ function tvQueGocAnh(ho, que) {
   try {
     que = String(que || '');
     // 1218e: 7 họ quê Mỹ chia 3 ảnh xen kẽ (anh duyệt 18/12/2026) để 2 thẻ liền nhau không trùng ảnh; họ khác theo vùng đầu của cột quê
-    const HO = [[/Hoàng tinh|Hồ tiêu/, 'my'], [/Ráy|Thu hải đường|Dương xỉ/, 'cr'], [/Ô rô|Dứa/, 'br']];
+    const HO = [[/Hoàng tinh|Hồ tiêu/, 'my'], [/Ráy|Thu hải đường|Dương xỉ/, 'cr'], [/Ô rô|Dứa/, 'br'], [/Măng tây/, 'cm']]; // 1218f: Măng tây (nhiệt đới châu Phi) = rừng Cameroon, chờ anh duyệt câu ghi công
     const xep = HO.find(([re]) => re.test(String(ho || '')));
     if (xep && typeof abAnh === 'function') return abAnh(TV_QUE_GOC[xep[1]], 'to');
     const KH = [['phi', /^\s*Nam Phi\s*$/], ['my', /Mỹ/], ['dna', /Đông Nam Á|châu Á/], ['dl', /Đài Loan/], ['vn', /Vân Nam/]];
@@ -430,6 +431,18 @@ function nutSauBenh(conHan) {
   return h('div', { class: 'thu-vien tv-sb' }, nut, nd);
 }
 
+/** 1218f: "Chăm theo kiểu sống (nhóm A–D)" thành THẺ DỌC: mỗi nhóm 1 thẻ, các hàng Ánh sáng / Giá thể / Tưới / Độ ẩm / Chậu xếp dọc (không cuộn ngang).
+ *  Chữ lấy nguyên kien-thuc.json (tên nhóm = chữ đầu cột cũ, nhãn hàng = cham_cot, nội dung = cham). Kiểu dùng tiền tố tvcs-. */
+function tvChamThe(ks, chamCot) {
+  const nhom = (ks || []).map(k => h('div', { class: 'tvcs-the' },
+    h('h5', {}, k.bieu_tuong + ' ' + String(k.ten || '').split('(')[0].trim()),
+    ...(chamCot || []).map(([kh, ten]) => {
+      const nd = (k.cham || {})[kh];
+      return nd ? h('div', { class: 'tvcs-hang' }, h('small', {}, ten), h('span', {}, ...tvChu(nd))) : '';
+    })));
+  return h('div', { class: 'tvcs' }, ...nhom);
+}
+
 /** Một phần của bài: tiêu đề nhỏ, danh sách ý, hoặc khối dữ liệu lấy từ kien-thuc.json. */
 function tvPhan(p, kt, sb, mo, khoa) {
   const ra = [];
@@ -440,7 +453,9 @@ function tvPhan(p, kt, sb, mo, khoa) {
     h('h5', {}, k.bieu_tuong + ' ' + k.ten), tvDanhSach(k.mo_ta), h('p', { class: 'nho tv-vd' }, 'Ví dụ:'), tvDanhSach(k.vi_du))));
   else if (p.du_lieu === 'cham_kieu_song' && ks.length) {
     const cot = ks.map(k => k.bieu_tuong + ' ' + k.ten.split('(')[0].trim());
-    ra.push(tvBang(['Yếu tố'].concat(cot), (kt.cham_cot || []).map(([kh, ten]) => [ten].concat(ks.map(k => (k.cham || {})[kh] || '')))));
+    // 1218f: thẻ dọc thay bảng 5 cột (anh thử iPhone 18/12: phải vuốt ngang); chữ giữ nguyên, chỉ đổi cách xếp
+    if (typeof tvChamThe === 'function') ra.push(tvChamThe(ks, kt.cham_cot || []));
+    else ra.push(tvBang(['Yếu tố'].concat(cot), (kt.cham_cot || []).map(([kh, ten]) => [ten].concat(ks.map(k => (k.cham || {})[kh] || '')))));
   } else if (p.du_lieu === 'ho' && kt && kt.ho) ra.push(typeof tvHoThe === 'function' ? tvHoThe(kt) : tvBang(kt.ho.cot, kt.ho.hang)); // 1216e: thẻ dọc
   else if (p.du_lieu === 'hinh_4_tang') ra.push(tvHinhTang(ks));
   else if (p.du_lieu === 'vung' && kt && kt.vung) ra.push(tvVung(kt.vung));
@@ -663,7 +678,7 @@ function thuVienKieu() {
     + '.tvm2-tieu.tvm2-trong{min-height:0;height:4px;margin:0}'
     + '.tvm2-hinh{position:relative;height:112px;border-radius:18px;background:#EDF5E8;display:flex;align-items:center;justify-content:center;gap:12px;font-size:48px;margin:0 0 8px;overflow:hidden}'
     + '.tvm2-hinh small{position:absolute;right:10px;bottom:6px;font-size:13px;color:#45564A}'
-    + '.tvm2-y{background:#fff;border:1px solid #E8E4D8;border-radius:16px;padding:12px 14px;margin:0 0 8px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}'
+    + '.tvm2-y{background:#fff;border:1px solid #E8E4D8;border-radius:16px;padding:12px 14px;margin:0 12px 8px 0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}' // 1218f: lề phải 12px (anh duyệt 18/12), thẻ không sát mép màn
     + '.tvm2-y strong{color:#0E5A2C}.tvm2-y ul.tv-ds{margin:6px 0 0}'
     + '.tvm2-y.tvm2-sao{background:#FDF0D8;border:2px solid #B26200}.tvm2-y.tvm2-sao::before{content:"⭐";float:right;font-size:20px;margin:0 0 4px 8px}'
     + '.tvm2-yb{display:flex;gap:12px;align-items:center}.tvm2-yb>span:last-child{min-width:0}'
@@ -685,6 +700,12 @@ function thuVienKieu() {
     + '.tvho-hang>.tva-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#EDF5E8}'
     + '.tvho-hang>div{min-width:0;overflow-wrap:anywhere}.tvho-hang small{display:block;font-size:13px;font-weight:700;color:#45564A}'
     + '.tvho-ks{display:inline-flex;align-items:center;min-height:32px;padding:2px 10px;margin:4px 6px 0 0;border-radius:999px;background:#EDF5E8;color:#0E5A2C;font-weight:800}'
-    + '.tvho-ghi{display:block;margin-top:4px;color:#45564A}';
+    + '.tvho-ghi{display:block;margin-top:4px;color:#45564A}'
+    // 1218f: thẻ dọc "Chăm theo kiểu sống" (nhóm A–D), cùng kiểu thẻ họ cây
+    + '.tvcs{display:grid;gap:12px;margin:6px 12px 4px 0}' // 1218f: lề phải 12px, thẻ không sát mép màn
+    + '.tvcs-the{background:#fff;border:1px solid #E8E4D8;border-radius:20px;padding:14px 16px 12px;box-shadow:0 2px 10px rgba(14,90,44,.07);min-width:0}'
+    + '.thu-vien .tvcs-the h5{margin:0 0 4px;font-size:18px;line-height:1.3;color:#0E5A2C}'
+    + '.tvcs-hang{margin-top:8px;font-size:16px;line-height:1.45;overflow-wrap:anywhere;min-width:0}'
+    + '.tvcs-hang small{display:block;font-size:13px;font-weight:700;color:#45564A}';
   document.head.append(s);
 }
