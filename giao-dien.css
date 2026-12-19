@@ -1480,8 +1480,66 @@ figcaption a, .cq-ghi a { display: inline-block; padding: 15px 0; margin: -15px 
 /* sửa lỗi có sẵn (bộ kiểm Android 360, chủ shop): "∞" ở vòng tab Thêm bị cắt đáy vì span overflow:hidden cao 34px cho chữ 34px */
 .tm-vong.vo-han b span { overflow: visible; line-height: 1.15; padding-bottom: 2px; }
 /* Bước R (anh duyệt 18/12/2026): thẻ "Shop đã trả lời ảnh" ở Hôm nay mới thu gọn còn 1 dòng (chữ + nút cũ giữ nguyên) */
-.pa2-co > .vdt-moi:not([hidden]) { margin: 8px 0; padding: 4px 6px 4px 14px; gap: 4px; border-radius: 16px; }
-.pa2-co > .vdt-moi .vdt-moi-d p { font-size: 14px; line-height: 1.3; }
-.pa2-co > .vdt-moi .vdt-moi-d p b { font-weight: 700; }
+/* L3 (cách A, anh duyệt 18/12/2026): thẻ "Shop đã trả lời ảnh" NỔI HƠN trên bìa – chữ 16px, viền + bóng màu xanh có sẵn, nút "Xem trả lời" ≥ 44px. Chữ do van-de-tab.js lo (không đổi ở đây). */
+.pa2-co > .vdt-moi:not([hidden]) { position: relative; z-index: 2; margin: 10px 0 8px; padding: 10px 10px 10px 14px; gap: 8px; border: 2px solid var(--pb-la, #5fae3a); border-radius: 18px; background: linear-gradient(120deg, #eaf5e2, #fff); box-shadow: 0 10px 26px -12px rgba(14, 90, 44, .55); }
+.pa2-co > .vdt-moi .vdt-moi-d p { font-size: 16px; line-height: 1.35; color: var(--pb-rung, #0e5a2c); }
+.pa2-co > .vdt-moi .vdt-moi-d p b { font-weight: 800; }
+.pa2-co > .vdt-moi .vdt-moi-d .nut { min-height: 44px; padding: 0 16px; font-size: 15px; display: inline-flex; align-items: center; }
 /* thẻ gợi ý theo ngày (details) đóng: ẩn hẳn phần nội dung (WebKit vẫn tính khung cho phần đang gập → bộ kiểm báo "bị thanh menu đè" khi thẻ này nằm cuối trang) */
 details.gt-goiy:not([open]) > .gt-noi { display: none; }
+
+/* ── HÔM NAY "BÌA TẠP CHÍ" + NỀN GÓC NHÀ (PA 1 + PA 3 bản nửa, anh duyệt 18/12/2026; man-hinh/hom-nay-pa2.js). Tiền tố pa2-bia. Không màu mới (chỉ token có sẵn + trắng/đen trong suốt) ──
+   Lớp: trời ngoài kính (nen-*.webp, dưới cùng) → căn phòng goc-cua-so.webp (kính trong suốt nên thấy trời) → chữ, tranh cây, thẻ kính. */
+.pa2-bia { position: relative; isolation: isolate; overflow: hidden; margin: 0 -16px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: 0 0 calc(100px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.pa2-bia-troi { position: absolute; inset: 0; z-index: -2; background: #9fc9df center 30% / cover no-repeat; }
+.pa2-bia.dem .pa2-bia-troi::after { content: ""; position: absolute; inset: 0; background: rgba(5, 16, 38, .62); }
+.pa2-bia-phong { position: absolute; inset: 0; z-index: -1; background: url(/hinh/game/goc-cua-so.webp) 30% 0 / cover no-repeat; }
+.pa2-bia.dem .pa2-bia-phong { filter: brightness(.82); }
+.pa2-bia-tren { display: flex; align-items: center; justify-content: space-between; padding: calc(16px + env(safe-area-inset-top)) 18px 0; }
+.pa2-bia-tren .tc-logo { color: var(--pb-rung, #0e5a2c); }
+.pa2-bia-tren .tc-logo i { background: var(--pb-rung, #0e5a2c); }
+.pa2-bia-cau { padding: 18px 20px 0; color: var(--pb-rung, #0e5a2c); text-shadow: 0 1px 10px rgba(255, 255, 255, .85); max-width: 270px; }
+.pa2-bia-cau small { display: block; font-size: 14px; font-weight: 700; opacity: .85; line-height: 1.35; }
+.pa2-bia-cau h1 { margin: 6px 0 0; font-size: 27px; line-height: 1.14; font-weight: 800; letter-spacing: -.02em; }
+.pa2-bia-loi { margin: 8px 0 0; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--chu); }
+.pa2-bia-loi[hidden] { display: none; }
+.pa2-bia-tt { margin-top: 10px; }
+.pa2-bia-nhiet { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--pb-rung, #0e5a2c); font-weight: 700; font-size: 15px; text-shadow: none; -webkit-tap-highlight-color: transparent; }
+.pa2-bia-nhiet b { font-size: 20px; }
+.pa2-bia-nhiet .bt { background: none; color: inherit; width: 20px; height: 20px; }
+.pa2-bia-nhiet .bt svg { width: 18px; height: 18px; }
+.pa2-bia-nhiet .pa2-am { display: inline-flex; align-items: center; gap: 3px; }
+.pa2-bia-nhiet .pa2-mui { font-size: 20px; line-height: 1; transition: transform var(--td-vua, .25s) var(--dc-ra, ease); }
+.pa2-bia-nhiet[aria-expanded="true"] .pa2-mui { transform: rotate(90deg); }
+.pa2-bia .pa2-mo { margin: 10px 0 0; padding: 10px; border-radius: 18px; background: rgba(255, 255, 255, .9); color: var(--chu); text-shadow: none; max-width: 350px; }
+.pa2-bia .pa2-mo[hidden] { display: none; }
+.pa2-bia .pa2-mo .hn-ngay > div { background: var(--pb-nen-xanh, #edf5e8); color: var(--chu); }
+.pa2-bia .pa2-mo .hn-ngay b { color: var(--chu); }
+.pa2-bia .pa2-mo .nho, .pa2-bia .pa2-mo .hn-mm, .pa2-bia .pa2-mo .hn-ghi-cong { color: var(--nhat); }
+.pa2-bia-giua { flex: 1 1 auto; min-height: 170px; display: flex; align-items: flex-end; justify-content: center; padding: 6px 0 0; }
+.pa2-bia-giua a { display: block; line-height: 0; }
+.pa2-bia-cay { width: min(300px, 74vw); max-height: 42vh; height: auto; object-fit: contain; filter: drop-shadow(0 16px 12px rgba(60, 40, 10, .3)); }
+.pa2-bia-vung { padding: 0 14px; margin-top: -26px; position: relative; z-index: 1; }
+.pa2-bia-the { border-radius: 26px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: 14px 16px 16px; box-shadow: 0 14px 40px -14px rgba(0, 0, 0, .45); }
+.pa2-bia-ten { display: block; color: var(--chu); text-decoration: none; }
+.pa2-bia-ten h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 800; color: var(--chu); }
+.pa2-bia-ten span { display: block; margin-top: 2px; font-size: 13px; color: var(--nhat); }
+.pa2-bia-the .pa2-dem { margin: 10px 0 0; }
+.pa2-bia-the .pa2-dem > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pa2-dem-chu { font-size: 16px; line-height: 1.3; }
+.pa2-bia-the .pa2-cay-nut { margin-top: 12px; }
+.pa2-bia-the .pa2-cay-nut .ht-nut { width: 100%; min-height: 52px; }
+.pa2-bia-the.pa2-trong { text-align: center; }
+.pa2-bia-the.pa2-trong p { margin: 0 0 12px; font-size: 16px; line-height: 1.45; }
+.pa2-hn .man-than.pa2-than { margin-top: 0; padding-top: 6px; }
+.pa2-o .pa2-anh img { width: 100%; height: 100%; object-fit: contain; background: transparent; }
+.pa2-o .pa2-anh { background: var(--pb-nen-xanh, #e5f4e4); }
+/* L3 (P2 giao 19/12/2026, cách A – CHỈ CSS, không đổi chữ): báo "shop đã trả lời" to hơn.
+   1) Dòng "Có {n} trả lời mới ạ." (van-de-tab.js .vdt-moi-so) ở thẻ Hôm nay: 15px đậm.
+   2) Chấm đỏ có số trên nút tab "Cây có vấn đề?" (vdtSoCham vẽ kiểu trên thẻ, 16px) → 20px, số 13px; chấm trống (chamDoTab) giữ nguyên.
+   3) Tab Cây có vấn đề? – khối "Shop đã trả lời" (khoiTraLoiAnh): viền xanh + bóng như thẻ Hôm nay, câu trả lời 16px. */
+.vdt-moi .vdt-moi-d .vdt-moi-so { display: inline-block; margin-top: 2px; font-size: 15px; font-weight: 700; color: var(--pb-rung, #0e5a2c); }
+[data-cham-ai]:not(:empty) { min-width: 20px !important; height: 20px !important; line-height: 20px !important; font-size: 13px !important; top: -3px !important; }
+/* chỉ nhắm KHUNG ngoài (P2 19/12: c406 sắp chia khối bên trong 🔍💧✅📷 – không đè thẻ con) */
+.the:has(> .vdt-ga-o) { border: 2px solid var(--pb-la, #5fae3a); background: linear-gradient(120deg, #eaf5e2, #fff); box-shadow: 0 10px 26px -12px rgba(14, 90, 44, .55); font-size: 16px; line-height: 1.45; }/* L3 (kiem-dinh 19/12): khối "✅ Anh/chị nên làm" – chấm đầu dòng nằm ngoài ô nền xanh → bỏ chấm, ô thẳng hàng các ô khác. Chỉ nhắm .vdt-ga-khoi (van-de-tab.js 1219c). */
+.vdt-ga-khoi ul { margin: 0; padding: 0; list-style: none; }
