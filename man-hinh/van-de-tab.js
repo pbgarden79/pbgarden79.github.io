@@ -254,6 +254,18 @@ function manHinhVanDeTab(nd, ma, conHan) {
   return vung;
 }
 
+/** 1218g (cách A): chấm đỏ trên nút tab "Cây có vấn đề?" hiện SỐ câu trả lời chưa xem (n). chamDoTab (khung-tab.js) vẽ chấm 10px; ở đây chỉ phóng chấm thành hình tròn có số, không đụng khung-tab.js.
+ *  n = 0 → để nguyên (chamDoTab đã gỡ chấm). Không có chữ mới: chỉ chữ số trong chấm; tên đọc cho màn hình đọc giữ chữ cũ của chamDoTab. */
+function vdtSoCham(n) {
+  try {
+    const b = window._pbNutTab && window._pbNutTab['van-de'];
+    const cham = b && b.querySelector('[data-cham-ai]');
+    if (!cham || !(n > 0)) return;
+    cham.textContent = n > 9 ? '9+' : String(n);
+    cham.style.cssText = 'position:absolute;top:0;left:calc(50% + 8px);z-index:2;min-width:16px;height:16px;padding:0 3px;border-radius:999px;background:#d93025;border:2px solid #fff;box-sizing:content-box;pointer-events:none;color:#fff;font-size:11px;font-weight:800;line-height:16px;text-align:center';
+  } catch (e) { /* không có số cũng không sao: chấm đỏ cũ vẫn hiện */ }
+}
+
 /** Thẻ "🩺 Dạ shop đã trả lời ảnh cây C003 ạ" ở ĐẦU tab Hôm nay + chấm đỏ ở nút tab "Cây có vấn đề?" (AI xem ảnh, 08/12/2026).
  *  App không có thông báo đẩy → khách mở app là thấy. Khách mở xem câu trả lời (napDsAnh gọi hoi_anh_da_xem) → sự kiện 'hoi-anh-doi' → thẻ + chấm tự tắt.
  *  goc = vùng tab Hôm nay. Máy chủ chưa có hàm / xem thử không có phiên → im lặng, không hiện gì. */
@@ -268,11 +280,14 @@ function hoiAnhMoiHomNay(goc) {
       const d = (r.ok && r.data) || {}, ds = Array.isArray(d.ds) ? d.ds : [];
       const ma = [...new Set(ds.map(x => x.combo_ma))];
       if (typeof chamDoTab === 'function') chamDoTab('van-de', ma.length > 0);
+      if (typeof vdtSoCham === 'function') vdtSoCham(ds.length); // 1218g: chấm đỏ có số n (hình, không thêm chữ)
       if (!ma.length) { the.hidden = true; the.replaceChildren(); return; }
       vdtChu().then(j => {
         const T = (j.cau_chu || {}).tab || {};
+        // 1218g (cách A, anh duyệt 18/12/2026): thêm dòng "Có {n} trả lời mới ạ." dưới câu cũ; chữ cũ giữ nguyên
         the.replaceChildren(...ma.map(m => h('div', { class: 'vdt-moi-d' },
-          h('p', {}, h('b', {}, String(T.kq_moi_hom_nay || '🩺 Dạ shop đã trả lời ảnh cây {ma} ạ.').replace('{ma}', m))),
+          h('p', {}, h('b', {}, String(T.kq_moi_hom_nay || '🩺 Dạ shop đã trả lời ảnh cây {ma} ạ.').replace('{ma}', m)),
+            h('br'), h('span', { class: 'vdt-moi-so' }, String(T.kq_so_moi || 'Có {n} trả lời mới ạ.').replace('{n}', String(ds.filter(x => x.combo_ma === m).length || 1)))),
           h('a', { class: 'nut', href: '#van-de/' + encodeURIComponent(m) }, T.kq_nut_xem || 'Xem trả lời'))));
         the.hidden = false;
       });
