@@ -12,12 +12,16 @@ const PA2_MAC = { // chữ dự phòng khi hom-nay.json chưa có khóa "pa2" (c
   dem_con: 'ngày nữa kiểm tra nước', dem_tre: 'ngày trễ kiểm tra nước',
   lan_cuoi: 'Lần chăm gần nhất: {n} ngày trước', lan_nay: 'Lần chăm gần nhất: hôm nay',
 };
+// L4 (anh duyệt "Theo đề xuất" 19/12/2026, BAO_CAO_TUAN_PHIEN\l4-chu-moi-hom-nay-1912.md): 3 chữ MỚI + chữ cũ "💬 Hỏi shop" (tab Thêm). Chuyển 3 mục từ tab Thêm (vẫn giữ ở Thêm):
+//   ① nút Đặt nhắc trong thẻ cây · ② nút nổi Hỏi shop (tạm ẩn khi thẻ cây ở đáy màn) · ③ bài Thư viện theo thời tiết thay thẻ gợi ý theo ngày · B. thẻ Chụp cây → tab Cây có vấn đề?
+const PA2_L4 = { nhac: '📅 Đặt nhắc', hoi: '💬 Hỏi shop', chup: 'Chụp cây – shop xem giúp', chup_phu: 'Dạ cây có dấu hiệu lạ, anh/chị chụp ảnh gửi shop xem giúp ạ.' };
 const PA2_TT = { ok: 'Cây đang ổn', sap: 'Sắp tới hẹn kiểm tra nước', tre: 'Đã trễ kiểm tra nước' }; // dự phòng, gốc: vuon.json chi_tiet.tt_*
 const pa2Bo = s => String(s || '').replace(/^\p{Extended_Pictographic}️?\s*/u, '');
 const pa2Ngat = s => String(s || '').replace(/\s+/g, ' ').replace(/(kiểm) (tra) (nước)/g, '$1 $2 $3'); // giữ "kiểm tra nước" không rớt chữ
 /** Tranh vẽ LOẠI cây có sẵn (cùng đường dẫn với vuon-pb.js) – không phải ảnh cây thật của khách. */
 const pa2Hinh = k => (typeof vpHinh === 'function' ? vpHinh(k) : '/hinh/game/cay-' + String(k).replace(/^philodendron-/, '') + '.webp');
 const pa2Gio = () => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
+const pa2Dem = () => { const g = pa2Gio(); return g >= 18 || g < 5; };
 
 /** Vòng đếm: cung xanh/cam/đỏ theo màu trạng thái; day = 0..1 phần còn lại của chu kỳ. giua = phần tử đặt giữa vòng. */
 function pa2Vong(mau, day, giua, kich, r) {
@@ -51,7 +55,8 @@ function pa2TheCay(nd, chu, moi, tt, x, conHan) {
   const lan = n < 0 ? (moi._chua || 'Chưa ghi lần kiểm tra nào') : n === 0 ? moi.lan_nay : moi.lan_cuoi.replace('{n}', n);
   const the = h('section', { class: 'pa2-bia-the hv-vao', style: '--i:2' },
     h('a', { class: 'pa2-bia-ten', href: '#vuon/' + encodeURIComponent(x.c.ma) }, h('h2', {}, ten), h('span', {}, x.c.ma + ' · ' + lan)),
-    h('div', { class: 'pa2-dem' }, vong, h('div', {}, h('span', { class: 'pa2-tt ' + s.mau }, h('i', {}), tt[s.mau]), h('span', { class: 'pa2-dem-chu' }, pa2Ngat(demChu)))));
+    // L4 (anh duyệt 19/12): đến hạn hôm nay thì bỏ chip "Sắp tới hẹn…" (dòng "Hôm nay kiểm tra nước" đã đủ ý)
+    h('div', { class: 'pa2-dem' }, vong, h('div', {}, s.con === 0 ? '' : h('span', { class: 'pa2-tt ' + s.mau }, h('i', {}), tt[s.mau]), h('span', { class: 'pa2-dem-chu' }, pa2Ngat(demChu)))));
   if (conHan && s.con <= 1 && s.t.cuoi !== homNay()) {
     const nut = h('button', { class: 'ht-nut pa2-ghi', type: 'button' }, bt('nuoc'), pa2Bo(v.nut));
     nut.onclick = async () => {
@@ -65,6 +70,12 @@ function pa2TheCay(nd, chu, moi, tt, x, conHan) {
       } else { nut.disabled = false; bao.className = 'bao'; bao.textContent = v.loi; }
     };
     the.append(h('div', { class: 'pa2-cay-nut' }, nut, bao));
+  }
+  // L4 ①: "📅 Đặt nhắc" (chữ anh duyệt 19/12) → tấm "Nhắc kiểm tra nước" (đúng mục của tab Thêm). Chỉ khi còn hạn, như tab Thêm.
+  if (conHan && typeof gtNhacLich === 'function' && typeof taiLichNhac === 'function' && typeof tmTam === 'function' && typeof tcTam === 'function') {
+    const nhac = h('button', { class: 'pa2-nhac', type: 'button' }, PA2_L4.nhac);
+    nhac.onclick = () => tmTam(true, h('h3', {}, BTT('📅 Nhắc kiểm tra nước')), h('div', { class: 'tm-noi' }, gtNhacLich(nd)));
+    the.append(h('div', { class: 'pa2-nhac-hang' }, nhac));
   }
   return the;
 }
@@ -103,8 +114,10 @@ function pa2TheNangCao(nd, conHan) {
 function pa2Canh(bia, kieu, ma) {
   const mua = typeof nkMua === 'function' ? nkMua() : 'dong';
   const canh = kieu === 'mua' ? 'dong' : kieu === 'nong' ? 'he' : mua;
-  const gio = pa2Gio(), dem = /_night$/.test(String(ma || '')) || gio >= 18 || gio < 5;
+  const dem = /_night$/.test(String(ma || '')) || pa2Dem();
+  const doi = bia.dataset.troi !== (kieu || '');
   bia.dataset.canh = canh; bia.dataset.troi = kieu || ''; bia.classList.toggle('dem', dem);
+  if (doi) bia.dispatchEvent(new Event('pa2-troi')); // L4 ③: thẻ bài theo thời tiết đổi theo
   const troi = bia.querySelector('.pa2-bia-troi');
   if (troi) troi.style.backgroundImage = 'url("/hinh/game/nen-' + canh + '.webp")';
 }
@@ -127,7 +140,7 @@ function pa2ThoiTiet(chu, cau, bia, loiChao) {
         h('span', { class: 'hn-mm' }, n.mua >= 0.5 ? Math.round(n.mua) + ' mm' : '')))),
       h('p', { class: 'hn-ghi-cong' }, c.ghi_cong));
     const dong = h('button', { type: 'button', class: 'pa2-bia-nhiet hv-nay', 'aria-expanded': 'false' },
-      h('b', {}, s.nhiet + '°'), ncIcThoiTiet(s.bt), s.am !== null ? h('span', { class: 'pa2-am' }, bt('nuoc', false, 'bt-nut'), s.am + '%') : '',
+      h('b', {}, s.nhiet + '°'), ncIcThoiTiet(pa2Dem() ? String(s.bt || '').replace(/_day$/, '_night') : s.bt), /* L4: buổi tối không hiện mặt trời */ s.am !== null ? h('span', { class: 'pa2-am' }, bt('nuoc', false, 'bt-nut'), s.am + '%') : '',
       h('span', { class: 'pa2-mui', 'aria-hidden': 'true' }, '›'));
     dong.onclick = () => { const bat = mo.hidden; mo.hidden = !bat; dong.setAttribute('aria-expanded', String(bat)); };
     cau.querySelector('h1').textContent = m ? m[1] : loi;
@@ -137,8 +150,49 @@ function pa2ThoiTiet(chu, cau, bia, loiChao) {
   }).catch(() => {
     if (cau.dataset.k !== khoa) return;
     cau.querySelector('h1').textContent = loiChao;
-    const phu = cau.querySelector('.pa2-bia-loi'); phu.textContent = c.loi; phu.hidden = false;
+    const phu = cau.querySelector('.pa2-bia-loi'); phu.textContent = (c && c.loi) || ''; phu.hidden = !phu.textContent;
     cau.querySelector('.pa2-bia-tt').replaceChildren();
+  });
+}
+
+/** L4 ②: nút cam nổi "💬 Hỏi shop" → tấm nhắn shop (như mục Hỏi shop ở tab Thêm). Nằm trên thanh tab, chừa vùng an toàn.
+ *  Không che thẻ cây / nút "Đã kiểm tra nước": thẻ cây lọt vào dải đáy 170px thì nút tạm ẩn, cuộn xuống là hiện. Vườn trống: ẩn (nút "＋ Thêm cây" đã mở nhắn shop). */
+function pa2NutHoi(nd, ma) {
+  if (typeof tmTam !== 'function' || typeof tcTam !== 'function' || typeof nutLienHe !== 'function') return null;
+  const f = h('button', { class: 'pa2-hoi an', type: 'button' }, PA2_L4.hoi);
+  f.onclick = () => { try { tmTam(false, h('h3', {}, BTT(PA2_L4.hoi)), h('div', { class: 'tm-noi' }, nutLienHe(nd.lienHe, ma, ''))); } catch (e) { /* bỏ qua */ } };
+  let io = null;
+  f.gan = the => { // the = thẻ cây (null = vườn trống)
+    if (io) { io.disconnect(); io = null; }
+    if (!the) { f.classList.add('an'); return; }
+    if (!('IntersectionObserver' in window)) { f.classList.remove('an'); return; }
+    io = new IntersectionObserver(es => es.forEach(e => f.classList.toggle('an', e.isIntersecting)), { rootMargin: '-' + Math.max(0, innerHeight - 170) + 'px 0px 0px 0px' });
+    io.observe(the);
+  };
+  return f;
+}
+
+/** L4 B: thẻ trắng lớn "📸 Chụp cây – shop xem giúp" → tab Cây có vấn đề? (màn có sẵn). Cam chỉ ở ô biểu tượng nền cam nhạt (nút cam đặc duy nhất là Hỏi shop). */
+function pa2TheChup() {
+  return h('a', { class: 'pa2-chup hv-vao', href: '#van-de', hidden: '' },
+    h('span', { class: 'pa2-chup-ic', 'aria-hidden': 'true' }, '📸'), h('span', { class: 'pa2-chup-tx' }, h('b', {}, PA2_L4.chup), h('small', {}, PA2_L4.chup_phu)),
+    h('span', { class: 'pa2-chup-mui', 'aria-hidden': 'true' }, '›'));
+}
+
+/** L4 ③: trời mưa / nắng nóng → bài Thư viện có sẵn (huong-dan.json: mua-mua-nha-trang / mua-nang-nong-nha-trang), đúng chỗ thẻ gợi ý theo ngày.
+ *  Chữ = tên bài (bỏ phần ngoặc) + câu giới thiệu đã duyệt. Bấm → mở Thư viện đúng bài. Không có bài → '' (giữ thẻ cũ). */
+let _pa2Hd = null;
+function pa2BaiTroi(troi) {
+  const ma = troi === 'mua' ? 'mua-mua-nha-trang' : troi === 'nong' ? 'mua-nang-nong-nha-trang' : '';
+  if (!ma) return Promise.resolve('');
+  _pa2Hd = _pa2Hd || fetch('/noi-dung/huong-dan.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => { _pa2Hd = null; return {}; });
+  return _pa2Hd.then(j => {
+    const b = ((j && j.bai) || []).find(x => x.ma === ma);
+    if (!b || !b.tieu_de || !b.gioi_thieu) return '';
+    const det = h('details', { class: 'the gt-goiy hm-goiy pa2-bai-troi' }, h('summary', {}, h('span', { class: 'gt-ic', 'aria-hidden': 'true' }, b.bieu_tuong || ''),
+      h('span', { class: 'gt-tx' }, h('b', {}, String(b.tieu_de).replace(/\s*\(.*\)$/, '')), h('small', {}, b.gioi_thieu)), h('span', { class: 'gt-mui', 'aria-hidden': 'true' }, '›')));
+    det.querySelector('summary').onclick = e => { e.preventDefault(); if (typeof tcMoThuVien === 'function') tcMoThuVien(troi === 'mua' ? 'mùa mưa' : 'nắng nóng'); else location.hash = 'them'; };
+    return det;
   });
 }
 
@@ -157,7 +211,26 @@ function pa2ManHinh(nd, ma, conHan) {
   bia.append(cau, giua, theVung);
   pa2Canh(bia, '', '');
   const viec = h('div', { style: 'display:contents' }), goiY = h('div', {});
-  vung.append(bia, h('div', { class: 'man-than hn-than hm-than pa2-than' }, viec, goiY));
+  const chup = pa2TheChup(), hoi = pa2NutHoi(nd, ma);
+  vung.append(bia, h('div', { class: 'man-than hn-than hm-than pa2-than' }, chup, viec, goiY));
+  if (hoi) { vung.append(hoi); vung.classList.add('pa2-co-hoi'); }
+  // L4 ③: thẻ gợi ý = bài theo thời tiết (mưa/nắng nóng) hoặc thẻ gợi ý theo ngày như cũ; thẻ "Ngày thứ 3 – chụp ảnh gửi shop" trùng ý thẻ B → bỏ khi có thẻ B
+  let dsGoiY = [], lanGoiY = 0;
+  const veGoiY = () => {
+    const lan = ++lanGoiY, ds = dsGoiY;
+    if (!ds.length) { goiY.replaceChildren(); return; }
+    pa2BaiTroi(bia.dataset.troi).catch(() => '').then(bai => {
+      if (lan !== lanGoiY) return;
+      if (bai) { goiY.replaceChildren(bai); return; }
+      if (typeof gonGoiY !== 'function') return;
+      gonGoiY(nd, ds, ma).then(el => {
+        if (lan !== lanGoiY) return;
+        if (el && !chup.hidden && /chụp ảnh gửi shop/.test(el.textContent || '')) el = '';
+        goiY.replaceChildren(el || ''); if (el && el.classList) el.classList.add('tc-hien'); hmHien(vung);
+      }).catch(() => {});
+    });
+  };
+  bia.addEventListener('pa2-troi', veGoiY);
   Promise.all([hnChu(), typeof vlChu === 'function' ? vlChu() : Promise.resolve({})]).then(([chu, vc]) => {
     const gio = pa2Gio();
     const loiChao = String(gio < 11 ? chu.chao.sang : gio < 18 ? chu.chao.chieu : chu.chao.toi).replace(/\s*\p{Extended_Pictographic}️?\s*$/u, '');
@@ -183,8 +256,11 @@ function pa2ManHinh(nd, ma, conHan) {
         theVung.replaceChildren(pa2TheCay(nd, chu, moi, tt3, x0, conHan));
       }
       viec.replaceChildren(...[xs.length > 1 ? pa2DaiVuon(chu, luoi, xs.slice(1)) : '', pa2TheNangCao(nd, conHan)].filter(Boolean));
+      chup.hidden = !xs.length;
+      if (xs.length) chup.href = '#van-de/' + encodeURIComponent(xs[0].c.ma);
+      if (hoi) hoi.gan(xs.length ? theVung.querySelector('.pa2-bia-the') : null);
       hmHien(vung);
-      if (typeof gonGoiY === 'function') gonGoiY(nd, ds, ma).then(el => { goiY.replaceChildren(el || ''); if (el && el.classList) el.classList.add('tc-hien'); hmHien(vung); }).catch(() => {});
+      dsGoiY = ds; veGoiY();
     }).catch(() => {});
     ve();
     document.addEventListener('vuon-doi', ve);
