@@ -223,7 +223,9 @@ function manHinhVanDeTab(nd, ma, conHan) {
   /** Các lần gửi gần nhất của cây c (tối đa 5) thành mảng nút. chiTraLoi = chỉ hiện lần đã được shop trả lời. Mở ra xem → báo máy chủ "đã xem" (tắt chấm đỏ + thẻ Hôm nay). */
   function napDsAnh(c, chiTraLoi) {
     const T = vd.cau_chu.tab;
-    return Promise.all([goiHam('hoi_anh_cua_toi_v2', { p_ma: c.ma }, false), typeof tvSauBenhJson === 'function' ? tvSauBenhJson() : Promise.resolve({})]).then(([r, sb]) => {
+    // 1220a chia khối: ưu tiên hoi_anh_cua_toi_v3 (có tra_loi_khoi); lỗi/chưa có hàm → quay về v2 như cũ
+    const lay = () => goiHam('hoi_anh_cua_toi_v3', { p_ma: c.ma }, false).then(r3 => (r3 && r3.ok && Array.isArray(r3.data)) ? r3 : goiHam('hoi_anh_cua_toi_v2', { p_ma: c.ma }, false)).catch(() => goiHam('hoi_anh_cua_toi_v2', { p_ma: c.ma }, false));
+    return Promise.all([lay(), typeof tvSauBenhJson === 'function' ? tvSauBenhJson() : Promise.resolve({})]).then(([r, sb]) => {
       let ds = (r.ok && Array.isArray(r.data)) ? r.data : [];
       if (chiTraLoi) ds = ds.filter(x => x.trang_thai === 'da_tra_loi');
       const chuaXem = ds.filter(x => x.trang_thai === 'da_tra_loi' && !x.khach_da_xem);
@@ -233,14 +235,36 @@ function manHinhVanDeTab(nd, ma, conHan) {
         const o = h('div', { class: 'vdt-ga-o' }, h('p', { class: 'nho' }, (xong ? '✅ ' : '⏳ ') + x.gui_luc + ' · ' + (x.so_anh || 1) + ' ảnh' + (x.ghi_chu ? ' · ' + x.ghi_chu : '')));
         if (!xong) { o.append(h('p', { class: 'nho' }, T.gui_cho_tra_loi)); return o; }
         // L7: khối "Shop nhận định" (khoiTraLoiAnh, chiTraLoi) đã có tiêu đề → không lặp nhãn trong ô
-        o.append(h('p', { class: 'vdt-ga-tl' }, ...(chiTraLoi ? [] : [h('b', {}, T.kq_tieu_de), ' ']), x.tra_loi));
-        if (x.nguon_tl === 'ai_duyet') o.append(h('p', { class: 'nho' }, T.kq_ai));
+        const kh = khoiHopLe(x);
+        if (kh) {
+          // 1220a: câu trả lời chia 4 khối + mục ℹ️ gập (5 tiêu đề anh duyệt 18/12); khối nào trống thì bỏ
+          const khoi = (td, nd2) => h('div', { class: 'vdt-ga-khoi' }, h('p', { class: 'vdt-ga-tl' }, h('b', {}, td)), ...nd2);
+          if (kh.thay) o.append(khoi('🔍 Shop thấy gì', [h('p', { class: 'vdt-ga-tl' }, kh.thay)]));
+          if (kh.nguyen) o.append(khoi('💧 Nguyên nhân có thể', [h('p', { class: 'vdt-ga-tl' }, kh.nguyen)]));
+          if (kh.lam.length) o.append(khoi('✅ Anh/chị nên làm', [h('ul', {}, ...kh.lam.map(s => h('li', { class: 'vdt-ga-tl' }, s)))]));
+          if (kh.chup) o.append(khoi('📷 Cần chụp thêm', [h('p', { class: 'vdt-ga-tl' }, kh.chup)]));
+          o.append(h('details', { class: 'nho' }, h('summary', { style: 'padding:12px 0;cursor:pointer' }, 'ℹ️ Về cách shop soạn câu trả lời'), h('p', { class: 'nho' }, T.kq_ai)));
+        } else {
+          o.append(h('p', { class: 'vdt-ga-tl' }, ...(chiTraLoi ? [] : [h('b', {}, T.kq_tieu_de), ' ']), x.tra_loi));
+          if (x.nguon_tl === 'ai_duyet') o.append(h('p', { class: 'nho' }, T.kq_ai));
+        }
         if (x.nguon_tl === 'shop_xem') o.append(nutLienHe(nd.lienHe, c.ma, c.cay));
         const the = (x.ma_benh || []).map(m => theBenhAnh(sb, m)).filter(Boolean);
         if (the.length) o.append(h('p', { class: 'nho' }, T.kq_the_benh), ...the, typeof nutSauBenh === 'function' ? nutSauBenh(conHan) : '');
         return o;
       });
     }).catch(() => []);
+  }
+
+  /** tra_loi_khoi từ v3 → {thay, nguyen, lam[], chup} (chữ thuần) hoặc null nếu không có/không hợp lệ/không phải nháp AI anh gửi nguyên → hiện đoạn chữ liền như cũ. */
+  function khoiHopLe(x) {
+    try {
+      const k = x && x.nguon_tl === 'ai_duyet' ? x.tra_loi_khoi : null;
+      if (!k || typeof k !== 'object') return null;
+      const s = v => (typeof v === 'string' ? v.trim() : '');
+      const r = { thay: s(k.thay), nguyen: s(k.nguyen), lam: (Array.isArray(k.lam) ? k.lam : []).map(s).filter(Boolean).slice(0, 4), chup: s(k.chup) };
+      return (r.thay || r.nguyen || r.lam.length || r.chup) ? r : null;
+    } catch (e) { return null; }
   }
 
   /** Khối "Shop đã trả lời" ở màn chọn dấu hiệu của cây c (thẻ Hôm nay dẫn về đây). Ẩn nếu chưa có câu trả lời nào. */
