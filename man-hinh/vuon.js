@@ -6,9 +6,10 @@ function layVuon(moi) {
   if (moi || !_vuon) {
     const p = goiHam('vuon_cua_toi', {}, false).then(r => {
       if (r.ok && Array.isArray(r.data)) return r.data;
-      const loi = []; loi.loi = true;
-      if (_vuon === p) _vuon = null;
-      return loi;
+      // chỉ lỗi mạng / máy chủ (status 0 hoặc ≥500) mới là lỗi tạm: không nhớ + cờ .loi. Lỗi khác (chưa có phiên, 4xx) giữ cách cũ: mảng rỗng được nhớ, không cờ.
+      const mang = r.status === 0 || r.status >= 500, rong = [];
+      if (mang) { rong.loi = true; if (_vuon === p) _vuon = null; }
+      return rong;
     });
     _vuon = p;
   }

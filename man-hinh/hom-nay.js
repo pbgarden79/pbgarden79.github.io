@@ -49,11 +49,12 @@ function manHinhHomNay(nd, ma, conHan) {
     chao.append(h('p', {}, hnThu(homNay()) + ', ' + ngayVN(homNay())), h('h2', {}, loiChao));
     theThoiTiet(chu, tt);
     const ve = () => (vung.isConnected || !viec.firstChild ? layVuon() : Promise.reject(document.removeEventListener('vuon-doi', ve))).then(ds => {
+      const loiVuon = !!(ds && ds.loi); // 20/12 (C3): layVuon lỗi mạng/máy chủ → câu đã duyệt he_thong_cham, không báo 'chưa có cây cần kiểm'
       ds = ds.filter(c => nd.cay[c.cay]);
       // chủ shop xem thử loại cây chưa có combo → thẻ giả (không ghi gì), giống manHinhCham
       if (ma && !ds.some(c => c.ma === ma) && typeof laMaXem === 'function' && laMaXem(ma))
         ds.push({ ma, cay: nd.combo[ma].cay, kich_hoat: homNay(), ngay_cham: [] });
-      viec.replaceChildren(theViecHomNay(nd, chu, ds, conHan));
+      viec.replaceChildren(loiVuon && !ds.length && nd.loiNhan && nd.loiNhan.he_thong_cham ? h('p', { class: 'nho' }, nd.loiNhan.he_thong_cham) : theViecHomNay(nd, chu, ds, conHan));
       hmHien(vung);
       if (typeof gonGoiY === 'function') gonGoiY(nd, ds, ma).then(el => { goiY.replaceChildren(el || ''); if (el && el.classList) el.classList.add('tc-hien'); hmHien(vung); }).catch(() => {}); // thẻ gợi ý theo ngày (gon-tab.js)
     }).catch(() => {}); // màn đã bị thay (vẽ lại khung tab) → thôi nghe

@@ -173,7 +173,8 @@ function gonThem(vung, nd, ma, han, conHan) {
   const moGoi = () => { if (coTam) tmTam(true, h('h3', {}, BTT('⭐ Gói của tôi')), h('div', { class: 'tm-noi' }, ...dongGoi())); else bangGoi.hidden = !bangGoi.hidden; };
 
   // ── Đầu xanh: lá trôi + thẻ kính "Phần nâng cao" có vòng đếm ngày còn lại ──
-  const n = conHan ? soNgayConLai(han) : 0, o = Math.round(201 * (1 - Math.max(0, Math.min(n, 7)) / 7));
+  const tongVong = typeof tongNgayChayThu === 'function' ? tongNgayChayThu(nd) : 7; // 20/12: mẫu số = tổng ngày đợt chạy thử (goi.json), không còn cứng 7
+  const n = conHan ? soNgayConLai(han) : 0, o = Math.round(201 * (1 - Math.max(0, Math.min(n, tongVong)) / tongVong));
   const dau = h('section', { class: 'man-xanh tm-dau' });
   if (typeof ktLa === 'function') dau.insertAdjacentHTML('afterbegin', ktLa({ x: -24, y: 20, w: 70, mau: '#7ccb55', sau: .1, mo: .45, ben: 'right', r0: -24, r1: -10 }) + ktLa({ x: -30, y: 90, w: 54, mau: '#4fa82e', sau: -.08, mo: .5, t: 12 }));
   // Hạn rất xa (> 3650 ngày) chỉ có ở chế độ chủ shop (hạn 31/12/2099) → vòng hiện "∞", câu phụ "Chế độ chủ shop · không giới hạn". Khách thường không bao giờ tới mức này.

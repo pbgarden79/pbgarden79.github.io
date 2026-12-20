@@ -112,10 +112,11 @@ function nkGanHomNay(tab, nd, conHan) {
     const viec = h('section', { class: 'the' }, h('h3', {}, BTT(C.man.viec)));
     phan.push(viec);
     if (typeof layVuon === 'function' && typeof hnTrangThai === 'function') {
-      const ds = (await layVuon()).filter(c => nd.cay[c.cay]);
+      const dsGoc = await layVuon(), loiVuon = !!(dsGoc && dsGoc.loi); // 20/12 (C3): cờ .loi = lỗi mạng/máy chủ
+      const ds = dsGoc.filter(c => nd.cay[c.cay]);
       const can = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) })).filter(x => x.s.con <= 1 && x.s.t.cuoi !== homNay());
       if (!conHan) viec.append(h('p', { class: 'vd-khoa' }, C.man.het_han));
-      else if (!can.length) viec.append(h('p', { class: 'nho' }, C.man.khong_viec));
+      else if (!can.length) viec.append(h('p', { class: 'nho' }, loiVuon && nd.loiNhan && nd.loiNhan.he_thong_cham ? nd.loiNhan.he_thong_cham : C.man.khong_viec));
       else {
         viec.append(h('p', { class: 'nho' }, nkThay(C.man.co_viec, { n: can.length })));
         can.forEach(x => viec.append(h('div', { class: 'gs-viec' },

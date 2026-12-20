@@ -227,13 +227,24 @@ function veTrangChu(goc, nd) {
   const vuon = o('', TC_IC_VUON, 'Cây nhà tôi', 'Ghi cây đang có ở nhà', () => { if (typeof vpMo === 'function') vpMo(nd); });
   const thuVien = o('', TC_IC_SACH, 'Thư viện hướng dẫn', 'Bài ngắn, có nguồn', () => tcMoThuVien());
   const nhan = h('a', { class: 'tc-a-o ngang cam', href: (nd.lienHe || {}).messenger || '#', target: '_blank', rel: 'noopener' },
-    tcSvg('span', 'ic', TC_IC_MESS), h('span', {}, h('b', {}, 'Nhắn Pb Garden 79'), h('small', {}, 'Messenger · Zalo · Instagram')), h('i', {}, '›'));
+    tcSvg('span', 'ic', TC_IC_MESS), h('span', {}, h('b', {}, 'Nhắn Pb Garden 79'), h('small', {}, 'Messenger · Instagram')), h('i', {}, '›'));
   const luoi = h('div', { class: 'tc-a-luoi tc-hien' }, gocCay, vuon, thuVien, nhan);
 
   goc.append(dau, quet);
+  // 20/12/2026 (lỗi 5, anh duyệt): máy trống mở từ biểu tượng app đã cài (iOS tách bộ nhớ Safari/app) → hiện dòng mo_lai_may đã duyệt 11/12 + nút mở chế độ Khôi phục có sẵn trong form kích hoạt
+  try {
+    const dangCai = (window.navigator && navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (dangCai && typeof docPhien === 'function' && !docPhien() && nd.loiNhan && nd.loiNhan.mo_lai_may && typeof manHinhKichHoat === 'function') {
+      const kh = h('section', { class: 'the tc-mo-lai' });
+      kh.append(h('p', { class: 'nho' }, nd.loiNhan.mo_lai_may), h('button', { class: 'nut phu', type: 'button', onclick: () => kh.replaceChildren(manHinhKichHoat(nd, () => location.reload(), true)) }, 'Khôi phục trên máy này'));
+      goc.append(kh);
+    }
+  } catch (e) { /* không có dòng nhắc cũng không sao */ }
   if (typeof docPhien === 'function' && docPhien() && typeof manHinhVuon === 'function') goc.append(manHinhVuon(nd, '')); // máy có phiên: kệ vườn cũ ngay dưới ô quét
   // thẻ "Mùa này / Mùa mưa Nha Trang" là kiến thức riêng Nha Trang → chỉ hiện khi tỉnh đang xem là Khánh Hòa (anh duyệt 14/12/2026)
-  const coMua = () => typeof ctLaKhanhHoa !== 'function' || ctLaKhanhHoa();
+  // 20/12/2026 (lỗi 8): thẻ ghi cứng "Tháng 10–12 · mùa mưa" → chỉ hiện tháng 10–12 (khớp nhãn, theo giờ VN, homNay()); ngoài mùa thì ẩn thẻ (bài mùa khô tháng 1–3 là nội dung mới, làm sau)
+  const trongMuaMua = () => { const m = +String(homNay()).slice(5, 7); return m >= 10 && m <= 12; };
+  const coMua = () => trongMuaMua() && (typeof ctLaKhanhHoa !== 'function' || ctLaKhanhHoa());
   const muaBox = h('div', { style: coMua() ? 'display:contents' : 'display:none' }, h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Mùa này')), tcTheMua());
   // 1215b (anh thử iPhone 15/12): vuốt tới thẻ cuối thì ẩn "Vuốt để xem ›", vuốt ngược lại thì hiện lại
   const goiVuot = h('span', { class: 'tc-goi-vuot' }, 'Vuốt để xem ›');

@@ -90,13 +90,28 @@ function pa2DaiVuon(chu, luoi, ds) {
       h('span', { class: 'pa2-tt ' + x.s.mau }, h('i', {}), nhan(x))))));
 }
 
+/** Tấm "Cây mới về nhà" (20/12/2026, anh duyệt phương án A): chữ ở noi-dung/loi-nhan.json (cay_moi_tieu_de, cay_moi_phu, cay_moi_nut). Bấm nút → form kích hoạt có sẵn (manHinhKichHoat); kích hoạt xong → chào, đọc lại vườn, tấm tự biến mất. */
+function pa2TamCayMoi(nd) {
+  const L = nd.loiNhan || {};
+  if (!L.cay_moi_tieu_de || !L.cay_moi_phu || !L.cay_moi_nut || typeof manHinhKichHoat !== 'function') return '';
+  const tam = h('section', { class: 'the pa2-cay-moi' });
+  const xong = (han, khoiPhuc) => {
+    window.pbVuaKichHoat = Date.now();
+    tam.replaceChildren(h('p', { class: 'bao xanh' }, typeof loiChaoKichHoat === 'function' ? loiChaoKichHoat(nd, han, khoiPhuc) : ''));
+    Promise.resolve(typeof layVuon === 'function' ? layVuon(true) : null).then(() => setTimeout(() => document.dispatchEvent(new Event('vuon-doi')), 2500)).catch(() => {});
+  };
+  const moForm = () => tam.replaceChildren(manHinhKichHoat(nd, xong));
+  tam.append(h('h3', {}, L.cay_moi_tieu_de), h('p', {}, L.cay_moi_phu), h('button', { class: 'nut', type: 'button', onclick: moForm }, L.cay_moi_nut));
+  return tam;
+}
+
 /** Thẻ "Phần nâng cao" (giữ chữ). han đọc từ window.pbHanTab do gonThem đặt (cùng lần vẽ tab).
  *  Bước R (anh duyệt 18/12/2026): Hôm nay CHỈ hiện thẻ này khi còn ≤ 3 ngày hoặc đã hết hạn (đủ ngày thì chỉ ở tab Thêm). */
 function pa2TheNangCao(nd, conHan) {
   const han = window.pbHanTab; if (!han) return '';
   const n = conHan ? soNgayConLai(han) : 0, voHan = conHan && n > 3650;
   if (conHan && n > 3) return '';
-  const day = Math.max(0, Math.min(n, 7)) / 7;
+  const tongVong = typeof tongNgayChayThu === 'function' ? tongNgayChayThu(nd) : 7, day = Math.max(0, Math.min(n, tongVong)) / tongVong; // 20/12: mẫu số = tổng ngày đợt chạy thử
   const giua = h('b', {}, h('span', {}, voHan ? '∞' : String(Math.floor(n)), h('small', {}, voHan ? '' : 'ngày')));
   const phu = voHan ? 'Chế độ chủ shop · không giới hạn' : conHan ? ['Còn ' + n + ' ngày · ', h('span', { class: 'pa2-het' }, 'dùng đến hết ' + ngayVN(han))] : 'Đã hết hạn ngày ' + ngayVN(han);
   const xem = conHan
@@ -246,19 +261,21 @@ function pa2ManHinh(nd, ma, conHan) {
       if (ma && !ds.some(c => c.ma === ma) && typeof laMaXem === 'function' && laMaXem(ma)) ds.push({ ma, cay: nd.combo[ma].cay, kich_hoat: homNay(), ngay_cham: [] });
       const xs = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) }))
         .sort((a, b) => (b.c.ma === ma) - (a.c.ma === ma) || a.s.con - b.s.con); // cây đang mở bằng ?c= lên đầu, rồi cây gấp nhất
+      // 20/12/2026 (Đợt 2, việc A): mở ?c=<mã> mà mã có trong combo nhưng chưa có trong vườn → tấm 'Cây mới về nhà' (dùng lại manHinhKichHoat)
+      let tamMoi = ''; try { tamMoi = !loiVuon && ma && nd.combo && nd.combo[ma] && !(typeof laMaXem === 'function' && laMaXem(ma)) && !ds.some(c => c.ma === ma) && !(typeof docPhienGoc === 'function' && (docPhienGoc() || {}).chu) ? pa2TamCayMoi(nd) : ''; } catch (e) { tamMoi = ''; }
       if (!xs.length && loiVuon && nd.loiNhan && nd.loiNhan.he_thong_cham) {
         giua.replaceChildren();
         theVung.replaceChildren(h('section', { class: 'pa2-bia-the pa2-trong' }, h('p', {}, nd.loiNhan.he_thong_cham),
           h('button', { class: 'ht-nut vien', type: 'button', onclick: () => location.reload() }, 'Thử lại')));
       } else if (!xs.length) {
         giua.replaceChildren();
-        theVung.replaceChildren(h('section', { class: 'pa2-bia-the pa2-trong' }, h('p', {}, luoi.trong || 'Dạ vườn mình chưa có cây nào ạ. Anh/chị quét mã QR trên thẻ chăm để thêm cây nha.'),
-          h('a', { class: 'ht-nut vien', href: (nd.lienHe && nd.lienHe.messenger) || '#', target: '_blank', rel: 'noopener' }, '＋ ' + (luoi.them_cay || 'Thêm cây'))));
+        theVung.replaceChildren(...[tamMoi, h('section', { class: 'pa2-bia-the pa2-trong' }, h('p', {}, luoi.trong || 'Dạ vườn mình chưa có cây nào ạ. Anh/chị quét mã QR trên thẻ chăm để thêm cây nha.'),
+          h('a', { class: 'ht-nut vien', href: (nd.lienHe && nd.lienHe.messenger) || '#', target: '_blank', rel: 'noopener' }, '＋ ' + (luoi.them_cay || 'Thêm cây')))].filter(Boolean));
       } else {
         const x0 = xs[0], im = h('img', { class: 'pa2-bia-cay', src: pa2Hinh(x0.c.cay), alt: '', decoding: 'async', fetchpriority: 'high' });
         im.onerror = () => { im.remove(); }; // tranh lỗi → chỉ còn cảnh phòng (thẻ kính vẫn đủ thông tin)
         giua.replaceChildren(h('a', { href: '#vuon/' + encodeURIComponent(x0.c.ma), 'aria-label': x0.cay.ten }, im));
-        theVung.replaceChildren(pa2TheCay(nd, chu, moi, tt3, x0, conHan));
+        theVung.replaceChildren(...[tamMoi, pa2TheCay(nd, chu, moi, tt3, x0, conHan)].filter(Boolean));
       }
       viec.replaceChildren(...[xs.length > 1 ? pa2DaiVuon(chu, luoi, xs.slice(1)) : '', pa2TheNangCao(nd, conHan)].filter(Boolean));
       chup.hidden = !xs.length;

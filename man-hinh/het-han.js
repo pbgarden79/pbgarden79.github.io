@@ -114,7 +114,7 @@ function manHinhHetHan(nd, han, moKichHoat) {
     // 03/12/2026 (lỗi 7, anh duyệt): bỏ "ở trên" vì mở app từ biểu tượng thì phía trên không có cách chăm
     h('p', {}, 'Dạ cách chăm cơ bản của từng cây anh/chị vẫn xem miễn phí ạ. Muốn dùng tiếp phần nâng cao, anh/chị chọn một trong hai cách dưới đây ạ:'),
     h('h3', {}, BTT('🪴 Mua cây mới')),
-    h('p', {}, 'Dạ mỗi cây mới có kèm mã kích hoạt, dùng thêm ' + g.mien_phi_ngay + ' ngày miễn phí ạ.'),
+    h('p', {}, 'Dạ mỗi cây mới có kèm mã kích hoạt để mở lại phần nâng cao ạ.'),
     h('button', { class: 'nut phu', onclick: moKichHoat }, 'Nhập mã của cây mới'),
     // 14/12/2026: anh duyệt tiêu đề A – đang chạy thử thì dùng chay_thu.tieu_de, tắt cờ thì về "⭐ Đăng ký gói"
     h('h3', {}, BTT((chayThu && g.chay_thu.tieu_de) || '⭐ Đăng ký gói')),
