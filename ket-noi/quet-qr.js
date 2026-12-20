@@ -44,18 +44,31 @@
     q.append(video, khung, mk('p', '', 'Đưa mã QR trên thẻ cây vào khung'), hang);
     document.body.append(q);
     requestAnimationFrame(() => q.classList.add('mo'));
+    // 20/12/2026 (Đợt 3, vuốt lùi): mở camera = 1 bước lịch sử; Back / vuốt lùi → tắt camera (popstate). Đóng bằng nút/đọc được mã: không gọi history.back() (tránh đua với tấm gõ tay / chuyển trang), bước còn lại là 'bước chết' và được lùi qua ở bộ nghe cuối file.
+    try { history.pushState({ qr: 1 }, ''); } catch (e) { /* không có lịch sử cũng không sao */ }
+    const luiTat = () => { try { if (!(history.state && history.state.qr)) tat(); } catch (e) { tat(); } };
+    addEventListener('popstate', luiTat);
 
     let dong = false, stream = null, timer = 0;
     const tat = () => {
       if (dong) return; dong = true; clearTimeout(timer);
       if (stream) stream.getTracks().forEach(t => t.stop()); // tắt camera
       video.srcObject = null; q.classList.remove('mo');
-      document.removeEventListener('visibilitychange', anDi); removeEventListener('pagehide', tat);
+      document.removeEventListener('visibilitychange', anDi); removeEventListener('pagehide', tat); removeEventListener('popstate', luiTat);
       setTimeout(() => q.remove(), 300);
     };
     const anDi = () => { if (document.hidden) tat(); }; // chuyển app / khóa màn hình → tắt camera
-    const nhapTay = () => { tat(); if (opts.khiGoTay) opts.khiGoTay(); };
-    goTay.onclick = nhapTay; dongNut.onclick = tat;
+    // trả bước lịch sử {qr} khi đóng bằng nút (Đóng / Gõ mã tay): lùi 1 bước rồi mới làm tiếp, để khách không phải vuốt thừa; thiếu popstate thì sau 400 ms vẫn làm tiếp
+    const traBuoc = tiep => {
+      tat();
+      let co = false; try { co = !!(history.state && history.state.qr); } catch (e) { co = false; }
+      if (!co) return tiep && tiep();
+      let xong = false; const lam = () => { if (xong) return; xong = true; removeEventListener('popstate', lam); if (tiep) tiep(); };
+      addEventListener('popstate', lam); setTimeout(lam, 400);
+      try { history.back(); } catch (e) { lam(); }
+    };
+    const nhapTay = () => traBuoc(() => { if (opts.khiGoTay) opts.khiGoTay(); });
+    goTay.onclick = nhapTay; dongNut.onclick = () => traBuoc();
     document.addEventListener('visibilitychange', anDi); addEventListener('pagehide', tat);
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return nhapTay();
@@ -84,12 +97,14 @@
         let ma = '';
         try { ma = maTuChuoi(await doc()); } catch (e) { /* khung hình lỗi: quét tiếp */ }
         if (dong) return;
-        if (ma) { tat(); location.href = '/c/' + ma; return; }
+        if (ma) { tat(); try { if (history.state && history.state.qr) history.replaceState(null, ''); } catch (e) { /* bỏ qua */ } location.href = '/c/' + ma; return; } // đổi bước {qr} thành bước thường rồi chuyển trang (không để bước chết)
         timer = setTimeout(quay, 250);
       };
       quay();
     }).catch(() => nhapTay()); // từ chối / không có camera
   }
+  // bước lịch sử {qr} còn sót khi camera đã đóng (bấm Đóng / gõ mã tay / đọc xong) → lùi qua, không bắt khách vuốt thừa 1 lần
+  addEventListener('popstate', () => { try { if (history.state && history.state.qr && !document.querySelector('.tc-quet')) history.back(); } catch (e) { /* bỏ qua */ } });
   window.pbQuetMo = pbQuetMo;
   window.pbQuetMaTuChuoi = maTuChuoi; // để thử
 })();
