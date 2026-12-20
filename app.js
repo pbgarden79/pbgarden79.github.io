@@ -83,7 +83,8 @@ async function khoiDong() {
   if (ma && (!nd.combo[ma] || !nd.cay[nd.combo[ma].cay])) {
     goc.textContent = '';
     document.body.classList.add('ma-sai'); // rà soát V4: màn lỗi không hiện thẻ "Cài app" (CSS body.ma-sai .vo-cai-app)
-    goc.append(h('section', { class: 'the' }, h('h2', {}, 'Pb Garden 79'), h('p', {}, nd.loiNhan.khong_thay_ma), nutLienHe(nd.lienHe)),
+    goc.append(h('section', { class: 'the' }, h('h2', {}, 'Pb Garden 79'), h('p', {}, nd.loiNhan.khong_thay_ma), nutLienHe(nd.lienHe),
+      h('button', { class: 'nut phu', type: 'button', style: 'min-height:44px;margin-top:10px', onclick: () => { try { location.href = '/'; } catch (e) { location.reload(); } } }, 'Về trang chủ')), // 20/12/2026 (anh duyệt 'Đồng ý'): nút về trang chủ ở màn không thấy mã
       theNhapMa(nd, '🔎 Xem cây khác')); // rà soát V4: ô nhập lại mã (chữ có sẵn, đã duyệt)
     return;
   }
