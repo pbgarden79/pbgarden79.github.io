@@ -14,6 +14,11 @@ function h(tag, attrs, ...con) {
 // Biểu tượng nét thay emoji đầu tiêu đề/nút (bieu-tuong.js). Thiếu file → giữ nguyên chuỗi có emoji.
 function BTT(chu, kieu) { return typeof btT === 'function' ? btT(chu, kieu) : chu; }
 
+/** 20/12/2026: chữ hạn miễn phí đợt chạy thử lấy từ noi-dung/goi.json → chay_thu.chu (mốc cố định 15/02/2027), cùng 1 nguồn cho mọi chỗ. */
+function chuMienPhi(nd) { const c = nd && nd.goi && nd.goi.chay_thu; return (c && c.chu) || 'miễn phí'; }
+/** Tổng ngày đợt chạy thử (bat_dau → het_ngay trong goi.json) = mẫu số vòng đếm ngày; thiếu dữ liệu thì 7. */
+function tongNgayChayThu(nd) { const c = nd && nd.goi && nd.goi.chay_thu; const d = c ? Math.round((Date.parse(c.het_ngay + 'T12:00:00Z') - Date.parse(c.bat_dau + 'T12:00:00Z')) / 864e5) : 0; return d > 7 ? d : 7; }
+
 function homNay() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date()); }
 
 // Tải 1 file nội dung. Đứt mạng (TypeError, "Load failed" trên Safari) hoặc máy chủ 5xx → tự thử lại tối đa 2 lần, cách ~1 giây.
@@ -243,15 +248,15 @@ function veTrangCu(goc, nd, ma, han) {
   if (han && han >= homNay()) vung.append(manHinhCham(nd, ma), manHinhNangCao(nd, ma, han));
   else if (han) vung.append(manHinhHetHan(nd, han, hienKichHoat));
   else vung.append(h('section', { class: 'the mo-khoa' },
-    // anh chốt 05/12: không thêm nhãn; chỉ tô cam đoạn "miễn phí N ngày" có sẵn trong tiêu đề (N vẫn lấy từ goi.json)
+    // anh chốt 05/12: không thêm nhãn; chỉ tô cam đoạn "miễn phí đến hết 15/02/2027" (chữ lấy từ goi.json → chay_thu.chu)
     h('h3', {}, typeof bt === 'function'
-      ? h('span', { class: 'bt-t' }, bt('sao'), h('span', {}, 'Phần nâng cao – ', h('span', { class: 'cam-chu' }, 'miễn phí ' + nd.goi.mien_phi_ngay + ' ngày')))
-      : '⭐ Phần nâng cao – miễn phí ' + nd.goi.mien_phi_ngay + ' ngày'),
+      ? h('span', { class: 'bt-t' }, bt('sao'), h('span', {}, 'Phần nâng cao – ', h('span', { class: 'cam-chu' }, chuMienPhi(nd))))
+      : '⭐ Phần nâng cao – ' + chuMienPhi(nd)),
     h('p', {}, 'Nhắc lịch kiểm tra nước, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên.'),
     h('button', { class: 'nut', onclick: hienKichHoat }, BTT('🔓 Kích hoạt bằng mã trên thẻ', 'nut'))));
   // 1214f (N3, anh duyệt 14/12/2026): máy CHƯA kích hoạt → dải hướng dẫn ngay màn đầu (dưới tên cây), nút mở luôn form kích hoạt
   if (!han && nd.loiNhan.huong_dan_lan_dau) {
-    const dai = h('div', { class: 'hd-lan-dau' }, h('p', {}, nd.loiNhan.huong_dan_lan_dau.replace('{ngay}', nd.goi.mien_phi_ngay)),
+    const dai = h('div', { class: 'hd-lan-dau' }, h('p', {}, nd.loiNhan.huong_dan_lan_dau.replace('{mien_phi}', chuMienPhi(nd))),
       h('button', { class: 'nut', type: 'button', onclick: () => { hienKichHoat(); setTimeout(() => vung.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); } },
         BTT(nd.loiNhan.nut_kich_hoat_ngay || '🔓 Kích hoạt ngay', 'nut')));
     const chu = cb.querySelector('.cq-chu');
