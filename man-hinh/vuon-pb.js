@@ -18,7 +18,9 @@ function vpGhiCayNha(a) {
   if (typeof tkDanhDau === 'function') tkDanhDau('cay_nha');
 }
 const vpTenNgan = c => String(c.ten || '').replace(/\s*\(.*\)$/, '');
-const vpHinh = k => '/hinh/game/cay-' + k.replace(/^philodendron-/, '') + '.webp';
+// 20/12/2026: 3 loại mới chỉ có ảnh thật của shop (anh/cay/), chưa có tranh vẽ hinh/game → dùng ảnh thật, không để ảnh vỡ.
+const VP_ANH_RIENG = { 'platycerium-tai-huou': '/anh/cay/tai-huou-b.jpg', 'monstera-siam-mint': '/anh/cay/monstera-siam-mint.jpg', 'philodendron-melano-orange-variegated': '/anh/cay/melano-orange-variegated.jpg' };
+const vpHinh = k => VP_ANH_RIENG[k] || '/hinh/game/cay-' + k.replace(/^philodendron-/, '') + '.webp';
 
 /** Nút "🌿 Vườn cây của tôi". */
 function vpNut(nd, kieu) {

@@ -55,6 +55,19 @@ function cqTrang(nd, ma, combo, cay, khoiHoi) {
   const bt = document.createElement('div'); bt.className = 'cq-bt'; bt.setAttribute('aria-hidden', 'true'); bt.textContent = cay.bieu_tuong || '🌿';
   khungAnh.append(bt);
   const fig = anhCay(cay);
+  // 20/12/2026 (anh duyệt cách B): cài đặt riêng ảnh đầu trang của từng cây, khóa "anh_dau" trong cay.json (hiện chỉ Siam Mint).
+  //   vi_tri "x% y%" → object-position · phong_to:false → tắt phóng to/chuyển động của ảnh · dich_len "n%" → dời ảnh lên n% chiều cao (chỉ khi phong_to:false).
+  // Thiếu khóa, sai dạng hoặc lỗi → bỏ qua, giữ hành vi cũ của mọi cây.
+  try {
+    const ad = cay.anh_dau, im0 = fig && fig.querySelector && fig.querySelector('img');
+    if (im0 && ad && typeof ad === 'object') {
+      if (typeof ad.vi_tri === 'string' && /^\d{1,3}(\.\d+)?%\s+\d{1,3}(\.\d+)?%$/.test(ad.vi_tri.trim())) im0.style.objectPosition = ad.vi_tri.trim();
+      if (ad.phong_to === false) {
+        im0.style.animation = 'none';
+        im0.style.transform = (typeof ad.dich_len === 'string' && /^\d{1,2}(\.\d+)?%$/.test(ad.dich_len.trim())) ? 'translateY(-' + ad.dich_len.trim() + ')' : 'none';
+      }
+    }
+  } catch (e) { /* giữ hành vi cũ */ }
   let ghi = null;
   if (fig) {
     ghi = fig.querySelector('figcaption'); if (ghi) { ghi.remove(); ghi.className = 'cq-ghi'; }
@@ -84,6 +97,25 @@ function cqTrang(nd, ma, combo, cay, khoiHoi) {
   const cham = document.createElement('div'); cham.className = 'cq-cham';
   cham.innerHTML = nhom.map(n => '<section class="cq-the tc-hien" id="cq-' + n.id + '-' + cqEsc(ma) + '">' + cqIc(n.bt, n.mau) + '<div><h4>' + n.ten + '</h4>' + n.ds.map(d => '<p>' + cqEsc(d) + '</p>').join('') + '</div></section>').join('');
   than.append(muc, cham);
+  // 20/12/2026: loại có nhiều cây (vd Tai hươu: 3 cây) → dải ảnh từng cây, tên riêng dưới ảnh. Tên rỗng thì KHÔNG vẽ dòng tên (không chữ "undefined", không khoảng trống). Không chữ mới cho khách.
+  try {
+    const con = Array.isArray(cay.cay_con) ? cay.cay_con.filter(x => x && /^https:\/\//.test(x.anh || '')) : [];
+    if (con.length > 1) {
+      if (!document.getElementById('kieu-cay-con')) {
+        const st = document.createElement('style'); st.id = 'kieu-cay-con';
+        st.textContent = '.cq-con{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.cq-con figure{margin:0;min-width:0}.cq-con img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#eef3ea}.cq-con figcaption{margin-top:4px;font-size:13px;line-height:1.3;text-align:center;color:#2f4a38;overflow-wrap:anywhere}';
+        document.head.append(st);
+      }
+      const dai = h('div', { class: 'cq-con tc-hien' }, con.map(x => {
+        const ten = String(x.ten == null ? '' : x.ten).trim();
+        const fig = h('figure', {}, h('img', { src: x.anh, alt: ten || ('Ảnh minh họa ' + cay.ten), loading: 'lazy', decoding: 'async' }), ten ? h('figcaption', {}, ten) : '');
+        fig.querySelector('img').onerror = () => fig.remove();
+        return fig;
+      }));
+      dai.style.order = '2';
+      than.append(dai);
+    }
+  } catch (e) { /* không có dải ảnh cũng không sao */ }
   if (cay.nguon) {
     const ng = h('p', { class: 'nho cq-nguon tc-hien' }, 'Nguồn: ', ...cay.nguon.flatMap((n, i) => [
       i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)]));
@@ -117,8 +149,8 @@ function anhCay(cay) {
   if (!a || !/^https:\/\//.test(a.link || '')) return '';
   const khung = h('figure', { class: 'anh-cay' },
     h('img', { src: a.link, alt: 'Ảnh minh họa ' + cay.ten, loading: 'eager', decoding: 'async' }), // ảnh đầu trang (màn đầu) → tải ngay, hiện mờ dần (đợt A 08/12/2026)
-    h('figcaption', { class: 'nho' }, 'Ảnh: ',
-      a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' },
+    h('figcaption', { class: 'nho' }, a.giay_phep === 'ảnh của shop' ? String(a.tac_gia || '') : 'Ảnh: ', // 20/12: ảnh của shop → chỉ câu tác giả ("Ảnh thật tại shop Pb Garden 79"), hết lặp
+      a.giay_phep === 'ảnh của shop' ? '' : a.trang ? h('a', { href: a.trang, target: '_blank', rel: 'noopener' },
         [a.tac_gia, a.giay_phep, /wikimedia/.test(a.trang) ? 'Wikimedia Commons' : ''].filter(Boolean).join(', '))
         : [a.tac_gia, a.giay_phep].filter(Boolean).join(', ')));
   if (!document.getElementById('kieu-nc-anh')) { // khung ảnh đã có chỗ cố định (vuông 1/1); thêm hiện mờ dần

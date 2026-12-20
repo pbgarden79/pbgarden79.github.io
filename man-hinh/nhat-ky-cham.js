@@ -168,7 +168,7 @@ function nkMuaChon() { try { const c = localStorage.getItem('pb_mua'); return NK
 function nkMua() { const c = nkMuaChon(); return c === 'tu-dong' ? nkMuaTheoThang(+homNay().slice(5, 7)) : c; }
 function nkApMua() { document.documentElement.style.setProperty('--gs-nen', 'url("/hinh/game/nen-' + nkMua() + '.webp")'); }
 /** Hình vẽ của loại cây (khóa trong cay.json): philodendron-ring-of-fire → cay-ring-of-fire.webp */
-const nkHinhCay = k => '/hinh/game/cay-' + String(k).replace(/^philodendron-/, '') + '.webp';
+const nkHinhCay = k => (typeof VP_ANH_RIENG !== 'undefined' && VP_ANH_RIENG[k]) || '/hinh/game/cay-' + String(k).replace(/^philodendron-/, '') + '.webp'; // 20/12: 3 loại mới dùng ảnh thật (VP_ANH_RIENG ở vuon-pb.js)
 
 /** Cảnh 2D: nền mùa + cây. ty = tỉ lệ khung (vd '3/4'), phong = độ phóng nền (1 = vừa khung), tren = % cắt bớt phía trên.
  * Vị trí cây theo hinh/game/NGUON.md: rộng 57% nền, mép dưới ở 66,5% chiều cao nền, căn giữa (chậu đứng trên bàn gỗ). */
