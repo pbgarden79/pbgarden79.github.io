@@ -18,8 +18,8 @@ function vpGhiCayNha(a) {
   if (typeof tkDanhDau === 'function') tkDanhDau('cay_nha');
 }
 const vpTenNgan = c => String(c.ten || '').replace(/\s*\(.*\)$/, '');
-// 20/12/2026: 3 loại mới chỉ có ảnh thật của shop (anh/cay/), chưa có tranh vẽ hinh/game → dùng ảnh thật, không để ảnh vỡ.
-const VP_ANH_RIENG = { 'platycerium-tai-huou': '/anh/cay/tai-huou-b.jpg', 'monstera-siam-mint': '/anh/cay/monstera-siam-mint.jpg', 'philodendron-melano-orange-variegated': '/anh/cay/melano-orange-variegated.jpg' };
+// 20/12/2026: 3 loại mới (Tai hươu, Siam Mint, Melano) đã có tranh hinh/game/cay-<mã>.webp (anh duyệt) → hết dùng ảnh thật ở đây. Giữ bảng rỗng để nhat-ky-cham.js (nkHinhCay) vẫn đọc được; loại nào chưa có tranh thì thêm ảnh thật (anh/cay/) vào bảng này, không để ảnh vỡ.
+const VP_ANH_RIENG = {};
 const vpHinh = k => VP_ANH_RIENG[k] || '/hinh/game/cay-' + k.replace(/^philodendron-/, '') + '.webp';
 
 /** Nút "🌿 Vườn cây của tôi". */
