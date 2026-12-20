@@ -96,7 +96,8 @@ async function khoiDong() {
   veTrangCu(goc, nd, ma, han);
   pbDem('app');
   // Supabase chậm/hỏng khi hỏi hạn dùng → vẫn hiện trang cũ, kèm 1 dòng báo phần nâng cao tạm chưa hiện (Dự phòng 2)
-  if (r && !r.ok && (r.status === 0 || r.status >= 500) && nd.loiNhan.he_thong_cham) goc.prepend(h('p', { class: 'bao' }, nd.loiNhan.he_thong_cham));
+  // 20/12/2026 (lỗi 2): kèm nút "Thử lại" (tải lại trang; phiên trên máy được giữ nguyên, không tạo phiên mới)
+  if (r && !r.ok && (r.status === 0 || r.status >= 500) && nd.loiNhan.he_thong_cham) goc.prepend(h('p', { class: 'bao' }, nd.loiNhan.he_thong_cham), h('button', { class: 'nut phu', type: 'button', onclick: () => location.reload() }, 'Thử lại'));
 }
 
 /** Lời chào sau khi kích hoạt (kèm hạn) hoặc khôi phục trên máy này (hạn giữ nguyên, supabase/16). */
