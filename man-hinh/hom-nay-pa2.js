@@ -145,8 +145,17 @@ function pa2ThoiTiet(chu, cau, bia, loiChao) {
     if (cau.dataset.k !== khoa) return;
     const s = tomTatThoiTiet(ts, chu.nguong);
     if (!s) throw new Error('trong');
-    const loi = String(s.nong ? hnThay(c.nong, { nhiet: s.nongMax }) : s.mua ? c.mua : c.binh_thuong);
-    const m = loi.match(/^(.+?[.!?])\s+(.+)$/);
+    // 1221e: câu nắng/mưa theo cây đang hiện (bia.dataset.cay); cây không có câu riêng / hàm thiếu → câu chung như cũ
+    const layLoi = () => {
+      try { if (typeof hnLoiTroi === 'function') return String(hnLoiTroi(chu, s, bia.dataset.cay || '')); } catch (e) { /* câu chung */ }
+      return String(s.nong ? hnThay(c.nong, { nhiet: s.nongMax }) : s.mua ? c.mua : c.binh_thuong);
+    };
+    const datLoi = () => {
+      const loi = layLoi(), m = loi.match(/^(.+?[.!?])\s+(.+)$/);
+      cau.querySelector('h1').textContent = m ? m[1] : loi;
+      const phu = cau.querySelector('.pa2-bia-loi'); phu.textContent = m ? m[2] : ''; phu.hidden = !m;
+    };
+    cau._datLoi = datLoi;
     const thu = n => (n.ngay === homNay() ? 'Hôm nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(n.ngay + 'T12:00:00Z').getUTCDay()]);
     const mo = h('div', { class: 'pa2-mo', hidden: '' },
       h('p', { class: 'nho gt-cao' }, (s.nongMax !== null ? 'Cao nhất ' + s.nongMax + '°C' : '') + ' · mưa ' + s.muaToi + ' mm (' + chu.nguong.gio_toi + ' giờ tới)'),
@@ -158,8 +167,7 @@ function pa2ThoiTiet(chu, cau, bia, loiChao) {
       h('b', {}, s.nhiet + '°'), ncIcThoiTiet(pa2Dem() ? String(s.bt || '').replace(/_day$/, '_night') : s.bt), /* L4: buổi tối không hiện mặt trời */ s.am !== null ? h('span', { class: 'pa2-am' }, bt('nuoc', false, 'bt-nut'), s.am + '%') : '',
       h('span', { class: 'pa2-mui', 'aria-hidden': 'true' }, '›'));
     dong.onclick = () => { const bat = mo.hidden; mo.hidden = !bat; dong.setAttribute('aria-expanded', String(bat)); };
-    cau.querySelector('h1').textContent = m ? m[1] : loi;
-    const phu = cau.querySelector('.pa2-bia-loi'); phu.textContent = m ? m[2] : ''; phu.hidden = !m;
+    datLoi();
     cau.querySelector('.pa2-bia-tt').replaceChildren(dong, mo);
     pa2Canh(bia, s.mua ? 'mua' : s.nong ? 'nong' : '', s.bt);
   }).catch(() => {
@@ -261,6 +269,7 @@ function pa2ManHinh(nd, ma, conHan) {
       if (ma && !ds.some(c => c.ma === ma) && typeof laMaXem === 'function' && laMaXem(ma)) ds.push({ ma, cay: nd.combo[ma].cay, kich_hoat: homNay(), ngay_cham: [] });
       const xs = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) }))
         .sort((a, b) => (b.c.ma === ma) - (a.c.ma === ma) || a.s.con - b.s.con); // cây đang mở bằng ?c= lên đầu, rồi cây gấp nhất
+      try { bia.dataset.cay = xs.length ? String(xs[0].c.cay || '') : ''; if (typeof cau._datLoi === 'function') cau._datLoi(); } catch (e) { /* câu chung */ } // 1221e: câu nắng/mưa theo cây đang hiện
       // 20/12/2026 (Đợt 2, việc A): mở ?c=<mã> mà mã có trong combo nhưng chưa có trong vườn → tấm 'Cây mới về nhà' (dùng lại manHinhKichHoat)
       let tamMoi = ''; try { tamMoi = !loiVuon && ma && nd.combo && nd.combo[ma] && !(typeof laMaXem === 'function' && laMaXem(ma)) && !ds.some(c => c.ma === ma) && !(typeof docPhienGoc === 'function' && (docPhienGoc() || {}).chu) ? pa2TamCayMoi(nd) : ''; } catch (e) { tamMoi = ''; }
       if (!xs.length && loiVuon && nd.loiNhan && nd.loiNhan.he_thong_cham) {

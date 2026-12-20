@@ -6,9 +6,33 @@
 const HN_TOA_DO = { lat: 12.24, lon: 109.19 }; // Nha Trang (giống Apps Script 00_Config.gs) = tỉnh dự phòng
 // 14/12/2026 (đợt 1214b): khách chọn tỉnh ở man-hinh/chon-tinh.js (máy chỉ lưu MÃ tỉnh; tọa độ tra từ noi-dung/tinh-thanh.json qua ctTinh). Thiếu file đó → vẫn Nha Trang như cũ.
 const hnKhoa = () => (typeof ctKhoa === 'function' ? ctKhoa() : 'moi:khanh-hoa'); // khóa lựa chọn theo MÃ (không phải tọa độ)
-let _hnChu = null;
+let _hnChu = null, _hnXong = null;
+/** Bản hom-nay.json đã tải xong (đồng bộ), chưa tải thì null → nơi gọi dùng câu chung. */
+const hnChuNgay = () => _hnXong;
+/** Câu riêng cho cây gắn bảng gỗ (hom-nay.json → cay_rieng). khoa = khóa loại cây (nếu biết), cay = đối tượng cây (dự phòng theo đầu tên). Không có → null → dùng câu chung. */
+function hnRieng(chu, khoa, cay) {
+  try {
+    const R = chu && chu.cay_rieng; if (!R) return null;
+    if (khoa && R[khoa] && typeof R[khoa] === 'object') return R[khoa];
+    const ten = cay && cay.ten ? String(cay.ten) : '';
+    if (ten) for (const k of Object.keys(R)) { const e = R[k]; if (e && typeof e === 'object' && e.ten && ten.indexOf(e.ten) === 0) return e; }
+  } catch (e) { /* dùng câu chung */ }
+  return null;
+}
+/** Câu thời tiết (nắng nóng / mưa / bình thường) theo cây đang hiện; khoaCay rỗng hoặc cây không có câu riêng → câu chung. */
+function hnLoiTroi(chu, s, khoaCay) {
+  const c = chu.thoi_tiet, r = hnRieng(chu, khoaCay);
+  return s.nong ? hnThay((r && r.nong) || c.nong, { nhiet: s.nongMax }) : s.mua ? ((r && r.mua) || c.mua) : c.binh_thuong;
+}
+/** Báo cho thẻ thời tiết biết cây đang hiện (khóa loại cây) rồi vẽ lại câu nếu dự báo đã về. Lỗi gì cũng bỏ qua. */
+function hnDoiLoi(the, khoaCay) {
+  try {
+    the.dataset.cay = khoaCay || '';
+    if (typeof the._datLoi === 'function') the._datLoi();
+  } catch (e) { /* giữ câu cũ */ }
+}
 function hnChu() {
-  if (!_hnChu) _hnChu = layNoiDungMotFile('hom-nay.json').catch(e => { _hnChu = null; throw e; }); // 20/12: có thử lại 2 lần; lỗi thì xóa bộ nhớ để lần sau tải lại
+  if (!_hnChu) _hnChu = layNoiDungMotFile('hom-nay.json').then(c => { _hnXong = c; return c; }).catch(e => { _hnChu = null; throw e; }); // 20/12: có thử lại 2 lần; lỗi thì xóa bộ nhớ để lần sau tải lại
   return _hnChu;
 }
 const hnThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));
@@ -51,6 +75,7 @@ function manHinhHomNay(nd, ma, conHan) {
     const ve = () => (vung.isConnected || !viec.firstChild ? layVuon() : Promise.reject(document.removeEventListener('vuon-doi', ve))).then(ds => {
       const loiVuon = !!(ds && ds.loi); // 20/12 (C3): layVuon lỗi mạng/máy chủ → câu đã duyệt he_thong_cham, không báo 'chưa có cây cần kiểm'
       ds = ds.filter(c => nd.cay[c.cay]);
+      try { hnDoiLoi(tt, ((ds.find(c => c.ma === ma) || ds[0]) || {}).cay); } catch (e) { /* câu chung */ } // câu nắng/mưa theo cây đang hiện
       // chủ shop xem thử loại cây chưa có combo → thẻ giả (không ghi gì), giống manHinhCham
       if (ma && !ds.some(c => c.ma === ma) && typeof laMaXem === 'function' && laMaXem(ma))
         ds.push({ ma, cay: nd.combo[ma].cay, kich_hoat: homNay(), ngay_cham: [] });
@@ -301,7 +326,8 @@ function theThoiTiet(chu, the) {
     if (the.dataset.k !== khoa) return;
     const s = tomTatThoiTiet(ts, chu.nguong);
     if (!s) throw new Error('trong');
-    const loi = s.nong ? hnThay(c.nong, { nhiet: s.nongMax }) : s.mua ? c.mua : c.binh_thuong;
+    const loi = hnLoiTroi(chu, s, the.dataset.cay);
+    the._datLoi = () => { const l = hnLoiTroi(chu, s, the.dataset.cay); the.querySelectorAll('.hm-nhac,.hn-nhac').forEach(p => { p.textContent = l; }); };
     // Bầu trời Nha Trang (10/12/2026): số độ to 68px + độ ẩm (nơi = chip "Nha Trang" ở đầu) + dải 4 ngày dạng kính; chạm dải để mở chi tiết (5 ngày, mưa, lời nhắc, ghi công).
     const thu = n => (n.ngay === homNay() ? 'Hôm nay' : ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][new Date(n.ngay + 'T12:00:00Z').getUTCDay()]);
     const mo = h('div', { class: 'hm-mo', hidden: '' },

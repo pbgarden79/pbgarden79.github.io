@@ -215,8 +215,10 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const nguonEl = cay.nguon ? h('details', { class: 'ht-nguon-ct' }, h('summary', {}, 'Nguồn: ' + cay.nguon[0].ten.replace(/^.*\(([^)]*)\)\s*$/, '$1') + ' ›'),
       h('p', { class: 'nho' }, ...cay.nguon.flatMap((n, i) => [i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)]))) : '';
     const loiCham = h('div', { class: 'c-loi-cham' }, loiNoi, nguonEl);
+    // 1221e: cây gắn bảng gỗ có câu kiểm tra nước riêng (hom-nay.json → cay_rieng); cây khác / thiếu → câu chung
+    let hdNuoc = v.huong_dan; try { const r = typeof hnRieng === 'function' ? hnRieng(hn, c.cay, cay) : null; if (r && r.huong_dan) hdNuoc = r.huong_dan; } catch (e) { hdNuoc = v.huong_dan; }
     const hienLoi = n => {
-      loiNoi.replaceChildren(...n.ds.map(d => h('p', {}, d)), ...(n.bt === 'nuoc' && conHan && v.huong_dan ? [h('p', { class: 'nho' }, v.huong_dan)] : []));
+      loiNoi.replaceChildren(...n.ds.map(d => h('p', {}, d)), ...(n.bt === 'nuoc' && conHan && hdNuoc ? [h('p', { class: 'nho' }, hdNuoc)] : []));
       loiCham.classList.remove('doi'); void loiCham.offsetWidth; loiCham.classList.add('doi');
     };
     const chon = h('div', { class: 'c-chon' }, ...co.map(n => {

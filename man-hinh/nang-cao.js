@@ -21,9 +21,15 @@ function soNgayConLai(han) {
 
 function ngayVN(iso) { const [y, m, d] = String(iso).split('-'); return d + '/' + m + '/' + y; }
 
+// 1221e: cây gắn bảng gỗ (Tai hươu) có câu riêng trong hom-nay.json → cay_rieng; chưa tải được / cây khác → câu chậu tự tưới như cũ
+try { setTimeout(() => { try { if (typeof hnChu === 'function' && typeof layNoiDungMotFile === 'function') hnChu().catch(() => {}); } catch (e) { /* bỏ qua */ } }, 0); } catch (e) { /* bỏ qua */ }
 function nhacText(cay, ma) {
+  let r = null;
+  try { if (typeof hnRieng === 'function' && typeof hnChuNgay === 'function') r = hnRieng(hnChuNgay(), '', cay); } catch (e) { r = null; }
+  if (r && r.nhac_tieu_de && r.nhac_mo_ta)
+    return { tieuDe: String(r.nhac_tieu_de).replace('{ten}', cay.ten), moTa: r.nhac_mo_ta + ' ' + location.origin + '/c/' + ma, bao: r.nhac_bao || 'Kiểm tra giá thể cây' };
   return { tieuDe: '🌿 Kiểm tra nước bể – ' + cay.ten,
-    moTa: 'Dạ xem bể nước chậu tự tưới: bể gần cạn mới châm; đất mặt ướt sũng thì chờ vài ngày ạ. ' + location.origin + '/c/' + ma }; // lỗi 6: bỏ câu không có nguồn
+    moTa: 'Dạ xem bể nước chậu tự tưới: bể gần cạn mới châm; đất mặt ướt sũng thì chờ vài ngày ạ. ' + location.origin + '/c/' + ma, bao: 'Kiểm tra nước bể cây' }; // lỗi 6: bỏ câu không có nguồn
 }
 
 // Ngày mai theo giờ VN, dạng yyyymmdd (tính trên mốc 12:00 UTC để không lệch ngày)
@@ -38,7 +44,7 @@ function taiLichNhac(cay, ma) {
     'UID:' + ma + '-' + Date.now() + '@pbgarden79', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
     'DTSTART;TZID=Asia/Ho_Chi_Minh:' + ngay + 'T080000', 'DURATION:PT10M', 'RRULE:FREQ=DAILY;INTERVAL=' + cay.kiem_tra_ngay,
     'SUMMARY:' + t.tieuDe.replace(/[,;]/g, ' '), 'DESCRIPTION:' + t.moTa.replace(/,/g, '\\,'),
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Kiểm tra nước bể cây', 'TRIGGER:PT0M', 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + t.bao,'TRIGGER:PT0M', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = h('a', { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'PbGarden79-' + ma + '.ics' });
   document.body.appendChild(a); a.click(); a.remove();

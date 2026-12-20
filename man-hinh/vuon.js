@@ -69,13 +69,22 @@ function manHinhCham(nd, ma) {
       if (r.ok && r.data && r.data.ok) { if (typeof nkSauCham === 'function') nkSauCham(r.data); ve(await layVuon(true)); document.dispatchEvent(new Event('vuon-doi')); } // màn Hôm nay vẽ lại
       else { nut.disabled = false; bao.textContent = 'Dạ shop chưa ghi được ạ, anh/chị thử lại sau ít phút giúp shop nhé.'; }
     };
+    // 1221e: cây gắn bảng gỗ (Tai hươu) có câu riêng (hom-nay.json → cay_rieng). Có hnChu thì chờ nó tải xong rồi mới hiện câu, để khách Tai hươu không thấy câu "bể nước" nháy lên; lỗi/thiếu hàm → câu cũ.
+    const hdNuoc = h('p', { class: 'nho' }, 'Dạ cây trồng chậu tự tưới nên anh/chị xem bể nước trước, bể gần cạn mới châm ạ. Sờ thử mặt đất: còn ướt sũng thì để bể cạn vài ngày rồi mới châm. Kiểm tra xong anh/chị bấm nút để ghi lại nhé ạ.');
+    try {
+      if (typeof hnChu === 'function' && typeof hnRieng === 'function') {
+        hdNuoc.style.visibility = 'hidden';
+        const hien = () => { hdNuoc.style.visibility = ''; };
+        hnChu().then(chu => { const r = hnRieng(chu, c.cay, cay); if (r && r.huong_dan) hdNuoc.textContent = r.huong_dan; hien(); }).catch(hien);
+      }
+    } catch (e) { hdNuoc.style.visibility = ''; }
     vung.append(h('section', { class: 'the' },
       h('h3', {}, BTT('💧 Kiểm tra nước')),
       h('p', { class: 'han' + (t.denHan ? ' den-han' : '') }, t.denHan ? '💧 Đến hạn kiểm tra nước' : '🙂 Đã chăm'),
       h('p', { class: 'nho' }, (t.cuoi ? 'Lần cuối: ' + ngayVN(t.cuoi) : 'Chưa ghi lần kiểm tra nào') + ' · ' + (t.toi < homNay()
         ? 'trễ ' + Math.round((Date.parse(homNay()) - Date.parse(t.toi)) / 864e5) + ' ngày' : 'Lần tới: ' + ngayVN(t.toi))),
       // 03/12/2026 (lỗi 6, anh duyệt): cùng câu với hom-nay.json → viec.huong_dan, theo bài "Châm nước bể chậu tự tưới" (có nguồn)
-      h('p', { class: 'nho' }, 'Dạ cây trồng chậu tự tưới nên anh/chị xem bể nước trước, bể gần cạn mới châm ạ. Sờ thử mặt đất: còn ướt sũng thì để bể cạn vài ngày rồi mới châm. Kiểm tra xong anh/chị bấm nút để ghi lại nhé ạ.'),
+      hdNuoc,
       t.cuoi === homNay() ? h('p', { class: 'bao xanh' }, '✅ Hôm nay đã ghi.') : nut, bao,
       lichCham(t)));
   };
