@@ -44,9 +44,9 @@
   },
   "cau_hoi_thuong_gap": [
     { "hoi": "Cây này đặt trong phòng được không?", "tu_khoa": [["trong phòng", "trong nhà", "văn phòng", "phòng ngủ"]],
-      "dap": "Dạ được ạ. Anh/chị đặt chỗ sáng nhưng tránh nắng chiếu thẳng, cây sẽ lên màu đẹp ạ 🌿 Thẻ QR đi kèm có hướng dẫn chăm chi tiết luôn ạ." },
-    { "hoi": "Bao lâu tưới một lần?", "tu_khoa": [["tưới"]],
-      "dap": "Dạ chậu tự tưới nên anh/chị chỉ cần nhìn mực nước trong bể, cạn thì châm thêm ạ. App chăm cây sẽ nhắc anh/chị kiểm tra định kỳ nên không lo quên ạ 😊" },
+      "dap": "Dạ được ạ. Anh/chị đặt chỗ sáng, nắng gắt thì che lưới cản nắng, cây sẽ lên màu đẹp ạ 🌿 Thẻ QR đi kèm có hướng dẫn chăm chi tiết luôn ạ." },
+    { "hoi": "Bao lâu tưới một lần?", "tu_khoa": [["tưới nước", "bao lâu tưới", "tưới mấy lần", "tưới thế nào", "cách tưới"]],
+      "dap": "Dạ cây trồng chậu tự tưới thì anh/chị chỉ cần nhìn mực nước trong bể, cạn thì châm thêm ạ. Riêng cây Tai hươu gắn bảng gỗ thì anh/chị chờ giá thể khô bớt rồi mới tưới ướt cả lá ổ và giá thể ạ. App chăm cây sẽ nhắc anh/chị kiểm tra định kỳ nên không lo quên ạ 😊" },
     { "hoi": "Cây chết thì sao?",
       "dap": "Dạ shop bảo hành cây 7 ngày từ lúc anh/chị nhận, anh/chị giữ giúp shop video lúc mở hộp nhé ạ. Shop sẽ trực tiếp liên hệ hỗ trợ anh/chị ạ.",
       "chi_chu_shop_tra_loi": true },

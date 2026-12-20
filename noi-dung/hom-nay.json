@@ -15,6 +15,18 @@
     "loi": "Dạ chưa tải được dự báo thời tiết, anh/chị thử lại sau ạ.",
     "ghi_cong": "Dự báo: MET Norway (CC BY 4.0)"
   },
+  "cay_rieng": {
+    "_ghi_chu": "Câu riêng cho cây KHÔNG trồng chậu tự tưới (gắn bảng gỗ). Khóa = khóa loại cây trong cay.json; 'ten' = đầu tên cây (dự phòng khi chỉ có đối tượng cây). Thiếu mục nào thì dùng câu chung ở trên. Anh duyệt nguyên văn 20/12/2026 (BAO_CAO_TUAN_PHIEN/de-xuat-tai-huou-khong-chau-2012.md, phương án A). {ten} {nhiet} được thay bằng chữ/số.",
+    "platycerium-tai-huou": {
+      "ten": "Tai hươu",
+      "nhac_tieu_de": "🌿 Kiểm tra giá thể – {ten}",
+      "nhac_mo_ta": "Dạ giá thể còn ẩm thì chờ thêm, khô bớt rồi mới tưới ướt cả lá ổ và giá thể ạ.",
+      "nhac_bao": "Kiểm tra giá thể cây",
+      "huong_dan": "Dạ cây gắn trên bảng gỗ, không trồng chậu tự tưới ạ. Giá thể còn ẩm thì chờ thêm, khô bớt rồi mới tưới ướt cả lá ổ và giá thể. Kiểm tra xong anh/chị bấm nút để ghi lại nhé ạ.",
+      "nong": "Dạ hôm nay trời nắng nóng tới {nhiet}°C ạ. Nắng gắt thì anh/chị che lưới cản nắng cho cây, tưới khi giá thể đã khô bớt giúp shop nhé.",
+      "mua": "Dạ sắp có mưa ạ. Trời mát hoặc nhiều mây thì cây cần tưới ít hơn, anh/chị chờ giá thể khô bớt rồi mới tưới giúp shop nhé."
+    }
+  },
   "chon_tinh": {
     "_ghi_chu": "Chọn tỉnh/thành cho thời tiết (man-hinh/chon-tinh.js). Chủ shop duyệt nguyên văn 14/12/2026 (mẫu A). {ten} = tên tỉnh cũ.",
     "tieu_de": "Anh/chị xem thời tiết ở đâu ạ?",
