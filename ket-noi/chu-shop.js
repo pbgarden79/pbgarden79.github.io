@@ -56,7 +56,7 @@ function _thanhChu() {
   if (!xem && false) { // TẠM ẨN (hướng B, anh duyệt H3 06/12/2026): tài khoản PIN chưa dùng; bật lại thì bỏ "&& false"
     const khungPin = h('div', { class: 'ds-cay-chu', hidden: '' });
     const nutPin = h('button', { type: 'button', 'aria-expanded': 'false' }, '🔑 Đặt lại PIN');
-    const oSdt = h('input', { type: 'tel', inputmode: 'numeric', placeholder: 'SĐT khách', maxlength: '13', style: 'max-width:150px' });
+    const oSdt = h('input', { type: 'tel', inputmode: 'numeric', placeholder: 'SĐT khách', maxlength: '20', style: 'max-width:150px' });
     const kq = h('span', {});
     const LOI = { khong_co: 'Số này chưa có tài khoản Vườn Pb.', da_kich_hoat: 'Số này đã kích hoạt combo → khách vào bằng mã trên thẻ ("Khôi phục trên máy này").',
       sdt_sai: 'SĐT chưa đúng (10 số, bắt đầu bằng 0).', khong_quyen: 'Phiên chủ shop hết hạn – đăng nhập lại.' };

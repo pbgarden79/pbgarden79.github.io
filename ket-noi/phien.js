@@ -30,12 +30,18 @@ function luuPhien(d, chu) {
 }
 
 /** Trả token còn hạn; hết hạn thì làm mới; chưa có và taoMoi=true thì đăng nhập ẩn danh. */
+// 20/12/2026 (lỗi 2): làm mới token gặp lỗi mạng (status 0) hoặc máy chủ 5xx → KHÔNG tạo phiên ẩn danh mới, KHÔNG xóa phiên cũ.
+// _loiToken = { status } cho goiHam/taiAnhLenKho trả lỗi CÓ status (app.js hiện câu "hệ thống chậm" + nút Thử lại), không báo "chưa kích hoạt".
+let _loiToken = null;
+
 async function layToken(taoMoi) {
+  _loiToken = null;
   let p = docPhienGoc();
   if (p && p.het_luc - Date.now() > 60000) return p.access_token;
   if (p && p.refresh_token) {
     const r = await sbFetch('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: p.refresh_token } });
     if (r.ok) return luuPhien(r.data, p.chu).access_token;
+    if (r.status === 0 || r.status >= 500) { _loiToken = { status: r.status }; return null; } // lỗi mạng/máy chủ ≠ phiên hỏng: giữ phiên cũ, không đăng ký mới
     if (p.chu && (r.status === 400 || r.status === 401)) { try { localStorage.removeItem(PHIEN_KHOA); } catch (e) { /* bỏ qua */ } return null; } // phiên chủ hết hạn → đăng nhập lại
   }
   if (!taoMoi) return null;
@@ -47,6 +53,7 @@ async function layToken(taoMoi) {
 async function goiHam(ten, thamSo, taoMoi) {
   if (xemNhuKhach()) return { ok: false, data: { loi: 'xem_thu' } };
   const token = await layToken(taoMoi);
+  if (!token && _loiToken) return { ok: false, status: _loiToken.status, data: { loi: 'loi_mang' } }; // làm mới token lỗi mạng/5xx (xem layToken)
   if (!token) return { ok: false, data: { loi: taoMoi ? 'chua_dang_nhap' : 'chua_co_phien' } };
   return sbFetch('/rest/v1/rpc/' + ten, { method: 'POST', body: thamSo || {}, token });
 }
@@ -55,6 +62,7 @@ async function goiHam(ten, thamSo, taoMoi) {
 async function taiAnhLenKho(bucket, duongDan, blob) {
   if (xemNhuKhach()) return { ok: false, data: { loi: 'xem_thu' } };
   const token = await layToken(false);
+  if (!token && _loiToken) return { ok: false, status: _loiToken.status, data: { loi: 'loi_mang' } };
   if (!token) return { ok: false, data: { loi: 'chua_co_phien' } };
   return sbTaiAnhLen(bucket, duongDan, blob, token);
 }

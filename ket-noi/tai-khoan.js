@@ -13,7 +13,7 @@ const TK_META = 'pb_dong_bo';
 let _tkC = null, _tkTT = null, _tkHen = null, _tkDangDay = false;
 
 function tkChu() {
-  if (!_tkC) _tkC = fetch('/noi-dung/tai-khoan.json', { cache: 'no-cache' }).then(r => r.json());
+  if (!_tkC) _tkC = layNoiDungMotFile('tai-khoan.json').catch(e => { _tkC = null; throw e; }); // 20/12: có thử lại 2 lần; lỗi thì xóa bộ nhớ để lần sau tải lại
   return _tkC;
 }
 const tkThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));
@@ -141,7 +141,7 @@ async function tkMoForm(nd, che, batBuoc) {
   const nut = h('button', { class: 'nut', type: 'submit' });
   const huy = batBuoc ? '' : h('button', { class: 'nut phu', type: 'button', onclick: dong }, C.nut_huy);
   const form = h('form', { class: 'the tk-hop' });
-  const sdt = h('input', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel', maxlength: '13' });
+  const sdt = h('input', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel', maxlength: '20' });
   const pin1 = _tkO(), pin2 = _tkO(), pinCu = _tkO();
   const dongY = h('input', { type: 'checkbox' });
   let lam;
