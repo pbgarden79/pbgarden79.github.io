@@ -237,9 +237,14 @@ function veTrangChu(goc, nd) {
     h('b', {}, 'Góc cây của tôi'), h('small', {}, 'Bày thử cây vào góc nhà trước khi mua'));
   const vuon = o('', TC_IC_VUON, 'Cây nhà tôi', 'Ghi cây đang có ở nhà', () => { if (typeof vpMo === 'function') vpMo(nd); });
   const thuVien = o('', TC_IC_SACH, 'Thư viện hướng dẫn', 'Bài ngắn, có nguồn', () => tcMoThuVien());
+  // 1221f: ô "Cây trong nhà" (thư viện 9 loài, man-hinh/cay-trong-nha.js); thiếu file thì không hiện ô
+  const cayNha = typeof ctnMo === 'function'
+    ? h('button', { class: 'tc-a-o ngang', type: 'button', onclick: () => ctnMo(nd) },
+      tcSvg('span', 'ic', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h12l-1.5 6h-9z"/><path d="M12 14V8"/><path d="M12 10c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 11c0-2-1.5-3.5-4-3.5 0 2.5 1.5 3.5 4 3.5z"/></svg>'), h('span', {}, h('b', {}, 'Cây trong nhà'), h('small', {}, '9 loại cây · ghi rõ độc hay không với chó mèo')), h('i', {}, '›'))
+    : '';
   const nhan = h('a', { class: 'tc-a-o ngang cam', href: (nd.lienHe || {}).messenger || '#', target: '_blank', rel: 'noopener' },
     tcSvg('span', 'ic', TC_IC_MESS), h('span', {}, h('b', {}, 'Nhắn Pb Garden 79'), h('small', {}, 'Messenger · Instagram')), h('i', {}, '›'));
-  const luoi = h('div', { class: 'tc-a-luoi tc-hien' }, gocCay, vuon, thuVien, nhan);
+  const luoi = h('div', { class: 'tc-a-luoi tc-hien' }, gocCay, vuon, thuVien, cayNha, nhan);
 
   goc.append(dau, quet);
   // 20/12/2026 (lỗi 5, anh duyệt): máy trống mở từ biểu tượng app đã cài (iOS tách bộ nhớ Safari/app) → hiện dòng mo_lai_may đã duyệt 11/12 + nút mở chế độ Khôi phục có sẵn trong form kích hoạt

@@ -136,7 +136,12 @@ function manHinhVanDeTab(nd, ma, conHan) {
     const ghiChu = h('textarea', { class: 'vdt-ga-ghichu', placeholder: T.gui_ghi_chu_nhan, maxlength: '300', rows: '2', hidden: '' });
     const khay = h('div', { class: 'vdt-ga-khay' });
     const bao = h('p', { class: 'nho' });
-    const huongDan = h('p', { class: 'nho' }, T.gui_huong_dan);
+    // 1221f: khối mẹo chụp 3 ảnh (anh duyệt 20/12); thiếu khóa gui_meo_* → câu cũ gui_huong_dan như trước
+    const huongDan = (T.gui_meo_tieu_de && T.gui_meo_1 && T.gui_meo_2 && T.gui_meo_3 && T.gui_meo_nho)
+      ? h('div', { class: 'vdt-meo' }, h('p', { class: 'vdt-meo-td' }, String(T.gui_meo_tieu_de).replace(/ ạ$/, ' ạ')), // khoảng trắng không ngắt: "ạ" không rơi một mình xuống dòng 2
+        h('ol', { class: 'vdt-meo-ds' }, h('li', {}, T.gui_meo_1), h('li', {}, T.gui_meo_2), h('li', {}, T.gui_meo_3)),
+        h('p', { class: 'nho' }, T.gui_meo_nho))
+      : h('p', { class: 'nho' }, T.gui_huong_dan);
     const nutMo = h('button', { class: 'nut', type: 'button' }, BTT(T.nut_gui_anh, 'nut')); // V3: nút chính (màu đặc)
     const nutThem = h('button', { class: 'nut phu', type: 'button', hidden: '' });
     const nutGui = h('button', { class: 'nut', type: 'button', hidden: '' }, T.gui_nut_xong);
@@ -361,6 +366,9 @@ function vdtKieu() {
     // V3: ô "Không rõ" chiếm cả hàng; L1: vùng chạm ≥ 44px cho "‹ Chọn dấu hiệu khác" và nút ✕ bỏ ảnh
     + '.vdt-dh-kr{grid-column:1/-1;background:#fff;border-color:var(--pb-rung,#0e5a2c);border-style:dashed}'
     + '.vdt>.vl-lui{display:inline-flex;align-items:center;min-height:44px}'
-    + '.vdt-ga-x::after{content:"";position:absolute;inset:-9px}';
+    + '.vdt-ga-x::after{content:"";position:absolute;inset:-9px}'
+    + '.vdt-meo{margin:6px 0 8px;padding:10px 12px;background:var(--pb-nen-xanh,#edf5e8);border-radius:12px}'
+    + '.vdt-meo-td{margin:0 0 4px;font-weight:700;color:var(--pb-rung,#0e5a2c)}'
+    + '.vdt-meo-ds{margin:0 0 6px;padding-left:22px;line-height:1.5}.vdt-meo .nho{margin:0}';
   document.head.append(s);
 }
