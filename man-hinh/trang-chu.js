@@ -52,7 +52,7 @@ function tcTam(...noi) {
   }
   const daMo = tam.classList.contains('mo');
   tam.replaceChildren(...noi);
-  if (!daMo && !_tcTamLs) { try { history.pushState({ tcTam: 1 }, ''); _tcTamLs = true; } catch (e) { /* không có lịch sử cũng không sao */ } } // mở tấm = 1 bước lịch sử (đang mở sẵn mà đổi nội dung thì không thêm)
+  if (!daMo && !_tcTamLs) { try { if (history.state && history.state.tcTam) history.replaceState({ tcTam: 1 }, ''); else history.pushState({ tcTam: 1 }, ''); _tcTamLs = true; } catch (e) { /* không có lịch sử cũng không sao */ } } // đang đứng trên bước tcTam chết (tấm bị code khác đóng) → dùng lại bước đó, không chồng 2 bước // mở tấm = 1 bước lịch sử (đang mở sẵn mà đổi nội dung thì không thêm)
   requestAnimationFrame(() => { man.classList.add('mo'); tam.classList.add('mo'); });
   return tam;
 }
