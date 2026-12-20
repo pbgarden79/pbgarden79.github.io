@@ -63,9 +63,11 @@
       tat();
       let co = false; try { co = !!(history.state && history.state.qr); } catch (e) { co = false; }
       if (!co) return tiep && tiep();
-      let xong = false; const lam = () => { if (xong) return; xong = true; removeEventListener('popstate', lam); if (tiep) tiep(); };
-      addEventListener('popstate', lam); setTimeout(lam, 400);
-      try { history.back(); } catch (e) { lam(); }
+      // đợi popstate LẮNG (150 ms không có thêm) rồi mới làm tiếp: nếu bước dưới là bước tcTam chết, bộ nghe của trang-chu.js tự lùi thêm 1 bước; mở tấm giữa chừng sẽ bị bước lùi đó nuốt mất
+      let xong = false, tm = 0; const chay = () => { if (xong) return; xong = true; removeEventListener('popstate', lam); clearTimeout(tm); if (tiep) tiep(); };
+      const lam = () => { clearTimeout(tm); tm = setTimeout(chay, 150); };
+      addEventListener('popstate', lam); tm = setTimeout(chay, 600);
+      try { history.back(); } catch (e) { chay(); }
     };
     const nhapTay = () => traBuoc(() => { if (opts.khiGoTay) opts.khiGoTay(); });
     goTay.onclick = nhapTay; dongNut.onclick = () => traBuoc();
