@@ -148,19 +148,109 @@
       "☀️ Đặt chỗ sáng dịu, tránh nắng gắt; phần lá trắng rất dễ cháy",
       "💧 Tưới đẫm, đợi đất mặt khô khoảng 2–3 cm mới tưới lại; đất sũng nước dễ thối rễ",
       "💦 Cây ưa ẩm; lá khô mép thường do không khí khô",
-      "🧪 Khi cây ra lá mới, bón phân cân đối 2–4 tuần/lần",
-      "🐾 Để xa tầm tay trẻ nhỏ và thú cưng; nhựa cây có thể làm ngứa da, khi cắt tỉa nên đeo găng"
+      "🧪 Bón phân cân đối cho cây lá theo nhãn: mùa cây phát triển khoảng 2 tuần/lần, mùa mát giảm còn khoảng mỗi tháng",
+      "🐾 Để xa tầm tay trẻ nhỏ và thú cưng; nếu nhai hoặc nuốt phải cây có thể gây độc. Chạm vào cây có thể gây viêm da, khi cắt tỉa nên đeo găng"
     ],
     "nguon": [
       { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" },
-      { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" },
-      { "ten": "ĐH bang Louisiana (LSU AgCenter)", "link": "https://www.lsuagcenter.com/articles/page1778771189620" }
+      { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" }
     ],
     "trang_thai": "Chủ shop duyệt 26/11/2026",
     "di_kem_duyet": true,
     "di_kem": [
-      { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng 2–4 tuần/lần khi cây ra lá mới, như phần cách chăm bên dưới." },
+      { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng theo nhãn vào mùa cây phát triển, như phần cách chăm của cây." },
       { "ten": "🪵 Cọc dừa cho cây leo", "vi_sao": "Monstera là cây leo, có cọc để bám thì cây đứng vững, đẹp dáng." },
+      { "ten": "🪴 Thêm một combo chậu tự tưới", "vi_sao": "Cùng kiểu chậu anh/chị đang dùng, đặt thêm một góc xanh." }
+    ]
+  },
+  "platycerium-tai-huou": {
+    "ten": "Tai hươu (Platycerium, dương xỉ gạc nai)",
+    "bieu_tuong": "🌿",
+    "kiem_tra_ngay": 7,
+    "cham": [
+      "☀️ Đặt chỗ sáng gián tiếp hoặc bóng bán phần; nắng gắt thì che lưới cản nắng.",
+      "💧 Cây gắn trên bảng gỗ, không trồng chậu tự tưới. Tưới ướt cả lá ổ và giá thể, để giá thể khô bớt rồi mới tưới lại; mùa ấm khoảng 1 lần/tuần, trời mát hoặc nhiều mây thì ít hơn. Tưới nhiều quá cây dễ thối",
+      "💦 Cây ưa không khí ẩm, thoáng gió; không khí khô có thể phun sương",
+      "💧 Lá ổ (lá dẹt ôm sát giá thể) ngả nâu khi già là bình thường, đừng cắt bỏ khi lá chưa tự rụng vì lá giúp cây bám và được bảo vệ. Mảng nâu ở đầu lá dài là ổ bào tử, cũng là bình thường",
+      "🧪 Bón phân cân đối pha loãng theo nhãn, mùa ấm khoảng mỗi tháng 1 lần; cây lớn bón ít hơn"
+    ],
+    "nguon": [
+      { "ten": "ĐH bang Florida (UF/IFAS Gardening Solutions)", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/staghorn-fern/" },
+      { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/staghorn-fern-platycerium/" },
+      { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/epiphytic-ferns/how-to-grow-epiphytic-ferns" }
+    ],
+    "anh": {
+      "link": "https://pbgarden79.github.io/anh/cay/tai-huou-b.jpg",
+      "tac_gia": "Ảnh thật tại shop Pb Garden 79",
+      "giay_phep": "ảnh của shop"
+    },
+    "cay_con": [
+      { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-a.jpg", "ten": "" },
+      { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-b.jpg", "ten": "" },
+      { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-c.jpg", "ten": "" }
+    ],
+    "trang_thai": "Chờ chủ shop duyệt chữ (soạn 20/12/2026)",
+    "di_kem_duyet": true,
+    "di_kem": [
+      { "ten": "🪵 Bảng gỗ và rêu để gắn cây", "vi_sao": "Tai hươu sống bám trên thân cây, gắn lên bảng gỗ có lót rêu thì rễ thoáng, cây khỏe." },
+      { "ten": "🧪 Phân bón cân đối", "vi_sao": "Pha loãng, dùng vào mùa ấm như phần cách chăm của cây." }
+    ]
+  },
+  "monstera-siam-mint": {
+    "ten": "Monstera Siam Mint",
+    "bieu_tuong": "🪴",
+    "kieu_song": "B",
+    "kiem_tra_ngay": 7,
+    "cham": [
+      "☀️ Đặt chỗ sáng dịu; nắng gắt thì che lưới cản nắng. Phần lá loang trắng rất dễ cháy",
+      "💧 Tưới đẫm, đợi đất mặt khô khoảng 2–3 cm mới tưới lại; đất sũng nước dễ thối rễ",
+      "💦 Cây ưa ẩm; lá khô mép thường do không khí khô",
+      "🧪 Bón phân cân đối cho cây lá theo nhãn: mùa cây phát triển khoảng 2 tuần/lần, mùa mát giảm còn khoảng mỗi tháng",
+      "🐾 Để xa tầm tay trẻ nhỏ và thú cưng; nếu nhai hoặc nuốt phải cây có thể gây độc. Chạm vào cây có thể gây viêm da, khi cắt tỉa nên đeo găng"
+    ],
+    "nguon": [
+      { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" },
+      { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" }
+    ],
+    "anh_dau": { "vi_tri": "3% 50%", "phong_to": false, "dich_len": "31%" },
+    "anh": {
+      "link": "https://pbgarden79.github.io/anh/cay/monstera-siam-mint.jpg",
+      "tac_gia": "Ảnh thật tại shop Pb Garden 79",
+      "giay_phep": "ảnh của shop"
+    },
+    "trang_thai": "Chờ chủ shop duyệt chữ (soạn 20/12/2026)",
+    "di_kem_duyet": true,
+    "di_kem": [
+      { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng theo nhãn vào mùa cây phát triển, như phần cách chăm của cây." },
+      { "ten": "🪵 Cọc dừa cho cây leo", "vi_sao": "Monstera là cây leo, có cọc để bám thì cây đứng vững, đẹp dáng." },
+      { "ten": "🪴 Thêm một combo chậu tự tưới", "vi_sao": "Cùng kiểu chậu anh/chị đang dùng, đặt thêm một góc xanh." }
+    ]
+  },
+  "philodendron-melano-orange-variegated": {
+    "ten": "Philodendron Melano Orange Variegated",
+    "bieu_tuong": "🌿",
+    "kieu_song": "B",
+    "kiem_tra_ngay": 7,
+    "cham": [
+      "☀️ Đặt chỗ sáng, không để nắng chiếu thẳng; nắng gắt thì che lưới cản nắng. Nắng gắt làm vàng lá, thiếu sáng thì lá nhỏ",
+      "💧 Dùng ngón tay thử đất, khô khoảng 2–3 cm mới tưới",
+      "🚫 Tưới quá nhiều hay quá ít đều làm lá rũ",
+      "🧪 Khi cây ra lá mới, bổ sung phân bón cân đối 1–2 lần/tháng (tùy loại)",
+      "🐾 Để xa tầm tay trẻ nhỏ và thú cưng; nếu nhai hoặc nuốt phải cây có thể gây độc, đau và sưng miệng, họng"
+    ],
+    "nguon": [
+      { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
+      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
+    ],
+    "anh": {
+      "link": "https://pbgarden79.github.io/anh/cay/melano-orange-variegated.jpg",
+      "tac_gia": "Ảnh thật tại shop Pb Garden 79",
+      "giay_phep": "ảnh của shop"
+    },
+    "trang_thai": "Chờ chủ shop duyệt chữ (soạn 20/12/2026); ảnh tạm, anh sẽ chụp lại ngang tầm cây",
+    "di_kem_duyet": true,
+    "di_kem": [
+      { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng 1–2 lần/tháng khi cây ra lá mới, như phần cách chăm của cây." },
       { "ten": "🪴 Thêm một combo chậu tự tưới", "vi_sao": "Cùng kiểu chậu anh/chị đang dùng, đặt thêm một góc xanh." }
     ]
   }
