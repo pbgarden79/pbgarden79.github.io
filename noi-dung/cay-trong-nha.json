@@ -1,0 +1,100 @@
+{
+  "_ghi_chu": "Thư viện 'Cây trong nhà' đợt 1 (9 loài). Câu cho khách = NGUYÊN VĂN mục 'Câu cho khách' trong thu-vien-cay-trong-nha-dot1-2012.md (bản duyệt, loài ĐƯA LÊN: 1, 3, 4, 6, 7, 8, 10, 11, 15). doc = true: ASPCA ghi Toxic cho chó và mèo; false: Non-Toxic. Không giá, không thuốc.",
+  "chu": {
+    "tieu_de": "Cây trong nhà",
+    "phu": "9 loại cây · ghi rõ độc hay không với chó mèo",
+    "doc_co": "⚠️ Độc với chó mèo",
+    "doc_khong": "✅ Không độc với chó mèo (theo ASPCA)",
+    "aspca": "Xem trang ASPCA (tiếng Anh)",
+    "nguon": "Nguồn: "
+  },
+  "cay": [
+    {
+      "ma": "trau-ba-vang",
+      "ten": "Trầu bà vàng",
+      "khoa_hoc": "Epipremnum aureum",
+      "doc": true,
+      "cau": "Dạ cây thích chỗ sáng vừa đến sáng nhiều, đất khô thì mới tưới ạ. Cây độc với chó mèo, anh/chị để xa thú cưng giúp shop ạ.",
+      "aspca": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/golden-pothos",
+      "nguon": [ { "ten": "Penn State Extension", "link": "https://extension.psu.edu/pothos-as-a-houseplant" } ]
+    },
+    {
+      "ma": "luoi-ho",
+      "ten": "Lưỡi hổ",
+      "khoa_hoc": "Dracaena trifasciata (tên cũ Sansevieria trifasciata)",
+      "doc": true,
+      "cau": "Dạ cây chịu được chỗ ít sáng, nắng gắt thì che lưới cản nắng ạ. Cây tưới ít thôi, đất khô hẳn mới tưới, tưới nhiều dễ hỏng cây ạ. Cây độc với chó mèo, anh/chị để xa thú cưng giúp shop ạ.",
+      "aspca": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/snake-plant",
+      "nguon": [ { "ten": "Penn State Extension", "link": "https://extension.psu.edu/snake-plant-a-forgiving-low-maintenance-houseplant" } ]
+    },
+    {
+      "ma": "lan-y",
+      "ten": "Lan ý",
+      "khoa_hoc": "Spathiphyllum",
+      "doc": true,
+      "cau": "Dạ cây thích chỗ sáng, nắng gắt thì che lưới cản nắng ạ. Cây thích đất ẩm nhưng đừng tưới quá nhiều ạ. Cây độc với chó mèo, anh/chị để xa thú cưng giúp shop ạ.",
+      "aspca": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/peace-lily",
+      "nguon": [ { "ten": "UF/IFAS Gardening Solutions", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/peace-lily/" } ]
+    },
+    {
+      "ma": "kim-ngan",
+      "ten": "Kim ngân",
+      "khoa_hoc": "Pachira aquatica",
+      "doc": false,
+      "cau": "Dạ cây thích ánh sáng dịu, nắng gắt thì che lưới cản nắng ạ. Cây thích đất ẩm, thoát nước tốt, đừng để nước đọng ạ. Theo ASPCA, cây không độc với chó và mèo; nếu chó mèo ăn phải có thể buồn nôn, nôn, đi lỏng ạ.",
+      "aspca": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/money-tree",
+      "nguon": [ { "ten": "NC State Extension", "link": "https://plants.ces.ncsu.edu/plants/pachira-aquatica/" } ]
+    },
+    {
+      "ma": "trau-ba-tim",
+      "ten": "Trầu bà tim",
+      "khoa_hoc": "Philodendron hederaceum",
+      "doc": true,
+      "cau": "Dạ cây thích chỗ sáng, ánh sáng dịu; nắng gắt thì che lưới cản nắng ạ. Đất khô khoảng 2,5 cm (1 inch) thì mới tưới ạ. Cây độc với chó mèo, anh/chị để xa thú cưng giúp shop ạ.",
+      "aspca": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron",
+      "nguon": [ { "ten": "UF/IFAS Gardening Solutions", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/heartleaf-philodendron/" } ]
+    },
+    {
+      "ma": "thiet-moc-lan",
+      "ten": "Thiết mộc lan",
+      "khoa_hoc": "Dracaena fragrans",
+      "doc": true,
+      "cau": "Dạ cây thích chỗ sáng vừa, nắng gắt thì che lưới cản nắng ạ. Khi cây đang lớn thì giữ đất ẩm; những tháng trời mát thì tưới ít lại ạ. Cây độc với chó mèo, anh/chị để xa thú cưng giúp shop ạ.",
+      "aspca": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/corn-plant",
+      "nguon": [ { "ten": "NC State Extension", "link": "https://plants.ces.ncsu.edu/plants/all/dracaena-fragrans/" } ]
+    },
+    {
+      "ma": "cau-tieu-tram",
+      "ten": "Cau tiểu trâm",
+      "khoa_hoc": "Chamaedorea elegans",
+      "doc": false,
+      "cau": "Dạ cây thích ánh sáng dịu, nắng gắt thì che lưới cản nắng ạ. Giữ đất ẩm, không để úng, cũng không để khô hẳn ạ. Theo ASPCA, cây không độc với chó và mèo ạ.",
+      "aspca": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/parlor-palm",
+      "nguon": [
+        { "ten": "RHS", "link": "https://rhs.org.uk/plants/chamaedorea/growing-guide" },
+        { "ten": "Penn State Extension", "link": "https://extension.psu.edu/palms-as-houseplants" }
+      ]
+    },
+    {
+      "ma": "co-lan-chi",
+      "ten": "Cỏ lan chi",
+      "khoa_hoc": "Chlorophytum comosum",
+      "doc": false,
+      "cau": "Dạ cây thích chỗ sáng, ánh sáng dịu; nắng gắt giữa trưa thì che lưới cản nắng ạ. Đất khô nhẹ giữa hai lần tưới là được ạ. Cây không độc với chó và mèo theo ASPCA ạ.",
+      "aspca": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/spider-plant",
+      "nguon": [
+        { "ten": "Clemson HGIC", "link": "https://hgic.clemson.edu/factsheet/spider-plant/" },
+        { "ten": "UW-Madison Extension", "link": "https://hort.extension.wisc.edu/articles/spider-plant-chlorophytum-comosum/" }
+      ]
+    },
+    {
+      "ma": "monstera-la-xe",
+      "ten": "Monstera lá xẻ",
+      "khoa_hoc": "Monstera deliciosa",
+      "doc": true,
+      "cau": "Dạ cây thích chỗ sáng nhiều, có che lưới cản nắng gắt; đất khô khoảng 2,5–5 cm (1–2 inch) thì mới tưới ạ. Cây độc với chó mèo, anh/chị để xa thú cưng giúp shop ạ.",
+      "aspca": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/swiss-cheese-plant",
+      "nguon": [ { "ten": "Penn State Extension", "link": "https://extension.psu.edu/monstera-as-a-houseplant" } ]
+    }
+  ]
+}
