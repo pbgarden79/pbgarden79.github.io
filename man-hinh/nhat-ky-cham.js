@@ -15,7 +15,7 @@ function nkNoiLien(v) {
   return v;
 }
 function nkChu() {
-  if (!_nkChu) _nkChu = fetch('/noi-dung/nhat-ky-cham.json', { cache: 'no-cache' }).then(r => r.json()).then(nkNoiLien);
+  if (!_nkChu) _nkChu = layNoiDungMotFile('nhat-ky-cham.json').then(nkNoiLien).catch(e => { _nkChu = null; throw e; }); // 20/12: có thử lại 2 lần; lỗi thì xóa bộ nhớ để lần sau tải lại
   return _nkChu;
 }
 /** Nhật ký của khách: { so_lan, dung_hen, chuoi, chuoi_max, moc[{ma, ngay}] } (null nếu chưa đăng nhập/lỗi). moi = đọc lại từ máy chủ. */

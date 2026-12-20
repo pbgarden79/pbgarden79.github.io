@@ -8,7 +8,7 @@
 const VP_KHOA = 'pb_cay_nha';
 let _vpC = null;
 function vpChu() {
-  if (!_vpC) _vpC = fetch('/noi-dung/vuon-pb.json', { cache: 'no-cache' }).then(r => r.json());
+  if (!_vpC) _vpC = layNoiDungMotFile('vuon-pb.json').catch(e => { _vpC = null; throw e; }); // 20/12: có thử lại 2 lần; lỗi thì xóa bộ nhớ để lần sau tải lại
   return _vpC;
 }
 const vpThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));

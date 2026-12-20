@@ -10,7 +10,7 @@ const GC_KHOA = 'pb_goc';
 const GC_TL = 1029 / 768; // tỉ lệ cao/rộng của hình góc nhà
 let _gcJ = null;
 function gcJson() {
-  if (!_gcJ) _gcJ = fetch('/noi-dung/goc-cay.json', { cache: 'no-cache' }).then(r => r.json());
+  if (!_gcJ) _gcJ = layNoiDungMotFile('goc-cay.json').catch(e => { _gcJ = null; throw e; }); // 20/12: có thử lại 2 lần; lỗi thì xóa bộ nhớ để lần sau tải lại
   return _gcJ;
 }
 const gcThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));

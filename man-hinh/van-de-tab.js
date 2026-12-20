@@ -6,7 +6,7 @@
 // Không khuyên thuốc. Dấu hiệu khóa (hết hạn): hiện 🔒, bấm vào → lời mời gia hạn (câu "khoa" đã duyệt).
 let _vdtChu = null;
 function vdtChu() {
-  if (!_vdtChu) _vdtChu = fetch('/noi-dung/van-de.json', { cache: 'no-cache' }).then(r => r.json());
+  if (!_vdtChu) _vdtChu = layNoiDungMotFile('van-de.json').catch(e => { _vdtChu = null; throw e; }); // 20/12: có thử lại 2 lần; lỗi thì xóa bộ nhớ để lần sau tải lại
   return _vdtChu;
 }
 
@@ -15,7 +15,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
   vdtKieu();
   if (typeof vlKieu === 'function') vlKieu(); // .vl-anh, .cham-sk
   const vung = h('div', { class: 'vdt' }, h('p', { class: 'nho' }, 'Đang tải…'));
-  let vd = null, ds = null;
+  let vd = null, ds = null, loiVuon = false; // loiVuon: layVuon lỗi (cờ .loi) → báo chưa tải được, không báo "chưa có cây"
   // V3 (rà soát 0101, anh duyệt 15/12): ô thứ 9 "Không rõ – gửi ảnh cho shop" → khách chưa biết cây bị gì vẫn gửi ảnh được.
   // Không thêm vào van-de.json/dau_hieu (dùng chung với trang cũ van-de.js); chỉ tab này vẽ. Cây c.ngoai (xem thử) không có ô này.
   const KHONG_RO = 'khong-ro';
@@ -33,6 +33,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     vung.replaceChildren(...(dh ? veKetQua(c, dh) : veChon(c)));
   };
   const nap = moi => layVuon(moi).then(d => {
+    loiVuon = !!d.loi;
     ds = d.filter(c => nd.cay[c.cay]);
     // mã mở bằng ?c= mà không có trong vườn (xem combo khác, chủ shop xem thử) → vẫn cho chọn, không chấm màu
     if (ma && nd.combo[ma] && nd.cay[nd.combo[ma].cay] && !ds.some(c => c.ma === ma)) ds.unshift({ ma, cay: nd.combo[ma].cay, ngoai: true });
@@ -65,7 +66,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     const xanh = h('div', { class: 'man-xanh' }, h('h2', {}, String(cc.tieu_de).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '')), h('p', {}, cc.gioi_thieu));
     const khung = (...the) => [xanh, h('div', { class: 'man-than' }, ...the)];
     const b1 = h('section', { class: 'the' });
-    if (!ds.length) { b1.append(h('p', { class: 'nho' }, T.vuon_trong), nutLienHe(nd.lienHe)); return khung(b1); }
+    if (!ds.length) { b1.append(h('p', { class: 'nho' }, loiVuon && nd.loiNhan.he_thong_cham ? nd.loiNhan.he_thong_cham : T.vuon_trong), nutLienHe(nd.lienHe)); return khung(b1); }
     if (ds.length > 1) {
       b1.append(h('p', { class: 'vdt-buoc' }, T.buoc_cay), !c ? h('p', { class: 'nho' }, T.buoc_cay_nho) : '');
       const hang = h('div', { class: 'vdt-hang' }, ...ds.map(x => theCayNho(x, c && x.ma === c.ma)));

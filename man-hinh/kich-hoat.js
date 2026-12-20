@@ -3,7 +3,7 @@
 // nhưng máy mất phiên (Safari xóa dữ liệu, đổi máy/trình duyệt). kich_hoat cũng tự khôi phục khi mã đã dùng + đúng SĐT.
 // khiXong(han, khoiPhuc): khoiPhuc = true khi máy chủ báo là khôi phục (lời chào khác).
 function manHinhKichHoat(nd, khiXong) {
-  const sdt = h('input', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel', placeholder: 'Số điện thoại mua hàng', maxlength: '13' });
+  const sdt = h('input', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel', placeholder: 'Số điện thoại mua hàng', maxlength: '20' });
   const maKH = h('input', { type: 'text', autocomplete: 'one-time-code', placeholder: 'Mã kích hoạt trên thẻ chăm', maxlength: '20' });
   const dongY = h('input', { type: 'checkbox' });
   const uuDai = h('input', { type: 'checkbox' });
@@ -44,8 +44,8 @@ function manHinhKichHoat(nd, khiXong) {
     if (!maKH.value.trim()) { bao.textContent = 'Dạ anh/chị nhập mã kích hoạt in trên thẻ chăm giúp shop ạ.'; maKH.focus(); return; }
     nut.disabled = true; nut.textContent = 'Đang kiểm tra…';
     const r = khoiPhuc
-      ? await goiHam('khoi_phuc', { p_sdt: chuanSdt(sdt.value), p_ma: maKH.value }, true)
-      : await goiHam('kich_hoat', { p_sdt: chuanSdt(sdt.value), p_ma: maKH.value, p_dong_y: dongY.checked, p_dong_y_uu_dai: uuDai.checked }, true);
+      ? await goiHam('khoi_phuc', { p_sdt: chuanSdt(sdt.value), p_ma: maKH.value.trim() }, true)
+      : await goiHam('kich_hoat', { p_sdt: chuanSdt(sdt.value), p_ma: maKH.value.trim(), p_dong_y: dongY.checked, p_dong_y_uu_dai: uuDai.checked }, true);
     nut.disabled = false; nut.textContent = chuNut();
     const d = r.data || {};
     if (r.ok && d.ok) return khiXong(d.han, !!d.khoi_phuc);

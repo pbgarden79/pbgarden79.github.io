@@ -241,11 +241,16 @@ function pa2ManHinh(nd, ma, conHan) {
     const moi = Object.assign({}, PA2_MAC, chu.pa2 || {}, { _chua: ct.chua_lan });
     const tt3 = { ok: ct.tt_ok || PA2_TT.ok, sap: ct.tt_sap || PA2_TT.sap, tre: ct.tt_tre || PA2_TT.tre };
     const ve = () => (vung.isConnected || !theVung.firstChild ? layVuon() : Promise.reject(document.removeEventListener('vuon-doi', ve))).then(ds => {
+      const loiVuon = !!(ds && ds.loi); // 20/12/2026 (lỗi 3): layVuon lỗi (cờ .loi) → báo chưa tải được, KHÔNG báo "chưa có cây"
       ds = ds.filter(c => nd.cay[c.cay]);
       if (ma && !ds.some(c => c.ma === ma) && typeof laMaXem === 'function' && laMaXem(ma)) ds.push({ ma, cay: nd.combo[ma].cay, kich_hoat: homNay(), ngay_cham: [] });
       const xs = ds.map(c => ({ c, cay: nd.cay[c.cay], s: hnTrangThai(c, nd.cay[c.cay]) }))
         .sort((a, b) => (b.c.ma === ma) - (a.c.ma === ma) || a.s.con - b.s.con); // cây đang mở bằng ?c= lên đầu, rồi cây gấp nhất
-      if (!xs.length) {
+      if (!xs.length && loiVuon && nd.loiNhan && nd.loiNhan.he_thong_cham) {
+        giua.replaceChildren();
+        theVung.replaceChildren(h('section', { class: 'pa2-bia-the pa2-trong' }, h('p', {}, nd.loiNhan.he_thong_cham),
+          h('button', { class: 'ht-nut vien', type: 'button', onclick: () => location.reload() }, 'Thử lại')));
+      } else if (!xs.length) {
         giua.replaceChildren();
         theVung.replaceChildren(h('section', { class: 'pa2-bia-the pa2-trong' }, h('p', {}, luoi.trong || 'Dạ vườn mình chưa có cây nào ạ. Anh/chị quét mã QR trên thẻ chăm để thêm cây nha.'),
           h('a', { class: 'ht-nut vien', href: (nd.lienHe && nd.lienHe.messenger) || '#', target: '_blank', rel: 'noopener' }, '＋ ' + (luoi.them_cay || 'Thêm cây'))));

@@ -8,7 +8,7 @@ const HN_TOA_DO = { lat: 12.24, lon: 109.19 }; // Nha Trang (giống Apps Script
 const hnKhoa = () => (typeof ctKhoa === 'function' ? ctKhoa() : 'moi:khanh-hoa'); // khóa lựa chọn theo MÃ (không phải tọa độ)
 let _hnChu = null;
 function hnChu() {
-  if (!_hnChu) _hnChu = fetch('/noi-dung/hom-nay.json', { cache: 'no-cache' }).then(r => r.json());
+  if (!_hnChu) _hnChu = layNoiDungMotFile('hom-nay.json').catch(e => { _hnChu = null; throw e; }); // 20/12: có thử lại 2 lần; lỗi thì xóa bộ nhớ để lần sau tải lại
   return _hnChu;
 }
 const hnThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !== undefined ? o[k] : ''));

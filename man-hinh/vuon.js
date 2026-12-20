@@ -1,8 +1,17 @@
 // VƯỜN CỦA TÔI + NHẬT KÝ CHĂM + LỊCH (duyệt 24/11/2026). Dữ liệu: hàm vuon_cua_toi, ghi_cham (supabase/09_nhat_ky_cham.sql).
 // Nút là "Đã kiểm tra nước" (không phải "đã tưới"): theo cách chăm có nguồn, kiểm tra rồi mới tưới. Chu kỳ = kiem_tra_ngay trong cay.json.
 let _vuon = null;
+// 20/12/2026 (lỗi 3): lỗi mạng/máy chủ → KHÔNG nhớ kết quả (_vuon = null, lần sau hỏi lại); vẫn trả MẢNG (rỗng) kèm cờ .loi = true để màn báo "chưa tải được" thay vì "chưa có cây".
 function layVuon(moi) {
-  if (moi || !_vuon) _vuon = goiHam('vuon_cua_toi', {}, false).then(r => (r.ok && Array.isArray(r.data) ? r.data : []));
+  if (moi || !_vuon) {
+    const p = goiHam('vuon_cua_toi', {}, false).then(r => {
+      if (r.ok && Array.isArray(r.data)) return r.data;
+      const loi = []; loi.loi = true;
+      if (_vuon === p) _vuon = null;
+      return loi;
+    });
+    _vuon = p;
+  }
   return _vuon;
 }
 

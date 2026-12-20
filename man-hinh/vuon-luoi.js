@@ -5,7 +5,7 @@
 // Chi tiết cây mở bằng địa chỉ #vuon/<mã> → nút Quay lại của điện thoại trở về lưới.
 let _vlChu = null;
 function vlChu() {
-  if (!_vlChu) _vlChu = fetch('/noi-dung/vuon.json', { cache: 'no-cache' }).then(r => r.json());
+  if (!_vlChu) _vlChu = layNoiDungMotFile('vuon.json').catch(e => { _vlChu = null; throw e; }); // 20/12: có thử lại 2 lần; lỗi thì xóa bộ nhớ để lần sau tải lại
   return _vlChu;
 }
 const vlTen = cay => cay.ten.replace(/\s*\(.*\)$/, '');
@@ -43,7 +43,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
   vlKieu();
   if (typeof hnKieu === 'function') hnKieu(); // kiểu ô đếm .hn-o
   const vung = h('div', { class: 'vuon-luoi' }, h('p', { class: 'nho' }, 'Đang tải vườn…'));
-  let ds = null, chu = null, hn = null, tim = '', moPanel = '', truocCT = null;
+  let ds = null, chu = null, hn = null, tim = '', moPanel = '', truocCT = null, loiVuon = false; // loiVuon: layVuon lỗi (cờ .loi) → báo chưa tải được, không báo "chưa có cây"
   const maChiTiet = () => { const m = location.hash.match(/^#vuon\/(.+)$/); return m ? decodeURIComponent(m[1]).toUpperCase() : ''; };
   const ve = bay => {
     if (!ds || !chu) return;
@@ -59,6 +59,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     if (!dangCT && typeof tcChieuSau === 'function') tcChieuSau(vung); // lá trôi ở đầu xanh chạy theo cuộn
   };
   const nap = moi => layVuon(moi).then(d => {
+    loiVuon = !!d.loi;
     ds = d.filter(c => nd.cay[c.cay]);
     // chủ shop xem thử loại cây chưa có combo → thẻ giả (không ghi gì), giống hom-nay.js / manHinhCham
     if (ma && !ds.some(c => c.ma === ma) && typeof laMaXem === 'function' && laMaXem(ma) && nd.combo[ma])
@@ -94,7 +95,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     const the = h('div', { class: 'man-than' });
     const goc = h('div', {}, xanh, the);
     if (!muc.length) {
-      xanh.append(h('p', {}, L.trong));
+      xanh.append(h('p', {}, loiVuon && nd.loiNhan.he_thong_cham ? nd.loiNhan.he_thong_cham : L.trong)); // lỗi tải → câu đã duyệt "hệ thống đang chậm"
       the.append(h('div', { class: 'vn-luoi' }, h('div', { class: 'vn-cot' }, theThem())));
       if (typeof vpCoOShop === 'function') { try { the.append(vpCoOShop(nd, [])); } catch (e) { /* bỏ qua */ } } // Bước R: mục Có ở shop cuối Vườn
       return goc;
