@@ -21,7 +21,10 @@
   "_ghi_chu_1214f": "Anh duyệt 14/12/2026 ('Duyệt hết theo đề xuất'): dong_y_ngan = câu cạnh ô tích ở màn Kích hoạt (N2), bấm dong_y_xem_du mở toàn văn dong-y.md. huong_dan_lan_dau + nut_kich_hoat_ngay = dải hướng dẫn trên trang cây khi máy CHƯA kích hoạt (N3). het_han_dai = dải đầu Hôm nay khi hết hạn (V5).",
   "dong_y_ngan": "Tôi đồng ý cho Pb Garden 79 lưu số điện thoại và thông tin cây tôi đã mua để mở phần nâng cao, nhắc chăm cây và bảo hành.",
   "dong_y_xem_du": "Xem đầy đủ",
-  "huong_dan_lan_dau": "👋 Dạ đây là cách chăm cây của anh/chị. Anh/chị kích hoạt mã trên thẻ để shop nhắc lịch kiểm tra nước và xem ảnh cây giúp, miễn phí {ngay} ngày ạ.",
+  "cay_moi_tieu_de": "🌱 Cây mới về nhà",
+  "cay_moi_phu": "Dạ anh/chị nhập mã in trên thẻ để thêm cây này vào vườn ạ.",
+  "cay_moi_nut": "Kích hoạt ngay",
+  "huong_dan_lan_dau": "👋 Dạ đây là cách chăm cây của anh/chị. Anh/chị kích hoạt mã trên thẻ để shop nhắc lịch kiểm tra nước và xem ảnh cây giúp, {mien_phi} ạ.",
   "nut_kich_hoat_ngay": "🔓 Kích hoạt ngay",
   "het_han_dai": "Dạ phần nâng cao đã hết hạn ạ. Anh/chị xem cách tiếp tục ›"
 }

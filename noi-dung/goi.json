@@ -1,13 +1,15 @@
 {
-  "_ghi_chu": "Giá gói chủ shop chốt 19/11/2026. mien_phi_ngay = thời gian bảo hành. Đổi giá phải sửa CẢ so_tien ở đây VÀ hàm gia_goi trong supabase/14_gia_han_goi.sql.",
-  "mien_phi_ngay": 7,
+  "_ghi_chu": "Giá gói chủ shop chốt 19/11/2026. Đổi giá phải sửa CẢ so_tien ở đây VÀ hàm gia_goi trong supabase/14_gia_han_goi.sql.",
   "thang": { "ten": "Gói tháng", "gia": "29.000đ/tháng", "moi_ngay": "chưa tới 1.000đ mỗi ngày", "so_tien": 29000 },
   "nam": { "ten": "Gói năm", "gia": "249.000đ/năm", "moi_ngay": "chưa tới 700đ mỗi ngày", "nhan": "Tiết kiệm nhất", "so_tien": 249000 },
   "thanh_toan": "Dạ shop đang hoàn thiện thanh toán bằng mã QR. Anh/chị nhắn shop để đăng ký gói giúp shop nhé ạ.",
 
-  "_ghi_chu_chay_thu": "Đợt dùng thử miễn phí 01/01–15/02/2027. bat = true: ẩn giá gói + mã QR chuyển khoản ở MỌI chỗ (thẻ gia hạn Hôm nay, Xem gói ở Thêm), hiện câu bên dưới + nút Hỏi shop. Sau 15/02 muốn thu gói lại: đổi bat thành false. Câu anh DUYỆT nguyên văn 14/12/2026. tieu_de (anh duyệt phương án A 14/12/2026) thay '⭐ Đăng ký gói' ở màn Hết hạn khi bat = true.",
+  "_ghi_chu_chay_thu": "Đợt dùng thử miễn phí: chạy thử từ 27/12/2026, hạn miễn phí cố định đến hết 15/02/2027 (anh chốt 20/12/2026). chay_thu.het_ngay/bat_dau là mốc DUY NHẤT: chay_thu.chu là chữ miễn phí đến hết 15/02/2027 mọi chỗ trong app lấy từ đây (chuMienPhi trong app.js); vòng đếm ngày dùng (het_ngay − bat_dau) làm mẫu số (tongNgayChayThu). Muốn đổi mốc: sửa het_ngay + chu + SQL 42/43 (v_het_thu). bat = true: ẩn giá gói + mã QR chuyển khoản ở MỌI chỗ (thẻ gia hạn Hôm nay, Xem gói ở Thêm), hiện câu bên dưới + nút Hỏi shop. Sau 15/02 muốn thu gói lại: đổi bat thành false. Câu anh DUYỆT nguyên văn 14/12/2026. tieu_de (anh duyệt phương án A 14/12/2026) thay '⭐ Đăng ký gói' ở màn Hết hạn khi bat = true.",
   "chay_thu": {
     "bat": true,
+    "bat_dau": "2026-12-27",
+    "het_ngay": "2027-02-15",
+    "chu": "miễn phí đến hết 15/02/2027",
     "cau": "Dạ đợt dùng thử đang miễn phí, anh/chị nhắn shop để được gia hạn ạ",
     "nut": "Hỏi shop",
     "tieu_de": "🌿 Đợt dùng thử miễn phí"
