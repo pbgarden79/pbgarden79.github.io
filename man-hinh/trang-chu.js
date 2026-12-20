@@ -32,16 +32,27 @@ const TC_IC_SACH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const TC_IC_MESS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.3-3.4A7.9 7.9 0 0 1 4 12z"/><path d="M8.5 13.5l2.5-2.5 2 2 2.5-2.5"/></svg>';
 
 /* ---- tấm đáy (nhập mã tay / xem cây) ---- */
-function tcDongTam() { document.querySelectorAll('.tc-man,.tc-tam').forEach(e => e.classList.remove('mo')); }
+// 20/12/2026 (Đợt 3, vuốt mép trái = lùi): tấm đáy giữ 1 bước lịch sử khi mở → nút Back / vuốt lùi đóng tấm. _tcTamLs = tấm đang giữ bước đó.
+let _tcTamLs = false;
+function tcDongTam() { _tcTamLs = false; document.querySelectorAll('.tc-man,.tc-tam').forEach(e => e.classList.remove('mo')); } // code khác đóng (đổi # địa chỉ…): không đụng lịch sử
+function tcDongTamTay() { // chạm nền tối / Esc: đóng + trả bước lịch sử (không để lại bước chết)
+  const giu = _tcTamLs; tcDongTam();
+  if (giu) { try { if (history.state && history.state.tcTam) history.back(); } catch (e) { /* bỏ qua */ } }
+}
 function tcTam(...noi) {
   let man = document.querySelector('.tc-man'), tam = document.querySelector('.tc-tam');
   if (!man) {
     man = h('div', { class: 'tc-man' }); tam = h('div', { class: 'tc-tam', role: 'dialog' });
     document.body.append(man, tam);
-    man.onclick = tcDongTam;
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') tcDongTam(); });
+    man.onclick = tcDongTamTay;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') tcDongTamTay(); });
+    window.addEventListener('popstate', () => { // lùi: tấm đang mở mà bước hiện tại không còn dấu tcTam → đóng; lùi vào bước tấm đã đóng (bước chết) → lùi tiếp
+      try { const s = history.state && history.state.tcTam; if (_tcTamLs && !s) tcDongTam(); else if (!_tcTamLs && s) history.back(); } catch (e) { /* bỏ qua */ }
+    });
   }
+  const daMo = tam.classList.contains('mo');
   tam.replaceChildren(...noi);
+  if (!daMo && !_tcTamLs) { try { history.pushState({ tcTam: 1 }, ''); _tcTamLs = true; } catch (e) { /* không có lịch sử cũng không sao */ } } // mở tấm = 1 bước lịch sử (đang mở sẵn mà đổi nội dung thì không thêm)
   requestAnimationFrame(() => { man.classList.add('mo'); tam.classList.add('mo'); });
   return tam;
 }
