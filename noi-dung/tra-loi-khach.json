@@ -21,9 +21,9 @@
     {
       "ten": "Combo Philodendron Ring of Fire (cây + chậu tự tưới + giá thể trộn sẵn + thẻ QR)",
       "ma_cay": "philodendron-ring-of-fire",
-      "gia": "350.000đ (SỐ THỬ)",
-      "con_hang": "Còn, số lượng ít",
-      "cau_mau": "Dạ combo Philodendron Ring of Fire giá 350.000đ, gồm cây, chậu tự tưới, giá thể trộn sẵn và thẻ QR mở app chăm cây ạ 🌿 Hiện shop còn số lượng ít ạ."
+      "gia": "Giá sẽ báo khi mở bán đợt đầu.",
+      "con_hang": "Chưa mở bán",
+      "cau_mau": "Dạ combo gồm cây, chậu tự tưới, giá thể trộn sẵn và thẻ QR mở app chăm cây ạ 🌿 Giá sẽ báo khi mở bán đợt đầu."
     }
   ],
   "tu_dong": {
@@ -36,8 +36,8 @@
         "dap": "Dạ shop trả lời tin nhắn từ 8h đến 21h hằng ngày ạ. Ngoài giờ anh/chị cứ để lại tin, sáng sớm shop phản hồi liền ạ 😊" },
       { "ten": "Thanh toán", "tu_khoa": [["thanh toán", "chuyển khoản", "trả tiền", "cod", "tiền mặt"]],
         "dap": "Dạ anh/chị chuyển khoản qua mã VietQR shop gửi, hoặc trả tiền mặt khi nhận nếu ở nội thành ạ." },
-      { "ten": "Giá combo Ring of Fire", "tu_khoa": [["giá", "bao nhiêu", "nhiêu tiền"], ["ring of fire", "combo"]],
-        "dap": "Dạ combo Philodendron Ring of Fire giá 350.000đ, gồm cây, chậu tự tưới, giá thể trộn sẵn và thẻ QR mở app chăm cây ạ 🌿 Hiện shop còn số lượng ít ạ." },
+      { "ten": "Giá combo", "tu_khoa": [["giá", "bao nhiêu", "nhiêu tiền"], ["ring of fire", "combo"]],
+        "dap": "Dạ combo gồm cây, chậu tự tưới, giá thể trộn sẵn và thẻ QR mở app chăm cây ạ 🌿 Giá sẽ báo khi mở bán đợt đầu." },
       { "ten": "Phí giao", "tu_khoa": [["phí ship", "tiền ship", "phí giao", "phí vận chuyển"]],
         "dap": "Dạ phí giao nội thành tính theo giá Grab/Ahamove thực tế, shop báo anh/chị trước khi giao ạ. Đi tỉnh tính theo hãng vận chuyển ạ." }
     ]
