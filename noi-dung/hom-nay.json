@@ -16,7 +16,7 @@
     "ghi_cong": "Dự báo: MET Norway (CC BY 4.0)"
   },
   "cay_rieng": {
-    "_ghi_chu": "Câu riêng cho cây KHÔNG trồng chậu tự tưới (gắn bảng gỗ). Khóa = khóa loại cây trong cay.json; 'ten' = đầu tên cây (dự phòng khi chỉ có đối tượng cây). Thiếu mục nào thì dùng câu chung ở trên. Anh duyệt nguyên văn 20/12/2026 (BAO_CAO_TUAN_PHIEN/de-xuat-tai-huou-khong-chau-2012.md, phương án A). {ten} {nhiet} được thay bằng chữ/số.",
+    "_ghi_chu": "Câu riêng cho cây KHÔNG trồng chậu tự tưới (gắn bảng gỗ). Khóa = khóa loại cây trong cay.json; 'ten' = đầu tên cây (dự phòng khi chỉ có đối tượng cây). Thiếu mục nào thì dùng câu chung ở trên. Anh duyệt nguyên văn 20/12/2026 (phương án A). {ten} {nhiet} được thay bằng chữ/số.",
     "platycerium-tai-huou": {
       "ten": "Tai hươu",
       "nhac_tieu_de": "🌿 Kiểm tra giá thể – {ten}",
@@ -65,7 +65,7 @@
     "xem_vuon": "Xem cả vườn ở tab Vườn"
   },
   "pa2": {
-    "_ghi_chu": "Chữ MỚI của tab Hôm nay bố cục PA2 (man-hinh/hom-nay-pa2.js). Anh duyệt nguyên văn 17/12/2026 (BAO_CAO_TUAN_PHIEN/duyet-chu-hom-nay-pa2-1712.md). {n} = số. \\u00a0 = khoảng trắng không ngắt, giữ 'kiểm tra nước' liền một dòng.",
+    "_ghi_chu": "Chữ MỚI của tab Hôm nay bố cục PA2 (man-hinh/hom-nay-pa2.js). Anh duyệt nguyên văn 17/12/2026. {n} = số. \\u00a0 = khoảng trắng không ngắt, giữ 'kiểm tra nước' liền một dòng.",
     "dem_con": "ngày nữa kiểm tra nước",
     "dem_tre": "ngày trễ kiểm tra nước",
     "lan_cuoi": "Lần chăm gần nhất: {n} ngày trước",
