@@ -1,4 +1,4 @@
-// NHẬT KÝ CHĂM CÂY (hướng B, 06/12/2026 – thay thẻ sao/cấp/huy hiệu và màn Nhiệm vụ cũ; xem DE_XUAT_HUONG_B.md đợt 2).
+// NHẬT KÝ CHĂM CÂY (hướng B, 06/12/2026 – thay thẻ sao/cấp/huy hiệu và màn Nhiệm vụ cũ).
 // Số liệu từ máy chủ (supabase/32_nhat_ky_thay_sao.sql): hàm nhat_ky_cua_toi + kết quả ghi_cham (khóa cham). Câu chữ: noi-dung/nhat-ky-cham.json.
 // Không điểm, không cấp: chỉ đếm số lần kiểm tra nước, số lần đúng hẹn, chuỗi chăm đều và 3 dấu mốc chăm cây thật.
 // Chỉ máy ĐÃ kích hoạt; chủ shop /chu thấy số liệu mẫu. Không lưu gì trên máy khách, không gửi dữ liệu ra ngoài.
@@ -171,7 +171,7 @@ function nkApMua() { document.documentElement.style.setProperty('--gs-nen', 'url
 const nkHinhCay = k => (typeof VP_ANH_RIENG !== 'undefined' && VP_ANH_RIENG[k]) || '/hinh/game/cay-' + String(k).replace(/^philodendron-/, '') + '.webp'; // 20/12: 3 loại mới dùng ảnh thật (VP_ANH_RIENG ở vuon-pb.js)
 
 /** Cảnh 2D: nền mùa + cây. ty = tỉ lệ khung (vd '3/4'), phong = độ phóng nền (1 = vừa khung), tren = % cắt bớt phía trên.
- * Vị trí cây theo hinh/game/NGUON.md: rộng 57% nền, mép dưới ở 66,5% chiều cao nền, căn giữa (chậu đứng trên bàn gỗ). */
+ * Vị trí cây: rộng 57% nền, mép dưới ở 66,5% chiều cao nền, căn giữa (chậu đứng trên bàn gỗ). */
 function nkCanh(k, ty, phong, tren) {
   nkKieu(); nkApMua();
   const img = h('img', { class: 'gs-canh-cay', src: nkHinhCay(k), alt: '', decoding: 'async' });

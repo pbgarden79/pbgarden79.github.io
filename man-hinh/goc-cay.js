@@ -1,4 +1,4 @@
-// GAME "VƯỜN PB" – BƯỚC 3 "GÓC CÂY CỦA TÔI" (02/12/2026, thiết kế DE_XUAT_GAME_BUOC3.md).
+// GAME "VƯỜN PB" – BƯỚC 3 "GÓC CÂY CỦA TÔI" (02/12/2026).
 // Khách chọn góc nhà (mỗi góc 1 mức sáng) → CHẠM ô ＋ để đặt cây/chậu/kệ/đèn/thiết bị/phụ kiện → app nhắc ánh sáng theo
 // dòng ☀️ trong cay.json (kèm nguồn). Đồ trang trí đẹp mở bằng sao Bước 2 (game_cua_toi). Lưu ảnh góc (canvas, trên máy).
 // Nút "Gửi góc này cho shop báo giá" (RPC gui_goc_bao_gia, supabase/24_goc_bao_gia.sql) – TẮT với khách tới khi có giá thật
@@ -142,7 +142,7 @@ async function gcMo(nd, opts) {
   const coDen = o => Object.keys(o).some(k => !chaTren(k) && loaiMon(o[k]) === 'den');
   const mucSang = g => { let m = g.sang; const o = bay().o; if (coDen(o) && m <= 2) m += 1; return m; };
 
-  // ── CÂY ẢO trong góc (03/12/2026, DE_XUAT_GOP_CAY_AO.md): 1 mục trong ô cây có ao: true. Sức khỏe/lá/chuỗi ở pb_game (game.js).
+  // ── CÂY ẢO trong góc (03/12/2026): 1 mục trong ô cây có ao: true. Sức khỏe/lá/chuỗi ở pb_game (game.js).
   const coGame = !!(opts.ao && gd && typeof gmDoc === 'function' && typeof gmMoBangCham === 'function');
   const timAo = () => { for (const g of J.goc) { const o = (st.ds[g.ma] || {}).o || {}; for (const id of Object.keys(o)) if (o[id] && o[id].ao) return { gma: g.ma, id }; } return null; };
   const mucSangGoc = gma => { const g = J.goc.find(x => x.ma === gma); const o = (st.ds[gma] || {}).o || {}; let m = g.sang; if (coDen(o) && m <= 2) m += 1; return m; };

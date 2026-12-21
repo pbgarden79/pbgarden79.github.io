@@ -1,4 +1,4 @@
-// QUÀ CHĂM CÂY (trước là "Quà Vườn Pb", Game Bước 5 03/12/2026, thiết kế DE_XUAT_GAME_BUOC5.md – anh duyệt).
+// QUÀ CHĂM CÂY (trước là "Quà Vườn Pb", Game Bước 5 03/12/2026 – anh duyệt).
 // Bước 6 (05/12/2026, anh chọn hướng A): quà thật TÁCH khỏi game (NĐ 147/2024 Điều 57 khoản 3 cấm gắn khuyến mãi có thưởng vào
 // giao diện/tính năng trò chơi) → thẻ riêng "🎁 Quà chăm cây" ở tab Hôm nay (app.js → veTrangTab gọi qtThe), có Thể lệ.
 // KHÔNG gắn vào game.js / nhat-ky-cham.js (màn Nhiệm vụ, thẻ Vườn Pb) nữa.

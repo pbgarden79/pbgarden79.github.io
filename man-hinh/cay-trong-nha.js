@@ -1,5 +1,5 @@
 // THƯ VIỆN "CÂY TRONG NHÀ" (1221f, anh duyệt 20/12/2026): 9 loài, mỗi loài 1 thẻ mở ra xem: câu cho khách đã duyệt + độc/không độc với chó mèo (link ASPCA) + nguồn + Hỏi shop.
-// Chữ: noi-dung/cay-trong-nha.json (nguyên văn bản duyệt thu-vien-cay-trong-nha-dot1-2012.md). Không giá, không thuốc, không chữ game/chơi.
+// Chữ: noi-dung/cay-trong-nha.json (nguyên văn bản anh đã duyệt). Không giá, không thuốc, không chữ game/chơi.
 // Mở bằng ctnMo(nd) từ trang chủ (man-hinh/trang-chu.js, ô "Cây trong nhà"). Màn phủ toàn màn dùng lại lớp .tc-tvm của Thư viện (giao-dien.css).
 // Chạy được khi chưa kích hoạt. Mọi hàm ngoài (h, nutLienHe, layNoiDungMotFile) đều kiểm typeof; thiếu thì không lỗi.
 let _ctnChu = null;

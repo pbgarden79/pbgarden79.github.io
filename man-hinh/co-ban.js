@@ -22,7 +22,7 @@ function manHinhCoBan(nd, ma, kieuB) {
     h('div', { class: 'man-xanh' }, h('p', {}, 'Mã ' + ma + ' · ' + combo.goi), h('h2', {}, cay.bieu_tuong + ' ' + cay.ten)),
     h('div', { class: 'man-than cb-than' }, anhCay(cay), h('div', { class: 'cb-khe' }), h('section', { class: 'the' }, ...cachCham)));
 }
-/* ===== TRANG CÂY "Chân dung cây" (đợt 0912b, anh duyệt 08/12/2026; DE_XUAT_5_MAN.md màn 1a). Kiểu CSS: khối cq-* cuối giao-dien.css.
+/* ===== TRANG CÂY "Chân dung cây" (đợt 0912b, anh duyệt 08/12/2026). Kiểu CSS: khối cq-* cuối giao-dien.css.
  * Ảnh cây tràn đầu trang, 5 nút tròn "vòng chăm", cách chăm thành thẻ theo nhóm. Chữ nguyên văn cay.json (bỏ emoji đầu câu, thay biểu tượng nét).
  * Thẻ "Phần nâng cao", Cây có vấn đề?, Thư viện do app.js đặt vào → chỉ đổi kiểu bằng CSS. Các hàm tc… và kt… gọi qua typeof. */
 const CQ_NHOM = [

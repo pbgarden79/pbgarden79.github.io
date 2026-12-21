@@ -1,4 +1,4 @@
-// TRANG CHỦ MỚI – hướng A "Cửa vườn" (anh Duy chọn + duyệt chữ 08/12/2026, xem DE_XUAT_TRANG_CHU.md).
+// TRANG CHỦ MỚI – hướng A "Cửa vườn" (anh Duy chọn + duyệt chữ 08/12/2026).
 // File này chỉ được dùng khi app.js có dòng:  if (typeof veTrangChu === 'function') return veTrangChu(goc, nd);
 // (nhánh !ma của veTrangCu). Chưa có dòng đó thì file nằm im, trang cũ giữ nguyên. Chữ: đúng bản đã duyệt, không thêm chữ mới.
 // Phụ thuộc có sẵn (thiếu thì bỏ phần đó, không lỗi): h(), gcMo (Góc cây), vpMo (Vườn cây), theThuVien (Thư viện), manHinhVuon, layThoiTiet (hom-nay.js).

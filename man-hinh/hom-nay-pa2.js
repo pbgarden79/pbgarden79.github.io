@@ -1,5 +1,4 @@
-// TAB "HÔM NAY" – bố cục "Bìa tạp chí", nền "Góc nhà" (PA 1 + PA 3 bản nửa, anh Duy duyệt 18/12/2026: "duyệt theo đề xuất" + "Làm PA3 bản nửa";
-//   BAO_CAO_TUAN_PHIEN\de-xuat-hom-nay-tao-bao-1812.md, thiet-ke\hom-nay-tao-bao-1812\KE_HOACH_LAM.md).
+// TAB "HÔM NAY" – bố cục "Bìa tạp chí", nền "Góc nhà" (PA 1 + PA 3 bản nửa, anh Duy duyệt 18/12/2026: "duyệt theo đề xuất" + "Làm PA3 bản nửa").
 // Màn đầu = căn phòng có cửa sổ (tranh hinh/game/goc-cua-so.webp, kính trong suốt) + NGOÀI KÍNH là trời theo thời tiết thật (4 cảnh hinh/game/nen-*.webp:
 //   mưa → nen-dong, nắng nóng → nen-he, còn lại theo mùa của tháng nkMua(); tối phủ tối) + 1 câu thời tiết lớn (câu đầu của lời nhắc đã duyệt, phần còn lại chữ nhỏ – KHÔNG đổi chữ)
 //   + tranh vẽ LOẠI cây gấp nhất (hoặc cây mở bằng mã) + thẻ kính: tên, mã · lần chăm gần nhất, trạng thái, vòng đếm, nút "Đã kiểm tra nước".
@@ -12,7 +11,7 @@ const PA2_MAC = { // chữ dự phòng khi hom-nay.json chưa có khóa "pa2" (c
   dem_con: 'ngày nữa kiểm tra nước', dem_tre: 'ngày trễ kiểm tra nước',
   lan_cuoi: 'Lần chăm gần nhất: {n} ngày trước', lan_nay: 'Lần chăm gần nhất: hôm nay',
 };
-// L4 (anh duyệt "Theo đề xuất" 19/12/2026, BAO_CAO_TUAN_PHIEN\l4-chu-moi-hom-nay-1912.md): 3 chữ MỚI + chữ cũ "💬 Hỏi shop" (tab Thêm). Chuyển 3 mục từ tab Thêm (vẫn giữ ở Thêm):
+// L4 (anh duyệt "Theo đề xuất" 19/12/2026): 3 chữ MỚI + chữ cũ "💬 Hỏi shop" (tab Thêm). Chuyển 3 mục từ tab Thêm (vẫn giữ ở Thêm):
 //   ① nút Đặt nhắc trong thẻ cây · ② nút nổi Hỏi shop (tạm ẩn khi thẻ cây ở đáy màn) · ③ bài Thư viện theo thời tiết thay thẻ gợi ý theo ngày · B. thẻ Chụp cây → tab Cây có vấn đề?
 const PA2_L4 = { nhac: '📅 Đặt nhắc', hoi: '💬 Hỏi shop', chup: 'Chụp cây – shop xem giúp', chup_phu: 'Dạ cây có dấu hiệu lạ, anh/chị chụp ảnh gửi shop xem giúp ạ.' };
 const PA2_TT = { ok: 'Cây đang ổn', sap: 'Sắp tới hẹn kiểm tra nước', tre: 'Đã trễ kiểm tra nước' }; // dự phòng, gốc: vuon.json chi_tiet.tt_*

@@ -39,7 +39,7 @@ const hnThay = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (_, k) => (o[k] !
 const hnSoNgay = (tu, den) => Math.round((Date.parse(den + 'T12:00:00Z') - Date.parse(tu + 'T12:00:00Z')) / 864e5);
 
 /** Màn Hôm nay. ma = mã cây đang mở (?c=) hoặc ''. conHan = còn hạn nâng cao/gói. */
-// Kiểu "Bầu trời Nha Trang" (màn 2 của DE_XUAT_5_MAN.md, tiền tố CSS hm-): đầu màn = bầu trời theo thời tiết + giờ thật + 3 lớp đồi trượt khác tốc độ khi cuộn;
+// Kiểu "Bầu trời Nha Trang" (màn 2, tiền tố CSS hm-): đầu màn = bầu trời theo thời tiết + giờ thật + 3 lớp đồi trượt khác tốc độ khi cuộn;
 // Việc hôm nay = chân dung cây tròn trong vòng nước lớn. Mọi chức năng/dữ liệu giữ nguyên. Đồ chung: ktLa (hieu-ung.js), tcChieuSau/tcHienDan (trang-chu.js) gọi qua typeof.
 function manHinhHomNay(nd, ma, conHan) {
   hnKieu();

@@ -1,4 +1,4 @@
-// GAME "VƯỜN PB" – BƯỚC 4: màn "🌿 Vườn cây của tôi" + cây "Có ở shop" có VƯƠNG MIỆN (03/12/2026, DE_XUAT_GAME_BUOC4.md).
+// GAME "VƯỜN PB" – BƯỚC 4: màn "🌿 Vườn cây của tôi" + cây "Có ở shop" có VƯƠNG MIỆN (03/12/2026).
 // • Cây nhà mình = loại cây các combo đã kích hoạt (tai_khoan_cua_toi) + cây khách tự thêm "đang có ở nhà" (localStorage 'pb_cay_nha',
 //   đồng bộ lên tài khoản qua tkDanhDau('cay_nha') ở ket-noi/tai-khoan.js).
 // • Cây shop bán (7 loại trong cay.json) mà khách chưa có → hình mờ + nhãn 🏷️. Bấm → cách chăm NGUYÊN VĂN cay.json + nguồn,

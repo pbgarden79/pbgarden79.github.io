@@ -313,7 +313,7 @@ function tvsbAnToan(r) {
   return h('div', { class: 'tv-canhbao tv-at', role: 'note' }, ...ds.map(a => h('p', { class: 'tvsb-dong' }, h('strong', {}, a.ten + ': '), a.cau))); // 1216e: nền vàng ⚠, không thêm chữ
 }
 
-// ───────────── 1216e Mẫu 2 "trực quan" (anh duyệt 16/12/2026, NHAP_CHU_MOI.md A2/A4/B; tiền tố tvm2-, tvho-) ─────────────
+// ───────────── 1216e Mẫu 2 "trực quan" (anh duyệt 16/12/2026; tiền tố tvm2-, tvho-) ─────────────
 /** Một ý dạng thẻ; ý { chu, sao: true } = khung vàng ⭐ (ý quan trọng); { chu, con } giữ danh sách con. */
 function tvM2Y(y) {
   if (typeof y === 'string') return h('div', { class: 'tvm2-y' }, ...tvChu(y));
@@ -332,7 +332,7 @@ function tvM2Phan(p, so, kt, sb, mo, khoa) {
     p.hinh && p.hinh.length ? h('div', { class: 'tvm2-hinh' }, ...p.hinh.map(x => h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, x)), h('small', {}, 'hình minh họa')) : '',
     ...(p.y || []).map(tvM2Y), ...con);
 }
-/** 1218c ẢNH QUÊ GỐC (anh duyệt 16/12/2026: A–D + E, F; câu ghi công nguyên văn NHAP_ANH_QUE_GOC_MYRO.md). Mỗi thẻ họ cây hiện 1 ảnh của vùng ĐẦU TIÊN trong cột "Quê ngoài tự nhiên"; vùng chưa có ảnh (châu Phi, Thái Bình Dương…) giữ biểu tượng địa cầu.
+/** 1218c ẢNH QUÊ GỐC (anh duyệt 16/12/2026: A–D + E, F; câu ghi công nguyên văn bản duyệt). Mỗi thẻ họ cây hiện 1 ảnh của vùng ĐẦU TIÊN trong cột "Quê ngoài tự nhiên"; vùng chưa có ảnh (châu Phi, Thái Bình Dương…) giữ biểu tượng địa cầu.
  *  Ảnh Nam Phi chỉ dùng cho thẻ mà cột quê ghi đúng "Nam Phi" (Thiên điểu). Dùng chung abAnh() (bấm xem lớn, ảnh lỗi thì bỏ khung). Ảnh Úc không dùng, không tải. Kiểu dải cao 96px (khớp ô ảnh quê gốc từ 1216e). */
 const TV_QUE_GOC = {
   my: { file: 'anh/que-goc/nam-my.webp', mo_ta: 'Rừng mưa Cuyabeno, Ecuador', cau: 'Ảnh minh họa: rừng mưa Cuyabeno, Ecuador. Ảnh: Fährtenleser, CC BY-SA 4.0' },
@@ -668,7 +668,7 @@ function thuVienKieu() {
     // máy bật "giảm chuyển động": trời đứng yên (giọt mưa, gió vẫn hiện tại chỗ), không nhấp nháy
     + '@media (prefers-reduced-motion:reduce){.tva-canh *,.tva-dau .tva-to{animation:none!important}.tva-canh .giot{transform:translateY(var(--y,80px))}.tva-canh .gio{opacity:.9;transform:translateX(120%)}.tva-khoa.sang{animation:none;border-color:#d9a21b}}'
     + '.tv3-bai.c-vao-phai{animation:ctVaoPhai 340ms var(--dc-ra) backwards}.tv3 .c-vao-trai{animation:ctVaoTrai 340ms var(--dc-ra) backwards}'
-    // ── 1216e Mẫu 2 (màu theo HE_THONG_THIET_KE.md: xanh rừng #0E5A2C, chồi #7CCB55, viền #E8E4D8, nền xanh nhạt #EDF5E8, vàng "sắp tới hạn" #B26200/#FDF0D8) ──
+    // ── 1216e Mẫu 2 (màu theo hệ thống thiết kế: xanh rừng #0E5A2C, chồi #7CCB55, viền #E8E4D8, nền xanh nhạt #EDF5E8, vàng "sắp tới hạn" #B26200/#FDF0D8) ──
     + '.tvm2-ds{list-style:none;margin:10px 0 0;padding:0}'
     + '.tvm2-b{position:relative;padding:0 0 4px 56px;margin:14px 0 0;min-width:0}'
     + '.tvm2-b::before{content:"";position:absolute;left:21px;top:46px;bottom:-14px;width:3px;border-radius:2px;background:repeating-linear-gradient(#7CCB55 0 6px,transparent 6px 12px)}'
