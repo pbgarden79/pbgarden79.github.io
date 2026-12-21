@@ -300,7 +300,7 @@ footer { font-size: var(--c-nho); color: #8a968b; }
 .man-xanh .gs-mua .nho { font-size: 12px; margin: 6px 0 0; }
 .man-xanh .gs-chips { margin: 8px 0 0; }.man-xanh .gs-mua > summary::after { display: none; }
 
-/* ═══ Giao diện đợt 2 – hướng C "Vườn sống" (07/12/2026, DE_XUAT_GIAO_DIEN_2.md). Chỉ animate transform/opacity. ═══ */
+/* ═══ Giao diện đợt 2 – hướng C "Vườn sống" (07/12/2026). Chỉ animate transform/opacity. ═══ */
 :root{
   --td-nhanh:160ms; --td-vua:280ms; --td-cham:520ms;
   --dc-ra:cubic-bezier(.2,.8,.2,1);      /* vào/trượt ra: nhanh rồi chậm */
@@ -572,7 +572,7 @@ body.co-tab main{padding-top:0}
 .c-chon{gap:4px;justify-content:space-between}.c-chon button{width:64px}
 .ht-nguon-ct>summary{font-weight:500}
 
-/* ===== MÀN MỞ ĐẦU – hướng A "Chồi mọc từ logo" (anh chọn 08/12/2026, DE_XUAT_MAN_MO_DAU.md) =====
+/* ===== MÀN MỞ ĐẦU – hướng A "Chồi mọc từ logo" (anh chọn 08/12/2026) =====
    JS: mdMoDau() cuối hieu-ung.js. Lớp md-*, keyframes md*. Dài 3,5 s (08/12/2026 anh thử: 1,5 s rồi 2,5 s vẫn nhanh → 3,5 s); chỉ transform/opacity (+visibility tự tắt, gân lá stroke-dashoffset). */
 .md-mo{position:fixed;inset:0;z-index:1000;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
   animation:mdTat 3.5s forwards} /* tự ẩn ở 3,5 s kể cả khi JS lỗi → không bao giờ che app */
@@ -790,7 +790,7 @@ body.tc-trang footer { font-size: 12px; color: #6f7d70; text-align: center; padd
 a.tc-a-o { text-decoration: none; color: var(--pb-chu); }
 .tc-a-o.ngang small { display: block; }
 
-/* ===== ĐỒ CHUNG 5 MÀN (kt-*) + TRANG CÂY "Chân dung cây" (cq-*) – đợt 0912b, anh duyệt 08/12/2026 (DE_XUAT_5_MAN.md). Thêm cuối file, không sửa phần trên. Chỉ animate transform/opacity. ===== */
+/* ===== ĐỒ CHUNG 5 MÀN (kt-*) + TRANG CÂY "Chân dung cây" (cq-*) – đợt 0912b, anh duyệt 08/12/2026. Thêm cuối file, không sửa phần trên. Chỉ animate transform/opacity. ===== */
 /* thanh tab dưới nâng cấp (chỉ CSS, giữ nguyên khung-tab.js): thanh nổi bo tròn, kính mờ, nút đang chọn có viên xanh bật lên */
 body.co-tab { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .thanh-tab { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; padding: 7px 6px;

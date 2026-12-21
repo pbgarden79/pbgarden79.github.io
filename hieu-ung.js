@@ -56,7 +56,7 @@ function chuyenMan(cu, moi, huong) {
   setTimeout(() => moi.classList.remove('vao'), 380);
 }
 
-// MÀN MỞ ĐẦU – hướng A "Chồi mọc từ logo" (anh chọn 08/12/2026, DE_XUAT_MAN_MO_DAU.md). Kiểu CSS: khối md-* cuối giao-dien.css.
+// MÀN MỞ ĐẦU – hướng A "Chồi mọc từ logo" (anh chọn 08/12/2026). Kiểu CSS: khối md-* cuối giao-dien.css.
 // Chạy ngay khi file này nạp (trước app.js, nên app.js vẫn tải dữ liệu song song bên dưới). Mỗi lần mở app 1 lần (sessionStorage md_da):
 // chuyển tab / tải lại không chạy lại. 3,5 s, chạm bất kỳ đâu để bỏ qua. Giảm chuyển động → chỉ mờ dần 1 s. Không có chữ mới.
 /** Ở 2,03 s (mở app): đo ô xanh đầu trang + ô logo đầu trang → nền thu về ô xanh, logo bay về chỗ logo. Chưa vẽ xong → chỉ mờ dần. */
@@ -103,7 +103,7 @@ function mdThuVe(mo) {
   } catch (e) { /* lỗi thì thôi: CSS mdTat tự ẩn ở 1,5 s */ }
 })();
 
-// ĐỒ CHUNG 5 MÀN (đợt 0912b, DE_XUAT_5_MAN.md mục 2; kiểu CSS: khối kt-* cuối giao-dien.css). Chỉ trả chuỗi HTML, không tự gắn vào trang.
+// ĐỒ CHUNG 5 MÀN (đợt 0912b; kiểu CSS: khối kt-* cuối giao-dien.css). Chỉ trả chuỗi HTML, không tự gắn vào trang.
 /** Lá trôi trong ô đầu màn. o: {x, y, w, mau, sau (độ sâu cuộn, data-sau), t (giây), dx, dy, r0, r1 (độ), mo (độ mờ), ben:'left'|'right', duoi (đặt theo đáy)} */
 function ktLa(o) {
   const p = o.ben === 'right' ? 'right:' + o.x + 'px;' : 'left:' + o.x + 'px;';
