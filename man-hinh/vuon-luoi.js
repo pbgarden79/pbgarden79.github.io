@@ -15,9 +15,9 @@ const vnTenBay = ma => 'vn-' + String(ma).replace(/[^A-Za-z0-9_-]/g, '-');
 /** Chèn chuỗi HTML dựng sẵn (hình kính, ktLa, ktVong – không có chữ khách nhập) vào phần tử. */
 function vnThem(cha, html, html2) { const t = document.createElement('template'); t.innerHTML = (html || '') + (html2 || ''); cha.append(t.content); }
 const VN_KINH = '<svg class="vn-kinh" viewBox="0 0 390 300" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M-10 300V120Q195-40 400 120V300"/><path d="M60 300V95M130 300V52M195 300V40M260 300V52M330 300V95"/><path d="M-10 200H400M-10 250H400"/><path d="M30 120Q195 10 360 120"/></svg>';
-// Nhãn 3 nút chuyển trong Chi tiết cây (gọn tab đợt B) – CHỮ MỚI, chờ anh duyệt trước khi tải
+// Nhãn 3 nút chuyển trong Chi tiết cây (gọn tab đợt B)
 const VL_TT = { ok: 'Ổn', sap: 'Sắp tới hẹn', tre: 'Cần xem' }; // chip trạng thái: chữ anh duyệt 06/12, bỏ emoji (xác nhận 07/12)
-const CT_CHU = { cham: 'Chăm sóc', lich: 'Lịch', anh: 'Ảnh' };
+const CT_CHU = { cham: 'Chăm sóc', lich: 'Lịch', anh: 'Ảnh', mt: 'Môi trường' }; // mt = tab Môi trường (anh yêu cầu, duyệt 21/12/2026), đứng thứ 2
 
 /** Ảnh loại cây (mục "anh" trong cay.json); không có / lỗi tải → biểu tượng trên nền xanh. */
 function vlAnhNho(cay, uuTien) {
@@ -256,8 +256,26 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     let daVeAnh = false;
     const veAnh = () => { if (daVeAnh) return; daVeAnh = true; pAnh.append(conHan ? manHinhNhatKyAnh(nd, c.ma) : h('p', { class: 'vd-khoa' }, v.het_han)); };
 
-    // — 3 nút chuyển —
-    const PH = [{ id: 'cham', ten: CT_CHU.cham, el: pCham }, { id: 'lich', ten: CT_CHU.lich, el: pLich }];
+    // — Phần Môi trường (tab 4, 21/12/2026): 6 ý + nguồn từ cay.json → moi_truong; cây chưa có mục này thì không hiện tab —
+    const pMt = h('div', { class: 'vl-ph', hidden: '' });
+    let coMt = false;
+    try {
+      const mt = cay.moi_truong;
+      if (mt && Array.isArray(mt.muc) && mt.muc.length) {
+        mt.muc.forEach(x => {
+          const ng = Array.isArray(x.nguon) ? x.nguon.filter(n => n && /^https:\/\//.test(n.link || '')) : [];
+          pMt.append(h('section', { class: 'mt-hang' }, h('b', {}, x.tieu_de), h('p', {}, x.y),
+            ...(ng.length ? [h('p', { class: 'nho mt-nguon' }, h('span', {}, 'Nguồn:'), ...ng.map(n => h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)))] : [])));
+        });
+        if (mt.ghi_chu_nguon) pMt.append(h('p', { class: 'nho' }, mt.ghi_chu_nguon));
+        coMt = true;
+      }
+    } catch (e) { coMt = false; }
+
+    // — 3–4 nút chuyển —
+    const PH = [{ id: 'cham', ten: CT_CHU.cham, el: pCham }];
+    if (coMt) PH.push({ id: 'mt', ten: CT_CHU.mt, el: pMt });
+    PH.push({ id: 'lich', ten: CT_CHU.lich, el: pLich });
     if (coAnh) PH.push({ id: 'anh', ten: CT_CHU.anh, el: pAnh });
     if (!PH.some(x => x.id === moPanel)) moPanel = 'cham';
     const seg = h('div', { class: 'vl-seg vn-seg', role: 'tablist', style: '--n:' + PH.length }, h('i', {})); // <i> = viên trắng trượt dưới nút đang chọn
@@ -268,7 +286,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       if (id === 'anh') veAnh();
     };
     PH.forEach(x => { x.nut = h('button', { type: 'button', role: 'tab', class: 'hv-nay', onclick: () => chonPh(x.id) }, x.ten); seg.append(x.nut); });
-    than.append(seg, pCham, pLich, pAnh);
+    than.append(seg, pCham, pLich, pAnh, pMt);
     chonPh(moPanel);
 
     // — Chân gọn: Nguồn · Hỏi shop · Cây có vấn đề? —
@@ -333,6 +351,9 @@ function vlKieu() {
     + '.vl-seg{display:flex;background:#e9ece4;border-radius:14px;padding:4px;margin:14px 0}'
     + '.vl-seg button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;font-size:14px;font-weight:600;padding:9px 6px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:11px;color:var(--nhat);-webkit-tap-highlight-color:transparent;transition:background var(--td-vua),color var(--td-vua)}'
     + '.vl-seg button[aria-selected="true"]{background:#fff;color:var(--xanh-dam);box-shadow:0 1px 4px rgba(0,0,0,.1)}'
+    + '.vl-seg button{white-space:nowrap}'
+    + '.vl-seg[style*="--n:4"] button{font-size:13px;padding:9px 2px}' // 4 nút: không rớt chữ ở màn 375px, cao ≥44px
+    + '.mt-hang{padding:12px 0;border-top:1px solid var(--vien)}.mt-hang:first-child{border-top:0;padding-top:4px}.mt-hang b{display:block;font-size:15px;margin-bottom:4px}.mt-hang p{margin:0 0 4px;line-height:1.5}.mt-hang .nho{font-size:13px}.mt-hang .mt-nguon{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.mt-hang .nho a{text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}'
     + '.vl-ph[hidden]{display:none}.vl-ph .vl-nuoc{border-top:0;margin-top:4px;padding-top:0}.vl-nut-nuoc{width:100%;min-height:50px;font-size:16px}'
     + '.vl-chan{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;margin:16px 0 4px;font-size:13px}'
     + '.vl-gc{margin-top:4px}.vl-gc>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none;font-size:13px;color:var(--nhat)}.vl-gc>summary::after{display:none!important}.vl-gc>summary::-webkit-details-marker{display:none}.vl-gc>summary u{font-size:15px;color:var(--pb-rung,#0e5a2c);white-space:nowrap}'

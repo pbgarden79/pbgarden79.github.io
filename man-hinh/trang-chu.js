@@ -77,8 +77,27 @@ function tcQuet() {
 /** Thẻ cây → tấm đáy ảnh lớn + "Hỏi shop về cây này". */
 function tcXemCay(nd, c) {
   const lh = (nd.lienHe || {}).messenger;
-  tcTam(h('img', { class: 'tc-anh-tam' + (c.anh ? '' : ' ve'), src: c.anhLon || c.ve, alt: '' }), h('h3', {}, c.ten), h('p', {}, c.phu),
+  const tam = tcTam(h('img', { class: 'tc-anh-tam' + (c.anh ? '' : ' ve'), src: c.anhLon || c.ve, alt: '' }), h('h3', {}, c.ten), h('p', {}, c.phu),
+    tcChamNgan(nd, c.k),
     lh ? h('a', { class: 'nut', href: lh, target: '_blank', rel: 'noopener' }, BTT('💬 Hỏi shop về cây này', 'nut')) : '');
+  try { tam.classList.add('kt-cao'); } catch (e) { /* bỏ qua */ }
+}
+
+/** 2–3 dòng cách chăm của 1 cây, lấy NGUYÊN VĂN câu đã duyệt trong cay.json (mục cham, bỏ emoji đầu câu) + dòng nguồn có link. Thiếu dữ liệu → không hiện gì.
+ *  Ưu tiên: ☀ ánh sáng → 💧 tưới nước → 💦/🌡/🚫; dòng dài quá 170 chữ chỉ dùng khi không còn dòng ngắn. */
+function tcChamNgan(nd, k) {
+  try {
+    const cay = nd && nd.cay && nd.cay[k];
+    if (!cay || !Array.isArray(cay.cham) || !cay.cham.length) return '';
+    const dau = d => Array.from(String(d))[0], bo = d => String(d).replace(/^\S+\s+/, '');
+    const chon = ics => { const ds = cay.cham.filter(d => ics.includes(dau(d))); return ds.find(d => d.length <= 170) || ds[0]; };
+    let ra = [chon(['☀']), chon(['💧']), chon(['💦', '🌡', '🚫'])].filter(Boolean);
+    if (!ra.length) ra = cay.cham.slice(0, 3);
+    ra = ra.filter((d, i) => ra.indexOf(d) === i);
+    const nguon = Array.isArray(cay.nguon) ? cay.nguon.filter(n => n && /^https:\/\//.test(n.link || '')).slice(0, 2) : [];
+    return h('div', { class: 'tc-cham-tam' }, ...ra.map(d => h('p', {}, bo(d))),
+      nguon.length ? h('p', { class: 'nho tc-cham-nguon' }, h('span', {}, 'Nguồn:'), ...nguon.map(n => h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten))) : '');
+  } catch (e) { return ''; }
 }
 
 /** Thư viện mở thành MÀN RIÊNG phủ toàn màn (anh chọn "Cách 1 màn riêng" 15/12/2026), không nối dài trang đầu.
@@ -135,14 +154,21 @@ function tcMoThuVien(tenBai) {
 }
 
 /** Thẻ mùa mưa (chữ đã duyệt: huong-dan-mua.json the_mua_dong + tên bài huong-dan.json). */
-function tcTheMua() {
-  const giot = Array.from({ length: 14 }, (_, i) => h('span', { class: 'tc-giot',
+// 22/12/2026: thẻ mùa có 2 kiểu – 'mua' (tháng 10–12) và 'dau-nam' (tháng 1–3, kiểu nắng; trước đây từ 01/01 không còn thẻ mùa nào). Tháng 1–3 khớp bài Thư viện "đầu năm" (huong-dan.json, mua_theo_vung.nha-trang.bai.dau_nam).
+const TC_MUA_THANG = { 'mua': [10, 12], 'dau-nam': [1, 3] };
+function tcKieuMua() { const m = +String(homNay()).slice(5, 7); return Object.keys(TC_MUA_THANG).find(k => m >= TC_MUA_THANG[k][0] && m <= TC_MUA_THANG[k][1]) || ''; }
+function tcTheMua(kieu) {
+  const nang = kieu === 'dau-nam';
+  const giot = nang ? [] : Array.from({ length: 14 }, (_, i) => h('span', { class: 'tc-giot',
     style: 'left:' + ((i * 7.3 + (i % 3) * 3) % 100) + '%;animation-delay:' + (i * 0.137 % 1.1).toFixed(2) + 's;animation-duration:' + (0.9 + (i % 4) * 0.12).toFixed(2) + 's' }));
-  const a = h('a', { href: '#', onclick: e => { e.preventDefault(); tcMoThuVien('mùa mưa'); } }, 'Xem cách chăm mùa mưa ›');
-  return h('section', { class: 'tc-mua tc-hien' }, ...giot,
-    tcSvg('span', '', '<svg class="tc-may" viewBox="0 0 150 92"><path d="M38 78a24 24 0 0 1 3-48 32 32 0 0 1 61-6 26 26 0 0 1 13 54z" fill="#ffffff" opacity=".16"/></svg>'),
+  const a = h('a', { href: '#', onclick: e => { e.preventDefault(); tcMoThuVien(nang ? 'đầu năm' : 'mùa mưa'); } }, nang ? 'Xem cách chăm đầu năm ›' : 'Xem cách chăm mùa mưa ›');
+  const troi = nang ? '<svg class="tc-may" viewBox="0 0 150 92"><circle cx="104" cy="40" r="22" fill="#ffffff" opacity=".22"/><circle cx="104" cy="40" r="34" fill="#ffffff" opacity=".1"/></svg>'
+    : '<svg class="tc-may" viewBox="0 0 150 92"><path d="M38 78a24 24 0 0 1 3-48 32 32 0 0 1 61-6 26 26 0 0 1 13 54z" fill="#ffffff" opacity=".16"/></svg>';
+  return h('section', { class: 'tc-mua tc-hien' + (nang ? ' nang' : '') }, ...giot,
+    tcSvg('span', '', troi),
     h('img', { class: 'tc-la-mua', src: '/hinh/game/la-monstera-albo.webp', alt: '', loading: 'lazy' }),
-    h('div', { class: 'tc-mua-h' }, h('small', {}, 'Tháng 10–12 · mùa mưa'), h('b', {}, 'Mùa mưa Nha Trang'), h('p', {}, 'Dạ trời ẩm thì cây uống ít nước hơn ạ.'), a));
+    h('div', { class: 'tc-mua-h' }, h('small', {}, nang ? 'Tháng 1–3 · nắng, trời quang' : 'Tháng 10–12 · mùa mưa'), h('b', {}, nang ? 'Đầu năm Nha Trang' : 'Mùa mưa Nha Trang'),
+      h('p', {}, nang ? 'Dạ trời nắng nhiều, đất khô nhanh hơn mùa mưa ạ.' : 'Dạ trời ẩm thì cây uống ít nước hơn ạ.'), a));
 }
 
 /** Cuộn có chiều sâu: [data-sau="k"] dịch theo scrollY*k (rAF, passive). Giảm chuyển động: tắt. */
@@ -156,13 +182,9 @@ function tcChieuSau(goc) {
   addEventListener('scroll', nghe, { passive: true });
 }
 
-/** Hiện dần khi cuộn tới. */
+/** 22/12/2026 (anh): BỎ hiệu ứng hiện dần khi cuộn (vuốt nhanh thấy khoảng trắng) → mọi .tc-hien hiện ngay. Giữ tên hàm + lớp .tc-hien/.da vì nhiều màn gọi. */
 function tcHienDan(goc) {
-  const ds = goc.querySelectorAll('.tc-hien:not(.da)'); // phần tử đã hiện thì bỏ qua → gọi lại nhiều lần không theo dõi thừa
-  if (!ds.length) return;
-  if (tcGiam() || !('IntersectionObserver' in window)) { ds.forEach(e => e.classList.add('da')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  ds.forEach(e => io.observe(e));
+  goc.querySelectorAll('.tc-hien:not(.da)').forEach(e => e.classList.add('da'));
 }
 
 /** Nhiệt độ của tỉnh khách chọn (mặc định Nha Trang) từ bộ đệm / hàm của hom-nay.js; không có hoặc lỗi thì ẩn chip.
@@ -259,9 +281,9 @@ function veTrangChu(goc, nd) {
   if (typeof docPhien === 'function' && docPhien() && typeof manHinhVuon === 'function') goc.append(manHinhVuon(nd, '')); // máy có phiên: kệ vườn cũ ngay dưới ô quét
   // thẻ "Mùa này / Mùa mưa Nha Trang" là kiến thức riêng Nha Trang → chỉ hiện khi tỉnh đang xem là Khánh Hòa (anh duyệt 14/12/2026)
   // 20/12/2026 (lỗi 8): thẻ ghi cứng "Tháng 10–12 · mùa mưa" → chỉ hiện tháng 10–12 (khớp nhãn, theo giờ VN, homNay()); ngoài mùa thì ẩn thẻ (bài mùa khô tháng 1–3 là nội dung mới, làm sau)
-  const trongMuaMua = () => { const m = +String(homNay()).slice(5, 7); return m >= 10 && m <= 12; };
-  const coMua = () => trongMuaMua() && (typeof ctLaKhanhHoa !== 'function' || ctLaKhanhHoa());
-  const muaBox = h('div', { style: coMua() ? 'display:contents' : 'display:none' }, h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Mùa này')), tcTheMua());
+  const kieuMua = tcKieuMua(); // 'mua' (10–12) | 'dau-nam' (1–3) | '' (ngoài 2 khoảng: ẩn thẻ)
+  const coMua = () => !!kieuMua && (typeof ctLaKhanhHoa !== 'function' || ctLaKhanhHoa());
+  const muaBox = h('div', { style: coMua() ? 'display:contents' : 'display:none' }, h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Mùa này')), tcTheMua(kieuMua || 'mua'));
   // 1215b (anh thử iPhone 15/12): vuốt tới thẻ cuối thì ẩn "Vuốt để xem ›", vuốt ngược lại thì hiện lại
   const goiVuot = h('span', { class: 'tc-goi-vuot' }, 'Vuốt để xem ›');
   const xemCuoi = () => goiVuot.classList.toggle('an', dai.scrollLeft + dai.clientWidth >= dai.scrollWidth - 12);
