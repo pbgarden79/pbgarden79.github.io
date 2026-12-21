@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Cách chăm cơ bản theo loại cây. Sửa chữ ở đây, không cần đụng code. kiem_tra_ngay = chu kỳ nhắc kiểm tra nước (tạm 7, chờ số liệu thử combo). Mỗi loại cây BẮT BUỘC có mục nguon (nguồn uy tín) mới được đưa lên app. di_kem = gợi ý mua thêm (hiện từ ngày 7), chỉ hiện khi di_kem_duyet = true. anh = ảnh minh họa tạm (Wikimedia Commons, giấy phép tự do — PHẢI ghi tác giả + giấy phép khi hiện); ảnh hiện ở trang cây + tab Vườn (thẻ cây, chi tiết cây); thay bằng ảnh thật của shop khi có. Ring of Fire thêm ảnh 27/11; Paraiso Verde chưa có ảnh tự do trên Wikimedia (hiện biểu tượng).",
+  "_ghi_chu": "Cách chăm cơ bản theo loại cây. Sửa chữ ở đây, không cần đụng code. kiem_tra_ngay = chu kỳ nhắc kiểm tra nước (tạm 7, chờ số liệu thử combo). Mỗi loại cây BẮT BUỘC có mục nguon (nguồn uy tín) mới được đưa lên app. di_kem = gợi ý mua thêm (hiện từ ngày 7), chỉ hiện khi di_kem_duyet = true. anh = ảnh minh họa tạm (Wikimedia Commons, giấy phép tự do — PHẢI ghi tác giả + giấy phép khi hiện); ảnh hiện ở trang cây + tab Vườn (thẻ cây, chi tiết cây); thay bằng ảnh thật của shop khi có. Ring of Fire thêm ảnh 27/11; Paraiso Verde chưa có ảnh tự do trên Wikimedia (hiện biểu tượng). moi_truong = tab Môi trường ở chi tiết cây: 6 ý (ma, tieu_de, y, nguon); nguon rỗng = chưa có nguồn; ghi_chu_nguon = nguồn nói về loài gốc hay chi nào. Không giá, không thuốc.",
   "philodendron-ring-of-fire": {
     "ten": "Philodendron Ring of Fire (cây đột biến)",
     "bieu_tuong": "🌿",
@@ -7,7 +7,7 @@
     "kiem_tra_ngay": 7,
     "cham": [
       "☀️ Đặt chỗ sáng nhưng không bị nắng chiếu thẳng; nắng gắt làm vàng lá, thiếu sáng lá nhỏ",
-      "💧 Sờ mặt đất, khô khoảng 2–3 cm mới tưới; mẹo dùng ngón tay để kiểm tra.",
+      "💧 Sờ mặt đất, khô khoảng 2–3 cm mới tưới; mẹo dùng ngón tay để kiểm tra",
       "🚫 Tưới quá nhiều hay quá ít đều làm lá rũ",
       "🧪 Khi cây ra lá mới, bổ sung phân bón cân đối 1–2 lần/tháng (tùy loại)"
     ],
@@ -16,7 +16,18 @@
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
     ],
     "anh": { "link": "https://commons.wikimedia.org/wiki/Special:FilePath/Philodendron_Ring_Of_Fire-1-NRI_Layout-bengaluru-India.jpg?width=600", "tac_gia": "Yercaud-elango", "giay_phep": "CC BY 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Philodendron_Ring_Of_Fire-1-NRI_Layout-bengaluru-India.jpg" },
-    "trang_thai": "Chủ shop duyệt 19/11/2026",
+    "moi_truong": {
+      "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Sáng dịu hoặc ánh sáng tán xạ, bán râm; tránh nắng chiếu thẳng. Nắng gắt thì che lưới cản nắng. Thiếu sáng thì lá và cây nhỏ đi, quá nắng thì lá vàng.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Nhiệt độ trong nhà thường ngày khoảng 18–27°C (65–80°F) là hợp (ISU). Chịu được ngắn hạn khoảng 13°C (55°F) (SDSU); dưới khoảng 15°C (59°F) cây không ưa (RHS).", "nguon": [ { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Cây ưa ẩm nhưng vẫn sống tốt trong nhà có độ ẩm bình thường; khoảng 50% là dễ chịu. Lá nâu đầu kèm quầng vàng là dấu hiệu không khí hơi khô. Muốn tăng ẩm: đặt chậu trên khay sỏi có nước, đáy chậu không chạm nước.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Tránh gió lạnh và cửa gió máy lạnh thổi thẳng vào cây.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] },
+        { "ma": "gia_the", "tieu_de": "Giá thể", "y": "Đất trồng thoát nước tốt, giữ ẩm vừa phải; đất luôn sũng nước làm rễ thối, đừng để chậu đứng trong đĩa nước lâu. Cây hợp hơi chật chậu; khi chật hẳn thì sang chậu lớn hơn một cỡ.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Chỗ sáng gián tiếp như gần cửa sổ; nắng gắt thì che lưới cản nắng. Tránh ngay cửa gió máy lạnh; để xa tầm tay trẻ nhỏ và thú cưng.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng 1–2 lần/tháng khi cây ra lá mới, như phần cách chăm bên dưới." },
@@ -39,7 +50,18 @@
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
     ],
-    "trang_thai": "Chủ shop duyệt 26/11/2026",
+    "moi_truong": {
+      "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Sáng nhiều nhưng không nắng chiếu thẳng; nắng gắt thì che lưới cản nắng. Phần lá hồng rất dễ cháy nắng. Thiếu sáng thì lá và cây nhỏ đi, quá nắng thì lá vàng.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Nhiệt độ trong nhà thường ngày khoảng 18–27°C (65–80°F) là hợp (ISU). Chịu được ngắn hạn khoảng 13°C (55°F) (SDSU); dưới khoảng 15°C (59°F) cây không ưa (RHS).", "nguon": [ { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Cây ưa ẩm nhưng vẫn sống tốt trong nhà có độ ẩm bình thường; khoảng 50% là dễ chịu. Lá nâu đầu kèm quầng vàng là dấu hiệu không khí hơi khô. Muốn tăng ẩm: đặt chậu trên khay sỏi có nước, đáy chậu không chạm nước.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Tránh gió lạnh và cửa gió máy lạnh thổi thẳng vào cây.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] },
+        { "ma": "gia_the", "tieu_de": "Giá thể", "y": "Đất trồng thoát nước tốt, giữ ẩm vừa phải; đất luôn sũng nước làm rễ thối, đừng để chậu đứng trong đĩa nước lâu. Cây hợp hơi chật chậu; khi chật hẳn thì sang chậu lớn hơn một cỡ.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Chỗ sáng gián tiếp như gần cửa sổ; nắng gắt thì che lưới cản nắng. Tránh ngay cửa gió máy lạnh; để xa tầm tay trẻ nhỏ và thú cưng.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng 1–2 lần/tháng khi cây ra lá mới, như phần cách chăm bên dưới." },
@@ -63,7 +85,18 @@
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
     ],
     "anh": { "link": "https://commons.wikimedia.org/wiki/Special:FilePath/Philodendron_White_Knight-1-NRI_Layout-bengaluru-India.jpg?width=600", "tac_gia": "Yercaud-elango", "giay_phep": "CC BY 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Philodendron_White_Knight-1-NRI_Layout-bengaluru-India.jpg" },
-    "trang_thai": "Chủ shop duyệt 26/11/2026",
+    "moi_truong": {
+      "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Sáng nhiều nhưng không nắng chiếu thẳng; nắng gắt thì che lưới cản nắng. Phần lá trắng rất dễ cháy nắng. Thiếu sáng thì lá và cây nhỏ đi, quá nắng thì lá vàng.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Nhiệt độ trong nhà thường ngày khoảng 18–27°C (65–80°F) là hợp (ISU). Chịu được ngắn hạn khoảng 13°C (55°F) (SDSU); dưới khoảng 15°C (59°F) cây không ưa (RHS).", "nguon": [ { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Cây ưa ẩm nhưng vẫn sống tốt trong nhà có độ ẩm bình thường; khoảng 50% là dễ chịu. Lá nâu đầu kèm quầng vàng là dấu hiệu không khí hơi khô. Muốn tăng ẩm: đặt chậu trên khay sỏi có nước, đáy chậu không chạm nước.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Tránh gió lạnh và cửa gió máy lạnh thổi thẳng vào cây.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] },
+        { "ma": "gia_the", "tieu_de": "Giá thể", "y": "Đất trồng thoát nước tốt, giữ ẩm vừa phải; đất luôn sũng nước làm rễ thối, đừng để chậu đứng trong đĩa nước lâu. Cây hợp hơi chật chậu; khi chật hẳn thì sang chậu lớn hơn một cỡ.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Chỗ sáng gián tiếp như gần cửa sổ; nắng gắt thì che lưới cản nắng. Tránh ngay cửa gió máy lạnh; để xa tầm tay trẻ nhỏ và thú cưng.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng 1–2 lần/tháng khi cây ra lá mới, như phần cách chăm bên dưới." },
@@ -86,7 +119,18 @@
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
     ],
-    "trang_thai": "Chủ shop duyệt 26/11/2026",
+    "moi_truong": {
+      "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Sáng dịu hoặc ánh sáng tán xạ, bán râm; tránh nắng chiếu thẳng. Nắng gắt thì che lưới cản nắng. Thiếu sáng thì lá và cây nhỏ đi, quá nắng thì lá vàng.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Nhiệt độ trong nhà thường ngày khoảng 18–27°C (65–80°F) là hợp (ISU). Chịu được ngắn hạn khoảng 13°C (55°F) (SDSU); dưới khoảng 15°C (59°F) cây không ưa (RHS).", "nguon": [ { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Cây ưa ẩm nhưng vẫn sống tốt trong nhà có độ ẩm bình thường; khoảng 50% là dễ chịu. Lá nâu đầu kèm quầng vàng là dấu hiệu không khí hơi khô. Muốn tăng ẩm: đặt chậu trên khay sỏi có nước, đáy chậu không chạm nước.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Tránh gió lạnh và cửa gió máy lạnh thổi thẳng vào cây.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] },
+        { "ma": "gia_the", "tieu_de": "Giá thể", "y": "Đất trồng thoát nước tốt, giữ ẩm vừa phải; đất luôn sũng nước làm rễ thối, đừng để chậu đứng trong đĩa nước lâu. Cây hợp hơi chật chậu; khi chật hẳn thì sang chậu lớn hơn một cỡ.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Chỗ sáng gián tiếp như gần cửa sổ; nắng gắt thì che lưới cản nắng. Tránh ngay cửa gió máy lạnh; để xa tầm tay trẻ nhỏ và thú cưng.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng 1–2 lần/tháng khi cây ra lá mới, như phần cách chăm bên dưới." },
@@ -110,7 +154,18 @@
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
       { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" }
     ],
-    "trang_thai": "Chủ shop duyệt 26/11/2026",
+    "moi_truong": {
+      "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Sáng dịu hoặc ánh sáng tán xạ, bán râm; tránh nắng chiếu thẳng. Nắng gắt thì che lưới cản nắng. Thiếu sáng thì lá và cây nhỏ đi, quá nắng thì lá vàng.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Nhiệt độ trong nhà thường ngày khoảng 18–27°C (65–80°F) là hợp (ISU). Chịu được ngắn hạn khoảng 13°C (55°F) (SDSU); dưới khoảng 15°C (59°F) cây không ưa (RHS).", "nguon": [ { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Cây ưa ẩm nhưng vẫn sống tốt trong nhà có độ ẩm bình thường; khoảng 50% là dễ chịu. Lá nâu đầu kèm quầng vàng là dấu hiệu không khí hơi khô. Muốn tăng ẩm: đặt chậu trên khay sỏi có nước, đáy chậu không chạm nước.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Tránh gió lạnh và cửa gió máy lạnh thổi thẳng vào cây.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] },
+        { "ma": "gia_the", "tieu_de": "Giá thể", "y": "Đất trồng thoát nước tốt, giữ ẩm vừa phải, không để sũng nước. Cây mọc bò ngang nên chậu rộng, để thân bò trên mặt đất (như mục Chăm sóc). Cỡ chậu cụ thể cho cây bò ngang: chưa có nguồn.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Chỗ sáng gián tiếp như gần cửa sổ; nắng gắt thì che lưới cản nắng. Tránh ngay cửa gió máy lạnh; để xa tầm tay trẻ nhỏ và thú cưng.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng khi cây ra lá mới, bón nhẹ để lá nhung lên đẹp." },
@@ -132,7 +187,18 @@
       { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – Philodendron mamei", "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details" },
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }
     ],
-    "trang_thai": "Chủ shop duyệt 26/11/2026",
+    "moi_truong": {
+      "ghi_chu_nguon": "Ánh sáng, giá thể, gió: nguồn riêng về Philodendron mamei (RHS). Nhiệt độ, độ ẩm, chỗ đặt: nguồn nói về chi Philodendron.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Thích sáng khuếch tán, bóng bán phần; tránh nắng chiếu thẳng. Nắng gắt thì che lưới cản nắng.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – Philodendron mamei", "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Cây trồng trong nhà quanh năm, giữ trên khoảng 15°C (RHS). Trong nhà thường ngày khoảng 18–27°C (65–80°F) là hợp (ISU).", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – Philodendron mamei", "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Chưa có nguồn riêng cho mamei. Theo nguồn về chi Philodendron: cây ưa ẩm nhưng vẫn sống tốt ở độ ẩm trong nhà bình thường, khoảng 50% là dễ chịu.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Nên đặt chỗ kín gió (RHS ghi \"sheltered\"); tránh gió lạnh và cửa gió máy lạnh thổi thẳng vào cây.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – Philodendron mamei", "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] },
+        { "ma": "gia_the", "tieu_de": "Giá thể", "y": "Đất trồng thoát nước tốt, giữ ẩm vừa phải, trộn thêm ít sỏi nhỏ. Cây mọc bò ngang. Thay chậu khoảng 2–3 năm một lần.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – Philodendron mamei", "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Chỗ sáng dịu, bóng bán phần, cửa sổ hướng đông, tây hoặc bắc đều được. Để xa tầm tay trẻ nhỏ và thú cưng.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – Philodendron mamei", "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng khi cây ra lá mới, bón nhẹ để cây khỏe lá." },
@@ -145,7 +211,7 @@
     "kieu_song": "B",
     "kiem_tra_ngay": 7,
     "cham": [
-      "☀️ Đặt chỗ sáng dịu, tránh nắng gắt; phần lá trắng rất dễ cháy",
+      "☀️ Đặt chỗ sáng dịu, không để nắng chiếu thẳng; nắng gắt thì che lưới cản nắng; phần lá trắng rất dễ cháy",
       "💧 Tưới đẫm, đợi đất mặt khô khoảng 2–3 cm mới tưới lại; đất sũng nước dễ thối rễ",
       "💦 Cây ưa ẩm; lá khô mép thường do không khí khô",
       "🧪 Bón phân cân đối cho cây lá theo nhãn: mùa cây phát triển khoảng 2 tuần/lần, mùa mát giảm còn khoảng mỗi tháng",
@@ -155,7 +221,18 @@
       { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" },
       { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" }
     ],
-    "trang_thai": "Chủ shop duyệt 26/11/2026",
+    "moi_truong": {
+      "ghi_chu_nguon": "Nguồn nói về Monstera deliciosa (loài gốc), không riêng giống này.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Gần cửa sổ sáng, có ánh sáng mạnh nhưng không nắng chiếu thẳng; nắng gắt thì che lưới cản nắng. Thiếu sáng cây bị vươn dài và lá khó có lỗ thủng. Phần lá trắng rất dễ cháy nắng (như mục Chăm sóc).", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Hợp nhiệt độ ấm khoảng 16–29°C (60–85°F). Dưới khoảng 10°C (50°F) cây không lớn. Tránh gió lạnh.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" }, { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Ưa ẩm, tốt nhất trên khoảng 50%; ẩm thấp thì mép lá nâu. Nhà quá khô có thể dùng máy tạo ẩm.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" }, { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Tránh gió lạnh lùa thẳng vào cây. Mức thông thoáng khác: chưa có nguồn.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" } ] },
+        { "ma": "gia_the", "tieu_de": "Giá thể", "y": "Đất trồng không đất (soilless) thoát nước tốt, giàu chất hữu cơ; chậu đủ rộng cho rễ, khi rễ chật thì sang chậu mới. Cây leo cần cọc chắc có rêu, hoặc ván gỗ quấn rêu, để rễ khí sinh bám.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" }, { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Gần cửa sổ sáng, không để nắng chiếu thẳng. Cây lớn nhanh, trong nhà có thể cao khoảng 1,8–2,4 m (6–8 ft) nên chọn chỗ rộng.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng theo nhãn vào mùa cây phát triển, như phần cách chăm của cây." },
@@ -189,7 +266,18 @@
       { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-b.jpg", "ten": "" },
       { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-c.jpg", "ten": "" }
     ],
-    "trang_thai": "Chờ chủ shop duyệt chữ (soạn 20/12/2026)",
+    "moi_truong": {
+      "ghi_chu_nguon": "Nguồn nói về Platycerium / dương xỉ biểu sinh nói chung; nguồn RHS là hướng dẫn chung cho dương xỉ biểu sinh.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Sáng gián tiếp hoặc bóng bán phần. Nắng gắt thì che lưới cản nắng. Chỗ quá thiếu sáng dễ sinh bệnh và sâu hại.", "nguon": [ { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/staghorn-fern-platycerium/" }, { "ten": "ĐH bang Florida (UF/IFAS Gardening Solutions)", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/staghorn-fern/" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/epiphytic-ferns/how-to-grow-epiphytic-ferns" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Trong nhà thường ngày trên khoảng 13°C (55°F) là hợp; hầu hết loài không chịu được dưới mức này (UF/IFAS, UW). Theo RHS, dương xỉ biểu sinh nói chung sống tốt ở khoảng 16–30°C (60–85°F), tránh gió lùa lạnh và xa nơi quá nóng.", "nguon": [ { "ten": "ĐH bang Florida (UF/IFAS Gardening Solutions)", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/staghorn-fern/" }, { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/staghorn-fern-platycerium/" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/epiphytic-ferns/how-to-grow-epiphytic-ferns" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Cần độ ẩm vừa đến cao. Nhà khô thì phun sương thường xuyên; lá nâu có thể do không khí quá khô.", "nguon": [ { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/staghorn-fern-platycerium/" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/epiphytic-ferns/how-to-grow-epiphytic-ferns" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Cần không khí lưu thông tốt; tránh gió lùa lạnh.", "nguon": [ { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/staghorn-fern-platycerium/" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/epiphytic-ferns/how-to-grow-epiphytic-ferns" } ] },
+        { "ma": "gia_the", "tieu_de": "Cách gắn", "y": "Cây gắn trên ván gỗ hoặc mảng vỏ cây (hoặc giỏ lưới), lót rêu sphagnum cho rễ ôm. Buộc bằng dây cước, dây nhựa hoặc dây kim loại (không dùng dây đồng), quấn qua phần lá ổ đã nâu hình khiên, không quấn lên lá xanh mềm.", "nguon": [ { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/staghorn-fern-platycerium/" }, { "ten": "ĐH bang Florida (UF/IFAS Gardening Solutions)", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/staghorn-fern/" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Treo tường chỗ sáng gián tiếp, cửa sổ hướng đông hoặc tây; phòng hướng nam thì sau rèm mỏng hoặc cách xa cửa sổ. Phòng tắm sáng và thoáng cũng hợp.", "nguon": [ { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/staghorn-fern-platycerium/" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/epiphytic-ferns/how-to-grow-epiphytic-ferns" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🪵 Bảng gỗ và rêu để gắn cây", "vi_sao": "Tai hươu sống bám trên thân cây, gắn lên bảng gỗ có lót rêu thì rễ thoáng, cây khỏe." },
@@ -218,7 +306,18 @@
       "tac_gia": "Ảnh thật tại shop Pb Garden 79",
       "giay_phep": "ảnh của shop"
     },
-    "trang_thai": "Chờ chủ shop duyệt chữ (soạn 20/12/2026)",
+    "moi_truong": {
+      "ghi_chu_nguon": "Nguồn nói về Monstera deliciosa (loài gốc), không riêng giống này.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Gần cửa sổ sáng, có ánh sáng mạnh nhưng không nắng chiếu thẳng; nắng gắt thì che lưới cản nắng. Thiếu sáng cây bị vươn dài và lá khó có lỗ thủng. Phần lá loang trắng rất dễ cháy nắng (như mục Chăm sóc).", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Hợp nhiệt độ ấm khoảng 16–29°C (60–85°F). Dưới khoảng 10°C (50°F) cây không lớn. Tránh gió lạnh.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" }, { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Ưa ẩm, tốt nhất trên khoảng 50%; ẩm thấp thì mép lá nâu. Nhà quá khô có thể dùng máy tạo ẩm.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" }, { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Tránh gió lạnh lùa thẳng vào cây. Mức thông thoáng khác: chưa có nguồn.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" } ] },
+        { "ma": "gia_the", "tieu_de": "Giá thể", "y": "Đất trồng không đất (soilless) thoát nước tốt, giàu chất hữu cơ; chậu đủ rộng cho rễ, khi rễ chật thì sang chậu mới. Cây leo cần cọc chắc có rêu, hoặc ván gỗ quấn rêu, để rễ khí sinh bám.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" }, { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Gần cửa sổ sáng, không để nắng chiếu thẳng. Cây lớn nhanh, trong nhà có thể cao khoảng 1,8–2,4 m (6–8 ft) nên chọn chỗ rộng.", "nguon": [ { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng theo nhãn vào mùa cây phát triển, như phần cách chăm của cây." },
@@ -247,7 +346,18 @@
       "tac_gia": "Ảnh thật tại shop Pb Garden 79",
       "giay_phep": "ảnh của shop"
     },
-    "trang_thai": "Chờ chủ shop duyệt chữ (soạn 20/12/2026); ảnh tạm, anh sẽ chụp lại ngang tầm cây",
+    "moi_truong": {
+      "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
+      "muc": [
+        { "ma": "anh_sang", "tieu_de": "Ánh sáng lý tưởng", "y": "Sáng dịu hoặc ánh sáng tán xạ, bán râm; tránh nắng chiếu thẳng. Nắng gắt thì che lưới cản nắng. Thiếu sáng thì lá và cây nhỏ đi, quá nắng thì lá vàng.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "nhiet_do", "tieu_de": "Nhiệt độ", "y": "Nhiệt độ trong nhà thường ngày khoảng 18–27°C (65–80°F) là hợp (ISU). Chịu được ngắn hạn khoảng 13°C (55°F) (SDSU); dưới khoảng 15°C (59°F) cây không ưa (RHS).", "nguon": [ { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "do_am", "tieu_de": "Độ ẩm không khí", "y": "Cây ưa ẩm nhưng vẫn sống tốt trong nhà có độ ẩm bình thường; khoảng 50% là dễ chịu. Lá nâu đầu kèm quầng vàng là dấu hiệu không khí hơi khô. Muốn tăng ẩm: đặt chậu trên khay sỏi có nước, đáy chậu không chạm nước.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" } ] },
+        { "ma": "gio", "tieu_de": "Gió, thông thoáng", "y": "Tránh gió lạnh và cửa gió máy lạnh thổi thẳng vào cây.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] },
+        { "ma": "gia_the", "tieu_de": "Giá thể", "y": "Đất trồng thoát nước tốt, giữ ẩm vừa phải; đất luôn sũng nước làm rễ thối, đừng để chậu đứng trong đĩa nước lâu. Cây hợp hơi chật chậu; khi chật hẳn thì sang chậu lớn hơn một cỡ.", "nguon": [ { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }, { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }, { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" } ] },
+        { "ma": "cho_dat", "tieu_de": "Chỗ đặt trong nhà", "y": "Chỗ sáng gián tiếp như gần cửa sổ; nắng gắt thì che lưới cản nắng. Tránh ngay cửa gió máy lạnh; để xa tầm tay trẻ nhỏ và thú cưng.", "nguon": [ { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" }, { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" } ] }
+      ]
+    },
+    "trang_thai": "",
     "di_kem_duyet": true,
     "di_kem": [
       { "ten": "🧪 Phân bón cân đối cho cây lá", "vi_sao": "Dùng 1–2 lần/tháng khi cây ra lá mới, như phần cách chăm của cây." },

@@ -47,7 +47,7 @@
       "tom": "Mùa mưa: cây uống ít nước, dễ úng rễ nhất ạ.",
       "meo": [
         { "bt": "nuoc", "mau": "nuoc", "ten": "Nước", "cau": "Dạ tưới thưa, nước đọng ở đĩa lót thì đổ đi ạ." },
-        { "bt": "nang", "mau": "vang", "ten": "Ánh sáng", "cau": "Dạ đưa cây gần chỗ sáng hơn, vẫn tránh nắng gắt ạ." },
+        { "bt": "nang", "mau": "vang", "ten": "Ánh sáng", "cau": "Dạ đưa cây gần chỗ sáng hơn, nắng gắt thì che lưới cản nắng ạ." },
         { "bt": "mua", "mau": "", "ten": "Giờ tưới", "cau": "Dạ tưới buổi sáng để đất kịp ráo trước khi tối ạ." }
       ]
     }

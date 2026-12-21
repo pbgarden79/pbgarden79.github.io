@@ -25,6 +25,7 @@
       "nang": "Chăm cây mùa nắng nóng {noi}",
       "kho_nong": "Chăm cây mùa khô nắng nóng {noi}",
       "kho": "Chăm cây mùa khô {noi}",
+      "dau_nam": "Chăm cây đầu năm {noi}",
       "dong": "Chăm cây mùa đông lạnh {noi}",
       "thang": "Khoảng tháng {tu}–{den}"
     },
@@ -102,6 +103,12 @@
             "thang": [
               4,
               8
+            ]
+          },
+          "dau_nam": {
+            "thang": [
+              1,
+              3
             ]
           }
         }
@@ -264,6 +271,36 @@
         "🌡️ Dùng nước bằng nhiệt độ phòng, không dùng nước lạnh hay nước phơi nắng ạ.",
         "⛱️ Chỗ nắng chiều hắt qua kính thì che lưới cản nắng; để cây xa bếp, chỗ nóng ạ.",
         "🌀 Không để cây ngay luồng gió máy lạnh, lá mất nước nhanh ạ."
+      ],
+      "nguon": [
+        {
+          "ten": "Virginia Tech (VCE)",
+          "link": "https://www.pubs.ext.vt.edu/SPES/spes-804.html"
+        },
+        {
+          "ten": "ĐH Florida (UF/IFAS)",
+          "link": "https://gardeningsolutions.ifas.ufl.edu/plants/houseplants/houseplant-care/"
+        },
+        {
+          "ten": "ĐH Connecticut (UConn)",
+          "link": "https://homegarden.cahnr.uconn.edu/factsheets/houseplant-watering-recommendations/"
+        }
+      ]
+    },
+    {
+      "ma": "dau-nam-nha-trang",
+      "bieu_tuong": "☀️",
+      "tieu_de": "Chăm cây đầu năm Nha Trang (khoảng tháng 1–3)",
+      "mua": "dau_nam",
+      "mien_phi": true,
+      "gioi_thieu": "Dạ trời nắng nhiều, đất khô nhanh hơn mùa mưa ạ.",
+      "buoc": [
+        "👀 Trời nắng nhiều thì đất khô nhanh hơn mùa mưa; sờ đất xem trước mỗi lần tưới, đừng tưới theo lịch cố định ạ.",
+        "☝️ Sờ sâu khoảng 2–3 cm, đất mặt khô mới tưới ạ.",
+        "💧 Tưới đủ cho nước chảy ra đáy chậu, dùng nước bằng nhiệt độ phòng; tưới ít một thì rễ chỉ ăn nông ạ.",
+        "🌅 Tưới buổi sáng ạ.",
+        "⛱️ Chỗ nắng chiếu thẳng qua kính thì che lưới cản nắng ạ.",
+        "🌀 Để cây xa cửa gió máy lạnh ạ."
       ],
       "nguon": [
         {
