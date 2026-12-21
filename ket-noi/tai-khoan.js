@@ -1,4 +1,4 @@
-// TÀI KHOẢN VƯỜN PB cho người chưa mua (Game Bước 4, 03/12/2026 – DE_XUAT_GAME_BUOC4.md; SQL supabase/25_tai_khoan_choi_thu.sql).
+// TÀI KHOẢN VƯỜN PB cho người chưa mua (Game Bước 4, 03/12/2026; SQL supabase/25_tai_khoan_choi_thu.sql).
 // • Tạo tài khoản: SĐT + PIN 4 số khách tự đặt (dang_ky_pin) · vào lại: dang_nhap_pin · đổi PIN: doi_pin · quên PIN: Hỏi shop (anh đặt lại trong /chu).
 // • PIN không bao giờ lưu trên máy khách; máy chủ chỉ giữ bản băm. Không lưu tên khách.
 // • ĐỒNG BỘ TIẾN TRÌNH: máy vẫn là bản làm việc (localStorage pb_game, pb_goc, pb_mua, pb_cay_nha). Sau mỗi lần lưu, game gọi
