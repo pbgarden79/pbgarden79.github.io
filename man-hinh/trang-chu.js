@@ -234,8 +234,8 @@ function veTrangChu(goc, nd) {
       tcSvg('span', 'tc-logo', '<i>' + TC_LOGO + '</i><span><b>Pb Garden 79</b><small>Mang không gian xanh vào nhà bạn</small></span>'), chip),
     h('div', { class: 'tc-a-chu' },
       h('p', { class: 'tc-chao' }, TC_CHAO[tcBuoi()]),
-      tcSvg('h2', '', 'Cây của bạn,<br><em>shop chăm cùng.</em>'),
-      h('p', {}, 'Dạ anh/chị quét mã QR trên thẻ cây để xem cách chăm riêng cho cây của mình ạ.')));
+      tcSvg('h2', '', 'Chăm cây dễ hơn,<br><em>có shop cùng anh/chị.</em>'),
+      h('p', {}, 'Dạ anh/chị quét mã QR trên thẻ cây để xem cách chăm riêng cho từng loại cây ạ.')));
 
   const nut = h('button', { class: 'tc-a-nut', type: 'button', 'aria-label': 'Quét mã trên thẻ cây', onclick: tcQuet });
   nut.innerHTML = TC_QR + '<span class="tc-a-tia"></span>';
@@ -257,7 +257,7 @@ function veTrangChu(goc, nd) {
   const gocCay = h('button', { class: 'tc-a-o lon', type: 'button', onclick: () => { if (typeof gcMo === 'function') gcMo(nd); } },
     tcSvg('span', 'tc-a-phong', '<img src="/hinh/game/cay-monstera-albo.webp" alt="" loading="lazy">'),
     h('b', {}, 'Góc cây của tôi'), h('small', {}, 'Bày thử cây vào góc nhà trước khi mua'));
-  const vuon = o('', TC_IC_VUON, 'Cây nhà tôi', 'Ghi cây đang có ở nhà', () => { if (typeof vpMo === 'function') vpMo(nd); });
+  const vuon = o('', TC_IC_VUON, 'Cây nhà tôi', 'Ghi cây anh/chị muốn trồng', () => { if (typeof vpMo === 'function') vpMo(nd); });
   const thuVien = o('', TC_IC_SACH, 'Thư viện hướng dẫn', 'Bài ngắn, có nguồn', () => tcMoThuVien());
   // 1221f: ô "Cây trong nhà" (thư viện 9 loài, man-hinh/cay-trong-nha.js); thiếu file thì không hiện ô
   const cayNha = typeof ctnMo === 'function'

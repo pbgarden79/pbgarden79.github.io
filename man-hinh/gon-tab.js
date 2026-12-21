@@ -250,7 +250,7 @@ function gonThem(vung, nd, ma, han, conHan) {
     const cuaToi = [];
     if (typeof gcMo === 'function') cuaToi.push(hangDs('goc', 'Góc cây của tôi', 'Bày thử cây vào góc nhà trước khi mua', () => gcMo(nd)));
     // Bước R (anh duyệt 18/12/2026): bỏ dòng "Cây nhà tôi" ở tab Thêm – lối vào mới ở cuối tab Vườn (mục 🏷️ Có ở shop → "Cây nhà tôi ›"); màn cũ giữ nguyên
-    if (typeof vpMo === 'function' && typeof vpCoOShop !== 'function') cuaToi.push(hangDs('chau', 'Cây nhà tôi', 'Ghi cây đang có ở nhà', () => vpMo(nd)));
+    if (typeof vpMo === 'function' && typeof vpCoOShop !== 'function') cuaToi.push(hangDs('chau', 'Cây nhà tôi', 'Ghi cây anh/chị muốn trồng', () => vpMo(nd)));
     if (M.nk.co) {
       const dongNk = hangDs('sach', tenM('nk'), '', () => moMuc('nk'));
       cuaToi.push(dongNk);
