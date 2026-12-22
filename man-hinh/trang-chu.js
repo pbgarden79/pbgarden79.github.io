@@ -241,7 +241,7 @@ function veTrangChu(goc, nd) {
   nut.innerHTML = TC_QR + '<span class="tc-a-tia"></span>';
   const quet = h('div', { class: 'tc-a-quet' }, nut, h('b', {}, 'Quét mã trên thẻ cây'),
     h('button', { class: 'tc-a-go', type: 'button', onclick: tcNhapMa }, 'hoặc gõ mã in trên thẻ'),
-    // 22/12/2026 (anh chọn 21/12): dòng phụ dẫn tới màn "Cây đang có vấn đề?" cho máy chưa kích hoạt (man-hinh/van-de-nhanh.js); thiếu file thì không hiện
+    // 22/12/2026 (anh chọn 21/12): dòng phụ dẫn tới màn "Cây có vấn đề?" cho máy chưa kích hoạt (man-hinh/van-de-nhanh.js); thiếu file thì không hiện
     typeof vdnMo === 'function' ? (typeof vdnKieu === 'function' && vdnKieu(), h('button', { class: 'tc-a-benh', type: 'button', onclick: () => vdnMo(nd) }, 'Cây có vấn đề? Hỏi shop miễn phí')) : '');
 
   // ── dải cây ──
@@ -266,10 +266,10 @@ function veTrangChu(goc, nd) {
     ? h('button', { class: 'tc-a-o ngang', type: 'button', onclick: () => ctnMo(nd) },
       tcSvg('span', 'ic', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h12l-1.5 6h-9z"/><path d="M12 14V8"/><path d="M12 10c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 11c0-2-1.5-3.5-4-3.5 0 2.5 1.5 3.5 4 3.5z"/></svg>'), h('span', {}, h('b', {}, 'Cây trong nhà'), h('small', {}, '9 loại cây · ghi rõ độc hay không với chó mèo')), h('i', {}, '›'))
     : '';
-  // 22/12/2026: ô "Cây đang có vấn đề?" (3 dấu hiệu miễn phí, man-hinh/van-de-nhanh.js); thiếu file thì không hiện ô
+  // 22/12/2026: ô "Cây có vấn đề?" (3 dấu hiệu miễn phí, man-hinh/van-de-nhanh.js); thiếu file thì không hiện ô
   const vanDe = typeof vdnMo === 'function'
     ? h('button', { class: 'tc-a-o ngang', type: 'button', onclick: () => vdnMo(nd) },
-      tcSvg('span', 'ic', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 17 4 14 4 10.5a4.2 4.2 0 0 1 8-1.8 4.2 4.2 0 0 1 8 1.8c0 3.500-3 6.500-8 10z"/><path d="M12 9.500v5M9.500 12h5"/></svg>'), h('span', {}, h('b', {}, 'Cây đang có vấn đề?'), h('small', {}, 'Vàng lá, rũ héo, cháy mép')), h('i', {}, '›'))
+      tcSvg('span', 'ic', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 17 4 14 4 10.5a4.2 4.2 0 0 1 8-1.8 4.2 4.2 0 0 1 8 1.8c0 3.500-3 6.500-8 10z"/><path d="M12 9.500v5M9.500 12h5"/></svg>'), h('span', {}, h('b', {}, 'Cây có vấn đề?'), h('small', {}, 'Vàng lá, rũ héo, cháy mép')), h('i', {}, '›'))
     : '';
   const nhan = h('a', { class: 'tc-a-o ngang cam', href: (nd.lienHe || {}).messenger || '#', target: '_blank', rel: 'noopener' },
     tcSvg('span', 'ic', TC_IC_MESS), h('span', {}, h('b', {}, 'Nhắn Pb Garden 79'), h('small', {}, 'Messenger · Instagram')), h('i', {}, '›'));

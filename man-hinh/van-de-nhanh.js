@@ -1,5 +1,5 @@
 // "CÂY ĐANG CÓ VẤN ĐỀ?" CHO MÁY CHƯA KÍCH HOẠT (22/12/2026, anh chọn qua CEO 21/12; P2 giao c406) – CHƯA TẢI, chờ anh duyệt bản xem trước.
-// Mở bằng vdnMo(nd) từ trang chủ: (1) ô "Cây đang có vấn đề?" trong lưới tiện ích, (2) dòng phụ dưới nút quét QR "Cây có vấn đề? Hỏi shop miễn phí" (anh chọn câu B, 22/12).
+// Mở bằng vdnMo(nd) từ trang chủ: (1) ô "Cây có vấn đề?" trong lưới tiện ích, (2) dòng phụ dưới nút quét QR "Cây có vấn đề? Hỏi shop miễn phí" (anh chọn câu B, 22/12).
 // Chọn 1 trong 3 dấu hiệu MIỄN PHÍ có sẵn trong noi-dung/van-de.json (mien_phi:true: vàng lá, rũ héo, cháy mép) → nguyên nhân + việc nên làm + nguồn,
 // ĐÚNG NGUYÊN VĂN van-de.json (không có chữ mới ở phần này), cuối trang có câu hỏi shop + nút nhắn Messenger (nutLienHe có sẵn).
 // Không cần máy chủ, không cần cây/mã. Không đụng nhánh máy đã kích hoạt (man-hinh/van-de-tab.js giữ nguyên). Không đếm sự kiện (pbPhieu cần thêm SQL, bỏ theo đề bài).
@@ -36,10 +36,10 @@ function vdnMo(nd) {
   vdnKieu();
   if (!_vdn) {
     const than = h('div', { class: 'tc-tvm-than' });
-    const man = h('div', { class: 'tc-tvm vdn-man', role: 'dialog', 'aria-label': 'Cây đang có vấn đề?' });
+    const man = h('div', { class: 'tc-tvm vdn-man', role: 'dialog', 'aria-label': 'Cây có vấn đề?' });
     const dong = () => { man.classList.remove('mo'); document.documentElement.classList.remove('tc-tvm-khoa'); window.scrollTo(0, _vdn.y); };
     const lui = () => { if (history.state && history.state.vdn) history.back(); else dong(); };
-    man.append(h('div', { class: 'tc-tvm-dau' }, h('button', { class: 'tc-tvm-lui', type: 'button', onclick: lui }, '‹ Quay lại'), h('b', {}, 'Cây đang có vấn đề?')), than);
+    man.append(h('div', { class: 'tc-tvm-dau' }, h('button', { class: 'tc-tvm-lui', type: 'button', onclick: lui }, '‹ Quay lại'), h('b', {}, 'Cây có vấn đề?')), than);
     window.addEventListener('popstate', () => {
       if (!man.classList.contains('mo')) return;
       const st = history.state;
