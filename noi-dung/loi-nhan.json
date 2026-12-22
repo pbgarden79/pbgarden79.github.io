@@ -25,6 +25,32 @@
   "cay_moi_phu": "Dạ anh/chị nhập mã in trên thẻ để thêm cây này vào vườn ạ.",
   "cay_moi_nut": "Kích hoạt ngay",
   "huong_dan_lan_dau": "👋 Dạ đây là cách chăm cây của anh/chị. Anh/chị kích hoạt mã trên thẻ để shop nhắc lịch kiểm tra nước và xem ảnh cây giúp, {mien_phi} ạ.",
+  "_ghi_chu_1222e": "Anh duyệt 22/12/2026 (\"Duyệt cả hai, cho tải ngay\"): dong_y_gon = bản RÚT GỌN 5 mục hiện khi bấm Xem đầy đủ ở màn Kích hoạt (nguồn: BAO_CAO_TUAN_PHIEN/dong-y-rut-gon-2212.md); toàn văn dong-y.md giữ nguyên chữ, mở bằng dong_y_chi_tiet. khoi_phuc_gon = mô tả chế độ Khôi phục rút gọn. Thiếu khóa thì app quay về toàn văn / câu cũ.",
+  "dong_y_gon": [
+    {
+      "tieu_de": "Số điện thoại",
+      "y": "Dạ shop lưu số điện thoại và cây đã mua trên máy chủ Singapore, không bán hay chia sẻ cho ai ạ. Anh/chị muốn xem, sửa hoặc xóa cứ nhắn shop ạ."
+    },
+    {
+      "tieu_de": "Ảnh gửi shop và AI",
+      "y": "Dạ ảnh và ghi chú anh/chị gửi được dịch vụ AI trả phí Anthropic (ở nước ngoài) soạn nhận định ban đầu, không kèm số điện thoại hay tên ạ. Shop luôn xem lại; dịch vụ này không dùng ảnh để huấn luyện AI, ảnh tự xóa sau 30 ngày ạ."
+    },
+    {
+      "tieu_de": "Đếm ẩn danh",
+      "y": "Dạ Pb Garden 79 đếm ẩn danh số lượt dùng app để làm app tốt hơn, không biết anh/chị là ai ạ."
+    },
+    {
+      "tieu_de": "Camera",
+      "y": "Dạ app chỉ dùng camera khi quét mã (không lưu ảnh) hoặc chụp ảnh cây. Ảnh chụp chỉ lưu trên máy anh/chị, chỉ rời máy khi anh/chị bấm gửi shop ạ."
+    },
+    {
+      "tieu_de": "Vị trí",
+      "y": "Dạ khi anh/chị bấm \"Dùng vị trí của tôi\", app chỉ dùng để chọn tỉnh, không lưu và không gửi vị trí chính xác ạ. Dịch vụ thời tiết MET Norway (nước ngoài) chỉ nhận điểm đại diện của tỉnh ạ."
+    }
+  ],
+  "dong_y_chi_tiet": "Chi tiết ›",
+  "khoi_phuc_gon": "Dạ nếu đã kích hoạt mà đổi máy hoặc trang hỏi lại, anh/chị nhập đúng số điện thoại và mã trên thẻ, hạn dùng giữ nguyên ạ.",
+  "huong_dan_lan_dau_ngan": "Dạ anh/chị kích hoạt mã trên thẻ để shop nhắc lịch kiểm tra nước, {mien_phi} ạ.",
   "nut_kich_hoat_ngay": "🔓 Kích hoạt ngay",
   "het_han_dai": "Dạ phần nâng cao đã hết hạn ạ. Anh/chị xem cách tiếp tục ›"
 }

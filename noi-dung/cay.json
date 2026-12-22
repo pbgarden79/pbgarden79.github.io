@@ -11,6 +11,11 @@
       "🚫 Tưới quá nhiều hay quá ít đều làm lá rũ",
       "🧪 Khi cây ra lá mới, bổ sung phân bón cân đối 1–2 lần/tháng (tùy loại)"
     ],
+    "cham_ngan": {
+      "nang": "Đặt chỗ sáng nhưng không bị nắng chiếu thẳng",
+      "nuoc": "Sờ mặt đất, khô khoảng 2–3 cm mới tưới",
+      "phan": "Khi cây ra lá mới, bón phân cân đối 1–2 lần/tháng"
+    },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
@@ -46,6 +51,11 @@
       "🧪 Khi cây ra lá mới, bón phân cân đối 1–2 lần/tháng",
       "🐾 Để xa tầm tay trẻ nhỏ và thú cưng (nhai lá sẽ ngứa, rát miệng)"
     ],
+    "cham_ngan": {
+      "nang": "Đặt chỗ sáng nhiều nhưng không bị nắng chiếu thẳng",
+      "nuoc": "Sờ mặt đất, khô khoảng 2–3 cm mới tưới",
+      "an": "Để xa tầm tay trẻ nhỏ và thú cưng"
+    },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
@@ -80,6 +90,11 @@
       "🧪 Khi cây ra lá mới, bón phân cân đối 1–2 lần/tháng",
       "🐾 Để xa tầm tay trẻ nhỏ và thú cưng (nhai lá sẽ ngứa, rát miệng)"
     ],
+    "cham_ngan": {
+      "nang": "Đặt chỗ sáng nhiều nhưng không bị nắng chiếu thẳng",
+      "nuoc": "Sờ mặt đất, khô khoảng 2–3 cm mới tưới",
+      "an": "Để xa tầm tay trẻ nhỏ và thú cưng"
+    },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
@@ -115,6 +130,11 @@
       "🧪 Khi cây ra lá mới, bón phân cân đối 1–2 lần/tháng",
       "🐾 Để xa tầm tay trẻ nhỏ và thú cưng (nhai lá sẽ ngứa, rát miệng)"
     ],
+    "cham_ngan": {
+      "nang": "Đặt chỗ sáng dịu, tránh nắng chiếu thẳng",
+      "nuoc": "Sờ mặt đất, khô khoảng 2–3 cm mới tưới",
+      "an": "Để xa tầm tay trẻ nhỏ và thú cưng"
+    },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
@@ -149,6 +169,11 @@
       "💦 Lá nhung ưa ẩm, tránh để cây ngay chỗ gió máy lạnh thổi",
       "🐾 Để xa tầm tay trẻ nhỏ và thú cưng"
     ],
+    "cham_ngan": {
+      "nang": "Đặt chỗ sáng dịu, tránh nắng chiếu thẳng",
+      "nuoc": "Sờ mặt đất, khô khoảng 2–3 cm mới tưới",
+      "am": "Lá nhung ưa ẩm, tránh chỗ gió máy lạnh thổi"
+    },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
@@ -183,6 +208,11 @@
       "💧 Đợi mặt đất khô mới tưới, không để úng; mùa mát tưới ít hơn",
       "🧤 Nhựa cây có thể làm ngứa da, khi cắt tỉa nên đeo găng; để xa tầm tay trẻ nhỏ và thú cưng"
     ],
+    "cham_ngan": {
+      "nang": "Thích chỗ bóng râm, ánh sáng dịu",
+      "nuoc": "Đợi mặt đất khô mới tưới, không để úng",
+      "an": "Nhựa cây có thể làm ngứa da; cắt tỉa nên đeo găng"
+    },
     "nguon": [
       { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – Philodendron mamei", "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details" },
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }
@@ -217,6 +247,12 @@
       "🧪 Bón phân cân đối cho cây lá theo nhãn: mùa cây phát triển khoảng 2 tuần/lần, mùa mát giảm còn khoảng mỗi tháng",
       "🐾 Để xa tầm tay trẻ nhỏ và thú cưng; nếu nhai hoặc nuốt phải cây có thể gây độc. Chạm vào cây có thể gây viêm da, khi cắt tỉa nên đeo găng"
     ],
+    "cham_ngan": {
+      "nang": "Đặt chỗ sáng dịu, không để nắng chiếu thẳng",
+      "nuoc": "Tưới đẫm, đợi đất mặt khô khoảng 2–3 cm mới tưới lại",
+      "phan": "Bón phân cân đối cho cây lá theo nhãn",
+      "an": "Để xa tầm tay trẻ nhỏ và thú cưng"
+    },
     "nguon": [
       { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" },
       { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" }
@@ -251,6 +287,12 @@
       "💧 Lá ổ (lá dẹt ôm sát giá thể) ngả nâu khi già là bình thường, đừng cắt bỏ khi lá chưa tự rụng vì lá giúp cây bám và được bảo vệ. Mảng nâu ở đầu lá dài là ổ bào tử, cũng là bình thường",
       "🧪 Bón phân cân đối pha loãng theo nhãn, mùa ấm khoảng mỗi tháng 1 lần; cây lớn bón ít hơn"
     ],
+    "cham_ngan": {
+      "nang": "Đặt chỗ sáng gián tiếp hoặc bóng bán phần",
+      "nuoc": "Tưới ướt lá ổ và giá thể, khô bớt rồi tưới lại",
+      "am": "Cây ưa không khí ẩm, thoáng gió",
+      "phan": "Bón phân cân đối pha loãng theo nhãn"
+    },
     "nguon": [
       { "ten": "ĐH bang Florida (UF/IFAS Gardening Solutions)", "link": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/staghorn-fern/" },
       { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/staghorn-fern-platycerium/" },
@@ -296,6 +338,12 @@
       "🧪 Bón phân cân đối cho cây lá theo nhãn: mùa cây phát triển khoảng 2 tuần/lần, mùa mát giảm còn khoảng mỗi tháng",
       "🐾 Để xa tầm tay trẻ nhỏ và thú cưng; nếu nhai hoặc nuốt phải cây có thể gây độc. Chạm vào cây có thể gây viêm da, khi cắt tỉa nên đeo găng"
     ],
+    "cham_ngan": {
+      "nang": "Đặt chỗ sáng dịu; nắng gắt thì che lưới cản nắng",
+      "nuoc": "Tưới đẫm, đợi đất mặt khô khoảng 2–3 cm mới tưới lại",
+      "phan": "Bón phân cân đối cho cây lá theo nhãn",
+      "an": "Để xa tầm tay trẻ nhỏ và thú cưng"
+    },
     "nguon": [
       { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" },
       { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" }
@@ -337,6 +385,11 @@
       "🧪 Khi cây ra lá mới, bổ sung phân bón cân đối 1–2 lần/tháng (tùy loại)",
       "🐾 Để xa tầm tay trẻ nhỏ và thú cưng; nếu nhai hoặc nuốt phải cây có thể gây độc, đau và sưng miệng, họng"
     ],
+    "cham_ngan": {
+      "nang": "Đặt chỗ sáng, không để nắng chiếu thẳng",
+      "phan": "Khi cây ra lá mới, bón phân cân đối 1–2 lần/tháng",
+      "an": "Để xa tầm tay trẻ nhỏ và thú cưng"
+    },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
