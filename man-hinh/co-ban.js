@@ -43,6 +43,27 @@ function cqNhom(cay) {
   });
   return g.filter(n => n.ds.length);
 }
+/** Gập các thẻ cách chăm: hiện CÂU ĐẦU nguyên văn (không cắt chữ); còn câu sau → nút "Xem thêm ›" (bấm: mở các câu sau tại chỗ; "Thu gọn ‹": gập lại). */
+function cqGapCham(cham) {
+  if (!document.getElementById('kieu-cq-gap')) {
+    const st = document.createElement('style'); st.id = 'kieu-cq-gap';
+    st.textContent = '.cq-them[hidden]{display:none}.cq-xt{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:0 2px;margin-top:2px;font-weight:700;font-size:15px;color:var(--pb-rung,#0e5a2c);cursor:pointer;-webkit-tap-highlight-color:transparent}.cq-xt-mt{display:inline-block;margin-left:4px;transition:transform .2s}.cq-xt[aria-expanded="true"] .cq-xt-mt{transform:rotate(90deg)}@media (prefers-reduced-motion:reduce){.cq-xt-mt{transition:none}}';
+    document.head.append(st);
+  }
+  cham.querySelectorAll('.cq-the').forEach(the => {
+    const d1 = the.querySelector('.cq-d1'), them = the.querySelector('.cq-them');
+    if (them) them.hidden = true;
+    if (!them) return; // chỉ 1 câu → không có gì để gập
+    // chỉ 1 nhãn "Xem thêm ›" (ít chữ mới nhất): bấm lần nữa để gập lại; mũi tên xoay xuống khi đang mở
+    const nut = document.createElement('button'); nut.type = 'button'; nut.className = 'cq-xt'; nut.setAttribute('aria-expanded', 'false');
+    const mt = document.createElement('span'); mt.className = 'cq-xt-mt'; mt.textContent = '›'; nut.append('Xem thêm ', mt);
+    nut.onclick = () => {
+      const mo = !the.classList.contains('mo');
+      the.classList.toggle('mo', mo); them.hidden = !mo; nut.setAttribute('aria-expanded', mo ? 'true' : 'false');
+    };
+    (them || d1).after(nut);
+  });
+}
 function cqTrang(nd, ma, combo, cay, khoiHoi) {
   const giamCd = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const kq = /^(.*?)\s*\((.*)\)\s*$/.exec(cay.ten || ''), ten = kq ? kq[1] : (cay.ten || ''), phu = kq ? kq[2] : '';
@@ -95,7 +116,17 @@ function cqTrang(nd, ma, combo, cay, khoiHoi) {
   if (chip.length) { const c = document.createElement('div'); c.className = 'cq-combo'; c.innerHTML = chip.map(x => '<span>' + cqEsc(x) + '</span>').join(''); than.append(c); }
   const muc = document.createElement('div'); muc.className = 'kt-muc tc-hien'; muc.innerHTML = '<h3>Cách chăm cây này</h3>'; muc.style.order = '3';
   const cham = document.createElement('div'); cham.className = 'cq-cham';
-  cham.innerHTML = nhom.map(n => '<section class="cq-the tc-hien" id="cq-' + n.id + '-' + cqEsc(ma) + '">' + cqIc(n.bt, n.mau) + '<div><h4>' + n.ten + '</h4>' + n.ds.map(d => '<p>' + cqEsc(d) + '</p>').join('') + '</div></section>').join('');
+  // 22/12/2026 (anh nhắn CEO 21/12 "Chữ nhiều bị rối… rút ngắn gọn"): mỗi thẻ chỉ hiện CÂU ĐẦU nguyên văn (kẹp 3 dòng); các câu sau + phần cắt của câu dài mở bằng "Xem thêm ›" ngay tại chỗ. Không viết lại câu nào.
+  // BẢN 2: cay.json có khóa "cham_ngan" {nang|nuoc|am|phan|an: "câu chính ngắn"} (rút ý từ câu đã duyệt) → hiện câu đó; TOÀN VĂN cũ nằm trong "Xem thêm ›" (trừ câu trùng đúng câu chính). Thiếu khóa → câu đầu như bản 1.
+  const chinh = n => { const t = cay.cham_ngan && cay.cham_ngan[n.id]; return typeof t === 'string' && t.trim() ? t.trim() : ''; };
+  cham.innerHTML = nhom.map(n => {
+    const c = chinh(n), main = c || n.ds[0], rest = c ? n.ds.filter(d => d !== c) : n.ds.slice(1);
+    return '<section class="cq-the tc-hien" id="cq-' + n.id + '-' + cqEsc(ma) + '">' + cqIc(n.bt, n.mau) + '<div><h4>' + n.ten + '</h4>'
+      + '<p class="cq-d1">' + cqEsc(main) + '</p>'
+      + (rest.length ? '<div class="cq-them">' + rest.map(d => '<p>' + cqEsc(d) + '</p>').join('') + '</div>' : '')
+      + '</div></section>';
+  }).join('');
+  try { cqGapCham(cham); } catch (e) { /* lỗi gập thì hiện đủ như cũ */ cham.querySelectorAll('.cq-them').forEach(x => { x.hidden = false; }); }
   than.append(muc, cham);
   // 20/12/2026: loại có nhiều cây (vd Tai hươu: 3 cây) → dải ảnh từng cây, tên riêng dưới ảnh. Tên rỗng thì KHÔNG vẽ dòng tên (không chữ "undefined", không khoảng trống). Không chữ mới cho khách.
   try {

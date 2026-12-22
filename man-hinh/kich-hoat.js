@@ -15,12 +15,24 @@ function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true �
   // 1214f (N2, anh duyệt 14/12/2026): cạnh ô tích chỉ 1 câu ngắn; "Xem đầy đủ" (ngoài label, không tự tích ô) mở toàn văn dong-y.md
   const ln = nd.loiNhan || {};
   const ngan = !!ln.dong_y_ngan;
+  // 22/12/2026 (anh duyệt "Duyệt cả hai, cho tải ngay"): "Xem đầy đủ" → 5 mục RÚT GỌN (loi-nhan.json → dong_y_gon); cuối có "Chi tiết ›" mở TOÀN VĂN dong-y.md (từng mục gập, chữ y nguyên).
+  // Thiếu khóa / sai dạng → quay về toàn văn như trước. Tab Quyền riêng tư của máy đã kích hoạt không dùng nhánh này.
+  const toanVan = () => (typeof dongYKhoi === 'function' ? dongYKhoi(nd, true) : h('p', { class: 'nho' }, nd.dongY)); // true → từng mục gập (chữ y nguyên)
+  const gon = Array.isArray(ln.dong_y_gon) && ln.dong_y_gon.length && ln.dong_y_gon.every(m => m && typeof m.tieu_de === 'string' && typeof m.y === 'string') ? ln.dong_y_gon : null;
+  if (gon && !document.getElementById('kieu-dong-y-ct')) {
+    const st = document.createElement('style'); st.id = 'kieu-dong-y-ct';
+    st.textContent = '.dong-y-ct{margin:4px 0 0}.dong-y-ct>summary{color:var(--pb-rung,#0e5a2c);text-decoration:underline;cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none;font-weight:700}.dong-y-ct>summary::-webkit-details-marker{display:none}.dong-y-gon p{margin:0 0 10px}';
+    document.head.append(st);
+  }
+  const noiDungDu = gon
+    ? h('div', { class: 'dong-y-gon' }, ...gon.map(m => h('p', { class: 'nho' }, h('strong', {}, m.tieu_de), h('br'), m.y)),
+      h('details', { class: 'gon dong-y-ct' }, h('summary', {}, ln.dong_y_chi_tiet || 'Chi tiết ›'), toanVan()))
+    : toanVan();
   const oDongY = h('div', {}, h('label', { class: 'tich' }, dongY, h('span', {}, ngan ? ln.dong_y_ngan : nd.dongY)),
-    ngan ? h('details', { class: 'gon dong-y-du' }, h('summary', {}, ln.dong_y_xem_du || 'Xem đầy đủ'),
-      typeof dongYKhoi === 'function' ? dongYKhoi(nd) : h('p', { class: 'nho' }, nd.dongY)) : '');
+    ngan ? h('details', { class: 'gon dong-y-du' }, h('summary', {}, ln.dong_y_xem_du || 'Xem đầy đủ'), noiDungDu) : '');
   const oUuDai = h('label', { class: 'tich' }, uuDai, h('span', {}, 'Nhận ưu đãi và tin chăm cây từ Pb Garden 79 (không bắt buộc).'));
   // nút dạng chữ gạch chân (kiểu nằm luôn ở đây để không phải sửa giao-dien.css)
-  const doiChe = h('button', { type: 'button', style: 'background:none;border:0;padding:4px 0;font:inherit;color:var(--xanh-dam);text-decoration:underline;cursor:pointer;text-align:left' });
+  const doiChe = h('button', { type: 'button', style: 'background:none;border:0;padding:4px 0;min-height:44px;font:inherit;color:var(--xanh-dam);text-decoration:underline;cursor:pointer;text-align:left' });
   let khoiPhuc = !!khoiPhucTruoc;
 
   // 0 = +84 (26/11): "+84 888 200 077", "84888200077", "0084…" → "0888200077" trước khi gửi máy chủ
@@ -31,7 +43,8 @@ function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true �
     bao.textContent = '';
     tieuDe.textContent = khoiPhuc ? '🔁 Khôi phục trên máy này' : '🔓 Mở phần nâng cao – ' + chuMienPhi(nd);
     moTa.textContent = khoiPhuc
-      ? 'Dạ nếu anh/chị đã kích hoạt rồi mà đổi máy, đổi trình duyệt hoặc lâu ngày không mở nên trang hỏi lại, anh/chị nhập đúng số điện thoại và mã trên thẻ để mở lại ạ. Hạn dùng vẫn giữ nguyên.'
+      ? (typeof ln.khoi_phuc_gon === 'string' && ln.khoi_phuc_gon.trim() ? ln.khoi_phuc_gon // 22/12/2026: bản rút gọn anh duyệt; thiếu khóa → câu cũ
+        : 'Dạ nếu anh/chị đã kích hoạt rồi mà đổi máy, đổi trình duyệt hoặc lâu ngày không mở nên trang hỏi lại, anh/chị nhập đúng số điện thoại và mã trên thẻ để mở lại ạ. Hạn dùng vẫn giữ nguyên.')
       : MO_TA;
     oDongY.style.display = oUuDai.style.display = khoiPhuc ? 'none' : ''; // đã đồng ý lúc kích hoạt lần đầu
     nut.textContent = chuNut();
