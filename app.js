@@ -46,10 +46,19 @@ async function napNoiDung() {
 }
 
 /** Toàn văn dong-y.md: mỗi đoạn 1 khối, dòng **…** đầu đoạn thành tiêu đề đậm. Chữ qua textContent, không chèn HTML. */
-function dongYKhoi(nd) {
+function dongYKhoi(nd, gap) {
   const goc = nd.dongYGoc || nd.dongY || '';
+  if (gap && !document.getElementById('kieu-dong-y-gap')) {
+    const st = document.createElement('style'); st.id = 'kieu-dong-y-gap';
+    st.textContent = '.dong-y-muc>summary{border-top:1px solid var(--pb-vien,#e8e4d8);display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:700;color:var(--pb-chu,#1f2a1f);cursor:pointer;list-style:none}'
+      + '.dong-y-muc>summary::-webkit-details-marker{display:none}.dong-y-muc>summary::after{content:"›";font-size:20px;color:var(--nhat);transition:transform .2s}.dong-y-muc[open]>summary::after{transform:rotate(90deg)}'
+      + '@media (prefers-reduced-motion:reduce){.dong-y-muc>summary::after{transition:none}}';
+    document.head.append(st);
+  }
   return h('div', { class: 'dong-y' }, goc.split(/\r?\n\s*\r?\n/).map(doan => {
     const dong = doan.split(/\r?\n/), m = /^\*\*(.+)\*\*$/.exec(dong[0].trim());
+    // 22/12/2026 (gọn trang cây): gap = true → mỗi mục có tiêu đề đậm là 1 dòng gập, bấm mới mở đoạn của mục đó. CHỮ KHÔNG ĐỔI (chữ pháp lý). Chỉ màn Kích hoạt gọi gap; tab Quyền riêng tư (đã kích hoạt) giữ như cũ.
+    if (gap && m) return h('details', { class: 'gon dong-y-muc' }, h('summary', {}, m[1]), h('p', { class: 'nho' }, dong.slice(1).join(' ')));
     return h('p', { class: 'nho' }, m ? [h('strong', {}, m[1]), h('br', {}), dong.slice(1).join(' ')] : doan.replace(/\*\*/g, ''));
   }));
 }
@@ -253,11 +262,13 @@ function veTrangCu(goc, nd, ma, han) {
     h('h3', {}, typeof bt === 'function'
       ? h('span', { class: 'bt-t' }, bt('sao'), h('span', {}, 'Phần nâng cao – ', h('span', { class: 'cam-chu' }, chuMienPhi(nd))))
       : '⭐ Phần nâng cao – ' + chuMienPhi(nd)),
-    h('p', {}, 'Nhắc lịch kiểm tra nước, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên.'),
+    // 22/12/2026 (gọn trang cây): câu đã duyệt "Nhắc lịch kiểm tra nước, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên." tách thành 3 dòng ngắn có biểu tượng (chữ giữ nguyên)
+    h('ul', { class: 'mk-ds' }, ...[['🔔', 'Nhắc lịch kiểm tra nước'], ['📷', 'Gửi ảnh nhờ shop khám bệnh'], ['🎁', 'Ưu đãi thành viên']].map(([ic, ch]) => h('li', {}, h('span', { 'aria-hidden': 'true' }, ic), ch))),
     h('button', { class: 'nut', onclick: hienKichHoat }, BTT('🔓 Kích hoạt bằng mã trên thẻ', 'nut'))));
   // 1214f (N3, anh duyệt 14/12/2026): máy CHƯA kích hoạt → dải hướng dẫn ngay màn đầu (dưới tên cây), nút mở luôn form kích hoạt
   if (!han && nd.loiNhan.huong_dan_lan_dau) {
-    const dai = h('div', { class: 'hd-lan-dau' }, h('p', {}, nd.loiNhan.huong_dan_lan_dau.replace('{mien_phi}', chuMienPhi(nd))),
+    // BẢN 2 (22/12/2026): dải ngắn không ngụ ý có cây (khóa huong_dan_lan_dau_ngan trong loi-nhan.json); thiếu khóa → câu đã duyệt 14/12 như cũ
+    const dai = h('div', { class: 'hd-lan-dau' }, h('p', {}, (nd.loiNhan.huong_dan_lan_dau_ngan || nd.loiNhan.huong_dan_lan_dau).replace('{mien_phi}', chuMienPhi(nd))),
       h('button', { class: 'nut', type: 'button', onclick: () => { hienKichHoat(); setTimeout(() => vung.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); } },
         BTT(nd.loiNhan.nut_kich_hoat_ngay || '🔓 Kích hoạt ngay', 'nut')));
     const chu = cb.querySelector('.cq-chu');
@@ -273,6 +284,42 @@ function veTrangCu(goc, nd, ma, han) {
     goc.append(tv);
     vung.addEventListener('kich-hoat-xong', () => { const moi = theThuVien(true); tv.replaceWith(moi); tv = moi; });
   }
+  if (!han) { try { gonTrangChua(goc, thanCb); } catch (e) { /* lỗi gọn thì giữ trang như cũ */ } }
+}
+
+/** 22/12/2026 (anh nhắn CEO 21/12 "Chữ nhiều bị rối… rút ngắn gọn, đúng trọng tâm"): CHỈ máy CHƯA kích hoạt (han rỗng).
+ *  Thứ tự: ảnh+tên → cách chăm (đã gập ở co-ban.js) → Cây có vấn đề? → Hỏi shop → thẻ nâng cao GỘP → Thư viện → cài app (gập ở cai-app.js) → chân trang.
+ *  Bỏ các dòng/thẻ "khóa" lặp (đã gộp vào 1 thẻ nâng cao): câu khóa ở Cây có vấn đề?, khung 🔒 và bài khóa ở Thư viện. Không viết chữ mới. */
+function gonTrangChua(goc, thanCb) {
+  if (!goc || !thanCb) return;
+  if (!document.getElementById('kieu-gon-chua')) {
+    const st = document.createElement('style'); st.id = 'kieu-gon-chua';
+    st.textContent = '.mk-ds{list-style:none;margin:6px 0 12px;padding:0;display:flex;flex-direction:column;gap:2px}.mk-ds li{display:flex;align-items:center;gap:10px;min-height:36px;font-size:16px;color:inherit}.mk-ds li span{flex:none;width:28px;text-align:center;font-size:20px}'
+      + '.cq-the p{font-size:16px}.cq-them{margin-top:6px;padding-top:6px;border-top:1px dashed #e3e8dc}.cq-them p{margin:0 0 6px}'
+      + '.cb-khe .mo-khoa>.nut{text-wrap:balance;line-height:1.3;padding-left:12px;padding-right:12px}' // nút "Kích hoạt bằng mã trên thẻ": không rớt lẻ chữ "thẻ" ở 360px
+      + '.cq .cq-than{gap:2px}footer{line-height:1.7;padding-top:22px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}'; // chân trang: giữ chữ, thoáng hơn
+    document.head.append(st);
+  }
+  const vdEl = thanCb.querySelector('.the.van-de'), hoiEl = thanCb.querySelector('.cq-hoi'), kheEl = thanCb.querySelector('.cb-khe');
+  if (vdEl) vdEl.style.order = '6'; // sau cách chăm (4) + nguồn (5)
+  if (hoiEl) hoiEl.style.order = '7';
+  if (kheEl) kheEl.style.order = '8'; // thẻ nâng cao gộp sau Hỏi shop
+  const bo = () => {
+    goc.querySelectorAll('.cb .vd-khoa, .tva-khoa, .tva-the.khoa').forEach(e => e.remove());
+    // BẢN 2: Thư viện ở trang cây chỉ hiện bài mùa đang tới (khung trời) + 2 bài đầu + dòng "Xem tất cả bài ›" mở màn Thư viện đầy đủ (tcMoThuVien, trang-chu.js). Chỉ trong trang cây máy chưa kích hoạt.
+    goc.querySelectorAll('.thu-vien .tva-luoi').forEach(luoi => {
+      if (luoi.dataset.gon) return;
+      const the = Array.from(luoi.children).filter(x => x.classList && x.classList.contains('tva-the'));
+      if (the.length <= 2) return;
+      luoi.dataset.gon = '1';
+      the.slice(2).forEach(x => x.remove());
+      const tc = h('button', { type: 'button', class: 'nut phu tv-tat-ca', onclick: () => { if (typeof tcMoThuVien === 'function') tcMoThuVien(); } }, 'Xem tất cả bài ›');
+      tc.style.gridColumn = '1 / -1';
+      luoi.append(tc);
+    });
+  };
+  bo();
+  new MutationObserver(bo).observe(goc, { childList: true, subtree: true }); // Cây có vấn đề? + Thư viện tải xong mới vẽ (và vẽ lại khi quay về danh sách)
 }
 
 // ĐẾM KHÁCH QUAY LẠI 4 TUẦN (Bước 6, 05/12/2026, anh duyệt): mỗi máy, mỗi tuần, mỗi chỗ ('app' = mở app, 'goc' = mở Góc cây)

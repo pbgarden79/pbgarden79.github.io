@@ -18,8 +18,17 @@
   function hien() {
     if (!chu || o) return;
     if (!loiMoi && !laIOS) return;
-    o = tao('section', 'the cai-app');
-    o.append(tao('h3', '', chu.tieu_de));
+    // 22/12/2026 (gọn trang cây): ở trang cây (không có tab Thêm → không có #cho-cai-app) thẻ cài app gập thành 1 dòng = tiêu đề đã duyệt; bấm mới mở 3 bước. Trong tab Thêm giữ như cũ.
+    const gap = !document.getElementById('cho-cai-app');
+    o = tao(gap ? 'details' : 'section', 'the cai-app' + (gap ? ' cai-app-gap' : ''));
+    if (gap) {
+      if (!document.getElementById('kieu-cai-app-gap')) {
+        const st = tao('style'); st.id = 'kieu-cai-app-gap';
+        st.textContent = '.cai-app-gap>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-weight:800;font-size:16px;cursor:pointer;list-style:none}.cai-app-gap>summary::-webkit-details-marker{display:none}.cai-app-gap>summary::after{content:"›";font-size:20px;flex:none}.cai-app-gap[open]>summary::after{transform:rotate(90deg)}';
+        document.head.append(st);
+      }
+      o.append(tao('summary', '', chu.tieu_de));
+    } else o.append(tao('h3', '', chu.tieu_de));
     if (loiMoi) {
       o.append(tao('p', 'nho', chu.android));
       const nut = tao('button', 'nut', chu.nut_cai);
