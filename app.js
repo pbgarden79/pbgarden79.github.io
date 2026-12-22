@@ -285,6 +285,38 @@ function veTrangCu(goc, nd, ma, han) {
     vung.addEventListener('kich-hoat-xong', () => { const moi = theThuVien(true); tv.replaceWith(moi); tv = moi; });
   }
   if (!han) { try { gonTrangChua(goc, thanCb); } catch (e) { /* lỗi gọn thì giữ trang như cũ */ } }
+  if (!han) { try { hangNutChuaKH(thanCb, (nd.cay || {})[((nd.combo || {})[ma] || {}).cay]); } catch (e) { /* lỗi thì giữ trang như cũ */ } }
+}
+
+/** 22/12/2026 (anh qua CEO: "thêm hàng nút Chăm sóc · Môi trường vào trang đó"): CHỈ máy CHƯA kích hoạt. Dùng lại kiểu .vl-seg của Cây nhà tôi (vlKieu, vuon-luoi.js), chữ tab lấy CT_CHU.
+ *  Chăm sóc = cách chăm + nguồn như cũ; Môi trường = cay.json → moi_truong nguyên văn. Cây chưa có moi_truong (hoặc thiếu vlKieu) → KHÔNG vẽ hàng nút, trang giữ như cũ. Không chữ mới. */
+function hangNutChuaKH(thanCb, cay) {
+  const mt = cay && cay.moi_truong;
+  if (!thanCb || typeof vlKieu !== 'function' || typeof CT_CHU === 'undefined' || !mt || !Array.isArray(mt.muc) || !mt.muc.length) return;
+  vlKieu();
+  const cham = thanCb.querySelector('.cq-cham');
+  if (!cham) return;
+  const pMt = h('div', { class: 'vl-ph', hidden: '' });
+  mt.muc.forEach(x => {
+    const ng = Array.isArray(x.nguon) ? x.nguon.filter(n => n && /^https:\/\//.test(n.link || '')) : [];
+    pMt.append(h('section', { class: 'mt-hang' }, h('b', {}, x.tieu_de), h('p', {}, x.y),
+      ...(ng.length ? [h('p', { class: 'nho mt-nguon' }, h('span', {}, 'Nguồn:'), ...ng.map(n => h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)))] : [])));
+  });
+  if (mt.ghi_chu_nguon) pMt.append(h('p', { class: 'nho' }, mt.ghi_chu_nguon));
+  pMt.style.order = '4';
+  const tieuDe = thanCb.querySelector('.kt-muc'), nguon = thanCb.querySelector('.cq-nguon'), vong = thanCb.querySelector('.cq-vong');
+  if (tieuDe) tieuDe.style.display = 'none'; // tên tab "Chăm sóc" thay cho tiêu đề "Cách chăm cây này"
+  const PH = [{ id: 'cham', ten: CT_CHU.cham, els: [cham, nguon] }, { id: 'mt', ten: CT_CHU.mt, els: [pMt] }];
+  const seg = h('div', { class: 'vl-seg vn-seg', role: 'tablist', style: '--n:2' }, h('i', {}));
+  seg.style.order = '3';
+  const chon = id => {
+    seg.style.setProperty('--vi', String(Math.max(0, PH.findIndex(x => x.id === id))));
+    PH.forEach(x => { x.els.forEach(e => { if (e) e.hidden = x.id !== id; }); x.nut.setAttribute('aria-selected', String(x.id === id)); });
+  };
+  PH.forEach(x => { x.nut = h('button', { type: 'button', role: 'tab', class: 'hv-nay', onclick: () => chon(x.id) }, x.ten); seg.append(x.nut); });
+  if (vong) vong.querySelectorAll('.cq-nut').forEach(b => b.addEventListener('click', () => { if (cham.hidden) chon('cham'); }, true)); // 4 nút tròn nhảy tới thẻ cách chăm → về tab Chăm sóc trước
+  thanCb.append(seg, pMt);
+  chon('cham');
 }
 
 /** 22/12/2026 (anh nhắn CEO 21/12 "Chữ nhiều bị rối… rút ngắn gọn, đúng trọng tâm"): CHỈ máy CHƯA kích hoạt (han rỗng).
