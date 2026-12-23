@@ -121,6 +121,19 @@
 
   const linkAnToan = s => typeof s === 'string' && /^https:\/\//.test(s) ? s : '';
 
+  /** 1223b: dòng độc/không độc với chó mèo (cay.json → doc_tinh, chữ nguyên văn đã duyệt). Tự đủ, không gọi hàm file khác. Thiếu/sai dạng → không hiện gì. Chỉ dựng bằng chữ thuần (createTextNode), link chỉ https. */
+  function doToanDocTinh(d) {
+    try {
+      const ok = s => typeof s === 'string' && s.trim();
+      if (!d || typeof d !== 'object' || !ok(d.nhan) || !ok(d.cau) || !d.aspca || !ok(d.aspca.ten) || !linkAnToan(d.aspca.link)) return '';
+      return el('div', { class: 'nho' },
+        el('p', { style: 'margin:8px 0 4px;font-weight:700' }, d.nhan),
+        el('p', { style: 'margin:0 0 6px' }, d.cau),
+        ok(d.ghi_chu) ? el('p', { style: 'margin:0 0 6px' }, d.ghi_chu) : '',
+        el('p', { style: 'margin:0' }, el('a', { href: d.aspca.link, target: '_blank', rel: 'noopener', style: 'display:inline-flex;align-items:center;min-height:44px' }, d.aspca.ten)));
+    } catch (e) { return ''; }
+  }
+
   function ve(goc, ma, lh, loai, cay) {
     if (daVe) return; // app đã hiện được trong lúc chờ → không đè
     const ref = ma ? [ma, loai].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200) : '';
@@ -142,6 +155,7 @@
         el('h2', cay.bieu_tuong ? {} : { style: 'display:flex;align-items:center' }, cay.bieu_tuong ? cay.bieu_tuong + ' ' + (cay.ten || '') : [icon(NET_LA, 'bt-lon'), el('span', {}, cay.ten || '')]),
         el('p', {}, CHU.co_cay),
         el('ul', { class: 'cham' }, cay.cham.map(d => el('li', {}, String(d)))),
+        doToanDocTinh(cay.doc_tinh),
         nguon.length ? el('p', { class: 'nho' }, 'Nguồn: ', nguon.flatMap((n, i) => [i ? ' · ' : '', el('a', { href: n.link, target: '_blank', rel: 'noopener' }, String(n.ten || 'link'))])) : ''));
     }
     goc.hidden = false;
