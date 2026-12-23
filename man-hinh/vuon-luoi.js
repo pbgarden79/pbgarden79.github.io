@@ -209,7 +209,9 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       { ten: 'Độ ẩm', bt: 'am', em: ['💦', '🌡'] }, { ten: 'Bón phân', bt: 'phan', em: ['🧪'] }, { ten: 'An toàn', bt: 'an', em: ['🐾', '🧤'] }];
     const nhom = NHOM.map(n => ({ ...n, ds: [] }));
     cay.cham.forEach(d => { const e = Array.from(d)[0], g = nhom.find(n => n.em.includes(e)) || nhom[0]; g.ds.push(d); });
-    const co = nhom.filter(n => n.ds.length), mac = co.find(n => n.bt === 'nuoc') || co[0];
+    // 1223a: có doc_tinh hợp lệ → nhóm An toàn hiện dòng độc/không độc (giống trang cây), thay các dòng 🐾/🧤 cũ
+    try { const dt = typeof dtHopLe === 'function' ? dtHopLe(cay) : null; if (dt) { const a = nhom.find(n => n.bt === 'an'); a.ds = []; a.dt = dt; } } catch (e) { /* giữ như cũ */ }
+    const co = nhom.filter(n => n.ds.length || n.dt), mac = co.find(n => n.bt === 'nuoc') || co[0];
     // Hoàn thiện đợt 2: dòng "Nguồn: … ›" nằm TRONG thẻ lời khuyên (bấm › mở danh sách nguồn cũ); đoạn hướng dẫn kiểm tra nước (trước là ⓘ) nằm trong nút "Tưới nước"
     const loiNoi = h('div', {});
     const nguonEl = cay.nguon ? h('details', { class: 'ht-nguon-ct' }, h('summary', {}, 'Nguồn: ' + cay.nguon[0].ten.replace(/^.*\(([^)]*)\)\s*$/, '$1') + ' ›'),
@@ -218,7 +220,7 @@ function manHinhVuonLuoi(nd, ma, conHan) {
     // 1221e: cây gắn bảng gỗ có câu kiểm tra nước riêng (hom-nay.json → cay_rieng); cây khác / thiếu → câu chung
     let hdNuoc = v.huong_dan; try { const r = typeof hnRieng === 'function' ? hnRieng(hn, c.cay, cay) : null; if (r && r.huong_dan) hdNuoc = r.huong_dan; } catch (e) { hdNuoc = v.huong_dan; }
     const hienLoi = n => {
-      loiNoi.replaceChildren(...n.ds.map(d => h('p', {}, d)), ...(n.bt === 'nuoc' && conHan && hdNuoc ? [h('p', { class: 'nho' }, hdNuoc)] : []));
+      loiNoi.replaceChildren(...(n.dt ? dtVuon(n.dt) : n.ds.map(d => h('p', {}, d))),...(n.bt === 'nuoc' && conHan && hdNuoc ? [h('p', { class: 'nho' }, hdNuoc)] : []));
       loiCham.classList.remove('doi'); void loiCham.offsetWidth; loiCham.classList.add('doi');
     };
     const chon = h('div', { class: 'c-chon' }, ...co.map(n => {

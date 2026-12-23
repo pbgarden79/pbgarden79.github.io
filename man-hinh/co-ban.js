@@ -35,13 +35,40 @@ const CQ_NHOM = [
 const cqEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cqIc = (ten, mau) => '<span class="bt' + (mau ? ' cq-' + mau : '') + '" aria-hidden="true"><svg viewBox="0 0 24 24">'
   + ((typeof BT_NET !== 'undefined' && BT_NET[ten]) || '') + '</svg></span>';
+/* 1223a (anh duyệt nguyên văn 22/12/2026): dòng độc/không độc với chó mèo của 10 cây = cay.json → "doc_tinh" {doc, nhan, cau, ghi_chu, aspca:{ten,link}}.
+ * Có doc_tinh hợp lệ → nhóm "An toàn" HIỆN doc_tinh thay các dòng 🐾/🧤 cũ (dòng cũ vẫn nằm trong cay.json, chỉ không hiện ở 2 màn này). Không có / sai dạng → như cũ. */
+function dtHopLe(cay) {
+  const d = cay && cay.doc_tinh, ok = s => typeof s === 'string' && s.trim();
+  if (!d || typeof d !== 'object' || !ok(d.nhan) || !ok(d.cau) || !d.aspca || !ok(d.aspca.ten) || !/^https:\/\//.test(d.aspca.link || '')) return null;
+  return d;
+}
+/** Phần "Xem thêm": Câu, ghi chú, link ASPCA (dạng chuỗi HTML đã escape, cho trang cây). */
+function dtThemHtml(d) {
+  return '<p>' + cqEsc(d.cau) + '</p>' + (d.ghi_chu ? '<p>' + cqEsc(d.ghi_chu) + '</p>' : '')
+    + '<p><a href="' + cqEsc(d.aspca.link) + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px">' + cqEsc(d.aspca.ten) + '</a></p>';
+}
+/** Nhãn ⚠️/✅ dùng lại kiểu chip của thư viện Cây trong nhà (ctnKieu), không thêm màu. */
+function dtChipHtml(d) {
+  if (typeof ctnKieu === 'function') { try { ctnKieu(); } catch (e) { /* thiếu kiểu thì hiện chữ thường */ } }
+  return '<span class="ctn-chip ' + (d.doc ? 'co' : 'khong') + '">' + cqEsc(d.nhan) + '</span>';
+}
+/** Tab Chăm sóc máy đã kích hoạt: nhãn + "Xem thêm ›" (Câu, ghi chú, link ASPCA). Dùng lại kiểu details của dòng Nguồn (ht-nguon-ct). Trả về mảng nút DOM. */
+function dtVuon(d) {
+  if (typeof ctnKieu === 'function') { try { ctnKieu(); } catch (e) { /* hiện chữ thường */ } }
+  return [h('p', {}, h('span', { class: 'ctn-chip ' + (d.doc ? 'co' : 'khong') }, d.nhan)),
+    h('details', { class: 'ht-nguon-ct' }, h('summary', {}, 'Xem thêm ›'),
+      h('p', {}, d.cau), d.ghi_chu ? h('p', {}, d.ghi_chu) : '',
+      h('p', {}, h('a', { href: d.aspca.link, target: '_blank', rel: 'noopener', style: 'display:inline-flex;align-items:center;min-height:44px' }, d.aspca.ten)))];
+}
 function cqNhom(cay) {
   const g = CQ_NHOM.map(n => ({ ...n, ds: [] }));
   (cay.cham || []).forEach(d => {
     const e = Array.from(d)[0];
     (g.find(n => n.em.includes(e)) || g[0]).ds.push(String(d).replace(/^\p{Extended_Pictographic}️?\s*/u, ''));
   });
-  return g.filter(n => n.ds.length);
+  const dt = dtHopLe(cay);
+  if (dt) { const a = g.find(n => n.id === 'an'); a.ds = []; a.dt = dt; }
+  return g.filter(n => n.ds.length || n.dt);
 }
 /** Gập các thẻ cách chăm: hiện CÂU ĐẦU nguyên văn (không cắt chữ); còn câu sau → nút "Xem thêm ›" (bấm: mở các câu sau tại chỗ; "Thu gọn ‹": gập lại). */
 function cqGapCham(cham) {
@@ -120,6 +147,8 @@ function cqTrang(nd, ma, combo, cay, khoiHoi) {
   // BẢN 2: cay.json có khóa "cham_ngan" {nang|nuoc|am|phan|an: "câu chính ngắn"} (rút ý từ câu đã duyệt) → hiện câu đó; TOÀN VĂN cũ nằm trong "Xem thêm ›" (trừ câu trùng đúng câu chính). Thiếu khóa → câu đầu như bản 1.
   const chinh = n => { const t = cay.cham_ngan && cay.cham_ngan[n.id]; return typeof t === 'string' && t.trim() ? t.trim() : ''; };
   cham.innerHTML = nhom.map(n => {
+    if (n.dt) return '<section class="cq-the tc-hien" id="cq-' + n.id + '-' + cqEsc(ma) + '">' + cqIc(n.bt, n.mau) + '<div><h4>' + n.ten + '</h4>'
+      + '<p class="cq-d1">' + dtChipHtml(n.dt) + '</p><div class="cq-them">' + dtThemHtml(n.dt) + '</div></div></section>';
     const c = chinh(n), main = c || n.ds[0], rest = c ? n.ds.filter(d => d !== c) : n.ds.slice(1);
     return '<section class="cq-the tc-hien" id="cq-' + n.id + '-' + cqEsc(ma) + '">' + cqIc(n.bt, n.mau) + '<div><h4>' + n.ten + '</h4>'
       + '<p class="cq-d1">' + cqEsc(main) + '</p>'
