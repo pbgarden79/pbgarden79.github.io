@@ -5,6 +5,7 @@
     "bieu_tuong": "🌿",
     "kieu_song": "B",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": true, "nhan": "⚠️ Độc với chó mèo", "cau": "Dạ cây độc với chó mèo và trẻ nhỏ nếu nhai phải: lá và nhựa làm rát, sưng miệng, chảy nhiều nước bọt, có thể nôn ạ. Anh/chị để xa thú cưng và tầm tay bé, đeo găng khi cắt tỉa vì nhựa có thể làm ngứa da ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron" } },
     "cham": [
       "☀️ Đặt chỗ sáng nhưng không bị nắng chiếu thẳng; nắng gắt làm vàng lá, thiếu sáng lá nhỏ",
       "💧 Sờ mặt đất, khô khoảng 2–3 cm mới tưới; mẹo dùng ngón tay để kiểm tra",
@@ -18,7 +19,8 @@
     },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
-      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
+      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
+      { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
     "anh": { "link": "https://commons.wikimedia.org/wiki/Special:FilePath/Philodendron_Ring_Of_Fire-1-NRI_Layout-bengaluru-India.jpg?width=600", "tac_gia": "Yercaud-elango", "giay_phep": "CC BY 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Philodendron_Ring_Of_Fire-1-NRI_Layout-bengaluru-India.jpg" },
     "moi_truong": {
@@ -44,6 +46,7 @@
     "bieu_tuong": "🌸",
     "kieu_song": "B",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": true, "nhan": "⚠️ Độc với chó mèo", "cau": "Dạ cây độc với chó mèo và trẻ nhỏ nếu nhai phải: lá và nhựa làm rát, sưng miệng, chảy nhiều nước bọt, có thể nôn ạ. Anh/chị để xa thú cưng và tầm tay bé, đeo găng khi cắt tỉa vì nhựa có thể làm ngứa da ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron" } },
     "cham": [
       "☀️ Đặt chỗ sáng nhiều nhưng không bị nắng chiếu thẳng; phần lá hồng rất dễ cháy nắng",
       "💧 Sờ mặt đất, khô khoảng 2–3 cm mới tưới; đừng để đất sũng nước",
@@ -58,7 +61,8 @@
     },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
-      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
+      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
+      { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
     "moi_truong": {
       "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
@@ -83,6 +87,7 @@
     "bieu_tuong": "🤍",
     "kieu_song": "B",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": true, "nhan": "⚠️ Độc với chó mèo", "cau": "Dạ cây độc với chó mèo và trẻ nhỏ nếu nhai phải: lá và nhựa làm rát, sưng miệng, chảy nhiều nước bọt, có thể nôn ạ. Anh/chị để xa thú cưng và tầm tay bé, đeo găng khi cắt tỉa vì nhựa có thể làm ngứa da ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron" } },
     "cham": [
       "☀️ Đặt chỗ sáng nhiều nhưng không bị nắng chiếu thẳng; phần lá trắng rất dễ cháy nắng",
       "💧 Sờ mặt đất, khô khoảng 2–3 cm mới tưới; đừng để đất sũng nước",
@@ -97,7 +102,8 @@
     },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
-      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
+      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
+      { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
     "anh": { "link": "https://commons.wikimedia.org/wiki/Special:FilePath/Philodendron_White_Knight-1-NRI_Layout-bengaluru-India.jpg?width=600", "tac_gia": "Yercaud-elango", "giay_phep": "CC BY 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Philodendron_White_Knight-1-NRI_Layout-bengaluru-India.jpg" },
     "moi_truong": {
@@ -123,6 +129,7 @@
     "bieu_tuong": "🍃",
     "kieu_song": "B",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": true, "nhan": "⚠️ Độc với chó mèo", "cau": "Dạ cây độc với chó mèo và trẻ nhỏ nếu nhai phải: lá và nhựa làm rát, sưng miệng, chảy nhiều nước bọt, có thể nôn ạ. Anh/chị để xa thú cưng và tầm tay bé, đeo găng khi cắt tỉa vì nhựa có thể làm ngứa da ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron" } },
     "cham": [
       "☀️ Đặt chỗ sáng dịu, tránh nắng chiếu thẳng; thiếu sáng cây chậm lớn",
       "💧 Sờ mặt đất, khô khoảng 2–3 cm mới tưới; đừng để đất sũng nước",
@@ -137,7 +144,8 @@
     },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
-      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
+      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
+      { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
     "moi_truong": {
       "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
@@ -162,6 +170,7 @@
     "bieu_tuong": "💚",
     "kieu_song": "C",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": true, "nhan": "⚠️ Độc với chó mèo", "cau": "Dạ cây độc với chó mèo và trẻ nhỏ nếu nhai phải: lá và nhựa làm rát, sưng miệng, chảy nhiều nước bọt, có thể nôn ạ. Anh/chị để xa thú cưng và tầm tay bé, đeo găng khi cắt tỉa vì nhựa có thể làm ngứa da ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron" } },
     "cham": [
       "🪴 Cây mọc bò ngang: chậu nên rộng, để phần thân bò trên mặt đất",
       "☀️ Đặt chỗ sáng dịu, tránh nắng chiếu thẳng",
@@ -177,7 +186,8 @@
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
-      { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" }
+      { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/philodendron" },
+      { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
     "moi_truong": {
       "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
@@ -202,6 +212,7 @@
     "bieu_tuong": "🌱",
     "kieu_song": "C",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": true, "nhan": "⚠️ Độc với chó mèo", "cau": "Dạ cây độc với chó mèo và trẻ nhỏ nếu nhai phải: lá và nhựa làm rát, sưng miệng, chảy nhiều nước bọt, có thể nôn ạ. Anh/chị để xa thú cưng và tầm tay bé, đeo găng khi cắt tỉa vì nhựa có thể làm ngứa da ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron" } },
     "cham": [
       "🪴 Cây mọc bò ngang: chậu nên rộng, để phần thân bò trên mặt đất",
       "☀️ Thích chỗ bóng râm, ánh sáng dịu",
@@ -215,7 +226,8 @@
     },
     "nguon": [
       { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – Philodendron mamei", "link": "https://www.rhs.org.uk/plants/12683/philodendron-mamei/details" },
-      { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" }
+      { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
+      { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
     "moi_truong": {
       "ghi_chu_nguon": "Ánh sáng, giá thể, gió: nguồn riêng về Philodendron mamei (RHS). Nhiệt độ, độ ẩm, chỗ đặt: nguồn nói về chi Philodendron.",
@@ -240,6 +252,7 @@
     "bieu_tuong": "🪴",
     "kieu_song": "B",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": true, "nhan": "⚠️ Độc với chó mèo", "cau": "Dạ cây độc với chó mèo và trẻ nhỏ nếu nhai phải: lá và nhựa làm rát, sưng miệng, chảy nhiều nước bọt, có thể nôn ạ. Anh/chị để xa thú cưng và tầm tay bé, đeo găng khi cắt tỉa vì nhựa có thể làm ngứa da ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/swiss-cheese-plant" } },
     "cham": [
       "☀️ Đặt chỗ sáng dịu, không để nắng chiếu thẳng; nắng gắt thì che lưới cản nắng; phần lá trắng rất dễ cháy",
       "💧 Tưới đẫm, đợi đất mặt khô khoảng 2–3 cm mới tưới lại; đất sũng nước dễ thối rễ",
@@ -255,7 +268,8 @@
     },
     "nguon": [
       { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" },
-      { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" }
+      { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" },
+      { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/" }
     ],
     "moi_truong": {
       "ghi_chu_nguon": "Nguồn nói về Monstera deliciosa (loài gốc), không riêng giống này.",
@@ -280,6 +294,7 @@
     "ten": "Tai hươu (Platycerium, dương xỉ gạc nai)",
     "bieu_tuong": "🌿",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": false, "nhan": "✅ Không độc với chó mèo (theo ASPCA)", "cau": "Dạ theo ASPCA, tai hươu không độc với chó và mèo ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/common-staghorn-fern" } },
     "cham": [
       "☀️ Đặt chỗ sáng gián tiếp hoặc bóng bán phần; nắng gắt thì che lưới cản nắng.",
       "💧 Cây gắn trên bảng gỗ, không trồng chậu tự tưới. Tưới ướt cả lá ổ và giá thể, để giá thể khô bớt rồi mới tưới lại; mùa ấm khoảng 1 lần/tuần, trời mát hoặc nhiều mây thì ít hơn. Tưới nhiều quá cây dễ thối",
@@ -331,6 +346,7 @@
     "bieu_tuong": "🪴",
     "kieu_song": "B",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": true, "nhan": "⚠️ Độc với chó mèo", "cau": "Dạ cây độc với chó mèo và trẻ nhỏ nếu nhai phải: lá và nhựa làm rát, sưng miệng, chảy nhiều nước bọt, có thể nôn ạ. Anh/chị để xa thú cưng và tầm tay bé, đeo găng khi cắt tỉa vì nhựa có thể làm ngứa da ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/swiss-cheese-plant" } },
     "cham": [
       "☀️ Đặt chỗ sáng dịu; nắng gắt thì che lưới cản nắng. Phần lá loang trắng rất dễ cháy",
       "💧 Tưới đẫm, đợi đất mặt khô khoảng 2–3 cm mới tưới lại; đất sũng nước dễ thối rễ",
@@ -346,7 +362,8 @@
     },
     "nguon": [
       { "ten": "ĐH bang Pennsylvania (Penn State Extension)", "link": "https://extension.psu.edu/monstera-as-a-houseplant" },
-      { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" }
+      { "ten": "ĐH Wisconsin (UW–Madison Extension)", "link": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/" },
+      { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/" }
     ],
     "anh_dau": { "vi_tri": "3% 50%", "phong_to": false, "dich_len": "31%" },
     "anh": {
@@ -378,6 +395,7 @@
     "bieu_tuong": "🌿",
     "kieu_song": "B",
     "kiem_tra_ngay": 7,
+    "doc_tinh": { "doc": true, "nhan": "⚠️ Độc với chó mèo", "cau": "Dạ cây độc với chó mèo và trẻ nhỏ nếu nhai phải: lá và nhựa làm rát, sưng miệng, chảy nhiều nước bọt, có thể nôn ạ. Anh/chị để xa thú cưng và tầm tay bé, đeo găng khi cắt tỉa vì nhựa có thể làm ngứa da ạ.", "ghi_chu": "ASPCA ghi theo chi/loài gốc, chưa có trang riêng cho giống này.", "aspca": { "ten": "Xem trang ASPCA (tiếng Anh)", "link": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/heartleaf-philodendron" } },
     "cham": [
       "☀️ Đặt chỗ sáng, không để nắng chiếu thẳng; nắng gắt thì che lưới cản nắng. Nắng gắt làm vàng lá, thiếu sáng thì lá nhỏ",
       "💧 Dùng ngón tay thử đất, khô khoảng 2–3 cm mới tưới",
@@ -392,7 +410,8 @@
     },
     "nguon": [
       { "ten": "ĐH bang South Dakota (SDSU Extension)", "link": "https://extension.sdstate.edu/philodendron-houseplant-how" },
-      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" }
+      { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
+      { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
     "anh": {
       "link": "https://pbgarden79.github.io/anh/cay/melano-orange-variegated.jpg",
