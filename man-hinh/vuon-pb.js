@@ -100,6 +100,8 @@ async function vpMo(nd, moCay) {
     than.replaceChildren(...phan);
   };
 
+  // 1223b: dòng độc/không độc với chó mèo (cay.json → doc_tinh) như trang cây; thiếu hàm hoặc sai dạng → không hiện gì
+  const vpDocTinh = c => { try { const d = typeof dtHopLe === 'function' && typeof dtVuon === 'function' ? dtHopLe(c) : null; return d ? dtVuon(d) : []; } catch (e) { return []; } };
   const veChiTiet = k => {
     const c = nd.cay[k], ten = vpTenNgan(c);
     const nha = vpDocCayNha();
@@ -112,6 +114,7 @@ async function vpMo(nd, moCay) {
       h('p', {}, h('span', { class: 'vp-nhan' + (laCombo || laNha ? '' : ' shop') }, laCombo ? C.nhan_combo : laNha ? C.nhan_nha : C.nhom_shop)),
       h('h3', {}, C.cach_cham),
       h('ul', { class: 'cham' }, (c.cham || []).map(d => h('li', {}, d))),
+      ...vpDocTinh(c),
       c.nguon ? h('p', { class: 'nho' }, 'Nguồn: ', ...c.nguon.flatMap((n, i) => [i ? ' · ' : '', h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten)])) : ''];
     if (!laCombo && !laNha) {
       const m = (nd.lienHe || {}).messenger || '';
