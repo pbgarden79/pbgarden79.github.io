@@ -27,14 +27,14 @@ const gcBoBieuTuong = t => t.replace(/^\S+\s*/, '').replace(/[.;]\s*$/, '');
 
 /** Nút "🛋️ Góc cây của tôi" (chữ lấy từ json). */
 function gcNut(nd, kieu) {
-  const b = h('button', { class: kieu || 'nut phu', type: 'button', onclick: () => gcMo(nd) }, '🛋️ Góc cây của tôi');
+  const b = h('button', { class: kieu || 'nut phu', type: 'button', onclick: () => gcMo(nd) }, '🛋️ Thử đặt cây vào góc nhà');
   gcJson().then(J => { b.textContent = J.cau_chu.nut_vao; }).catch(() => {});
   return b;
 }
 
 /** Thẻ "🛋️ Góc cây của tôi" ở trang chủ (Bước 6, 05/12/2026, anh duyệt câu chữ): công cụ bày cây, mở cho mọi người, KHÔNG có cây ảo. */
 function gcTheTrangChu(nd) {
-  const the = h('section', { class: 'the' }, h('h2', {}, '🛋️ Góc cây của tôi'));
+  const the = h('section', { class: 'the' }, h('h2', {}, '🛋️ Thử đặt cây vào góc nhà'));
   const p = h('p', {});
   the.append(p, gcNut(nd, 'nut'), typeof vpNut === 'function' ? vpNut(nd) : '');
   gcJson().then(J => { the.firstChild.textContent = J.cau_chu.trang_chu_tieu_de; p.textContent = J.cau_chu.trang_chu_gioi_thieu; }).catch(() => {});

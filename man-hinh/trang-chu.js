@@ -8,11 +8,11 @@ const tcLink = f => '/' + f + (TC_V ? '?v=' + TC_V : '');
 const tcGiam = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // 4 cây có ảnh thật của shop (ảnh nhỏ 400 px cho dải, ảnh 800 px khi xem lớn); cây còn lại dùng hình vẽ
-const TC_ANH = {}; // 18/12/2026 anh duyệt "tạm ẩn": 4 ảnh lấy trên mạng (Monstera Albo, Pink Princess, Gloriosum, Mamei) tạm bỏ, dùng tranh vẽ có sẵn bên dưới. Muốn dùng ảnh thật của shop: thêm lại 'khóa-cây': 'tên-file' ở đây.
+const TC_ANH = { 'monstera-siam-mint': 'cay/monstera-siam-mint', 'philodendron-melano-orange-variegated': 'cay/melano-orange-variegated', 'platycerium-tai-huou': 'cay/tai-huou-a' }; // 26/12/2026 (anh chốt mẫu C): 3 cây dùng ảnh THẬT của shop (anh/nho/cay/ = bản nhỏ cho dải, anh/cay/ = bản lớn khi bấm xem). Trước đó 18/12/2026 anh duyệt "tạm ẩn": 4 ảnh lấy trên mạng (Monstera Albo, Pink Princess, Gloriosum, Mamei) tạm bỏ, dùng tranh vẽ có sẵn bên dưới. Muốn dùng ảnh thật của shop: thêm lại 'khóa-cây': 'tên-file' ở đây.
 const TC_VE = { 'philodendron-ring-of-fire': 'cay-ring-of-fire', 'philodendron-white-knight': 'cay-white-knight', 'philodendron-paraiso-verde': 'cay-paraiso-verde',
   'platycerium-tai-huou': 'cay-platycerium-tai-huou', 'monstera-siam-mint': 'cay-monstera-siam-mint', 'philodendron-melano-orange-variegated': 'cay-melano-orange-variegated',
   'monstera-albo': 'cay-monstera-albo', 'philodendron-pink-princess': 'cay-pink-princess', 'philodendron-gloriosum': 'cay-gloriosum', 'philodendron-mamei': 'cay-mamei' };
-const TC_THU_TU = ['monstera-albo', 'philodendron-pink-princess', 'philodendron-gloriosum', 'philodendron-mamei', 'philodendron-ring-of-fire', 'philodendron-white-knight', 'philodendron-paraiso-verde', 'platycerium-tai-huou', 'monstera-siam-mint', 'philodendron-melano-orange-variegated'];
+const TC_THU_TU = ['monstera-siam-mint', 'philodendron-melano-orange-variegated', 'platycerium-tai-huou', 'monstera-albo', 'philodendron-pink-princess', 'philodendron-gloriosum', 'philodendron-mamei', 'philodendron-ring-of-fire', 'philodendron-white-knight', 'philodendron-paraiso-verde']; // 3 cây ảnh thật lên đầu (26/12)
 
 // Lời chào theo giờ: chữ đã duyệt ở hom-nay.json → chao (bỏ 🌿 vì đã có logo)
 const TC_CHAO = { sang: 'Dạ chào buổi sáng anh/chị', chieu: 'Dạ chào buổi chiều anh/chị', toi: 'Dạ chào buổi tối anh/chị' };
@@ -105,14 +105,18 @@ function tcChamNgan(nd, k) {
  *  "‹ Quay lại" + tiêu đề trên cùng; bên trong là theThuVien() có sẵn (chọn tỉnh, bài mùa, lưới bài; mở bài có "‹ Thư viện").
  *  Lịch sử trình duyệt: mở màn = 1 bước, mở bài = 1 bước → vuốt mép trái iPhone / nút Back lùi đúng màn. Đóng thì trang đầu giữ nguyên chỗ cuộn.
  *  tenBai: mở luôn bài có tên chứa chữ này. */
-let _tcTv = null;
+let _tcTv = null, _tcNd = null; // _tcNd: nội dung đã nạp, để 2 lối vào đầu Thư viện (Cây trong nhà, Cây nhà tôi) mở được
 // Tải lại trang khi đang mở Thư viện: trình duyệt giữ state cũ → xóa để không còn bước Back "chết". Chỉ đổi state, không đổi địa chỉ/hash.
 try { if (history.state && history.state.tcTv) history.replaceState(null, ''); } catch (e) { /* bỏ qua */ }
 function tcMoThuVien(tenBai) {
   if (typeof theThuVien !== 'function') return;
   if (!_tcTv) {
     const man = h('div', { class: 'tc-tvm', role: 'dialog', 'aria-label': 'Thư viện hướng dẫn' });
-    const than = h('div', { class: 'tc-tvm-than' }, theThuVien());
+    // 26/12/2026 (anh chốt mẫu C): 2 thẻ Cây nhà tôi + Cây trong nhà bỏ khỏi trang đầu → thành 2 dòng ở đầu màn Thư viện (chữ cũ đã duyệt, không chữ mới)
+    const loiVao = h('div', { class: 'tc-tv-loivao' },
+      typeof ctnMo === 'function' ? h('button', { class: 'tc-tv-lv', type: 'button', onclick: () => ctnMo(_tcNd) }, h('span', {}, h('b', {}, 'Cây trong nhà'), h('small', {}, '9 loại cây · ghi rõ độc hay không với chó mèo')), h('i', { 'aria-hidden': 'true' }, '›')) : '',
+      typeof vpMo === 'function' ? h('button', { class: 'tc-tv-lv', type: 'button', onclick: () => vpMo(_tcNd) }, h('span', {}, h('b', {}, 'Cây nhà tôi'), h('small', {}, 'Ghi cây anh/chị muốn trồng')), h('i', { 'aria-hidden': 'true' }, '›')) : '');
+    const than = h('div', { class: 'tc-tvm-than' }, loiVao, theThuVien());
     const dong = () => {
       man.classList.remove('mo');
       document.documentElement.classList.remove('tc-tvm-khoa');
@@ -188,30 +192,6 @@ function tcHienDan(goc) {
   goc.querySelectorAll('.tc-hien:not(.da)').forEach(e => e.classList.add('da'));
 }
 
-/** Nhiệt độ của tỉnh khách chọn (mặc định Nha Trang) từ bộ đệm / hàm của hom-nay.js; không có hoặc lỗi thì ẩn chip.
- *  14/12/2026 (đợt 1214b): chip là nút — bấm để đổi tỉnh (man-hinh/chon-tinh.js); khách đổi tỉnh thì cập nhật. */
-function tcThoiTiet(chip) {
-  if (typeof layThoiTiet !== 'function') return;
-  const khoa = () => (typeof ctKhoa === 'function' ? ctKhoa() : 'moi:khanh-hoa'); // khóa theo MÃ tỉnh (máy không lưu tọa độ)
-  const nhan = () => (typeof ctNhan === 'function' && ctNhan()) || 'Nha Trang';
-  const ve = () => {
-    const k = khoa();
-    layThoiTiet().then(ts => {
-      if (khoa() !== k) return; // khách vừa đổi tỉnh tiếp: bỏ kết quả cũ
-      const t = (ts || []).find(x => Date.parse(x.time) >= Date.now() - 36e5) || (ts || [])[0];
-      const n = t && t.data && t.data.instant && t.data.instant.details && t.data.instant.details.air_temperature;
-      if (typeof n !== 'number') return;
-      chip.replaceChildren(tcSvg('span', 'tc-ic', TC_MUA_IC), Math.round(n) + '° ' + nhan());
-      chip.hidden = false;
-    }).catch(() => {});
-  };
-  ve();
-  document.addEventListener('tinh-doi', function doi() {
-    if (!chip.isConnected) return document.removeEventListener('tinh-doi', doi);
-    chip.hidden = true; ve();
-  });
-}
-
 function veTrangChu(goc, nd) {
   goc.textContent = '';
   document.body.classList.add('tc-trang'); // ẩn đầu trang cũ (xem giao-dien.css, khối tc-*)
@@ -221,7 +201,6 @@ function veTrangChu(goc, nd) {
   });
 
   // ── ô đầu: ảnh Monstera Albo tràn màn + lá trôi + lời chào + nút quét ──
-  const chip = typeof ctMoChon === 'function' ? h('button', { class: 'tc-chip mt-chip-doi', type: 'button', hidden: '', onclick: () => ctMoChon() }) : h('span', { class: 'tc-chip', hidden: '' });
   const dau = h('section', { class: 'man-xanh tc-dau' },
     h('div', { class: 'tc-a-anh', 'data-sau': '0.35' }, h('img', { src: '/anh/vuon-hac-cam.jpg', alt: '', fetchpriority: 'high', style: 'object-position:50% 0%' })), // 1215a: ảnh đại diện Fanpage ban đầu, cây Hạc cam đột biến làm tâm (anh duyệt 14/12)
     h('div', { class: 'tc-a-phu' }),
@@ -232,7 +211,7 @@ function veTrangChu(goc, nd) {
       ['left:-34px;bottom:120px;opacity:.9', '-0.22', { w: 96, hh: 124, st: '--t:12s;--dx:12px;--dy:-8px;--r0:24deg;--r1:38deg', p: TC_LA_P + '#2f8a3c"/><path d="M35 8v76" stroke="#0a4321" stroke-width="2" opacity=".5"/>' }],
     ].map(([st, sau, d]) => { const e = tcSvg('div', 'tc-a-la', TC_LA(d)); e.setAttribute('style', st); e.dataset.sau = sau; return e; }),
     h('div', { class: 'tc-a-tren' },
-      tcSvg('span', 'tc-logo', '<i>' + TC_LOGO + '</i><span><b>Pb Garden 79</b><small>Mang không gian xanh vào nhà bạn</small></span>'), chip),
+      tcSvg('span', 'tc-logo', '<i>' + TC_LOGO + '</i><span><b>Pb Garden 79</b><small>Mang không gian xanh vào nhà bạn</small></span>')),
     h('div', { class: 'tc-a-chu' },
       h('p', { class: 'tc-chao' }, TC_CHAO[tcBuoi()]),
       tcSvg('h2', '', 'Chăm cây dễ hơn,<br><em>có shop cùng anh/chị.</em>'),
@@ -257,24 +236,18 @@ function veTrangChu(goc, nd) {
     const b = h('button', { class: 'tc-a-o ' + cls, type: 'button', onclick: fn }, ic ? tcSvg('span', 'ic', ic) : '', h('b', {}, ten), h('small', {}, phu));
     return b;
   };
+  _tcNd = nd;
   const gocCay = h('button', { class: 'tc-a-o lon', type: 'button', onclick: () => { if (typeof gcMo === 'function') gcMo(nd); } },
     tcSvg('span', 'tc-a-phong', '<img src="/hinh/game/cay-monstera-albo.webp" alt="" loading="lazy">'),
-    h('b', {}, 'Góc cây của tôi'), h('small', {}, 'Bày thử cây vào góc nhà trước khi mua'));
-  const vuon = o('', TC_IC_VUON, 'Cây nhà tôi', 'Ghi cây anh/chị muốn trồng', () => { if (typeof vpMo === 'function') vpMo(nd); });
-  const thuVien = o('', TC_IC_SACH, 'Thư viện hướng dẫn', 'Bài ngắn, có nguồn', () => tcMoThuVien());
-  // 1221f: ô "Cây trong nhà" (thư viện 9 loài, man-hinh/cay-trong-nha.js); thiếu file thì không hiện ô
-  const cayNha = typeof ctnMo === 'function'
-    ? h('button', { class: 'tc-a-o ngang', type: 'button', onclick: () => ctnMo(nd) },
-      tcSvg('span', 'ic', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h12l-1.5 6h-9z"/><path d="M12 14V8"/><path d="M12 10c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 11c0-2-1.5-3.5-4-3.5 0 2.5 1.5 3.5 4 3.5z"/></svg>'), h('span', {}, h('b', {}, 'Cây trong nhà'), h('small', {}, '9 loại cây · ghi rõ độc hay không với chó mèo')), h('i', {}, '›'))
-    : '';
+    h('b', {}, 'Thử đặt cây vào góc nhà'), h('small', {}, 'Bày thử cây vào góc nhà trước khi mua')); // đổi tên 26/12/2026 (anh chốt tên 1; đồng bộ gon-tab.js, goc-cay.js, goc-cay.json)
+  const thuVien = o('v-thu', TC_IC_SACH, 'Thư viện hướng dẫn', 'Bài ngắn, có nguồn', () => tcMoThuVien());
   // 22/12/2026: ô "Cây có vấn đề?" (3 dấu hiệu miễn phí, man-hinh/van-de-nhanh.js); thiếu file thì không hiện ô
   const vanDe = typeof vdnMo === 'function'
-    ? h('button', { class: 'tc-a-o ngang', type: 'button', onclick: () => vdnMo(nd) },
-      tcSvg('span', 'ic', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 17 4 14 4 10.5a4.2 4.2 0 0 1 8-1.8 4.2 4.2 0 0 1 8 1.8c0 3.500-3 6.500-8 10z"/><path d="M12 9.500v5M9.500 12h5"/></svg>'), h('span', {}, h('b', {}, 'Cây có vấn đề?'), h('small', {}, 'Vàng lá, rũ héo, cháy mép')), h('i', {}, '›'))
+    ? o('v-benh', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 17 4 14 4 10.5a4.2 4.2 0 0 1 8-1.8 4.2 4.2 0 0 1 8 1.8c0 3.500-3 6.500-8 10z"/><path d="M12 9.500v5M9.500 12h5"/></svg>', 'Cây có vấn đề?', 'Vàng lá, rũ héo, cháy mép', () => vdnMo(nd))
     : '';
   const nhan = h('a', { class: 'tc-a-o ngang cam', href: (nd.lienHe || {}).messenger || '#', target: '_blank', rel: 'noopener' },
     tcSvg('span', 'ic', TC_IC_MESS), h('span', {}, h('b', {}, 'Nhắn Pb Garden 79'), h('small', {}, 'Messenger · Instagram')), h('i', {}, '›'));
-  const luoi = h('div', { class: 'tc-a-luoi tc-hien' }, gocCay, vuon, thuVien, cayNha, vanDe, nhan);
+  const luoi = h('div', { class: 'tc-a-luoi tc-c-bento tc-hien' }, gocCay, thuVien, vanDe, nhan); // mẫu C (anh chốt 25/12/2026): mảng ghép không đều
 
   goc.append(dau, quet);
   if (typeof cgNut === 'function') goc.append(cgNut(nd));
@@ -300,7 +273,7 @@ function veTrangChu(goc, nd) {
   goc.append(h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Cây shop đang chăm'), goiVuot), dai,
     muaBox,
     h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Tiện ích miễn phí')), luoi);
-  tcHienDan(goc); tcChieuSau(goc); tcThoiTiet(chip);
+  tcHienDan(goc); tcChieuSau(goc); // 26/12/2026 (anh): đã bỏ ô thời tiết ở đầu trang (hàm tcThoiTiet + chip); nhiệt độ còn ở tab Hôm nay, chọn tỉnh còn ở Hôm nay + Thư viện
   document.addEventListener('tinh-doi', function doi() { if (!muaBox.isConnected) return document.removeEventListener('tinh-doi', doi); muaBox.style.display = coMua() ? 'contents' : 'none'; });
   if (typeof ctHoiLanDau === 'function') ctHoiLanDau(); // lần đầu mở app: hỏi tỉnh (1 lần, sau màn mở đầu)
 }
