@@ -1,0 +1,24 @@
+{
+  "_ghi_chu": "Nút Góp ý (đợt chạy thử). Công tắc: 'bat' = true/false; chỉ hiện từ 'tu_ngay' đến 'den_ngay' (giờ Việt Nam).",
+  "bat": true,
+  "tu_ngay": "2026-12-25",
+  "den_ngay": "2027-01-24",
+  "chu": {
+    "nut": "Góp ý",
+    "nut_nhan": "Góp ý cho shop về app",
+    "tieu_de": "Góp ý cho app",
+    "gioi_thieu": "Dạ anh/chị thấy app dùng thế nào ạ? Một lời góp ý của anh/chị giúp shop sửa app tốt hơn.",
+    "mat_de": "Dễ dùng",
+    "mat_vua": "Bình thường",
+    "mat_kho": "Khó dùng",
+    "o_viet": "Anh/chị muốn nói thêm điều gì không ạ? (không bắt buộc)",
+    "gui": "Gửi góp ý",
+    "dang_gui": "Đang gửi…",
+    "dong": "Đóng",
+    "chua_chon": "Dạ anh/chị chọn một mặt ở trên trước giúp shop ạ.",
+    "xong": "Dạ shop đã nhận góp ý, cảm ơn anh/chị ạ.",
+    "loi": "Dạ chưa gửi được, anh/chị thử lại sau ít phút giúp shop ạ.",
+    "qua_nhieu": "Dạ anh/chị đã gửi nhiều góp ý trong giờ vừa rồi, anh/chị chờ một lúc rồi gửi tiếp giúp shop ạ.",
+    "rieng_tu": "Dạ khi gửi, app kèm màn hình anh/chị đang xem, loại điện thoại, phiên bản app và một mã ngẫu nhiên của máy (chỉ để shop đỡ nhận trùng). Nếu thẻ đã kích hoạt thì shop thấy thêm mã thẻ (ví dụ C001). Không gửi số điện thoại hay tên. Anh/chị cũng đừng ghi số điện thoại hay thông tin cá nhân vào ô viết ạ."
+  }
+}

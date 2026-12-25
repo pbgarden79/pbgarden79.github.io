@@ -7,6 +7,9 @@ Dạ khi anh/chị bấm "Gửi ảnh cho shop", ảnh và ghi chú được g�
 **Nhận diện cây bằng ảnh**
 Dạ khi anh/chị dùng nút "Đây là cây gì?", ảnh được gửi sang Pl@ntNet (dịch vụ nhận diện cây miễn phí, máy chủ ở nước ngoài) chỉ để nhận ra cây. Theo Pl@ntNet, ảnh không được lưu lại và không dùng để huấn luyện AI. Shop cũng không lưu ảnh này, không gửi kèm số điện thoại hay tên của anh/chị ạ.
 
+**Góp ý về app**
+Dạ khi anh/chị bấm "Góp ý", shop nhận mặt anh/chị chọn, lời anh/chị viết (nếu có), màn hình đang xem, loại điện thoại, phiên bản app và mã thẻ nếu thẻ đã kích hoạt. Shop không nhận số điện thoại hay tên, và chỉ dùng để sửa app. Góp ý được lưu tối đa 120 ngày rồi tự xóa. Anh/chị vui lòng đừng ghi thông tin cá nhân vào ô viết ạ.
+
 **Đếm ẩn danh**
 Dạ Pb Garden 79 đếm ẩn danh số lượt dùng app để làm app tốt hơn, không biết anh/chị là ai ạ.
 
