@@ -1634,3 +1634,20 @@ body.tc-trang .tc-dai .tc-a-the:nth-child(3n) { width: 176px; }
   body.tc-trang .cg-nut-trang::before, body.tc-trang .cg-nut-trang::after, body.tc-trang .cg-nut-trang .cg-ic::before, .tc-c-bento > * { animation: none; }
   body.tc-trang .cg-nut-trang::after { opacity: 0; } body.tc-trang .cg-nut-trang .cg-ic::before { opacity: .5; }
 }
+
+/* ===== 26/12/2026 (anh qua CEO 25/12 22:40, xem video iPhone): CUỘN MƯỢT + CÂY ĐỨNG TRÊN SÀN. Thêm cuối file, không sửa phần trên. ===== */
+/* 1. Bỏ chuyển động nặng ở đầu trang: ảnh hạc vằn không tự phóng–thu 18 giây nữa, không còn will-change, tia sáng quét trên nút Đây là cây gì? tắt. (Hiệu ứng dịch theo cuộn bằng JS đã bỏ trong trang-chu.js) */
+.tc-a-anh { will-change: auto; }
+.tc-a-anh img { animation: none; transform: none; }
+body.tc-trang .cg-nut-trang::after { content: none; animation: none; }
+/* lá trang trí ở đầu trang đứng yên (không đung đưa liên tục khi cuộn) – an ninh/kiểm định 25/12 gợi ý; vòng sóng quanh nút quét vẫn giữ */
+.tc-a-la svg { animation: none; }
+/* 2. Thẻ "Thử đặt cây vào góc nhà": chữ ở trên (nền tường sáng), cây ĐỨNG TRÊN SÀN gỗ có bóng đổ dưới chậu, không còn lơ lửng giữa cửa sổ */
+.tc-c-bento .tc-a-o.lon { justify-content: flex-start; background: #efe7d6; }
+.tc-c-bento .tc-a-o.lon .tc-a-phong { background-position: 14% 100%; }
+.tc-c-bento .tc-a-o.lon::after { top: 0; bottom: auto; height: 62%; background: linear-gradient(rgba(251,248,241,.94), rgba(251,248,241,.82) 60%, rgba(251,248,241,0)); }
+.tc-c-bento .tc-a-o.lon b { color: var(--pb-rung); text-shadow: none; }
+.tc-c-bento .tc-a-o.lon small { color: var(--pb-chu); text-shadow: none; opacity: 1; }
+.tc-c-bento .tc-a-o.lon .tc-a-phong img { width: 88px; right: 16px; bottom: 15px; animation: none; z-index: 1; }
+.tc-c-bento .tc-a-o.lon .tc-a-phong::after { content: ""; position: absolute; right: 6px; bottom: 9px; width: 108px; height: 20px; border-radius: 50%; z-index: 0;
+  background: radial-gradient(ellipse at center, rgba(74,48,22,.5) 0, rgba(74,48,22,.24) 48%, rgba(74,48,22,0) 74%); }
