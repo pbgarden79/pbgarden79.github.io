@@ -178,6 +178,7 @@ function tcTheMua(kieu) {
 
 /** Cuộn có chiều sâu: [data-sau="k"] dịch theo scrollY*k (rAF, passive). Giảm chuyển động: tắt. */
 function tcChieuSau(goc) {
+  return; // 26/12/2026 (anh quay video iPhone: cuộn thấy ảnh hạc vằn + lá giật): BỎ hiệu ứng dịch theo cuộn bằng JS (iOS Safari chỉ phát sự kiện cuộn trễ → ảnh trôi lệch/giật). Muốn bật lại: xóa dòng này.
   if (tcGiam()) return;
   const ds = Array.from(goc.querySelectorAll('[data-sau]')).map(e => [e, +e.dataset.sau]);
   let cho = false;
@@ -261,19 +262,13 @@ function veTrangChu(goc, nd) {
     }
   } catch (e) { /* không có dòng nhắc cũng không sao */ }
   if (typeof docPhien === 'function' && docPhien() && typeof manHinhVuon === 'function') goc.append(manHinhVuon(nd, '')); // máy có phiên: kệ vườn cũ ngay dưới ô quét
-  // thẻ "Mùa này / Mùa mưa Nha Trang" là kiến thức riêng Nha Trang → chỉ hiện khi tỉnh đang xem là Khánh Hòa (anh duyệt 14/12/2026)
-  // 20/12/2026 (lỗi 8): thẻ ghi cứng "Tháng 10–12 · mùa mưa" → chỉ hiện tháng 10–12 (khớp nhãn, theo giờ VN, homNay()); ngoài mùa thì ẩn thẻ (bài mùa khô tháng 1–3 là nội dung mới, làm sau)
-  const kieuMua = tcKieuMua(); // 'mua' (10–12) | 'dau-nam' (1–3) | '' (ngoài 2 khoảng: ẩn thẻ)
-  const coMua = () => !!kieuMua && (typeof ctLaKhanhHoa !== 'function' || ctLaKhanhHoa());
-  const muaBox = h('div', { style: coMua() ? 'display:contents' : 'display:none' }, h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Mùa này')), tcTheMua(kieuMua || 'mua'));
+  // 26/12/2026 (anh qua CEO 25/12 22:40): BỎ khối "Mùa này" khỏi trang đầu trong thời gian chạy thử; thẻ mùa vẫn nằm ở Thư viện hướng dẫn + tab Hôm nay (máy đã kích hoạt). Hàm tcTheMua/tcKieuMua giữ nguyên để bật lại khi cần.
   // 1215b (anh thử iPhone 15/12): vuốt tới thẻ cuối thì ẩn "Vuốt để xem ›", vuốt ngược lại thì hiện lại
   const goiVuot = h('span', { class: 'tc-goi-vuot' }, 'Vuốt để xem ›');
   const xemCuoi = () => goiVuot.classList.toggle('an', dai.scrollLeft + dai.clientWidth >= dai.scrollWidth - 12);
   dai.addEventListener('scroll', xemCuoi, { passive: true });
   goc.append(h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Cây shop đang chăm'), goiVuot), dai,
-    muaBox,
     h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Tiện ích miễn phí')), luoi);
   tcHienDan(goc); tcChieuSau(goc); // 26/12/2026 (anh): đã bỏ ô thời tiết ở đầu trang (hàm tcThoiTiet + chip); nhiệt độ còn ở tab Hôm nay, chọn tỉnh còn ở Hôm nay + Thư viện
-  document.addEventListener('tinh-doi', function doi() { if (!muaBox.isConnected) return document.removeEventListener('tinh-doi', doi); muaBox.style.display = coMua() ? 'contents' : 'none'; });
   if (typeof ctHoiLanDau === 'function') ctHoiLanDau(); // lần đầu mở app: hỏi tỉnh (1 lần, sau màn mở đầu)
 }
