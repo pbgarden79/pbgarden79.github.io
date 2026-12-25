@@ -3,7 +3,7 @@
 // nhưng máy mất phiên (Safari xóa dữ liệu, đổi máy/trình duyệt). kich_hoat cũng tự khôi phục khi mã đã dùng + đúng SĐT.
 // khiXong(han, khoiPhuc): khoiPhuc = true khi máy chủ báo là khôi phục (lời chào khác).
 function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true → mở sẵn ở chế độ Khôi phục (trang chủ máy trống, 20/12/2026)
-  const sdt = h('input', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel', placeholder: 'Số điện thoại mua hàng', maxlength: '20' });
+  const sdt = h('input', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel', placeholder: 'Số điện thoại đăng ký với shop', maxlength: '20' });
   const maKH = h('input', { type: 'text', autocomplete: 'one-time-code', placeholder: 'Mã kích hoạt trên thẻ chăm', maxlength: '20' });
   const dongY = h('input', { type: 'checkbox' });
   const uuDai = h('input', { type: 'checkbox' });
