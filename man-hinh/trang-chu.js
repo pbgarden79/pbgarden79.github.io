@@ -10,8 +10,9 @@ const tcGiam = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion
 // 4 cây có ảnh thật của shop (ảnh nhỏ 400 px cho dải, ảnh 800 px khi xem lớn); cây còn lại dùng hình vẽ
 const TC_ANH = {}; // 18/12/2026 anh duyệt "tạm ẩn": 4 ảnh lấy trên mạng (Monstera Albo, Pink Princess, Gloriosum, Mamei) tạm bỏ, dùng tranh vẽ có sẵn bên dưới. Muốn dùng ảnh thật của shop: thêm lại 'khóa-cây': 'tên-file' ở đây.
 const TC_VE = { 'philodendron-ring-of-fire': 'cay-ring-of-fire', 'philodendron-white-knight': 'cay-white-knight', 'philodendron-paraiso-verde': 'cay-paraiso-verde',
+  'platycerium-tai-huou': 'cay-platycerium-tai-huou', 'monstera-siam-mint': 'cay-monstera-siam-mint', 'philodendron-melano-orange-variegated': 'cay-melano-orange-variegated',
   'monstera-albo': 'cay-monstera-albo', 'philodendron-pink-princess': 'cay-pink-princess', 'philodendron-gloriosum': 'cay-gloriosum', 'philodendron-mamei': 'cay-mamei' };
-const TC_THU_TU = ['monstera-albo', 'philodendron-pink-princess', 'philodendron-gloriosum', 'philodendron-mamei', 'philodendron-ring-of-fire', 'philodendron-white-knight', 'philodendron-paraiso-verde'];
+const TC_THU_TU = ['monstera-albo', 'philodendron-pink-princess', 'philodendron-gloriosum', 'philodendron-mamei', 'philodendron-ring-of-fire', 'philodendron-white-knight', 'philodendron-paraiso-verde', 'platycerium-tai-huou', 'monstera-siam-mint', 'philodendron-melano-orange-variegated'];
 
 // Lời chào theo giờ: chữ đã duyệt ở hom-nay.json → chao (bỏ 🌿 vì đã có logo)
 const TC_CHAO = { sang: 'Dạ chào buổi sáng anh/chị', chieu: 'Dạ chào buổi chiều anh/chị', toi: 'Dạ chào buổi tối anh/chị' };
