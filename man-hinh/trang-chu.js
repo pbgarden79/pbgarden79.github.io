@@ -277,6 +277,7 @@ function veTrangChu(goc, nd) {
   const luoi = h('div', { class: 'tc-a-luoi tc-hien' }, gocCay, vuon, thuVien, cayNha, vanDe, nhan);
 
   goc.append(dau, quet);
+  if (typeof cgNut === 'function') goc.append(cgNut(nd));
   // 20/12/2026 (lỗi 5, anh duyệt): máy trống mở từ biểu tượng app đã cài (iOS tách bộ nhớ Safari/app) → hiện dòng mo_lai_may đã duyệt 11/12 + nút mở chế độ Khôi phục có sẵn trong form kích hoạt
   try {
     const dangCai = (window.navigator && navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
