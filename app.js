@@ -327,6 +327,7 @@ function gonTrangChua(goc, thanCb) {
   if (!document.getElementById('kieu-gon-chua')) {
     const st = document.createElement('style'); st.id = 'kieu-gon-chua';
     st.textContent = '.mk-ds{list-style:none;margin:6px 0 12px;padding:0;display:flex;flex-direction:column;gap:2px}.mk-ds li{display:flex;align-items:center;gap:10px;min-height:36px;font-size:16px;color:inherit}.mk-ds li span{flex:none;width:28px;text-align:center;font-size:20px}'
+      + '.cb-khe .mo-khoa:not(:has(label)) > .mk-ds{padding:0 20px}' // 25/12: thẻ nâng cao nền tối, 3 biểu tượng không sát mép (cùng lề 20px với tiêu đề và nút)
       + '.cq-the p{font-size:16px}.cq-them{margin-top:6px;padding-top:6px;border-top:1px dashed #e3e8dc}.cq-them p{margin:0 0 6px}'
       + '.cb-khe .mo-khoa>.nut{text-wrap:balance;line-height:1.3;padding-left:12px;padding-right:12px}' // nút "Kích hoạt bằng mã trên thẻ": không rớt lẻ chữ "thẻ" ở 360px
       + '.cq .cq-than{gap:2px}footer{line-height:1.7;padding-top:22px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}'; // chân trang: giữ chữ, thoáng hơn
