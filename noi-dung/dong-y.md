@@ -1,5 +1,5 @@
 **Số điện thoại**
-Tôi đồng ý cho Pb Garden 79 lưu số điện thoại và thông tin cây tôi đã mua để: mở phần chăm sóc nâng cao, nhắc chăm cây, hỗ trợ bảo hành. Thông tin được lưu trên máy chủ Supabase tại Singapore, không bán hay chia sẻ cho bên khác, không đưa vào công cụ AI miễn phí. Tôi có thể yêu cầu xem, sửa hoặc xóa thông tin bất cứ lúc nào bằng cách nhắn Pb Garden 79.
+Tôi đồng ý cho Pb Garden 79 lưu số điện thoại và thông tin cây trên thẻ của tôi để: mở phần chăm sóc nâng cao, nhắc chăm cây, hỗ trợ bảo hành nếu có mua cây. Thông tin được lưu trên máy chủ Supabase tại Singapore, không bán hay chia sẻ cho bên khác, không đưa vào công cụ AI miễn phí. Tôi có thể yêu cầu xem, sửa hoặc xóa thông tin bất cứ lúc nào bằng cách nhắn Pb Garden 79.
 
 **Ảnh gửi shop và AI**
 Dạ khi anh/chị bấm "Gửi ảnh cho shop", ảnh và ghi chú được gửi cho dịch vụ AI trả phí (Anthropic, máy chủ ở nước ngoài) để soạn nhận định ban đầu. Dịch vụ này không dùng ảnh để huấn luyện AI, và không nhận số điện thoại hay tên của anh/chị. Shop luôn xem lại rồi mới trả lời. Ảnh tự xóa sau 30 ngày ạ.

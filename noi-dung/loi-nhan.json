@@ -19,7 +19,7 @@
   "xoa_dang_xoa": "Dạ, đang xóa…",
   "xoa_xong": "Dạ đã xóa xong dữ liệu cá nhân, nhật ký chăm cây và góc cây đã lưu của anh/chị rồi ạ. Mã cây và gói đang dùng (nếu còn) vẫn giữ nguyên ạ.",
   "_ghi_chu_1214f": "Anh duyệt 14/12/2026 ('Duyệt hết theo đề xuất'): dong_y_ngan = câu cạnh ô tích ở màn Kích hoạt (N2), bấm dong_y_xem_du mở toàn văn dong-y.md. huong_dan_lan_dau + nut_kich_hoat_ngay = dải hướng dẫn trên trang cây khi máy CHƯA kích hoạt (N3). het_han_dai = dải đầu Hôm nay khi hết hạn (V5).",
-  "dong_y_ngan": "Tôi đồng ý cho Pb Garden 79 lưu số điện thoại và thông tin cây tôi đã mua để mở phần nâng cao, nhắc chăm cây và bảo hành.",
+  "dong_y_ngan": "Tôi đồng ý cho Pb Garden 79 lưu số điện thoại và thông tin cây trên thẻ để mở phần nâng cao, nhắc chăm cây và bảo hành nếu có mua cây.",
   "dong_y_xem_du": "Xem đầy đủ",
   "cay_moi_tieu_de": "🌱 Cây mới về nhà",
   "cay_moi_phu": "Dạ anh/chị nhập mã in trên thẻ để thêm cây này vào vườn ạ.",
@@ -29,7 +29,7 @@
   "dong_y_gon": [
     {
       "tieu_de": "Số điện thoại",
-      "y": "Dạ shop lưu số điện thoại và cây đã mua trên máy chủ Singapore, không bán hay chia sẻ cho ai ạ. Anh/chị muốn xem, sửa hoặc xóa cứ nhắn shop ạ."
+      "y": "Dạ shop lưu số điện thoại và thông tin cây trên thẻ, tại máy chủ Singapore, không bán hay chia sẻ cho ai ạ. Anh/chị muốn xem, sửa hoặc xóa cứ nhắn shop ạ."
     },
     {
       "tieu_de": "Ảnh gửi shop và AI",
