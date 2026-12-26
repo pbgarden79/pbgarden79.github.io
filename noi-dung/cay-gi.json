@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "NÚT 'ĐÂY LÀ CÂY GÌ?' (25/12/2026). CHỮ KHÁCH Ở ĐÂY LÀ BẢN NHÁP – CHỜ ANH DUYỆT NGUYÊN VĂN trước khi tải. 'khop' = bảng nối tên khoa học Pl@ntNet trả về → mục ĐÃ DUYỆT có sẵn (nguon 'ctn' = noi-dung/cay-trong-nha.json theo 'ma'; nguon 'cay' = noi-dung/cay.json theo khóa). Tên 1 từ (vd 'spathiphyllum') khớp theo CHI (mọi loài trong chi). Không khớp → hiện tên + câu 'chua_co' + nút nhắn shop. Không nói bệnh, không nói thuốc, không giá. Thêm cây vào thư viện: thêm 1 dòng vào 'khop'.",
+  "_ghi_chu": "NÚT 'ĐÂY LÀ CÂY GÌ?' (25/12/2026). Chữ khách đã được anh duyệt (25/12 và 26/12/2026).'khop' = bảng nối tên khoa học Pl@ntNet trả về → mục ĐÃ DUYỆT có sẵn (nguon 'ctn' = noi-dung/cay-trong-nha.json theo 'ma'; nguon 'cay' = noi-dung/cay.json theo khóa). Tên 1 từ (vd 'spathiphyllum') khớp theo CHI (mọi loài trong chi). Không khớp → hiện tên + câu 'chua_co' + nút nhắn shop. Không nói bệnh, không nói thuốc, không giá. Thêm cây vào thư viện: thêm 1 dòng vào 'khop'.",
   "gioi_han": { "diem_chac": 0.5, "diem_toi_thieu": 0.2 },
   "chu": {
     "tieu_de": "Đây là cây gì?",
