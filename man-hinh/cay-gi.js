@@ -64,9 +64,9 @@ function cgKieu() {
 function cgNut(nd) {
   if (typeof h !== 'function') return '';
   cgKieu();
-  const b = h('button', { class: 'cg-nut-trang', type: 'button', 'aria-label': 'Đây là cây gì? Chụp ảnh để biết tên và cách chăm', onclick: () => cgMo(nd) },
+  const b = h('button', { class: 'cg-nut-trang', type: 'button', 'aria-label': 'Đây là cây gì? Chụp ảnh, thử đoán tên cây', onclick: () => cgMo(nd) },
     h('span', { class: 'cg-ic', 'aria-hidden': 'true' }, '📷'),
-    h('span', { class: 'cg-ch' }, h('b', {}, 'Đây là cây gì?'), h('small', {}, 'Chụp ảnh, biết tên và cách chăm')), h('em', { 'aria-hidden': 'true' }, '›'));
+    h('span', { class: 'cg-ch' }, h('b', {}, 'Đây là cây gì?'), h('small', {}, 'Chụp ảnh, thử đoán tên cây')), h('em', { 'aria-hidden': 'true' }, '›'));
   cgChu().then(j => { const c = (j && j.chu) || {}; if (c.nut_trang_chu) b.querySelector('b').textContent = c.nut_trang_chu; if (c.nut_trang_chu_phu) b.querySelector('small').textContent = c.nut_trang_chu_phu; }).catch(() => {}); // chữ lấy từ file đã duyệt; lỗi thì giữ chữ mặc định
   return b;
 }
@@ -136,7 +136,7 @@ function cgMo(nd) {
   than.replaceChildren(h('p', { class: 'nho' }, 'Đang tải…'));
   Promise.all([cgChu(), cgThuVien()]).then(([j, tv]) => {
     const C = j.chu || {}, GH = j.gioi_han || {}, CHAC = GH.diem_chac || 0.5, TOI_THIEU = GH.diem_toi_thieu || 0.2;
-    const nguonNhan = () => h('div', { class: 'nho' }, h('p', {}, C.tham_khao), h('p', {}, h('a', { class: 'cg-lk', href: 'https://plantnet.org', target: '_blank', rel: 'noopener' }, C.nguon_nhan)), h('p', {}, C.ghi_chu_anh));
+    const nguonNhan = () => h('div', { class: 'nho' }, h('p', {}, C.tham_khao), h('p', {}, C.nguon_nhan), h('p', {}, C.ghi_chu_anh)); // 26/12/2026: bỏ link plantnet.org (anh tưởng phải cài app khác); chỉ còn chữ nhỏ ghi nguồn
     const nguonDs = ds => (ds || []).length ? h('div', { class: 'cg-nguon nho' }, h('span', {}, C.nguon), ...ds.map(n => h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten || n.link))) : '';
     const khoi = (tieuDe, mang) => mang && mang.length ? h('div', {}, h('h3', {}, tieuDe), h('ul', {}, ...mang.map(x => h('li', {}, x)))) : '';
 
@@ -184,8 +184,8 @@ function cgMo(nd) {
       const kq = await cgGoi(blob);
       if (kq.ok) {
         const ds = (kq.ket_qua || []).filter(x => x.diem >= TOI_THIEU);
-        if (!ds.length) return baoLoi(C.khong_thay);
-        if (ds[0].diem >= CHAC || ds.length === 1) return veKq(ds[0], null);
+        if (!ds.length) return baoLoi(C.khong_nhan_ra || C.khong_thay, true);   // dưới 0,2: không đoán, mời nhắn shop + mẹo chụp
+        if (ds[0].diem >= CHAC) return veKq(ds[0], null);                       // 26/12/2026: chỉ ≥ 0,5 mới hiện 1 tên như chắc chắn; 0,2–0,5 luôn là danh sách "chưa chắc" (kể cả chỉ còn 1 gợi ý)
         // chưa chắc: cho khách chọn trong tối đa 3 gợi ý (mỗi lần chọn thêm 1 bước lịch sử để nút Quay lại về danh sách)
         const veDs = () => { _cg.buoc = 'ds'; than.replaceChildren(h('p', { class: 'bao' }, C.khong_chac), h('div', { class: 'cg-ds' }, ...ds.map(cd => h('button', { class: 'cg-dong', type: 'button',
           onclick: () => { try { history.pushState({ cg: 2 }, ''); } catch (e) { /* bỏ qua */ } veKq(cd, () => history.back()); } },
@@ -208,7 +208,7 @@ function cgMo(nd) {
       chon.onchange = () => { const t = chon.files && chon.files[0]; if (t) xuLy(t); };
       const nut = h('button', { class: 'cg-nut', type: 'button', onclick: () => chon.click() }, '📷 ' + C.nut_chup);
       than.replaceChildren(h('p', {}, C.gioi_thieu), h('p', { class: 'cg-meo' }, C.meo), chon, nut,
-        h('p', { class: 'nho' }, h('a', { class: 'cg-lk', href: 'https://plantnet.org', target: '_blank', rel: 'noopener' }, C.nguon_nhan)));
+        h('p', { class: 'nho' }, C.nguon_nhan));
     };
     _cg.veDau = veDau; _cg.veDs = null;
     veDau();
