@@ -75,7 +75,7 @@ function manHinhVanDeTab(nd, ma, conHan) {
     } else b1.append(h('div', { class: 'vdt-hang mot' }, theCayNho(ds[0], true)));
     if (!c) return khung(b1);
 
-    const b2 = h('section', { class: 'the' }, h('p', { class: 'vdt-buoc' }, T.buoc_dau_hieu));
+    const b2 = h('section', { class: 'the' }, h('p', { class: 'vdt-buoc' }, ds.length > 1 ? T.buoc_dau_hieu : String(T.buoc_dau_hieu).replace(/^\s*\d+\.\s*/, ''))); // 26/12: chỉ 1 cây thì không có bước 1 → bỏ số "2."
     const luoi = h('div', { class: 'vdt-luoi' });
     let soKhoa = 0;
     vd.dau_hieu.forEach(d => {

@@ -186,7 +186,8 @@ function pa2NutHoi(nd, ma) {
   let io = null;
   f.gan = the => { // the = thẻ cây (null = vườn trống)
     if (io) { io.disconnect(); io = null; }
-    if (!the) { f.classList.add('an'); return; }
+    if (!the) { f.classList.add('an', 'trong'); return; }
+    f.classList.remove('trong'); // 26/12: 'trong' = vườn trống, nút Hỏi shop không dùng → nút Góp ý (gop-y.js) không cần nhường chỗ
     if (!('IntersectionObserver' in window)) { f.classList.remove('an'); return; }
     io = new IntersectionObserver(es => es.forEach(e => f.classList.toggle('an', e.isIntersecting)), { rootMargin: '-' + Math.max(0, innerHeight - 170) + 'px 0px 0px 0px' });
     io.observe(the);
@@ -278,7 +279,9 @@ function pa2ManHinh(nd, ma, conHan) {
       } else if (!xs.length) {
         giua.replaceChildren();
         theVung.replaceChildren(...[tamMoi, h('section', { class: 'pa2-bia-the pa2-trong' }, h('p', {}, luoi.trong || 'Dạ vườn mình chưa có cây nào ạ. Anh/chị quét mã QR trên thẻ chăm để thêm cây nha.'),
-          h('a', { class: 'ht-nut vien', href: (nd.lienHe && nd.lienHe.messenger) || '#', target: '_blank', rel: 'noopener' }, '＋ ' + (luoi.them_cay || 'Thêm cây')))].filter(Boolean));
+          // 26/12/2026: chữ bảo quét QR thì nút mở màn quét QR (tcQuet, trang-chu.js); thiếu hàm → như cũ mở nhắn shop
+          h('a', { class: 'ht-nut vien', href: (nd.lienHe && nd.lienHe.messenger) || '#', target: '_blank', rel: 'noopener',
+            onclick: e => { if (typeof tcQuet === 'function') { e.preventDefault(); tcQuet(); } } }, '＋ ' + (luoi.them_cay || 'Thêm cây')))].filter(Boolean));
       } else {
         const x0 = xs[0], im = h('img', { class: 'pa2-bia-cay', src: pa2Hinh(x0.c.cay), alt: '', decoding: 'async', fetchpriority: 'high' });
         im.onerror = () => { im.remove(); }; // tranh lỗi → chỉ còn cảnh phòng (thẻ kính vẫn đủ thông tin)

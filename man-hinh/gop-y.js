@@ -61,6 +61,7 @@ function gyKieu() {
   s.id = 'kieu-gop-y';
   s.textContent = '.gy-nut{all:unset;box-sizing:border-box;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;background:var(--pb-cam-chu,#a54d29);color:#fff;font-size:16px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 20px -6px rgba(90,40,15,.6);animation:gyChop 1s ease-in-out infinite}'
     + 'body.co-tab .gy-nut{bottom:calc(68px + 14px + env(safe-area-inset-bottom))}'
+    + 'body.gy-co-hoi .gy-nut{bottom:calc(92px + 52px + 12px + env(safe-area-inset-bottom))}body.gy-co-hoi.co-tab{padding-bottom:calc(168px + env(safe-area-inset-bottom))}'
     + '.gy-nut:active{transform:scale(.95)}.gy-nut.dung{animation:none}.gy-nut.an{visibility:hidden;animation:none;pointer-events:none}.gy-nut span{font-size:20px;line-height:1}'
     + '@keyframes gyChop{0%,100%{opacity:1}50%{opacity:.38}}'
     + '.gy-lop{position:fixed;inset:0;z-index:80;background:rgba(6,21,12,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}.gy-lop.mo{opacity:1}'
@@ -145,6 +146,7 @@ function gyNhuong() {
   try {
     const n = document.querySelector('.gy-nut'), cgDs = [...document.querySelectorAll('.cg-nut-trang')]; // chỉ nút Đây là cây gì? (yêu cầu anh)
     if (!n) return;
+    document.body.classList.toggle('gy-co-hoi', !!document.querySelector('.pa2-hoi:not(.trong)')); // 26/12: có nút Hỏi shop thì Góp ý nằm trên nó, chừa đáy cho thẻ cây
     n.classList.remove('an');
     const a = n.getBoundingClientRect();
     n.classList.toggle('an', cgDs.some(cg => { const b = cg.getBoundingClientRect(); return b.width > 0 && a.left < b.right + 8 && a.right > b.left - 8 && a.top < b.bottom + 8 && a.bottom > b.top - 8; }));
