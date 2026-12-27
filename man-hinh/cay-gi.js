@@ -56,6 +56,7 @@ function cgKieu() {
     + '.cg-ds{display:flex;flex-direction:column;gap:10px;margin:10px 0;padding:0;list-style:none}'
     + '.cg-dong{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 14px;background:var(--pb-mat,#fff);border:1.5px solid var(--vien);border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
     + '.cg-dong>span{flex:1;min-width:0;display:flex;flex-direction:column}.cg-dong b{font-size:17px;color:var(--pb-rung,#0e5a2c)}.cg-dong:active{background:var(--pb-nen-xanh,#edf5e8)}.cg-dong em{flex:none;font-style:normal;font-size:20px;color:var(--nhat)}'
+    + '.cg-ngg{margin:14px 0 4px;border-top:1px solid var(--vien)}.cg-ngg>summary{display:flex;align-items:center;min-height:44px;padding:0 2px;color:var(--pb-rung,#0e5a2c);font-weight:700;cursor:pointer;list-style:none}.cg-ngg>summary::-webkit-details-marker{display:none}.cg-ngg>summary::after{content:"+";margin-left:auto;font-size:22px;line-height:1}.cg-ngg[open]>summary::after{content:"\\2212"}.cg-ngg p{margin:4px 0 8px;line-height:1.5}'
     + '.cg-lui{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--pb-rung,#0e5a2c);font-weight:700;cursor:pointer}';
   document.head.append(s);
 }
@@ -136,7 +137,7 @@ function cgMo(nd) {
   than.replaceChildren(h('p', { class: 'nho' }, 'Đang tải…'));
   Promise.all([cgChu(), cgThuVien()]).then(([j, tv]) => {
     const C = j.chu || {}, GH = j.gioi_han || {}, CHAC = GH.diem_chac || 0.5, TOI_THIEU = GH.diem_toi_thieu || 0.2;
-    const nguonNhan = () => h('div', { class: 'nho' }, h('p', {}, C.tham_khao), h('p', {}, C.nguon_nhan), h('p', {}, C.ghi_chu_anh)); // 26/12/2026: bỏ link plantnet.org (anh tưởng phải cài app khác); chỉ còn chữ nhỏ ghi nguồn
+    const nguonNhan = () => h('details', { class: 'cg-ngg nho' }, h('summary', {}, C.nguon_goc_nut || 'Nguồn gốc'), h('p', {}, C.tham_khao), h('p', {}, C.nguon_nhan), h('p', {}, C.ghi_chu_anh)); // 27/12/2026: gộp 4 dòng cuối thành 1 nút "Nguồn gốc" bấm mới mở, chữ giữ nguyên; // 26/12/2026: bỏ link plantnet.org (anh tưởng phải cài app khác); chỉ còn chữ nhỏ ghi nguồn
     const nguonDs = ds => (ds || []).length ? h('div', { class: 'cg-nguon nho' }, h('span', {}, C.nguon), ...ds.map(n => h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten || n.link))) : '';
     const khoi = (tieuDe, mang) => mang && mang.length ? h('div', {}, h('h3', {}, tieuDe), h('ul', {}, ...mang.map(x => h('li', {}, x)))) : '';
 
@@ -149,6 +150,12 @@ function cgMo(nd) {
           h('span', { class: 'cg-chip ' + (c.doc ? 'co' : 'khong') }, c.doc ? T.doc_co : T.doc_khong),
           h('h3', {}, C.da_duyet), h('p', { class: 'cg-cau' }, c.cau),
           c.aspca ? h('a', { class: 'cg-lk', href: c.aspca, target: '_blank', rel: 'noopener' }, T.aspca) : '', nguonDs(c.nguon)] };
+      }
+      if (k.nguon === 'rieng') { // 27/12/2026: bài chăm nằm ngay trong cay-gi.json (khớp theo chi), không đụng thư viện "Cây trong nhà"
+        if (!k.cau) return null;
+        return { ten: k.ten, kh: '', than: [
+          h('span', { class: 'cg-chip ' + (k.doc ? 'co' : 'khong') }, k.doc ? C.doc_co : C.doc_khong),
+          h('h3', {}, C.da_duyet), h('p', { class: 'cg-cau' }, k.cau), nguonDs(k.nguon_ds)] };
       }
       const c = nd && nd.cay ? nd.cay[k.ma] : null; if (!c) return null;
       const dt = c.doc_tinh, mt = (c.moi_truong && c.moi_truong.muc || []).slice(0, 3).map(m => m.tieu_de + ': ' + m.y);
