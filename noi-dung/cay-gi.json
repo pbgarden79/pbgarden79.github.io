@@ -46,6 +46,7 @@
     { "khoa_hoc": ["philodendron gloriosum"], "nguon": "cay", "ma": "philodendron-gloriosum" },
     { "khoa_hoc": ["philodendron mamei"], "nguon": "cay", "ma": "philodendron-mamei" },
     { "khoa_hoc": ["platycerium"], "nguon": "cay", "ma": "platycerium-tai-huou" },
+    { "khoa_hoc": ["philodendron melanochrysum"], "nguon": "cay", "ma": "philodendron-melano-orange-variegated", "ten": "Philodendron melanochrysum" },
     { "khoa_hoc": ["anthurium"], "nguon": "rieng", "ten": "Anthurium (hồng môn)", "doc": true,
       "cau": "Dạ cây thích chỗ sáng gián tiếp, nắng chiếu thẳng dễ cháy lá nên anh/chị tránh nắng trực tiếp giúp shop ạ. Đất khô khi chạm vào thì mới tưới, đất nên ẩm vừa và thoát nước tốt, tưới quá nhiều dễ thối rễ ạ. Cây thích chỗ ấm và ẩm, không khí quá khô thì mép lá dễ nâu ạ. Cây độc với chó mèo, anh/chị để xa thú cưng giúp shop ạ.",
       "nguon_ds": [ { "ten": "ĐH bang North Carolina (NC State Extension): Anthurium", "link": "https://plants.ces.ncsu.edu/plants/anthurium/" } ] }
