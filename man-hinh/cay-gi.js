@@ -158,11 +158,13 @@ function cgMo(nd) {
           h('h3', {}, C.da_duyet), h('p', { class: 'cg-cau' }, k.cau), nguonDs(k.nguon_ds)] };
       }
       const c = nd && nd.cay ? nd.cay[k.ma] : null; if (!c) return null;
-      const dt = c.doc_tinh, mt = (c.moi_truong && c.moi_truong.muc || []).slice(0, 3).map(m => m.tieu_de + ': ' + m.y);
-      return { ten: String(c.ten || '').replace(/^Philodendron /, ''), kh: '', than: [
+      // 27/12 (1227c): "môi trường sống phù hợp" đủ 4 mục đã duyệt (ánh sáng, nhiệt độ, độ ẩm, chỗ đặt) thay vì 3 mục đầu; thêm câu ghi chú nguồn nếu có
+      const DM = ['anh_sang', 'nhiet_do', 'do_am', 'cho_dat'], ms = (c.moi_truong && c.moi_truong.muc || []).filter(m => DM.includes(m.ma)).sort((a, b) => DM.indexOf(a.ma) - DM.indexOf(b.ma));
+      const dt = c.doc_tinh, mt = ms.map(m => m.tieu_de + ': ' + m.y), gcNguon = c.moi_truong && c.moi_truong.ghi_chu_nguon;
+      return { ten: k.ten || String(c.ten || '').replace(/^Philodendron /, ''), kh: '', than: [
         dt && dt.nhan ? h('span', { class: 'cg-chip ' + (dt.doc ? 'co' : 'khong') }, dt.nhan) : '',
         dt && dt.cau ? h('p', { class: 'cg-vang' }, dt.cau) : '',
-        khoi(C.moi_truong, mt), khoi(C.cham, c.cham), nguonDs(c.nguon)] };
+        khoi(C.moi_truong, mt), mt.length && gcNguon ? h('p', { class: 'nho' }, gcNguon) : '', khoi(C.cham, c.cham), nguonDs(c.nguon)] };
     };
 
     /** Kết quả cho 1 loài do Pl@ntNet trả. */
