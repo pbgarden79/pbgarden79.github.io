@@ -63,6 +63,7 @@ function gyKieu() {
     + 'body.co-tab .gy-nut{bottom:calc(68px + 14px + env(safe-area-inset-bottom))}'
     + 'body.gy-co-hoi .gy-nut{bottom:calc(92px + 52px + 12px + env(safe-area-inset-bottom))}body.gy-co-hoi.co-tab{padding-bottom:calc(168px + env(safe-area-inset-bottom))}'
     + '.gy-nut:active{transform:scale(.95)}.gy-nut.dung{animation:none}.gy-nut.an{visibility:hidden;animation:none;pointer-events:none}.gy-nut span{font-size:20px;line-height:1}'
+    + '.gy-chu{font-style:normal}.gy-nut.nho{width:48px;padding:0;gap:0;justify-content:center}.gy-nut.nho .gy-chu{display:none}'
     + '@keyframes gyChop{0%,100%{opacity:1}50%{opacity:.38}}'
     + '.gy-lop{position:fixed;inset:0;z-index:80;background:rgba(6,21,12,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}.gy-lop.mo{opacity:1}'
     + '.gy-tam{box-sizing:border-box;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;background:var(--pb-kem,#fbf8f1);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .25s}.gy-lop.mo .gy-tam{transform:none}'
@@ -147,16 +148,20 @@ function gyNhuong() {
     const n = document.querySelector('.gy-nut'), cgDs = [...document.querySelectorAll('.cg-nut-trang')]; // chỉ nút Đây là cây gì? (yêu cầu anh)
     if (!n) return;
     document.body.classList.toggle('gy-co-hoi', !!document.querySelector('.pa2-hoi:not(.trong)')); // 26/12: có nút Hỏi shop thì Góp ý nằm trên nó, chừa đáy cho thẻ cây
-    n.classList.remove('an');
+    n.classList.remove('an', 'nho');
+    // 27/12 (1227b): trang đầu (Cửa vườn) lần mở đầu — nút Góp ý đè dòng "Cây có vấn đề? Hỏi shop miễn phí" / "hoặc gõ mã": thu thành nút tròn ở góc phải (hết chồng); cuộn xuống thì trở lại như cũ
+    const chu = [...document.querySelectorAll('.tc-a-benh,.tc-a-go')], chong = m => { const r0 = n.getBoundingClientRect(); return chu.some(cg => { const b = cg.getBoundingClientRect(); return b.width > 0 && r0.left < b.right + m && r0.right > b.left - m && r0.top < b.bottom + m && r0.bottom > b.top - m; }); };
+    let vanChong = false;
+    if (chong(6)) { n.classList.add('nho'); vanChong = chong(0); } // thu tròn rồi mà vẫn chồng (máy rất cao) → tạm ẩn như nút Đây là cây gì?
     const a = n.getBoundingClientRect();
-    n.classList.toggle('an', cgDs.some(cg => { const b = cg.getBoundingClientRect(); return b.width > 0 && a.left < b.right + 8 && a.right > b.left - 8 && a.top < b.bottom + 8 && a.bottom > b.top - 8; }));
+    n.classList.toggle('an', vanChong || cgDs.some(cg => { const b = cg.getBoundingClientRect(); return b.width > 0 && a.left < b.right + 8 && a.right > b.left - 8 && a.top < b.bottom + 8 && a.bottom > b.top - 8; }));
   } catch (e) { /* bỏ qua */ }
 }
 
 function gyDung(C) {
   if (typeof h !== 'function' || document.querySelector('.gy-nut')) return;
   gyKieu();
-  const b = h('button', { class: 'gy-nut', type: 'button', 'aria-label': C.nut_nhan || C.nut, onclick: () => gyMoKhung(C) }, h('span', { 'aria-hidden': 'true' }, '💬'), C.nut);
+  const b = h('button', { class: 'gy-nut', type: 'button', 'aria-label': C.nut_nhan || C.nut, onclick: () => gyMoKhung(C) }, h('span', { 'aria-hidden': 'true' }, '💬'), h('em', { class: 'gy-chu' }, C.nut));
   document.body.append(b);
   let cho = 0;
   const lich = () => { if (!cho) cho = requestAnimationFrame(() => { cho = 0; gyNhuong(); }); };
