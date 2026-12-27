@@ -28,7 +28,10 @@
     "ghi_chu_anh": "Dạ ảnh được gửi sang Pl@ntNet (dịch vụ nhận diện cây miễn phí ở nước ngoài) chỉ để nhận ra cây. Theo Pl@ntNet, ảnh không được lưu lại; shop cũng không lưu ảnh này ạ.",
     "ten_anh": "Tên thường gọi (tiếng Anh)",
     "chua_co_thu_cung": "Dạ shop chưa rõ cây này có độc với chó mèo không, anh/chị để xa thú cưng giúp shop ạ.",
-    "nguon": "Nguồn: "
+    "nguon": "Nguồn: ",
+    "nguon_goc_nut": "Nguồn gốc",
+    "doc_co": "⚠️ Độc với chó mèo",
+    "doc_khong": "✅ Không độc với chó mèo"
   },
   "khop": [
     { "khoa_hoc": ["epipremnum aureum", "scindapsus aureus"], "nguon": "ctn", "ma": "trau-ba-vang" },
@@ -42,6 +45,9 @@
     { "khoa_hoc": ["monstera deliciosa"], "nguon": "ctn", "ma": "monstera-la-xe" },
     { "khoa_hoc": ["philodendron gloriosum"], "nguon": "cay", "ma": "philodendron-gloriosum" },
     { "khoa_hoc": ["philodendron mamei"], "nguon": "cay", "ma": "philodendron-mamei" },
-    { "khoa_hoc": ["platycerium"], "nguon": "cay", "ma": "platycerium-tai-huou" }
+    { "khoa_hoc": ["platycerium"], "nguon": "cay", "ma": "platycerium-tai-huou" },
+    { "khoa_hoc": ["anthurium"], "nguon": "rieng", "ten": "Anthurium (hồng môn)", "doc": true,
+      "cau": "Dạ cây thích chỗ sáng gián tiếp, nắng chiếu thẳng dễ cháy lá nên anh/chị tránh nắng trực tiếp giúp shop ạ. Đất khô khi chạm vào thì mới tưới, đất nên ẩm vừa và thoát nước tốt, tưới quá nhiều dễ thối rễ ạ. Cây thích chỗ ấm và ẩm, không khí quá khô thì mép lá dễ nâu ạ. Cây độc với chó mèo, anh/chị để xa thú cưng giúp shop ạ.",
+      "nguon_ds": [ { "ten": "ĐH bang North Carolina (NC State Extension): Anthurium", "link": "https://plants.ces.ncsu.edu/plants/anthurium/" } ] }
   ]
 }
