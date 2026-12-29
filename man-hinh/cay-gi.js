@@ -16,6 +16,21 @@ function cgThuVien() { // thư viện "Cây trong nhà" (có thể thiếu → c
   return _cgTv;
 }
 
+let _cgLoai = null;
+/** 29/12/2026 (1229d): bài riêng từng loài (gói nâng cao). KHÓA MỀM ở máy (anh chọn A): chỉ tải noi-dung/cay-gi-loai.json khi khách đã kích hoạt và còn hạn (cùng cách thu-vien.js hỏi han_su_dung); chưa kích hoạt/hết hạn/lỗi → null → hiện bài theo chi như cũ. */
+function cgLoai() {
+  if (typeof docPhien !== 'function' || typeof goiHam !== 'function' || typeof homNay !== 'function' || typeof layNoiDungMotFile !== 'function') return Promise.resolve(null);
+  if (!_cgLoai) _cgLoai = Promise.resolve().then(() => docPhien() ? goiHam('han_su_dung', {}, false) : null)
+    .then(r => (r && r.ok && r.data && r.data >= homNay()) ? layNoiDungMotFile('cay-gi-loai.json') : null)
+    .catch(() => null).then(x => { if (!x) _cgLoai = null; return x; });
+  return _cgLoai;
+}
+/** Tên khoa học → mục "loai" (khớp 2 từ đầu: chi + loài, bỏ giống/tác giả). */
+function cgLoaiKhop(LO, khoaHoc) {
+  const t = String(khoaHoc || '').toLowerCase().trim().replace(/\s+/g, ' ').split(' ').slice(0, 2).join(' ');
+  return ((LO && LO.loai) || []).find(x => (x.khoa_hoc || []).includes(t) && Array.isArray(x.net_rieng) && x.net_rieng.length) || null;
+}
+
 const CG_CANH = 1024, CG_CHAT = 0.8; // thu nhỏ cạnh dài 1024 px, JPEG → ~150–300 KB (hàm nhận tối đa 1,5 MB)
 const cgNgay = () => new Date().toISOString().slice(0, 10); // ngày UTC: khớp giờ làm mới hạn mức Pl@ntNet (00:00 UTC = 07:00 giờ VN) và SQL 48
 
@@ -137,7 +152,7 @@ function cgMo(nd) {
   const lienHe = () => (typeof nutLienHe === 'function' && nd && nd.lienHe) ? nutLienHe(nd.lienHe) : '';
   const loiMang = () => (nd && nd.loiNhan && nd.loiNhan.loi_mang) || '';
   than.replaceChildren(h('p', { class: 'nho' }, 'Đang tải…'));
-  Promise.all([cgChu(), cgThuVien()]).then(([j, tv]) => {
+  Promise.all([cgChu(), cgThuVien(), cgLoai()]).then(([j, tv, LO]) => {
     const C = j.chu || {}, GH = j.gioi_han || {}, CHAC = GH.diem_chac || 0.5, TOI_THIEU = GH.diem_toi_thieu || 0.2;
     const nguonNhan = () => h('details', { class: 'cg-ngg nho' }, h('summary', {}, C.nguon_goc_nut || 'Nguồn gốc'), h('p', {}, C.tham_khao), h('p', {}, C.nguon_nhan), h('p', {}, C.ghi_chu_anh)); // 27/12/2026: gộp 4 dòng cuối thành 1 nút "Nguồn gốc" bấm mới mở, chữ giữ nguyên; // 26/12/2026: bỏ link plantnet.org (anh tưởng phải cài app khác); chỉ còn chữ nhỏ ghi nguồn
     const nguonDs = ds => (ds || []).length ? h('div', { class: 'cg-nguon nho' }, h('span', {}, C.nguon), ...ds.map(n => h('a', { href: n.link, target: '_blank', rel: 'noopener' }, n.ten || n.link))) : '';
@@ -153,7 +168,7 @@ function cgMo(nd) {
     const chiTiet = (...phan) => { const p = phan.flat().filter(Boolean); return p.length ? h('details', { class: 'cg-ngg cg-ct' }, h('summary', {}, C.nut_chi_tiet), ...p) : ''; };
 
     /** Phần "cách chăm đã duyệt" cho 1 mục thư viện; trả null nếu thiếu dữ liệu. Trả { ten, kh, than } – than đã gọn + nút Xem chi tiết. */
-    const veThuVien = k => {
+    const veThuVien = (k, coRieng) => {
       if (k.nguon === 'ctn' || k.nguon === 'rieng') { // 'ctn' = thư viện "Cây trong nhà"; 'rieng' (27/12) = bài chăm nằm ngay trong cay-gi.json
         let c, T = C, ds, aspca = null, ten, kh = '';
         if (k.nguon === 'ctn') { c = tv && Array.isArray(tv.cay) ? tv.cay.find(x => x.ma === k.ma) : null; if (!c) return null; T = (tv && tv.chu) || {}; ds = c.nguon; aspca = c.aspca; ten = c.ten; kh = c.khoa_hoc; }
@@ -170,7 +185,7 @@ function cgMo(nd) {
       const dt = c.doc_tinh, gcNguon = c.moi_truong && c.moi_truong.ghi_chu_nguon, mt = ms.map(m => m.tieu_de + ': ' + m.y);
       // 29/12/2026 (1229b): k.chi = "bài theo chi" (Philodendron chung) – dùng lại đúng chữ đã duyệt của mục Melano (nguồn vốn nói về cả chi), ghi rõ là cách chăm chung của chi
       return { ten: k.ten || String(c.ten || '').replace(/^Philodendron /, ''), kh: '', than: [
-        k.chi ? h('p', { class: 'cg-cau' }, C.chi_chung) : '',
+        k.chi ? h('p', { class: 'cg-cau' }, coRieng && C.chi_chung_rieng ? C.chi_chung_rieng : C.chi_chung) : '',
         dt && dt.nhan ? bangDoc(dt.doc, dt.nhan, /trẻ nhỏ|tầm tay/.test(dt.cau || ''), dt.doc ? '' : (dt.cau || '')) : '',
         ms.length ? h('div', {}, h('h3', {}, C.moi_truong), h('ul', {}, ...ms.map(m => dongNgan(m.tieu_de, cauDau(m.y))))) : '',
         (c.cham || []).length ? h('div', {}, h('h3', {}, C.cham), h('ul', { class: 'cg-bieu' }, ...c.cham.map(x => h('li', {}, x)))) : '', // giữ đủ từng dòng cách chăm đã duyệt (kiem-dinh 28/12: cắt giữa câu làm mất ý tưới/ổ bào tử)
@@ -179,10 +194,11 @@ function cgMo(nd) {
 
     /** Kết quả cho 1 loài do Pl@ntNet trả. */
     const veKq = (cd, veLai) => {
-      const k = cgKhop(j, cd.khoa_hoc), tvm = k ? veThuVien(k) : null;
+      const k = cgKhop(j, cd.khoa_hoc), ln = k && LO ? cgLoaiKhop(LO, cd.khoa_hoc) : null, tvm = k ? veThuVien(k, !!ln) : null; // ln: bài riêng loài, chỉ có khi khách đã kích hoạt còn hạn
       const tenAnh = (cd.ten_thuong || [])[0] || '';
       const ds = [veLai ? h('button', { class: 'cg-lui', type: 'button', onclick: veLai }, '‹ ' + 'Xem lại danh sách') : ''];
-      if (tvm) ds.push(h('section', { class: 'cg-kq' }, h('h2', {}, k.chi ? cd.khoa_hoc : tvm.ten), h('div', { class: 'cg-kh' }, C.ten_khoa_hoc + ': ' + (tvm.kh || cd.khoa_hoc)), ...tvm.than, lienHe(), nguonNhan()));
+      const netRieng = ln ? h('div', {}, h('h3', {}, C.net_rieng), h('ul', { class: 'cg-bieu' }, ...ln.net_rieng.map(x => h('li', {}, x))), h('p', { class: 'nho' }, C.net_rieng_ghi), nguonDs(ln.nguon)) : '';
+      if (tvm) ds.push(h('section', { class: 'cg-kq' }, h('h2', {}, k.chi ? cd.khoa_hoc : tvm.ten), h('div', { class: 'cg-kh' }, C.ten_khoa_hoc + ': ' + (tvm.kh || cd.khoa_hoc)), ...tvm.than, netRieng, lienHe(), nguonNhan()));
       else ds.push(h('section', { class: 'cg-kq' }, h('h2', {}, cd.khoa_hoc), tenAnh ? h('div', { class: 'cg-kh' }, C.ten_anh + ': ' + tenAnh) : '', cd.ho ? h('div', { class: 'nho' }, C.ho + ': ' + cd.ho) : '',
         h('p', { class: 'cg-vang' }, C.chua_co_thu_cung) /* 29/12/2026: anh bảo bỏ câu "Dạ shop đang bổ sung cách chăm…" (C.chua_co) */, lienHe(), nguonNhan()));
       than.replaceChildren(...ds, h('button', { class: 'cg-nut phu', type: 'button', onclick: veDau }, '📷 ' + C.nut_chup_lai));
