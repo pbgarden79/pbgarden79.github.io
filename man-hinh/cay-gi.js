@@ -168,11 +168,13 @@ function cgMo(nd) {
       // 27/12 (1227c): "môi trường sống phù hợp" đủ 4 mục đã duyệt (ánh sáng, nhiệt độ, độ ẩm, chỗ đặt) thay vì 3 mục đầu; thêm câu ghi chú nguồn nếu có
       const DM = ['anh_sang', 'nhiet_do', 'do_am', 'cho_dat'], ms = (c.moi_truong && c.moi_truong.muc || []).filter(m => DM.includes(m.ma)).sort((a, b) => DM.indexOf(a.ma) - DM.indexOf(b.ma));
       const dt = c.doc_tinh, gcNguon = c.moi_truong && c.moi_truong.ghi_chu_nguon, mt = ms.map(m => m.tieu_de + ': ' + m.y);
+      // 29/12/2026 (1229b): k.chi = "bài theo chi" (Philodendron chung) – dùng lại đúng chữ đã duyệt của mục Melano (nguồn vốn nói về cả chi), ghi rõ là cách chăm chung của chi
       return { ten: k.ten || String(c.ten || '').replace(/^Philodendron /, ''), kh: '', than: [
+        k.chi ? h('p', { class: 'cg-cau' }, C.chi_chung) : '',
         dt && dt.nhan ? bangDoc(dt.doc, dt.nhan, /trẻ nhỏ|tầm tay/.test(dt.cau || ''), dt.doc ? '' : (dt.cau || '')) : '',
         ms.length ? h('div', {}, h('h3', {}, C.moi_truong), h('ul', {}, ...ms.map(m => dongNgan(m.tieu_de, cauDau(m.y))))) : '',
         (c.cham || []).length ? h('div', {}, h('h3', {}, C.cham), h('ul', { class: 'cg-bieu' }, ...c.cham.map(x => h('li', {}, x)))) : '', // giữ đủ từng dòng cách chăm đã duyệt (kiem-dinh 28/12: cắt giữa câu làm mất ý tưới/ổ bào tử)
-        chiTiet(dt && dt.cau ? h('p', { class: 'cg-vang' }, dt.cau) : '', khoi(C.moi_truong, mt), mt.length && gcNguon ? h('p', { class: 'nho' }, gcNguon) : '', khoi(C.cham, c.cham), nguonDs(c.nguon))] };
+        chiTiet(dt && dt.cau ? h('p', { class: 'cg-vang' }, dt.cau) : '', khoi(C.moi_truong, mt), mt.length && gcNguon && !k.chi ? h('p', { class: 'nho' }, gcNguon) : '', khoi(C.cham, c.cham), nguonDs(c.nguon))] };
     };
 
     /** Kết quả cho 1 loài do Pl@ntNet trả. */
@@ -180,7 +182,7 @@ function cgMo(nd) {
       const k = cgKhop(j, cd.khoa_hoc), tvm = k ? veThuVien(k) : null;
       const tenAnh = (cd.ten_thuong || [])[0] || '';
       const ds = [veLai ? h('button', { class: 'cg-lui', type: 'button', onclick: veLai }, '‹ ' + 'Xem lại danh sách') : ''];
-      if (tvm) ds.push(h('section', { class: 'cg-kq' }, h('h2', {}, tvm.ten), h('div', { class: 'cg-kh' }, C.ten_khoa_hoc + ': ' + (tvm.kh || cd.khoa_hoc)), ...tvm.than, lienHe(), nguonNhan()));
+      if (tvm) ds.push(h('section', { class: 'cg-kq' }, h('h2', {}, k.chi ? cd.khoa_hoc : tvm.ten), h('div', { class: 'cg-kh' }, C.ten_khoa_hoc + ': ' + (tvm.kh || cd.khoa_hoc)), ...tvm.than, lienHe(), nguonNhan()));
       else ds.push(h('section', { class: 'cg-kq' }, h('h2', {}, cd.khoa_hoc), tenAnh ? h('div', { class: 'cg-kh' }, C.ten_anh + ': ' + tenAnh) : '', cd.ho ? h('div', { class: 'nho' }, C.ho + ': ' + cd.ho) : '',
         h('p', { class: 'cg-vang' }, C.chua_co_thu_cung) /* 29/12/2026: anh bảo bỏ câu "Dạ shop đang bổ sung cách chăm…" (C.chua_co) */, lienHe(), nguonNhan()));
       than.replaceChildren(...ds, h('button', { class: 'cg-nut phu', type: 'button', onclick: veDau }, '📷 ' + C.nut_chup_lai));
