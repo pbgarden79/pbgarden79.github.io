@@ -4,7 +4,7 @@
 // khiXong(han, khoiPhuc): khoiPhuc = true khi máy chủ báo là khôi phục (lời chào khác).
 function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true → mở sẵn ở chế độ Khôi phục (trang chủ máy trống, 20/12/2026)
   const sdt = h('input', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel', placeholder: 'Số điện thoại đăng ký với shop', maxlength: '20' });
-  const maKH = h('input', { type: 'text', autocomplete: 'one-time-code', placeholder: 'Mã kích hoạt trên thẻ chăm', maxlength: '20' });
+  const maKH = h('input', { type: 'text', autocomplete: 'one-time-code', placeholder: 'Mã kích hoạt trong ô vàng', maxlength: '20' });
   const dongY = h('input', { type: 'checkbox' });
   const uuDai = h('input', { type: 'checkbox' });
   const bao = h('p', { class: 'bao', role: 'alert' });
@@ -44,7 +44,7 @@ function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true �
     tieuDe.textContent = khoiPhuc ? '🔁 Khôi phục trên máy này' : '🔓 Mở phần nâng cao – ' + chuMienPhi(nd);
     moTa.textContent = khoiPhuc
       ? (typeof ln.khoi_phuc_gon === 'string' && ln.khoi_phuc_gon.trim() ? ln.khoi_phuc_gon // 22/12/2026: bản rút gọn anh duyệt; thiếu khóa → câu cũ
-        : 'Dạ nếu anh/chị đã kích hoạt rồi mà đổi máy, đổi trình duyệt hoặc lâu ngày không mở nên trang hỏi lại, anh/chị nhập đúng số điện thoại và mã trên thẻ để mở lại ạ. Hạn dùng vẫn giữ nguyên.')
+        : 'Dạ nếu anh/chị đã kích hoạt rồi mà đổi máy, đổi trình duyệt hoặc lâu ngày không mở nên trang hỏi lại, anh/chị nhập đúng số điện thoại và mã kích hoạt trong ô vàng trên thẻ để mở lại ạ. Hạn dùng vẫn giữ nguyên.')
       : MO_TA;
     oDongY.style.display = oUuDai.style.display = khoiPhuc ? 'none' : ''; // đã đồng ý lúc kích hoạt lần đầu
     nut.textContent = chuNut();
@@ -54,7 +54,14 @@ function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true �
 
   nut.onclick = async () => {
     bao.textContent = '';
-    if (!maKH.value.trim()) { bao.textContent = 'Dạ anh/chị nhập mã kích hoạt in trên thẻ chăm giúp shop ạ.'; maKH.focus(); return; }
+    if (!maKH.value.trim()) { bao.textContent = 'Dạ anh/chị nhập mã kích hoạt trong ô vàng trên thẻ giúp shop ạ.'; maKH.focus(); return; }
+    // 29/12/2026 (anh chọn B): khách gõ số thẻ (C + 3 số) vào ô mã kích hoạt → nhắc ngay, không gọi máy chủ (không tính lần nhập sai)
+    const soThe = maKH.value.trim();
+    if (/^c\d{3}$/i.test(soThe)) {
+      bao.textContent = (typeof ln.nham_so_the === 'string' && ln.nham_so_the.trim() ? ln.nham_so_the
+        : 'Dạ {so} là số thẻ ạ. Anh/chị nhập giúp shop mã kích hoạt 8 ký tự trong ô vàng trên thẻ ạ.').replace('{so}', soThe.toUpperCase());
+      maKH.focus(); return;
+    }
     nut.disabled = true; nut.textContent = 'Đang kiểm tra…';
     const r = khoiPhuc
       ? await goiHam('khoi_phuc', { p_sdt: chuanSdt(sdt.value), p_ma: maKH.value.trim() }, true)
@@ -69,7 +76,7 @@ function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true �
   return h('section', { class: 'the mo-khoa' },
     tieuDe, moTa,
     h('label', {}, 'Số điện thoại', h('span', { class: 'nho' }, ' (0… hoặc +84… đều được)'), sdt),
-    h('label', {}, 'Mã kích hoạt', maKH),
+    h('label', {}, 'Mã kích hoạt', h('span', { class: 'nho' }, ' (8 ký tự trong ô vàng, không phải số thẻ C…)'), maKH),
     oDongY, oUuDai,
     bao, nut, h('p', { class: 'nho' }, doiChe));
 }

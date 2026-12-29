@@ -63,7 +63,7 @@ function tcNhapMa() {
   const o = h('input', { type: 'text', maxlength: '10', placeholder: 'Ví dụ: C001', autocapitalize: 'characters', autocomplete: 'off' });
   const di = () => { const v = o.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v) location.href = '/?c=' + v; else o.focus(); };
   o.onkeydown = e => { if (e.key === 'Enter') di(); };
-  tcTam(h('h3', {}, 'Nhập mã trên thẻ cây'), h('p', {}, 'Dạ mã in dưới mã QR, dạng C001 ạ.'), o, h('button', { class: 'nut', type: 'button', onclick: di }, 'Xem cách chăm'));
+  tcTam(h('h3', {}, 'Nhập số thẻ'), h('p', {}, 'Dạ số thẻ in ngay dưới mã QR, dạng C001 ạ.'), o, h('button', { class: 'nut', type: 'button', onclick: di }, 'Xem cách chăm'));
   setTimeout(() => o.focus(), 340);
 }
 
@@ -221,7 +221,7 @@ function veTrangChu(goc, nd) {
   const nut = h('button', { class: 'tc-a-nut', type: 'button', 'aria-label': 'Quét mã trên thẻ cây', onclick: tcQuet });
   nut.innerHTML = TC_QR + '<span class="tc-a-tia"></span>';
   const quet = h('div', { class: 'tc-a-quet' }, nut, h('b', {}, 'Quét mã trên thẻ cây'),
-    h('button', { class: 'tc-a-go', type: 'button', onclick: tcNhapMa }, 'hoặc gõ mã in trên thẻ'),
+    h('button', { class: 'tc-a-go', type: 'button', onclick: tcNhapMa }, 'hoặc gõ số thẻ'),
     // 22/12/2026 (anh chọn 21/12): dòng phụ dẫn tới màn "Cây có vấn đề?" cho máy chưa kích hoạt (man-hinh/van-de-nhanh.js); thiếu file thì không hiện
     typeof vdnMo === 'function' ? (typeof vdnKieu === 'function' && vdnKieu(), h('button', { class: 'tc-a-benh', type: 'button', onclick: () => vdnMo(nd) }, 'Cây có vấn đề? Hỏi shop miễn phí')) : '');
 
