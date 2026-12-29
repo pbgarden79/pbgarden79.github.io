@@ -31,7 +31,10 @@
     "nguon": "Nguồn: ",
     "nguon_goc_nut": "Nguồn gốc",
     "doc_co": "⚠️ Độc với chó mèo",
-    "doc_khong": "✅ Không độc với chó mèo"
+    "doc_khong": "✅ Không độc với chó mèo",
+    "doc_co_ngan": "⚠️ Độc với chó mèo – anh/chị để xa thú cưng giúp shop ạ.",
+    "doc_co_tre_ngan": "⚠️ Độc với chó mèo và trẻ nhỏ – anh/chị để xa thú cưng và tầm tay bé giúp shop ạ.",
+    "nut_chi_tiet": "Xem chi tiết"
   },
   "khop": [
     { "khoa_hoc": ["epipremnum aureum", "scindapsus aureus"], "nguon": "ctn", "ma": "trau-ba-vang" },
