@@ -69,8 +69,8 @@ function theNhapMa(nd, tieuDe) {
   const di = () => { const v = o.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v) location.href = '/?c=' + v; };
   o.onkeydown = e => { if (e.key === 'Enter') di(); };
   return h('section', { class: 'the' }, h('h2', {}, BTT(tieuDe || '🌿 Cây của bạn')),
-    h('p', {}, 'Quét mã QR trên thẻ chăm, hoặc nhập mã cây in trên thẻ:'),
-    h('label', {}, 'Mã cây', o), h('button', { class: 'nut', onclick: di }, 'Xem cách chăm'), tieuDe ? '' : nutLienHe(nd.lienHe));
+    h('p', {}, 'Quét mã QR trên thẻ chăm, hoặc nhập số thẻ in ngay dưới mã QR:'),
+    h('label', {}, 'Số thẻ', o), h('button', { class: 'nut', onclick: di }, 'Xem cách chăm'), tieuDe ? '' : nutLienHe(nd.lienHe));
 }
 
 async function khoiDong() {
@@ -264,7 +264,7 @@ function veTrangCu(goc, nd, ma, han) {
       : '⭐ Phần nâng cao – ' + chuMienPhi(nd)),
     // 22/12/2026 (gọn trang cây): câu đã duyệt "Nhắc lịch kiểm tra nước, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên." tách thành 3 dòng ngắn có biểu tượng (chữ giữ nguyên)
     h('ul', { class: 'mk-ds' }, ...[['🔔', 'Nhắc lịch kiểm tra nước'], ['📷', 'Gửi ảnh nhờ shop khám bệnh'], ['🎁', 'Ưu đãi thành viên']].map(([ic, ch]) => h('li', {}, h('span', { 'aria-hidden': 'true' }, ic), ch))),
-    h('button', { class: 'nut', onclick: hienKichHoat }, BTT('🔓 Kích hoạt bằng mã trên thẻ', 'nut'))));
+    h('button', { class: 'nut', onclick: hienKichHoat }, BTT('🔓 Nhập mã kích hoạt', 'nut'))));
   // 1214f (N3, anh duyệt 14/12/2026): máy CHƯA kích hoạt → dải hướng dẫn ngay màn đầu (dưới tên cây), nút mở luôn form kích hoạt
   if (!han && nd.loiNhan.huong_dan_lan_dau) {
     // BẢN 2 (22/12/2026): dải ngắn không ngụ ý có cây (khóa huong_dan_lan_dau_ngan trong loi-nhan.json); thiếu khóa → câu đã duyệt 14/12 như cũ
@@ -329,7 +329,7 @@ function gonTrangChua(goc, thanCb) {
     st.textContent = '.mk-ds{list-style:none;margin:6px 0 12px;padding:0;display:flex;flex-direction:column;gap:2px}.mk-ds li{display:flex;align-items:center;gap:10px;min-height:36px;font-size:16px;color:inherit}.mk-ds li span{flex:none;width:28px;text-align:center;font-size:20px}'
       + '.cb-khe .mo-khoa:not(:has(label)) > .mk-ds{padding:0 20px}' // 25/12: thẻ nâng cao nền tối, 3 biểu tượng không sát mép (cùng lề 20px với tiêu đề và nút)
       + '.cq-the p{font-size:16px}.cq-them{margin-top:6px;padding-top:6px;border-top:1px dashed #e3e8dc}.cq-them p{margin:0 0 6px}'
-      + '.cb-khe .mo-khoa>.nut{text-wrap:balance;line-height:1.3;padding-left:12px;padding-right:12px}' // nút "Kích hoạt bằng mã trên thẻ": không rớt lẻ chữ "thẻ" ở 360px
+      + '.cb-khe .mo-khoa>.nut{text-wrap:balance;line-height:1.3;padding-left:12px;padding-right:12px}' // nút "Nhập mã kích hoạt": không rớt lẻ chữ ở 360px
       + '.cq .cq-than{gap:2px}footer{line-height:1.7;padding-top:22px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}'; // chân trang: giữ chữ, thoáng hơn
     document.head.append(st);
   }
