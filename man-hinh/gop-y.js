@@ -142,10 +142,11 @@ async function gyGui(mat, noiDung) {
   } catch (e) { return 'loi'; }
 }
 
-/** Nút Góp ý KHÔNG che nút "Đây là cây gì?" (yêu cầu anh): khi 2 nút chồng nhau trên màn hình thì Góp ý tạm ẩn, hết chồng thì hiện lại. */
+/** Nút Góp ý KHÔNG che nút "Đây là cây gì?" (yêu cầu anh) và nút "Kích hoạt ngay" ở trang cây: khi chồng nhau trên màn hình thì Góp ý tạm ẩn, hết chồng thì hiện lại. */
 function gyNhuong() {
   try {
-    const n = document.querySelector('.gy-nut'), cgDs = [...document.querySelectorAll('.cg-nut-trang')]; // chỉ nút Đây là cây gì? (yêu cầu anh)
+    // 1229e: thêm nút "Kích hoạt ngay" (.hd-lan-dau .nut) — dải nhắc mở ngoài Zalo/Facebook đẩy nút này xuống đúng chỗ nút Góp ý
+    const n = document.querySelector('.gy-nut'), cgDs = [...document.querySelectorAll('.cg-nut-trang, .hd-lan-dau .nut')];
     if (!n) return;
     document.body.classList.toggle('gy-co-hoi', !!document.querySelector('.pa2-hoi:not(.trong)')); // 26/12: có nút Hỏi shop thì Góp ý nằm trên nó, chừa đáy cho thẻ cây
     n.classList.remove('an', 'nho');

@@ -2,7 +2,19 @@
 // 27/11: thêm chế độ "Khôi phục trên máy này" (hàm khoi_phuc, supabase/16_khoi_phuc_may.sql) cho khách đã kích hoạt
 // nhưng máy mất phiên (Safari xóa dữ liệu, đổi máy/trình duyệt). kich_hoat cũng tự khôi phục khi mã đã dùng + đúng SĐT.
 // khiXong(han, khoiPhuc): khoiPhuc = true khi máy chủ báo là khôi phục (lời chào khác).
-function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true → mở sẵn ở chế độ Khôi phục (trang chủ máy trống, 20/12/2026)
+/** 29/12/2026 (anh chọn "Làm cả hai"): câu tạm khóa có số phút còn lại (loi-nhan.json → tam_khoa_phut).
+ *  den = giờ hết khóa máy chủ trả về. Không đọc được → '' (dùng câu dự phòng tam_khoa). */
+function pbCauTamKhoa(ln, den) {
+  try {
+    const t = typeof den === 'string' ? Date.parse(den) : NaN;
+    if (!ln || typeof ln.tam_khoa_phut !== 'string' || !Number.isFinite(t)) return '';
+    const phut = Math.min(15, Math.max(1, Math.ceil((t - Date.now()) / 60000)));
+    const gio = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(t));
+    return ln.tam_khoa_phut.replace('{X}', String(phut)).replace('{gio}', gio);
+  } catch (e) { return ''; }
+}
+
+function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) {// khoiPhucTruoc = true → mở sẵn ở chế độ Khôi phục (trang chủ máy trống, 20/12/2026)
   const sdt = h('input', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel', placeholder: 'Số điện thoại đăng ký với shop', maxlength: '20' });
   const maKH = h('input', { type: 'text', autocomplete: 'one-time-code', placeholder: 'Mã kích hoạt trong ô vàng', maxlength: '20' });
   const dongY = h('input', { type: 'checkbox' });
@@ -35,7 +47,7 @@ function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true �
   const doiChe = h('button', { type: 'button', style: 'background:none;border:0;padding:4px 0;min-height:44px;font:inherit;color:var(--xanh-dam);text-decoration:underline;cursor:pointer;text-align:left' });
   let khoiPhuc = !!khoiPhucTruoc;
 
-  // 0 = +84 (26/11): "+84 888 200 077", "84888200077", "0084…" → "0888200077" trước khi gửi máy chủ
+  // 0 = +84 (26/11): "+84 9xx xxx xxx", "849xxxxxxxx", "0084…" → "09xxxxxxxx" trước khi gửi máy chủ (ví dụ dạng mẫu, không ghi số thật – an-ninh 29/12)
   const chuanSdt = v => { let s = String(v || '').replace(/[^0-9]/g, '').replace(/^00/, ''); if (/^84\d{9}$/.test(s)) s = '0' + s.slice(2); return s; };
   const chuNut = () => (khoiPhuc ? 'Khôi phục' : 'Mở phần nâng cao');
 
@@ -69,7 +81,7 @@ function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) { // khoiPhucTruoc = true �
     nut.disabled = false; nut.textContent = chuNut();
     const d = r.data || {};
     if (r.ok && d.ok) return khiXong(d.han, !!d.khoi_phuc);
-    bao.textContent = nd.loiNhan[d.loi] || (typeof chuShopLoi === 'function' && chuShopLoi(d.loi)) || nd.loiNhan.loi_mang;
+    bao.textContent = (d.loi === 'tam_khoa' && pbCauTamKhoa(nd.loiNhan, d.den)) || nd.loiNhan[d.loi] ||(typeof chuShopLoi === 'function' && chuShopLoi(d.loi)) || nd.loiNhan.loi_mang;
   };
 
   veChe();
