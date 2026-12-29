@@ -73,9 +73,50 @@ function theNhapMa(nd, tieuDe) {
     h('label', {}, 'Số thẻ', o), h('button', { class: 'nut', onclick: di }, 'Xem cách chăm'), tieuDe ? '' : nutLienHe(nd.lienHe));
 }
 
+// DẢI NHẮC "MỞ BẰNG SAFARI/CHROME" (29/12/2026, anh chọn "Làm cả hai"): trình duyệt trong Zalo/Facebook/Messenger/Instagram giữ phiên riêng.
+// Cách nhận diện theo cai-app.js + bao-loi.js. Chữ: loi-nhan.json → mo_trong_app (+ mo_trong_app_da_kh khi đã kích hoạt); thiếu khóa → không hiện.
+const PB_AN_DAI_KHOA = 'pb_an_dai_mo_ngoai';
+let _pbAnDai = false; // dự phòng khi trình duyệt chặn sessionStorage
+/** Tên app đang chứa trình duyệt; '' = Safari/Chrome thường (không hiện dải). */
+function pbTrongApp(ua) {
+  const u = String(ua || '');
+  if (/Zalo/i.test(u)) return 'Zalo';
+  if (/Instagram/i.test(u)) return 'Instagram';
+  if (/MessengerForiOS|FBAN\/Messenger|FB_IAB\/(Messenger|Orca)/i.test(u)) return 'Messenger';
+  if (/FBAN|FBAV|FB_IAB/i.test(u)) return 'Facebook';
+  if (/\bLine\//i.test(u)) return 'Line'; // cai-app.js cũng coi Line là trình duyệt trong app; nói đúng tên app (kiem-dinh 29/12)
+  return '';
+}
+/** Đặt dải ngay trước <main id="app"> để không mất khi trang vẽ lại. Gọi lại được (thay dải cũ). */
+function pbDaiMoNgoai(nd, daKichHoat) {
+  try {
+    const cu = document.getElementById('pb-mo-ngoai');
+    if (cu) cu.remove();
+    const app = pbTrongApp(navigator.userAgent), ln = (nd && nd.loiNhan) || {};
+    if (!app || _pbAnDai || typeof ln.mo_trong_app !== 'string' || !ln.mo_trong_app.trim()) return;
+    try { if (sessionStorage.getItem(PB_AN_DAI_KHOA) === '1') return; } catch (e) { /* bỏ qua */ }
+    if (!document.getElementById('kieu-mo-ngoai')) {
+      const st = document.createElement('style'); st.id = 'kieu-mo-ngoai';
+      st.textContent = '.pb-mo-ngoai{margin:8px;padding:10px 14px;background:#fdf0d8;border:1px solid #b26200;border-radius:12px;font-size:16px;line-height:1.45}.pb-mo-ngoai p{margin:0 0 6px}'
+        + '.pb-mo-ngoai button{display:block;margin-left:auto;min-height:44px;min-width:88px;padding:0 16px;font:inherit;font-weight:700;color:inherit;background:#fff;border:1px solid #b26200;border-radius:12px;cursor:pointer}';
+      document.head.append(st);
+    }
+    const hop = h('div', { class: 'pb-mo-ngoai', id: 'pb-mo-ngoai', role: 'note' },
+      h('p', {}, ln.mo_trong_app.replace('{app}', app)),
+      daKichHoat && typeof ln.mo_trong_app_da_kh === 'string' ? h('p', {}, ln.mo_trong_app_da_kh) : '',
+      h('button', { type: 'button', onclick: () => {
+        _pbAnDai = true;
+        try { sessionStorage.setItem(PB_AN_DAI_KHOA, '1'); } catch (e) { /* bỏ qua */ }
+        hop.remove();
+      } }, 'Để sau'));
+    document.getElementById('app').before(hop);
+  } catch (e) { /* dải nhắc hỏng thì bỏ qua, app chạy như cũ */ }
+}
+
 async function khoiDong() {
   const goc = document.getElementById('app');
   const nd = await napNoiDung();
+  pbDaiMoNgoai(nd, false); // đã kích hoạt thì veTrangTab() vẽ lại có thêm câu 2
   const ts = new URLSearchParams(location.search);
   try { ['pb_game', 'pb_game_truoc'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* bỏ qua */ } // hướng B (06/12/2026): xóa dữ liệu cây ảo cũ trên máy khách
   let ma =(ts.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -124,6 +165,7 @@ function loiChaoKichHoat(nd, han, khoiPhuc) {
 function veTrangTab(goc, nd, ma, han, loiChao) {
   const conHan = han >= homNay();
   const t = khungTab(goc).vung;
+  pbDaiMoNgoai(nd, true); // máy đã kích hoạt (kể cả vừa kích hoạt/khôi phục xong)
   if (loiChao) window.pbVuaKichHoat = Date.now(); // 1214f: mốc giờ, hom-nay.js chỉ tính trong 15 giây. Rà soát V1: vừa kích hoạt/khôi phục → hom-nay.js dời tấm hỏi tỉnh ~3,5 giây
   const daKichHoat = (hanMoi, khoiPhuc) => { layVuon(true); veTrangTab(goc, nd, ma, hanMoi, loiChaoKichHoat(nd, hanMoi, khoiPhuc)); };
   if (loiChao) t['hom-nay'].append(h('p', { class: 'bao xanh' }, loiChao));
