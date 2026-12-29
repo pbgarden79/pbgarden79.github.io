@@ -1,11 +1,11 @@
 {
-  "_ghi_chu": "BÀI RIÊNG TỪNG LOÀI (29/12/2026, gói nâng cao – khóa mềm ở máy, anh chọn A). Chỉ app đã kích hoạt còn hạn mới nạp file này. 'loai' = các mục NÉT RIÊNG của loài, CHỈ ghi khi có nguồn uy tín đọc được (diễn đạt lại, không chép nguyên văn); cách chăm chung của chi vẫn lấy từ bài theo chi đã duyệt. 'khoa_hoc' = chi + loài viết thường. CHỮ CHỜ ANH DUYỆT.",
+  "_ghi_chu": "BÀI RIÊNG TỪNG LOÀI (gói nâng cao, khóa mềm ở máy). Chỉ app đã kích hoạt còn hạn mới nạp file này. 'loai' = các mục NÉT RIÊNG của loài, chỉ ghi khi có nguồn uy tín đọc được (diễn đạt lại, không chép nguyên văn); cách chăm chung của chi lấy từ bài theo chi đã duyệt (cay-gi.json → khop). 'khoa_hoc' = chi + loài viết thường (kể cả tên cũ/đồng nghĩa nguồn ghi). 'ghi' (tùy chọn) = câu ghi chú riêng thay câu mặc định.",
   "loai": [
     {
       "khoa_hoc": ["philodendron billietiae"],
       "net_rieng": [
         "Cây thân leo; lá dày, bóng, hình mũi giáo, mép lượn sóng, cuống lá màu cam vàng.",
-        "Lá trưởng thành có thể dài tới khoảng 90 cm. Khi trồng, cây thường cao khoảng 1 m, ngoài tự nhiên lớn hơn nhiều.",
+        "Lá trưởng thành có thể dài tới khoảng 90 cm. Khi trồng, cây có thể cao tới khoảng 1 m, ngoài tự nhiên lớn hơn nhiều.",
         "Cây cần khoảng 5–10 năm để trưởng thành.",
         "Hợp chỗ bóng râm một phần, hướng đông, bắc hoặc tây.",
         "Cần giữ ấm trên khoảng 15°C quanh năm.",
@@ -14,6 +14,257 @@
       ],
       "nguon": [
         { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/522528/philodendron-billietiae/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["philodendron squamiferum"],
+      "net_rieng": [
+        "Cây leo, lớn nhanh, cao tới khoảng 2 m; lá xanh bóng xẻ thùy, cuống lá phủ lông trông như rêu xanh xù.",
+        "Cây có thể cao tới khoảng 1,5–2,5 m, rộng 0,5–1 m; khoảng 2–5 năm thì trưởng thành.",
+        "Hợp chỗ bóng râm một phần, chỗ nhiều sáng nhưng ánh sáng lọc hoặc gián tiếp.",
+        "RHS khuyên phun sương cho cây mỗi ngày; trời nồm, ẩm thấp (tháng 2–3) thì không phun lên lá ạ.",
+        "Mùa cây đang lớn bón phân lỏng cân đối mỗi tháng một lần; lúc khác tưới vừa phải.",
+        "Khoảng 2–3 năm thay chậu một lần.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da, mắt hoặc dị ứng, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/505569/philodendron-squamiferum/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["philodendron bipinnatifidum", "philodendron selloum", "thaumatophyllum bipinnatifidum", "thaumatophyllum selloum"],
+      "net_rieng": [
+        "Cây dạng bụi; lá dài tới khoảng 1 m, xẻ sâu thành các thùy hẹp, mép lượn sóng, màu xanh đậm.",
+        "Cây rất lớn: có thể cao và rộng tới khoảng 2,5–4 m; khoảng 10–20 năm mới trưởng thành.",
+        "Thỉnh thoảng ra mo hoa màu tím và kem, dài khoảng 30 cm.",
+        "Hợp chỗ bóng râm một phần, chỗ nhiều sáng nhưng ánh sáng lọc, che nắng nóng.",
+        "RHS khuyên phun sương cho cây mỗi ngày; trời nồm, ẩm thấp (tháng 2–3) thì không phun lên lá ạ.",
+        "Khi cây đang lớn: tưới vừa phải và bón phân lỏng cân đối mỗi tháng một lần; lúc khác tưới ít.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da, mắt hoặc dị ứng, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/12672/philodendron-bipinnatifidum/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["philodendron erubescens"],
+      "net_rieng": [
+        "Cây leo khỏe; lá xanh đậm bóng hình tam giác – trứng, dài tới khoảng 40 cm, mặt dưới màu đỏ tím.",
+        "Cây có thể cao tới khoảng 2,5–4 m, rộng 0,5–1 m; khoảng 5–10 năm mới trưởng thành.",
+        "Hợp chỗ bóng râm một phần, chỗ nhiều sáng nhưng ánh sáng lọc, che nắng nóng.",
+        "Cần giữ ấm trên khoảng 15°C quanh năm.",
+        "RHS khuyên phun sương cho cây mỗi ngày; trời nồm, ẩm thấp (tháng 2–3) thì không phun lên lá ạ.",
+        "Khi cây đang lớn: tưới vừa phải và bón phân lỏng cân đối mỗi tháng một lần; lúc khác tưới ít.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da, mắt hoặc dị ứng, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/69146/philodendron-erubescens/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["philodendron pedatum", "philodendron laciniatum", "philodendron polypodioides"],
+      "net_rieng": [
+        "Cây dây leo, mọc bám trên cây lớn trong rừng ẩm; cây non lá xanh trơn xẻ thùy, cây trưởng thành lá xẻ sâu và góc cạnh hơn.",
+        "Cây có thể cao tới khoảng 1,5–2,5 m, rộng 0,5–1 m; khoảng 5–10 năm để trưởng thành.",
+        "RHS nhận xét cây trồng trong nhà tốt và không đòi hỏi khắt khe.",
+        "Hợp chỗ bóng râm một phần, hướng đông, bắc hoặc tây; chỗ nhiều sáng nhưng ánh sáng khuếch tán.",
+        "Cần giữ ấm trên khoảng 15°C quanh năm.",
+        "Đất thoát nước tốt nhưng giữ được ẩm; khoảng 2–3 năm thay chậu một lần.",
+        "Mùa cây đang lớn bón phân lỏng mỗi tháng một lần; lúc cây chậm lớn thì tưới ít hơn và ngừng bón.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da, mắt hoặc dị ứng, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/55454/philodendron-pedatum/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["philodendron plowmanii"],
+      "net_rieng": [
+        "Cây thân bò lan, mọc trên đất trong rừng mưa Peru và Ecuador; lá hình tim hơi bóng, gân bên lõm xuống tạo vẻ như chần bông.",
+        "Lá non xanh có vệt bạc xám giữa các gân; lá trưởng thành xanh, có thể rất lớn, có khi rộng hơn 1 m.",
+        "Cây có thể cao và rộng tới khoảng 1–1,5 m; khoảng 5–10 năm để trưởng thành.",
+        "Cho leo cột rêu trong nhà thì cây có thể cao tới khoảng 2,5 m; để bò tự nhiên thì hợp chậu rộng, nông hơn chậu sâu.",
+        "Hợp chỗ bóng râm một phần, chỗ nhiều sáng nhưng ánh sáng khuếch tán.",
+        "Cần giữ ấm trên khoảng 15°C quanh năm.",
+        "Mùa cây đang lớn bón phân lỏng mỗi tháng một lần; lúc cây chậm lớn thì tưới ít hơn và ngừng bón; khoảng 2–3 năm thay chậu một lần.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da, mắt hoặc dị ứng, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/522444/philodendron-plowmanii/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["philodendron angustisectum"],
+      "net_rieng": [
+        "Cây leo có rễ khí, cao tới khoảng 5 m; lá xanh đậm bóng dài tới khoảng 60 cm, xẻ lông chim thành các thùy hẹp.",
+        "Cây rộng khoảng 0,5–1 m; khoảng 5–10 năm mới trưởng thành.",
+        "Thỉnh thoảng ra mo hoa xanh ánh hồng, dài khoảng 15 cm.",
+        "Hợp chỗ bóng râm một phần, chỗ nhiều sáng nhưng ánh sáng lọc, che nắng nóng.",
+        "Cần giữ ấm trên khoảng 15°C quanh năm.",
+        "RHS khuyên phun sương cho cây mỗi ngày; trời nồm, ẩm thấp (tháng 2–3) thì không phun lên lá ạ.",
+        "Khi cây đang lớn: tưới vừa phải và bón phân lỏng cân đối mỗi tháng một lần; lúc khác tưới ít.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da, mắt hoặc dị ứng, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://rhs.org.uk/plants/54678/i-philodendron-angustisectum-i/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["philodendron mexicanum"],
+      "net_rieng": [
+        "Cây dây leo từ Mexico, Colombia và Ecuador, mọc bám trên cây trong rừng ẩm; lá non hình mác xanh bóng, lá trưởng thành dài tới khoảng 60 cm, xẻ sâu, hình mũi tên thon dài.",
+        "Khi trồng cây có thể cao tới khoảng 2 m, rộng 0,5–1 m; khoảng 5–10 năm mới trưởng thành.",
+        "Hợp chỗ bóng râm một phần, hướng đông, bắc hoặc tây; chỗ nhiều sáng nhưng ánh sáng khuếch tán.",
+        "Cần giữ ấm trên khoảng 15°C quanh năm.",
+        "Đất thoát nước tốt nhưng giữ được ẩm; khoảng 2–3 năm thay chậu một lần.",
+        "Mùa cây đang lớn bón phân lỏng mỗi tháng một lần; lúc cây chậm lớn thì tưới ít hơn và ngừng bón.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da, mắt hoặc dị ứng, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/523054/philodendron-mexicanum/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["monstera deliciosa"],
+      "ghi": "Mục này theo nguồn riêng của loài, bổ sung cho phần cách chăm ở trên ạ.",
+      "net_rieng": [
+        "Cây bụi leo bằng rễ khí, có thể cao tới 5 m hoặc hơn; lá xanh đậm bóng hình tim, xẻ thùy và thường có lỗ, dài tới khoảng 90 cm.",
+        "Cây rộng khoảng 1,5–2,5 m; khoảng 10–20 năm mới trưởng thành; quê từ Mexico đến Panama.",
+        "Cây non thường chưa có lỗ trên lá, vài năm tuổi mới có; ánh sáng quá yếu thì lá ít lỗ hơn.",
+        "Giữ ấm khoảng 18–25°C quanh năm, tránh gió lạnh và nguồn nhiệt trực tiếp; không khí quá khô thì mép lá dễ nâu.",
+        "Cây leo nên cho bám cột đỡ có rêu giữ ẩm; leo lên thì lá thường to và nhiều lỗ hơn. Cây quá lớn có thể tỉa ngắn vào mùa xuân, thân mới mọc sau đó thường có lá nhỏ, ít lỗ hơn một thời gian.",
+        "Chậu nên đủ nặng vì cây lớn dễ nặng đầu và đổ.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da và mắt, nên đeo găng khi chạm vào cây.",
+        "Mo hoa trắng dài khoảng 30 cm, sau đó ra quả hình nón màu kem; trồng trong nhà rất ít khi ra quả, và quả chưa chín cũng độc nếu ăn."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/11192/swiss-cheese-plant/details" },
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – cách trồng Monstera", "link": "https://www.rhs.org.uk/plants/swiss-cheese-plants/how-to-grow-swiss-cheese-plants" }
+      ]
+    },
+    {
+      "khoa_hoc": ["monstera adansonii", "monstera pertusa"],
+      "net_rieng": [
+        "Cây leo (khi có giá đỡ) hoặc buông rủ dài tới khoảng 2 m; thân ra rễ khí, lá hình tim có lỗ hình bầu dục giữa các gân chính.",
+        "Nhỏ gọn hơn Monstera deliciosa và lớn chậm hơn một chút, hợp chỗ hẹp.",
+        "Cây có thể cao tới khoảng 1,5–2,5 m, rộng 0,5–1 m; khoảng 5–10 năm mới trưởng thành.",
+        "Hợp chỗ bóng râm một phần, ánh sáng gián tiếp nhưng sáng, độ ẩm không khí vừa đến cao.",
+        "Muốn cây leo thì cho bám cột đỡ có rêu; không thì để rủ, hợp chậu treo.",
+        "Mùa cây đang lớn bón phân lỏng cân đối mỗi tháng một lần; mùa cây chậm lớn tưới ít.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da và mắt, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/11191/monstera-adansonii/details" },
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – cách trồng Monstera", "link": "https://www.rhs.org.uk/plants/swiss-cheese-plants/how-to-grow-swiss-cheese-plants" }
+      ]
+    },
+    {
+      "khoa_hoc": ["monstera dubia"],
+      "net_rieng": [
+        "Ưa ánh sáng gián tiếp nhưng sáng, đặt gần cửa sổ có ánh sáng lọc; nắng thẳng làm cháy lá.",
+        "Ưa độ ẩm không khí cao, khoảng 60–80%; có thể dùng máy tạo ẩm, phun sương lên lá hoặc đặt chậu trên khay sỏi có nước; trời nồm, ẩm thấp (tháng 2–3) thì không phun lên lá ạ.",
+        "Giữ đất ẩm đều nhưng không úng nước: tưới khi vài cm trên mặt đất khô, không để đất khô hẳn.",
+        "Nhiệt độ khoảng 18–27°C; tránh gió lạnh và thay đổi nhiệt độ đột ngột.",
+        "Mùa cây đang lớn bón phân theo hướng dẫn trên bao bì; bớt bón khi cây chậm lớn.",
+        "Khoảng 1–2 năm thay chậu một lần, vào mùa xuân hoặc đầu hè, hoặc khi rễ chật chậu.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải và có thể gây kích ứng da, cả với người lẫn thú cưng."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – hồ sơ cây trồng nhà ưa ẩm", "link": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-humidity" }
+      ]
+    },
+    {
+      "khoa_hoc": ["anthurium andraeanum"],
+      "net_rieng": [
+        "Cây sống nhiều năm, thân bụi thấp, cao tới khoảng 60 cm; lá xanh đậm gốc hình mũi tên, dài tới khoảng 30 cm; mo hoa hình tim đỏ tươi, bông vàng nhạt, ra quanh năm.",
+        "Quê Colombia và Ecuador; khoảng 2–5 năm để trưởng thành.",
+        "Hợp ánh sáng gián tiếp nhưng sáng, chỗ bóng râm một phần, hướng đông hoặc tây.",
+        "Đất trồng có tính chua, ẩm nhưng thoát nước tốt; RHS gợi ý trộn đất chua không than bùn với sỏi nhỏ và vỏ thông phong lan.",
+        "Ưa độ ẩm không khí cao; đặt chậu trên khay sỏi hoặc cuội ẩm.",
+        "Mùa cây đang lớn bón phân lan mỗi 2 tuần một lần; vào mùa lạnh tưới ít và giữ trên 18°C.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da và mắt, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/1349/anthurium-andraeanum/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["anthurium scherzerianum"],
+      "net_rieng": [
+        "Cây sống nhiều năm mọc thành bụi thấp (cao và rộng khoảng 10–50 cm); lá xanh đậm dài hình mác; mo hoa đỏ tươi, bông đỏ cam, ra rải rác quanh năm.",
+        "Quê Costa Rica; khoảng 2–5 năm để trưởng thành.",
+        "Hợp ánh sáng gián tiếp nhưng sáng, chỗ bóng râm một phần, hướng đông hoặc tây.",
+        "Đất trồng có tính chua, ẩm nhưng thoát nước tốt; RHS gợi ý trộn đất chua không than bùn với sỏi nhỏ và vỏ thông phong lan.",
+        "Ưa độ ẩm không khí cao; đặt chậu trên khay sỏi hoặc cuội ẩm.",
+        "Mùa cây đang lớn bón phân lan mỗi 2 tuần một lần; vào mùa lạnh tưới ít và giữ trên 18°C.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da và mắt, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/1360/anthurium-scherzerianum/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["anthurium crystallinum"],
+      "net_rieng": [
+        "Cây phụ sinh mọc thành bụi; lá nhung xanh đậm hình bầu dục rộng, dài tới khoảng 45 cm, gân chính màu trắng.",
+        "Mo hoa hẹp màu xanh, bông vàng, ra rải rác quanh năm.",
+        "Quê từ Panama đến Colombia; khoảng 2–5 năm để trưởng thành.",
+        "Hợp ánh sáng gián tiếp nhưng sáng.",
+        "Đất trồng có tính chua, ẩm nhưng thoát nước tốt; RHS gợi ý trộn đất chua không than bùn với sỏi nhỏ và vỏ thông phong lan.",
+        "Ưa độ ẩm không khí cao; đặt chậu trên khay sỏi hoặc cuội ẩm.",
+        "Mùa cây đang lớn bón phân lan mỗi 2 tuần một lần; vào mùa lạnh tưới ít và giữ trên 18°C.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da và mắt, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/25099/anthurium-crystallinum/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["anthurium clarinervium"],
+      "net_rieng": [
+        "Cây phụ sinh mọc thành bụi cao tới khoảng 25–30 cm; lá nhung xanh đậm, gân màu xanh nhạt – trắng, cuống lá dài tới khoảng 15 cm.",
+        "Mo hoa bóng màu xanh nhạt, bông xanh ánh tím, bền, ra quanh năm.",
+        "Quê Mexico; khoảng 2–5 năm để trưởng thành.",
+        "Hợp ánh sáng gián tiếp nhưng sáng; có thể trồng bám như cây phụ sinh hoặc trồng chậu đất chua.",
+        "Đất trồng có tính chua, ẩm nhưng thoát nước tốt; RHS gợi ý trộn đất chua không than bùn với sỏi nhỏ và vỏ thông phong lan.",
+        "Ưa độ ẩm không khí cao; đặt chậu trên khay sỏi hoặc cuội ẩm.",
+        "Mùa cây đang lớn bón phân lan mỗi 2 tuần một lần; vào mùa lạnh tưới ít và giữ trên 18°C.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da và mắt, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/84264/anthurium-clarinervium/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["anthurium warocqueanum"],
+      "net_rieng": [
+        "Cây leo phụ sinh từ rừng mưa ẩm Colombia; lá treo thẳng đứng, hình tim thon, nhung xanh đậm với gân xanh nhạt nổi rõ.",
+        "Lá cây trưởng thành dài tới khoảng 1,2 m, rộng khoảng 37 cm; hoa không nổi bật, giá trị chính là lá.",
+        "Cây có thể cao tới khoảng 1–1,5 m, rộng 0,5–1 m; khoảng 5–10 năm mới trưởng thành.",
+        "Cần ấm, ánh sáng gián tiếp nhưng sáng và độ ẩm không khí cao; hợp đất trồng nhẹ, thoáng, thoát nước tốt như đất trồng lan.",
+        "Nên tưới nước mưa hoặc nước lọc (như lọc thẩm thấu ngược) ở nhiệt độ phòng, vì cây nhạy với hóa chất tích tụ từ nước máy cứng.",
+        "Để đất khô rồi mới tưới đẫm lại; không để chậu đứng trong nước lâu.",
+        "Mùa cây đang lớn bón phân lan.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da, mắt hoặc dị ứng, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://rhs.org.uk/plants/1361/i-anthurium-warocqueanum-i/details" }
+      ]
+    },
+    {
+      "khoa_hoc": ["anthurium veitchii"],
+      "net_rieng": [
+        "Cây phụ sinh dáng cột đứng, cao tới khoảng 2 m; lá dày, bóng, gân nổi sâu, xanh đậm, dai như da.",
+        "Cây rộng khoảng 0,5–1 m; khoảng 2–5 năm để trưởng thành.",
+        "Mùa hè có thể ra mo màu xanh nhạt, bông màu kem đến hồng nhạt.",
+        "Hợp ánh sáng gián tiếp nhưng sáng, chỗ bóng râm một phần, hướng đông hoặc tây.",
+        "Đất trồng có tính chua, ẩm nhưng thoát nước tốt; RHS gợi ý trộn đất chua không than bùn với sỏi nhỏ và vỏ thông phong lan.",
+        "Ưa độ ẩm không khí cao; đặt chậu trên khay sỏi hoặc cuội ẩm.",
+        "Mùa cây đang lớn bón phân lan mỗi 2 tuần một lần; vào mùa lạnh tưới ít và giữ trên 18°C.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da và mắt, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/26761/anthurium-veitchii/details" }
       ]
     }
   ]

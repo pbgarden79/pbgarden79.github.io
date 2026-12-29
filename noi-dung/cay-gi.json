@@ -36,8 +36,10 @@
     "doc_co_tre_ngan": "⚠️ Độc với chó mèo và trẻ nhỏ – anh/chị để xa thú cưng và tầm tay bé giúp shop ạ.",
     "chi_chung": "Dạ đây là cách chăm chung của các loài Philodendron, shop chưa có bài riêng cho loài này ạ.",
     "chi_chung_rieng": "Dạ phần cách chăm bên dưới là chung của các loài Philodendron; nét riêng của loài này shop ghi ở mục cuối ạ.",
+    "chi_chung_chi": "Dạ đây là cách chăm chung của các loài {chi}, shop chưa có bài riêng cho loài này ạ.",
+    "chi_chung_rieng_chi": "Dạ phần cách chăm bên dưới là chung của các loài {chi}; nét riêng của loài này shop ghi ở mục cuối ạ.",
     "net_rieng": "Nét riêng của loài này",
-    "net_rieng_ghi": "Mục này theo nguồn riêng của loài; phần cách chăm ở trên là chung của cả chi ạ.",
+    "net_rieng_ghi": "Mục này theo nguồn riêng của loài; phần cách chăm ở trên là chung của cả chi, chỗ nào khác nhau thì anh/chị theo mục này ạ.",
     "nut_chi_tiet": "Xem chi tiết"
   },
   "khop": [
@@ -54,7 +56,13 @@
     { "khoa_hoc": ["philodendron mamei"], "nguon": "cay", "ma": "philodendron-mamei" },
     { "khoa_hoc": ["platycerium"], "nguon": "cay", "ma": "platycerium-tai-huou" },
     { "khoa_hoc": ["philodendron melanochrysum"], "nguon": "cay", "ma": "philodendron-melano-orange-variegated", "ten": "Philodendron melanochrysum" },
-    { "khoa_hoc": ["philodendron"], "nguon": "cay", "ma": "philodendron-melano-orange-variegated", "chi": true },
+    { "khoa_hoc": ["philodendron", "thaumatophyllum bipinnatifidum", "thaumatophyllum selloum"], "ten_chi": "Philodendron", "nguon": "cay", "ma": "philodendron-melano-orange-variegated", "chi": true },
+    { "khoa_hoc": ["monstera"], "ten_chi": "Monstera", "nguon": "rieng", "ten": "Monstera", "chi": true, "doc": true,
+      "cau": "Dạ cây thích chỗ sáng nhưng gián tiếp, nắng hè chiếu thẳng dễ cháy lá nên anh/chị tránh giúp shop ạ. Cây ưa ấm khoảng 18–25°C và không khí ẩm; không khí quá khô hoặc để sát nguồn tỏa nhiệt thì mép lá dễ nâu ạ. Đợi đất gần khô rồi mới tưới thật đẫm, không để chậu đứng trong nước vì rễ dễ thối ạ. Cây leo nên anh/chị cho bám cột đỡ có rêu giữ ẩm, leo lên thì lá thường to và nhiều lỗ hơn ạ. Cây độc nếu ăn phải, anh/chị để xa trẻ nhỏ và thú cưng, đeo găng khi chạm vào cây giúp shop ạ.",
+      "nguon_ds": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS): cách trồng Monstera", "link": "https://www.rhs.org.uk/plants/swiss-cheese-plants/how-to-grow-swiss-cheese-plants" },
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS): hướng dẫn chi Monstera", "link": "https://www.rhs.org.uk/plants/swiss-cheese-plants" }
+      ] },
     { "khoa_hoc": ["anthurium"], "nguon": "rieng", "ten": "Anthurium (hồng môn)", "doc": true,
       "cau": "Dạ cây thích chỗ sáng gián tiếp, nắng chiếu thẳng dễ cháy lá nên anh/chị tránh nắng trực tiếp giúp shop ạ. Đất khô khi chạm vào thì mới tưới, đất nên ẩm vừa và thoát nước tốt, tưới quá nhiều dễ thối rễ ạ. Cây thích chỗ ấm và ẩm, không khí quá khô thì mép lá dễ nâu ạ. Cây độc với chó mèo, anh/chị để xa thú cưng giúp shop ạ.",
       "nguon_ds": [ { "ten": "ĐH bang North Carolina (NC State Extension): Anthurium", "link": "https://plants.ces.ncsu.edu/plants/anthurium/" } ] }
