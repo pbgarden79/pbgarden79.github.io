@@ -1,0 +1,20 @@
+{
+  "_ghi_chu": "BÀI RIÊNG TỪNG LOÀI (29/12/2026, gói nâng cao – khóa mềm ở máy, anh chọn A). Chỉ app đã kích hoạt còn hạn mới nạp file này. 'loai' = các mục NÉT RIÊNG của loài, CHỈ ghi khi có nguồn uy tín đọc được (diễn đạt lại, không chép nguyên văn); cách chăm chung của chi vẫn lấy từ bài theo chi đã duyệt. 'khoa_hoc' = chi + loài viết thường. CHỮ CHỜ ANH DUYỆT.",
+  "loai": [
+    {
+      "khoa_hoc": ["philodendron billietiae"],
+      "net_rieng": [
+        "Cây thân leo; lá dày, bóng, hình mũi giáo, mép lượn sóng, cuống lá màu cam vàng.",
+        "Lá trưởng thành có thể dài tới khoảng 90 cm. Khi trồng, cây thường cao khoảng 1 m, ngoài tự nhiên lớn hơn nhiều.",
+        "Cây cần khoảng 5–10 năm để trưởng thành.",
+        "Hợp chỗ bóng râm một phần, hướng đông, bắc hoặc tây.",
+        "Cần giữ ấm trên khoảng 15°C quanh năm.",
+        "Đất thoát nước tốt nhưng giữ được ẩm; khoảng 2–3 năm thay chậu một lần.",
+        "Với loài này, nguồn ghi: có hại nếu ăn phải, có thể gây kích ứng da, mắt hoặc dị ứng, nên đeo găng khi chạm vào cây."
+      ],
+      "nguon": [
+        { "ten": "Hội Làm vườn Hoàng gia Anh (RHS) – trang riêng của loài", "link": "https://www.rhs.org.uk/plants/522528/philodendron-billietiae/details" }
+      ]
+    }
+  ]
+}
