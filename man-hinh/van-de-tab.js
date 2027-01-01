@@ -188,6 +188,9 @@ function manHinhVanDeTab(nd, ma, conHan) {
       const rd = r.data || {};
       if (!r.ok || !rd.ok) { bao.className = 'bao'; bao.textContent = nd.loiNhan[rd.loi] || LOI[rd.loi] || nd.loiNhan.loi_mang; return; }
       vdtXemAnh(rd.id); // chạy ngầm, không chờ
+      // PB-63: giữ ảnh nhỏ của lần gửi này TRÊN MÁY để hiện lại cạnh câu trả lời (lỗi thì bỏ qua, không chặn việc gửi)
+      // Không chờ (kẻo nút Gửi mở lại trong lúc tạo ảnh nhỏ → bấm đúp gửi 2 lần); tạo xong thì vẽ lại danh sách 1 lần nữa
+      try { if (typeof vdtNhoLuu === 'function') vdtNhoLuu(rd.id, anh.map(a => a.blob)).then(() => napDs()).catch(() => {}); } catch (e) { /* không có ảnh nhỏ cũng không sao */ }
       resetForm();
       const gio = gioVN();
       bao.className = 'bao xanh'; bao.textContent = T.gui_da_gui + (gio < 8 || gio >= 21 ? ' ' + T.gui_ngoai_gio : '');
@@ -239,6 +242,12 @@ function manHinhVanDeTab(nd, ma, conHan) {
       return ds.map(x => {
         const xong = x.trang_thai === 'da_tra_loi';
         const o = h('div', { class: 'vdt-ga-o' }, h('p', { class: 'nho' }, (xong ? '✅ ' : '⏳ ') + x.gui_luc + ' · ' + (x.so_anh || 1) + ' ảnh' + (x.ghi_chu ? ' · ' + x.ghi_chu : '')));
+        // PB-63: ảnh nhỏ khách đã gửi ở lần này (chỉ có nếu gửi từ máy này sau khi có bản này) → biết shop trả lời cho ảnh nào
+        try {
+          const nho = typeof vdtNhoDoc === 'function' ? vdtNhoDoc()[String(x.id)] : null;
+          const hop = Array.isArray(nho) ? nho.filter(s => typeof s === 'string' && s.indexOf('data:image/jpeg') === 0).slice(0, 3) : [];
+          if (hop.length) o.append(h('div', { class: 'vdt-ga-nho' }, ...hop.map(s => h('img', { class: 'vdt-ga-nho1', alt: '', src: s }))));
+        } catch (e) { /* không có ảnh nhỏ thì hiện như cũ */ }
         if (!xong) { o.append(h('p', { class: 'nho' }, T.gui_cho_tra_loi)); return o; }
         // L7: khối "Shop nhận định" (khoiTraLoiAnh, chiTraLoi) đã có tiêu đề → không lặp nhãn trong ô
         const kh = khoiHopLe(x);
@@ -292,8 +301,47 @@ function vdtSoCham(n) {
     const cham = b && b.querySelector('[data-cham-ai]');
     if (!cham || !(n > 0)) return;
     cham.textContent = n > 9 ? '9+' : String(n);
-    cham.style.cssText = 'position:absolute;top:0;left:calc(50% + 8px);z-index:2;min-width:16px;height:16px;padding:0 3px;border-radius:999px;background:#d93025;border:2px solid #fff;box-sizing:content-box;pointer-events:none;color:#fff;font-size:11px;font-weight:800;line-height:16px;text-align:center';
+    cham.style.cssText = 'position:absolute;top:0;left:calc(50% + 8px);z-index:2;min-width:16px;height:16px;padding:0 3px;border-radius:999px;background:#C62828;border:2px solid #fff;box-sizing:content-box;pointer-events:none;color:#fff;font-size:11px;font-weight:800;line-height:16px;text-align:center';
   } catch (e) { /* không có số cũng không sao: chấm đỏ cũ vẫn hiện */ }
+}
+
+/** PB-63: ảnh nhỏ của các lần đã gửi, lưu TRÊN MÁY KHÁCH (localStorage `pb_hoi_anh_nho` = { "<id lần gửi>": [ảnh JPEG ~160px dạng data:…] }, giữ 12 lần gần nhất).
+ *  Không gửi đi đâu, không đọc lại từ máy chủ (kho ảnh chỉ cho khách ghi). Đổi máy / xóa dữ liệu trình duyệt thì mất ảnh nhỏ, câu trả lời vẫn còn. */
+const VDT_NHO_KHOA = 'pb_hoi_anh_nho', VDT_NHO_GIU = 12;
+function vdtNhoDoc() {
+  try { const o = JSON.parse(localStorage.getItem(VDT_NHO_KHOA) || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; }
+}
+function vdtNhoTao(blob) {
+  return new Promise(ok => {
+    try {
+      const url = URL.createObjectURL(blob), img = new Image();
+      img.onload = () => {
+        try {
+          const tl = Math.min(1, 160 / Math.max(img.naturalWidth, img.naturalHeight, 1));
+          const cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(img.naturalWidth * tl)); cv.height = Math.max(1, Math.round(img.naturalHeight * tl));
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          URL.revokeObjectURL(url);
+          ok(cv.toDataURL('image/jpeg', 0.6));
+        } catch (e) { URL.revokeObjectURL(url); ok(null); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); ok(null); };
+      img.src = url;
+    } catch (e) { ok(null); }
+  });
+}
+async function vdtNhoLuu(id, blobs) {
+  if (id === undefined || id === null || !Array.isArray(blobs) || !blobs.length) return;
+  const nho = (await Promise.all(blobs.slice(0, 3).map(vdtNhoTao))).filter(s => typeof s === 'string' && s.indexOf('data:image/jpeg') === 0);
+  if (!nho.length) return;
+  const o = vdtNhoDoc();
+  o[String(id)] = nho;
+  const ghi = giu => {
+    const khoa = Object.keys(o).sort((a, b) => Number(b) - Number(a)).slice(0, giu), m = {};
+    khoa.forEach(k => { m[k] = o[k]; });
+    localStorage.setItem(VDT_NHO_KHOA, JSON.stringify(m));
+  };
+  try { ghi(VDT_NHO_GIU); } catch (e) { try { ghi(3); } catch (e2) { /* máy hết chỗ lưu: bỏ qua */ } }
 }
 
 /** Thẻ "🩺 Dạ shop đã trả lời ảnh cây C003 ạ" ở ĐẦU tab Hôm nay + chấm đỏ ở nút tab "Cây có vấn đề?" (AI xem ảnh, 08/12/2026).
@@ -361,6 +409,7 @@ function vdtKieu() {
     + '.vdt-ga-tl{margin:4px 0 0;padding:6px 8px;background:var(--ok-nen);border-radius:10px}'
     + '.vdt-ga-khay{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.vdt-ga-o1{position:relative}'
     + '.vdt-ga-xem{width:96px;height:96px;border-radius:12px;display:block;object-fit:cover}'
+    + '.vdt-ga-nho{display:flex;gap:6px;margin:6px 0}.vdt-ga-nho1{width:64px;height:64px;border-radius:10px;display:block;object-fit:cover}'
     + '.vdt-ga-x{position:absolute;top:-6px;right:-6px;width:26px;height:26px;margin:0!important;padding:0;border:0;border-radius:50%;background:#333;color:#fff;font-size:13px;line-height:26px}'    + '.vdt-ga-ghichu{width:100%;border:1.5px solid var(--vien);border-radius:10px;padding:8px;font:inherit;margin:8px 0;box-sizing:border-box}'
     + '.vdt-ga button{margin:4px 8px 4px 0}.vdt-ga-rt{margin:2px 0 8px}'
     // V3: ô "Không rõ" chiếm cả hàng; L1: vùng chạm ≥ 44px cho "‹ Chọn dấu hiệu khác" và nút ✕ bỏ ảnh

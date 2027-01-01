@@ -1,7 +1,7 @@
 // TRANG CHỦ MỚI – hướng A "Cửa vườn" (anh Duy chọn + duyệt chữ 08/12/2026).
 // File này chỉ được dùng khi app.js có dòng:  if (typeof veTrangChu === 'function') return veTrangChu(goc, nd);
 // (nhánh !ma của veTrangCu). Chưa có dòng đó thì file nằm im, trang cũ giữ nguyên. Chữ: đúng bản đã duyệt, không thêm chữ mới.
-// Phụ thuộc có sẵn (thiếu thì bỏ phần đó, không lỗi): h(), gcMo (Góc cây), vpMo (Vườn cây), theThuVien (Thư viện), manHinhVuon, layThoiTiet (hom-nay.js).
+// Phụ thuộc có sẵn (thiếu thì bỏ phần đó, không lỗi): h(), tkThe + tkSanSang (tài khoản), gcMo (Góc cây), vpMo (Vườn cây), theThuVien (Thư viện), manHinhVuon, layThoiTiet (hom-nay.js).
 const TC_SCRIPT = (document.currentScript && document.currentScript.src) || '';
 const TC_V = (TC_SCRIPT.match(/\?v=([\w-]+)/) || [])[1];
 const tcLink = f => '/' + f + (TC_V ? '?v=' + TC_V : '');
@@ -269,6 +269,14 @@ function veTrangChu(goc, nd) {
   dai.addEventListener('scroll', xemCuoi, { passive: true });
   goc.append(h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Cây shop đang chăm'), goiVuot), dai,
     h('div', { class: 'tc-muc tc-hien' }, h('h3', {}, 'Tiện ích miễn phí')), luoi);
+  // PB-63 (anh duyệt 31/12/2026): thẻ "Tài khoản của tôi" ở cuối Cửa vườn (máy chưa có thẻ), không kèm nút "Cây nhà tôi". Kéo dữ liệu tài khoản về, rồi vẽ thẻ.
+  try {
+    if (typeof tkThe === 'function') {
+      if (typeof tkSanSang === 'function') tkSanSang();
+      const tk = tkThe(nd, true); tk.classList.add('tc-tk');
+      goc.append(tk);
+    }
+  } catch (e) { /* thẻ tài khoản hỏng thì bỏ qua, Cửa vườn chạy như cũ */ }
   tcHienDan(goc); tcChieuSau(goc); // 26/12/2026 (anh): đã bỏ ô thời tiết ở đầu trang (hàm tcThoiTiet + chip); nhiệt độ còn ở tab Hôm nay, chọn tỉnh còn ở Hôm nay + Thư viện
   if (typeof ctHoiLanDau === 'function') ctHoiLanDau(); // lần đầu mở app: hỏi tỉnh (1 lần, sau màn mở đầu)
 }

@@ -1,4 +1,4 @@
-// GAME "VƯỜN PB" – BƯỚC 4: màn "🌿 Vườn cây của tôi" + cây "Có ở shop" có VƯƠNG MIỆN (03/12/2026).
+// Màn "🌿 Cây nhà tôi" + cây "Có ở shop" có nhãn 🏷️ (03/12/2026).
 // • Cây nhà mình = loại cây các combo đã kích hoạt (tai_khoan_cua_toi) + cây khách tự thêm "đang có ở nhà" (localStorage 'pb_cay_nha',
 //   đồng bộ lên tài khoản qua tkDanhDau('cay_nha') ở ket-noi/tai-khoan.js).
 // • Cây shop bán (7 loại trong cay.json) mà khách chưa có → hình mờ + nhãn 🏷️. Bấm → cách chăm NGUYÊN VĂN cay.json + nguồn,
@@ -85,12 +85,13 @@ async function vpMo(nd, moCay) {
     const co = DS.filter(k => combo.includes(k) || nha.includes(k));
     const chua = DS.filter(k => !co.includes(k));
     const phan = [dau(), h('p', { class: 'nho' }, C.gioi_thieu)];
-    // 14/12/2026 (rà soát N1): tài khoản PIN đang TẠM ẨN theo hướng B → không hiện dòng mời "Tạo tài khoản". Bật lại: đổi false → true (sửa chữ tai-khoan.json trước, anh duyệt).
-    const moiTaoTaiKhoan = false;
-    if (moiTaoTaiKhoan && !tt.co && !tt.chu_shop && typeof tkMoForm === 'function') {
+    // PB-63 (anh duyệt 31/12/2026): mở lại dòng mời "Tạo tài khoản" cho máy CHƯA có thẻ. Máy đã kích hoạt (khung tab) hoặc chưa hỏi được máy chủ → không mời. Tắt: đổi true → false.
+    const moiTaoTaiKhoan = true;
+    const mayDaKichHoat = document.body.classList.contains('co-tab') || !!tt.da_kich_hoat;
+    if (moiTaoTaiKhoan && !tt.co && !tt.loi && !tt.chu_shop && !mayDaKichHoat && typeof tkMoForm === 'function') {
       const nutTao = h('button', { class: 'vp-link', type: 'button', onclick: () => { quayLai(); tkMoForm(nd, 'tao'); } }, 'Tạo tài khoản');
       tkChu().then(T => { nutTao.textContent = T.nut_tao; }).catch(() => {});
-      phan.push(h('div', { class: 'bao' }, C.luu_tren_may, ' ', nutTao));
+      phan.push(h('div', { class: 'bao xanh' }, C.luu_tren_may, ' ', nutTao)); // lời mời, không phải lỗi → chữ xanh (màu đỏ chỉ dành cho lỗi)
     }
     phan.push(h('h3', {}, C.nhom_co));
     phan.push(co.length ? h('div', { class: 'vp-luoi' }, co.map(k => the(k, true, combo.includes(k) ? C.nhan_combo : C.nhan_nha)))
@@ -180,6 +181,6 @@ html.vp-mo, html.vp-mo body { overflow: hidden; }
 .vp-nhan.shop { background: #fff4d6; color: #7a5600; }
 .vp-ve { margin: 4px 0 6px; }
 .vp-mua { display: grid; gap: 8px; }
-.vp-link { background: none; border: 0; font: inherit; font-weight: 700; color: var(--xanh-dam); text-decoration: underline; cursor: pointer; padding: 0; }
+.vp-link { background: none; border: 0; font: inherit; font-weight: 700; color: var(--xanh-dam); text-decoration: underline; cursor: pointer; padding: 0; min-height: 44px; }
 `));
 }
