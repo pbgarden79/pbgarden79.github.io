@@ -51,14 +51,14 @@ function _thanhChu() {
   };
   thanh.insertBefore(nutCay, thanh.children[1]);
   thanh.append(ds);
-  // "🔑 Đặt lại PIN" (Game Bước 4, 03/12/2026): khách quên PIN tài khoản Vườn Pb → máy chủ tạo PIN TẠM ngẫu nhiên (hiện 1 lần,
+  // "🔑 Đặt lại PIN" (03/12/2026, mở lại theo PB-63): khách quên PIN tài khoản → máy chủ tạo PIN TẠM ngẫu nhiên (hiện 1 lần,
   // hết hạn 24 giờ, đăng xuất mọi máy của khách đó); khách vào bằng PIN tạm thì bắt buộc đặt PIN mới (supabase/25, chu_dat_lai_pin).
-  if (!xem && false) { // TẠM ẨN (hướng B, anh duyệt H3 06/12/2026): tài khoản PIN chưa dùng; bật lại thì bỏ "&& false"
+  if (!xem) { // PB-63 (anh duyệt 31/12/2026): mở lại nút đặt lại PIN cho chủ shop
     const khungPin = h('div', { class: 'ds-cay-chu', hidden: '' });
     const nutPin = h('button', { type: 'button', 'aria-expanded': 'false' }, '🔑 Đặt lại PIN');
     const oSdt = h('input', { type: 'tel', inputmode: 'numeric', placeholder: 'SĐT khách', maxlength: '20', style: 'max-width:150px' });
     const kq = h('span', {});
-    const LOI = { khong_co: 'Số này chưa có tài khoản Vườn Pb.', da_kich_hoat: 'Số này đã kích hoạt combo → khách vào bằng mã kích hoạt trong ô vàng trên thẻ ("Khôi phục trên máy này").',
+    const LOI = { khong_co: 'Số này chưa có tài khoản.', da_kich_hoat: 'Số này đã kích hoạt combo → khách vào bằng mã kích hoạt trong ô vàng trên thẻ ("Khôi phục trên máy này").',
       sdt_sai: 'SĐT chưa đúng (10 số, bắt đầu bằng 0).', khong_quyen: 'Phiên chủ shop hết hạn – đăng nhập lại.' };
     const tao = h('button', { type: 'button' }, 'Tạo PIN tạm');
     tao.onclick = async () => {

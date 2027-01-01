@@ -1,11 +1,11 @@
-// TÀI KHOẢN VƯỜN PB cho người chưa mua (Game Bước 4, 03/12/2026; SQL supabase/25_tai_khoan_choi_thu.sql).
+// TÀI KHOẢN SỐ ĐIỆN THOẠI + PIN cho người chưa có thẻ (làm 03/12/2026, mở lại theo PB-63, anh duyệt 31/12/2026).
 // • Tạo tài khoản: SĐT + PIN 4 số khách tự đặt (dang_ky_pin) · vào lại: dang_nhap_pin · đổi PIN: doi_pin · quên PIN: Hỏi shop (anh đặt lại trong /chu).
 // • PIN không bao giờ lưu trên máy khách; máy chủ chỉ giữ bản băm. Không lưu tên khách.
-// • ĐỒNG BỘ TIẾN TRÌNH: máy vẫn là bản làm việc (localStorage pb_game, pb_goc, pb_mua, pb_cay_nha). Sau mỗi lần lưu, game gọi
-//   tkDanhDau(khoa) → 3 giây sau đẩy lên tài khoản (game_luu_ghi). Mở game: tkSanSang() kéo bản mới hơn về (game_luu_doc).
+// • ĐỒNG BỘ DỮ LIỆU: máy vẫn là bản làm việc (localStorage pb_goc, pb_mua, pb_cay_nha). Sau mỗi lần lưu, màn hình gọi
+//   tkDanhDau(khoa) → 3 giây sau đẩy lên tài khoản (game_luu_ghi). Mở Cửa vườn: tkSanSang() kéo bản mới hơn về (game_luu_doc).
 //   Vào bằng PIN trên máy khác: bản trên tài khoản THẮNG, bản cũ của máy giữ dự phòng ở pb_<khóa>_truoc.
 //   Dùng cho cả khách đã kích hoạt (anh duyệt câu 5). Mốc từng khóa ở 'pb_dong_bo' = { khoa: { luc, gui }, _co }.
-// Câu chữ: noi-dung/tai-khoan.json. Lời đồng ý: nd.dongY (nguyên văn dong-y.md).
+// Câu chữ: noi-dung/tai-khoan.json. Lời đồng ý riêng cho tài khoản: khóa dong_y_tk (anh duyệt nguyên văn 31/12/2026).
 
 const TK_KHOA = { goc: 'pb_goc', // hướng B (06/12/2026): bỏ khóa 'game' (cây ảo), ngừng đồng bộ
  mua: 'pb_mua', cay_nha: 'pb_cay_nha' };
@@ -28,12 +28,12 @@ function _tkGhiMay(k, v) {
     else localStorage.setItem(TK_KHOA[k], k === 'mua' ? String(v) : JSON.stringify(v));
   } catch (e) { /* bỏ qua */ }
 }
-/** Xóa tiến trình chơi trên máy này (thoát / xóa tài khoản). */
+/** Xóa dữ liệu tài khoản trên máy này (thoát / xóa tài khoản). */
 function _tkXoaMay() {
   try { Object.values(TK_KHOA).forEach(k => localStorage.removeItem(k)); localStorage.removeItem(TK_META); } catch (e) { /* bỏ qua */ }
 }
 
-/** Game gọi sau mỗi lần lưu trên máy (gmGhi, gcGhi, đổi mùa, cây ở nhà). */
+/** Màn hình gọi sau mỗi lần lưu trên máy (góc cây, đổi mùa, cây ở nhà). */
 function tkDanhDau(k) {
   if (!TK_KHOA[k]) return;
   const m = _tkMeta();
@@ -71,7 +71,19 @@ async function tkDay() {
   if (keo) await tkKeoVe(false);
 }
 
-/** Kéo tiến trình từ tài khoản về máy. mayChuThang = true (vừa vào bằng PIN): khóa nào tài khoản có thì lấy bản tài khoản.
+/** Còn khóa nào có dữ liệu trên máy mà chưa gửi lên tài khoản không (hỏi trước khi Thoát). */
+function _tkConChuaGui() {
+  const m = _tkMeta();
+  return Object.keys(TK_KHOA).some(k => m[k] && m[k].gui === false && (_tkDocMay(k) !== null || k === 'mua'));
+}
+/** Thoát: đẩy hết phần chưa lưu lên tài khoản TRƯỚC, xong mới được xóa trên máy. Trả true nếu đã lên đủ. */
+async function _tkDayHet() {
+  for (let i = 0; i < 25 && _tkDangDay; i++) await new Promise(ok => setTimeout(ok, 200)); // lượt đẩy đang chạy dở → chờ tối đa 5 giây
+  await tkDay();
+  return !_tkConChuaGui();
+}
+
+/** Kéo dữ liệu từ tài khoản về máy. mayChuThang = true (vừa vào bằng PIN): khóa nào tài khoản có thì lấy bản tài khoản.
  *  Không thì bản sửa sau thắng. Trả true nếu dữ liệu trên máy vừa đổi. */
 async function tkKeoVe(mayChuThang) {
   if (typeof docPhien !== 'function' || !docPhien()) return false;
@@ -110,7 +122,7 @@ function tkTrangThai(moi) {
   return _tkTT;
 }
 
-/** Mở game: hỏi tài khoản + kéo bản mới về, tối đa 4 giây (mất mạng vẫn chơi bằng bản trên máy). */
+/** Mở Cửa vườn: hỏi tài khoản + kéo bản mới về, tối đa 4 giây (mất mạng vẫn dùng bản trên máy). */
 function tkSanSang() {
   const lam = tkTrangThai(true).then(tt => (tt.co ? tkKeoVe(false) : false)).catch(() => false);
   return Promise.race([lam, new Promise(ok => setTimeout(() => ok(false), 4000))]);
@@ -153,8 +165,7 @@ async function tkMoForm(nd, che, batBuoc) {
       h('label', {}, C.nhan_sdt, h('span', { class: 'nho' }, ' (0… hoặc +84… đều được)'), sdt),
       h('label', {}, C.nhan_pin, pin1), h('label', {}, C.nhan_pin2, pin2),
       h('p', { class: 'nho' }, C.goi_y_pin),
-      h('label', { class: 'tich' }, dongY, h('span', {}, nd.dongY)), // lời đồng ý NGUYÊN VĂN dong-y.md (không sửa)
-      C.dong_y_them ? h('p', { class: 'nho' }, C.dong_y_them) : ''); // câu thêm, chỉ ở màn tạo tài khoản (anh duyệt 05/12/2026)
+      h('label', { class: 'tich' }, dongY, h('span', {}, C.dong_y_tk || nd.dongY))); // lời đồng ý RIÊNG cho tài khoản (PB-63 3A, anh duyệt nguyên văn 31/12/2026); thiếu khóa → lời đồng ý chung
     lam = async () => {
       const p = pin1.value.trim();
       if (!/^\d{4}$/.test(p)) return C.pin_dang_sai;
@@ -163,7 +174,7 @@ async function tkMoForm(nd, che, batBuoc) {
       if (!dongY.checked) return C.can_dong_y;
       const r = await goiHam('dang_ky_pin', { p_sdt: _tkChuanSdt(sdt.value), p_pin: p, p_dong_y: true }, true);
       if (!(r.ok && r.data && r.data.ok)) return _tkLoi(C, nd, r.data);
-      // tài khoản mới trống → đẩy TẤT CẢ tiến trình đang có trên máy lên
+      // tài khoản mới trống → đẩy TẤT CẢ dữ liệu đang có trên máy lên
       const m = _tkMeta(); m._co = true;
       Object.keys(TK_KHOA).forEach(k => { if (_tkDocMay(k) !== null) m[k] = { luc: (m[k] && m[k].luc) || Date.now(), gui: false }; });
       _tkGhiMeta(m);
@@ -221,8 +232,8 @@ async function tkMoForm(nd, che, batBuoc) {
   setTimeout(() => (che === 'doi' ? (batBuoc ? pin1 : pinCu) : sdt).focus(), 50);
 }
 
-/** Thẻ "🔐 Lưu tiến trình chơi" ở đầu màn game. */
-function tkThe(nd) {
+/** Thẻ "🔐 Tài khoản của tôi". boVuon = true (Cửa vườn): không kèm nút "Cây nhà tôi". Chưa hỏi được máy chủ → không hiện thẻ. */
+function tkThe(nd, boVuon) {
   tkKieu();
   const the = h('section', { class: 'the tk-the' });
   (async () => {
@@ -231,7 +242,8 @@ function tkThe(nd) {
     try { baoSau = sessionStorage.getItem('pb_tk_bao') || ''; sessionStorage.removeItem('pb_tk_bao'); } catch (e) { /* bỏ qua */ }
     const con = [h('h3', {}, BTT(C.tieu_de))];
     if (baoSau) con.push(h('p', { class: 'bao xanh' }, baoSau));
-    const nutVuon = typeof vpNut === 'function' ? vpNut(nd) : '';
+    if (tt.loi) return the.remove(); // chưa hỏi được máy chủ → không mời tạo tài khoản nhầm cho máy đã có tài khoản
+    const nutVuon = !boVuon && typeof vpNut === 'function' ? vpNut(nd) : '';
     if (tt.chu_shop) {
       con.push(h('p', { class: 'nho' }, C.chu_shop), nutVuon);
     } else if (!tt.co) {
@@ -247,11 +259,12 @@ function tkThe(nd) {
       if (!tt.da_kich_hoat) {
         phu.append(h('button', { type: 'button', onclick: async () => {
           if (!confirm(C.hoi_thoat)) return;
+          if (!(await _tkDayHet())) return alert((nd.loiNhan || {}).loi_mang || ''); // phần chưa lưu chưa lên được → chưa thoát, dữ liệu trên máy giữ nguyên
           const r = await goiHam('thoat_may_nay', {}, false).catch(() => null);
           if (!(r && r.ok && r.data && r.data.ok)) return alert(_tkLoi(C, nd, r && r.data));
           _tkXoaMay(); _tkTaiLai();
         } }, C.nut_thoat));
-        // Quyền riêng tư: lời đồng ý + xóa hẳn tài khoản chơi thử (khách đã mua dùng nút ở tab Thêm như cũ)
+        // Quyền riêng tư: lời đồng ý + xóa hẳn tài khoản chưa có thẻ (khách đã có thẻ dùng nút ở tab Thêm như cũ)
         const baoXoa = h('p', { class: 'bao' });
         const nutXoa = h('button', { class: 'nut phu', type: 'button' }, C.xoa_nut);
         nutXoa.onclick = async () => {
@@ -261,11 +274,12 @@ function tkThe(nd) {
           if (r && r.ok && r.data && r.data.ok) { _tkXoaMay(); _tkBaoSau(C.xoa_xong_choi_thu); return _tkTaiLai(); }
           nutXoa.disabled = false; baoXoa.textContent = _tkLoi(C, nd, r && r.data);
         };
-        con.push(phu, h('details', { class: 'gon' }, h('summary', {}, C.quyen_rieng_tu), h('p', { class: 'nho' }, nd.dongY), nutXoa, baoXoa));
+        con.push(phu, h('details', { class: 'gon' }, h('summary', {}, C.quyen_rieng_tu), h('p', { class: 'nho' }, C.dong_y_tk || nd.dongY), nutXoa, baoXoa));
       } else con.push(phu);
       if (tt.phai_doi_pin) tkMoForm(nd, 'doi', true); // vừa vào bằng PIN tạm → bắt đặt PIN mới
     }
     the.replaceChildren(...con.filter(Boolean));
+    if (baoSau) { try { the.scrollIntoView({ block: 'center' }); } catch (e) { /* bỏ qua */ } } // thẻ nằm cuối Cửa vườn → vừa tạo / vào / thoát xong thì cuộn tới câu báo
   })().catch(() => the.remove());
   return the;
 }
@@ -278,10 +292,13 @@ function tkKieu() {
 .tk-dang { font-weight: 700; color: var(--xanh-dam); margin: 4px 0; }
 .tk-hai-nut { display: grid; gap: 8px; margin-top: 8px; }
 .tk-phu { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 2px; }
-.tk-phu button { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--xanh-dam); text-decoration: underline; cursor: pointer; }
+.tk-phu button { background: none; border: 0; padding: 4px 0; min-height: 44px; font: inherit; color: var(--xanh-dam); text-decoration: underline; cursor: pointer; }
 .tk-lop { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; overflow-y: auto; }
 .tk-hop { width: 100%; max-width: 480px; margin: 0; border-radius: 18px 18px 0 0; padding-bottom: 28px; max-height: 92vh; overflow-y: auto; }
 @media (min-width: 560px) { .tk-lop { align-items: center; } .tk-hop { border-radius: 18px; } }
-.tk-hop input[type=password] { letter-spacing: 8px; font-size: 20px; }
+.tk-hop input[type=password] { display: block; width: 100%; box-sizing: border-box; min-height: 48px; margin-top: 4px; padding: 11px 12px; letter-spacing: 8px; font-size: 20px; font-family: inherit;
+  border: 1.5px solid #d9dfd0; border-radius: var(--bo-vua, 10px); background: var(--pb-mat, #fff); } /* ô PIN cùng kiểu ô số điện thoại (giao-dien.css), cao ≥ 44px */
+.tk-hop input[type=password]:focus { outline: none; border-color: var(--pb-la); box-shadow: 0 0 0 4px rgba(79, 168, 46, .18); }
+.tk-the details.gon > summary { padding: 12px 0; } /* dòng bấm cao ≥ 44px */
 `));
 }
