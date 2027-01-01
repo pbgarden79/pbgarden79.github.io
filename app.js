@@ -253,6 +253,7 @@ function theXoaDuLieu(nd) {
     const r = await goiHam('xoa_du_lieu_cua_toi', {}, false);
     if (r.ok && r.data && r.data.ok) {
       if (typeof _tkXoaMay === 'function') _tkXoaMay(); // xóa luôn góc cây / cây ở nhà đã lưu trên máy, kẻo lần sau tự đẩy lại lên
+      try { localStorage.removeItem('pb_hoi_anh_nho'); } catch (e) { /* bỏ qua */ } // PB-63: xóa luôn ảnh nhỏ của các lần đã gửi shop (chỉ nằm trên máy)
       bao.textContent = nd.loiNhan.xoa_xong;
       nut.remove();
       setTimeout(() => location.reload(), 1800);

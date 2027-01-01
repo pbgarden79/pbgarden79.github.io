@@ -19,7 +19,7 @@ function chamDoTab(id, bat) {
     cham = document.createElement('span');
     cham.setAttribute('data-cham-ai', '1');
     cham.setAttribute('aria-hidden', 'true');
-    cham.style.cssText = 'position:absolute;top:2px;left:calc(50% + 14px);z-index:2;width:10px;height:10px;border-radius:50%;background:#d93025;border:2px solid #fff;box-sizing:content-box;pointer-events:none';
+    cham.style.cssText = 'position:absolute;top:2px;left:calc(50% + 14px);z-index:2;width:10px;height:10px;border-radius:50%;background:#C62828;border:2px solid #fff;box-sizing:content-box;pointer-events:none';
     b.append(cham);
   } else if (!bat && cham) cham.remove();
   const ten = (TAB_DS.find(t => t.id === id) || {}).ten || '';
