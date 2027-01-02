@@ -194,6 +194,7 @@ async function tkMoForm(nd, che, batBuoc) {
       if (!(r.ok && r.data && r.data.ok)) return _tkLoi(C, nd, r.data);
       const m = _tkMeta(); m._co = true; _tkGhiMeta(m);
       await tkKeoVe(true); // tài khoản thắng; bản cũ trên máy giữ ở pb_<khóa>_truoc
+      if (r.data.phai_doi_pin) { dong(); tkMoForm(nd, 'doi', true); return ''; } // PB-63 A: vừa vào bằng PIN tạm → đặt PIN mới NGAY (tài khoản đã mở nâng cao tải lại sẽ vào khung 4 tab, không còn thẻ tài khoản để nhắc)
       _tkBaoSau(C.vao_xong);
       return true;
     };
@@ -254,6 +255,7 @@ function tkThe(nd, boVuon) {
     } else {
       con.push(h('p', { class: 'tk-dang' }, tkThay(C.da_vao, { cuoi: tt.cuoi })),
         h('p', { class: 'nho' }, tt.da_kich_hoat ? C.da_kich_hoat : C.moi_kich_hoat), nutVuon);
+      if (!tt.da_kich_hoat && C.nc_ten && !(tt.cay || []).length) con.push(tkMaNangCao(nd, C)); // PB-63 A (02/01/2027): ô "Mã nâng cao" cho tài khoản chưa có thẻ
       const phu = h('div', { class: 'tk-phu' });
       if (tt.co_pin) phu.append(h('button', { type: 'button', onclick: () => tkMoForm(nd, 'doi') }, C.nut_doi_pin));
       if (!tt.da_kich_hoat) {
@@ -284,6 +286,49 @@ function tkThe(nd, boVuon) {
   return the;
 }
 
+/** PB-63 A (anh duyệt 02/01/2027): ô "Mã nâng cao" trong thẻ tài khoản. Nhập mã shop gửi + chọn 1 loại cây muốn xem thử + tích đồng ý
+ *  → máy chủ (nhap_ma_nang_cao, supabase/51) mở phần nâng cao đến hết đợt dùng thử. Sai 5 lần: máy chủ khóa 15 phút theo máy. */
+function tkMaNangCao(nd, C) {
+  const ma = h('input', { type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '12', class: 'tk-nc-ma', 'aria-label': C.nc_ten });
+  const cay = h('select', { class: 'tk-nc-cay', 'aria-label': C.nc_chon_cay }, h('option', { value: '' }, '—'));
+  Object.keys(nd.cay || {}).filter(k => nd.cay[k] && nd.cay[k].ten).sort((a, b) => nd.cay[a].ten.localeCompare(nd.cay[b].ten, 'vi'))
+    .forEach(k => cay.append(h('option', { value: k }, nd.cay[k].ten.replace(/\s*\([^)]*\)\s*$/, '')))); // bỏ phần trong ngoặc cuối tên để không bị cắt chữ ở màn 375
+  const dongY = h('input', { type: 'checkbox' });
+  const bao = h('p', { class: 'bao', role: 'alert' });
+  const nut = h('button', { class: 'nut', type: 'submit' }, C.nc_nut);
+  const form = h('form', { class: 'tk-nc' },
+    h('h4', {}, C.nc_ten), h('p', { class: 'nho' }, C.nc_goi_y), ma,
+    h('label', {}, C.nc_chon_cay, cay),
+    h('label', { class: 'tich' }, dongY, h('span', {}, C.nc_dong_y)),
+    bao, nut);
+  form.onsubmit = async e => {
+    e.preventDefault();
+    bao.className = 'bao'; bao.textContent = '';
+    const v = ma.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    if (v.length !== 8) { bao.textContent = C.sai_ma_nc; return; }
+    if (!cay.value) { bao.textContent = C.nc_chon_cay; return; }
+    if (!dongY.checked) { bao.textContent = C.nc_can_dong_y || C.nc_dong_y; return; }
+    nut.disabled = true;
+    let r = null;
+    try { r = await goiHam('nhap_ma_nang_cao', { p_ma: v, p_loai_cay: cay.value, p_dong_y: true }, false); } catch (x) { r = null; }
+    const d = r && r.data;
+    if (r && r.ok && d && d.ok) {
+      bao.className = 'bao xanh'; bao.textContent = C.nc_xong;
+      try { bao.scrollIntoView({ block: 'center' }); } catch (x) { /* bỏ qua */ }
+      setTimeout(_tkTaiLai, 2500); // tải lại → app hỏi hạn dùng → vào khung 4 tab
+      return;
+    }
+    nut.disabled = false;
+    const loi = d && d.loi;
+    if (loi === 'tam_khoa') {
+      const phut = Math.max(1, Math.ceil((Date.parse(d.den) - Date.now()) / 60000)) || 15;
+      bao.textContent = tkThay(C.nc_tam_khoa, { phut });
+    } else if (loi === 'da_mo') _tkTaiLai(); // tài khoản đã mở nâng cao ở máy khác → tải lại để vào khung 4 tab
+    else bao.textContent = (loi && C[loi]) || (loi === 'het_dot' && C.sai_ma_nc) || (nd.loiNhan || {})[loi] || (nd.loiNhan || {}).loi_mang || '';
+  };
+  return form;
+}
+
 let _tkKieu = false;
 function tkKieu() {
   if (_tkKieu) return; _tkKieu = true;
@@ -300,5 +345,15 @@ function tkKieu() {
   border: 1.5px solid #d9dfd0; border-radius: var(--bo-vua, 10px); background: var(--pb-mat, #fff); } /* ô PIN cùng kiểu ô số điện thoại (giao-dien.css), cao ≥ 44px */
 .tk-hop input[type=password]:focus { outline: none; border-color: var(--pb-la); box-shadow: 0 0 0 4px rgba(79, 168, 46, .18); }
 .tk-the details.gon > summary { padding: 12px 0; } /* dòng bấm cao ≥ 44px */
+.tk-nc { margin: 12px 0 4px; padding-top: 12px; border-top: 1px solid #d9dfd0; display: grid; gap: 8px; }
+.tk-nc h4 { margin: 0; font-size: 16px; color: var(--xanh-dam); }
+.tk-nc p { margin: 0; }
+.tk-nc-ma, .tk-nc-cay { display: block; width: 100%; box-sizing: border-box; min-height: 48px; margin-top: 4px; padding: 11px 12px; font-size: 18px; font-family: inherit;
+  border: 1.5px solid #d9dfd0; border-radius: var(--bo-vua, 10px); background: var(--pb-mat, #fff); } /* cùng kiểu ô PIN ở trên */
+.tk-nc-ma { letter-spacing: 3px; text-transform: uppercase; }
+.tk-nc-cay { font-size: 16px; text-overflow: ellipsis; }
+.tk-nc .bao:empty { display: none; }
+.tk-nc .tich { margin: 0; }
+.tk-nc-ma:focus, .tk-nc-cay:focus { outline: none; border-color: var(--pb-la); box-shadow: 0 0 0 4px rgba(79, 168, 46, .18); }
 `));
 }
