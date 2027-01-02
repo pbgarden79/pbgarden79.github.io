@@ -243,7 +243,7 @@ function theTienDo(nd, chu, ds, tatCa) {
     const thanh = h('div', { class: 'hn-thanh ' + s.mau, role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(phan) }, h('i', {}));
     thanh.firstChild.style.width = phan + '%';
     the.append(h('div', { class: 'hn-td' },
-      h('div', { class: 'hn-td-dau' }, hnAnh(cay), h('b', {}, (tatCa ? c.ma + ' · ' : '') + hnThay(s.veNha === 0 && td.dong_moi ? td.dong_moi : td.dong, { n: s.veNha })), // ngày đầu: "mới về nhà hôm nay" (lỗi 9)
+      h('div', { class: 'hn-td-dau' }, hnAnh(cay), h('b', {}, (tatCa ? c.ma + ' · ' : '') + (/^C7\d{3}$/.test(c.ma) ? cay.ten : hnThay(s.veNha === 0 && td.dong_moi ? td.dong_moi : td.dong, { n: s.veNha }))), // PB-63 A: thẻ thử (C7xxx) chỉ hiện tên cây, không nói "về nhà" // ngày đầu: "mới về nhà hôm nay" (lỗi 9)
         hnNhan(chu, s)),
       thanh,
       // 07/12/2026: bỏ dòng "Lần kiểm tra nước tới: {n} ngày nữa" (đã có chip "{n} ngày nữa" ở trên)

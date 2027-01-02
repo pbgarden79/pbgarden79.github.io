@@ -185,12 +185,12 @@ function manHinhVuonLuoi(nd, ma, conHan) {
       h('div', { class: 'ht-ph' }, ((cay.ten.match(/\(([^)]*)\)\s*$/) || [])[1] ? (cay.ten.match(/\(([^)]*)\)\s*$/) || [])[1] + ' · ' : '') + c.ma),
       h('p', { class: 'vl-ma' },
         h('span', { class: 'nhan-tt ' + s.mau }, h('span', { class: 'cham-sk ' + s.mau }), ' ', C['tt_' + s.mau])),
-      h('p', { class: 'nho' }, hnThay(s.veNha === 0 && C.ve_nha_moi ? C.ve_nha_moi : C.ve_nha, { n: s.veNha, ngay: ngayVN(c.kich_hoat) }))); // ngày đầu (lỗi 9)
+      /^C7\d{3}$/.test(c.ma) ? '' : h('p', { class: 'nho' }, hnThay(s.veNha === 0 && C.ve_nha_moi ? C.ve_nha_moi : C.ve_nha, { n: s.veNha, ngay: ngayVN(c.kich_hoat) }))); // ngày đầu (lỗi 9). PB-63 A: thẻ thử (C7xxx, người dùng thử chưa chắc có cây) không hiện dòng "về nhà"
 
     // Ô đếm ngày: chỉ những mục có dữ liệu thật (nước = nhật ký chăm; ảnh = nhật ký ảnh trên máy)
     const oAnh = h('div', { class: 'vl-o', hidden: '' }, h('b', {}, '0'), h('span', {}, C.o_anh));
     const hang = h('div', { class: 'vl-hang-o' }, oDemNgay(hn, s),
-      h('div', { class: 'vl-o' }, h('b', { 'data-dem': String(s.veNha) }, String(s.veNha)), h('span', {}, C.o_ve_nha)),
+      /^C7\d{3}$/.test(c.ma) ? '' : h('div', { class: 'vl-o' }, h('b', { 'data-dem': String(s.veNha) }, String(s.veNha)), h('span', {}, C.o_ve_nha)),
       h('div', { class: 'vl-o' }, h('b', { 'data-dem': String(t.ds.length) }, String(t.ds.length)), h('span', {}, C.o_lan)), oAnh);
     if (conHan && typeof nkaDanhSach === 'function')
       nkaDanhSach(c.ma).then(a => { if (a.length) { oAnh.firstChild.textContent = String(a.length); oAnh.hidden = false; } }).catch(() => {});
