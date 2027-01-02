@@ -248,13 +248,25 @@ function theXoaDuLieu(nd) {
   const bao = h('p', { class: 'bao' });
   const nut = h('button', { class: 'nut phu', type: 'button' }, nd.loiNhan.xoa_nut);
   nut.onclick = async () => {
-    if (!confirm(nd.loiNhan.xoa_canh_bao)) return;
+    // PB-63 (0102b): tài khoản chưa có thẻ thật (gồm tài khoản thử đã nhập mã nâng cao) bấm xóa là mất hẳn tài khoản
+    // → dùng câu cảnh báo / câu xong anh đã duyệt 31/12 trong noi-dung/tai-khoan.json. Không hỏi được máy chủ thì chưa xóa.
+    let thu = null;
+    if (typeof tkTrangThai === 'function' && typeof tkChu === 'function') {
+      nut.disabled = true;
+      const tt = await tkTrangThai(true).catch(() => ({ loi: true }));
+      if (tt && tt.co && !tt.da_kich_hoat) thu = await tkChu().catch(() => null);
+      nut.disabled = false;
+      if (!tt || tt.loi || (tt.co && !tt.da_kich_hoat && !(thu && thu.xoa_canh_bao_choi_thu))) {
+        bao.className = 'bao'; bao.textContent = nd.loiNhan.loi_mang; return;
+      }
+    }
+    if (!confirm(thu ? thu.xoa_canh_bao_choi_thu : nd.loiNhan.xoa_canh_bao)) return;
     nut.disabled = true; bao.className = 'bao xanh'; bao.textContent = nd.loiNhan.xoa_dang_xoa;
     const r = await goiHam('xoa_du_lieu_cua_toi', {}, false);
     if (r.ok && r.data && r.data.ok) {
       if (typeof _tkXoaMay === 'function') _tkXoaMay(); // xóa luôn góc cây / cây ở nhà đã lưu trên máy, kẻo lần sau tự đẩy lại lên
       try { localStorage.removeItem('pb_hoi_anh_nho'); } catch (e) { /* bỏ qua */ } // PB-63: xóa luôn ảnh nhỏ của các lần đã gửi shop (chỉ nằm trên máy)
-      bao.textContent = nd.loiNhan.xoa_xong;
+      bao.textContent = (thu && thu.xoa_xong_choi_thu) || nd.loiNhan.xoa_xong;
       nut.remove();
       setTimeout(() => location.reload(), 1800);
     } else {
