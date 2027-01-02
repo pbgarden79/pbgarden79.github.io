@@ -90,7 +90,7 @@
         "Cắt lá bị đốm",
         "Nhẹ tay khi dời chậu cho lá khỏi dập",
         "Giữ lá khô, thoáng gió",
-        "Làm 1–2 tuần không đỡ → xem “Khi nào cần thuốc?”"
+        "Làm 1–2 tuần không đỡ → nhắn shop"
       ]
     },
     {
@@ -549,74 +549,32 @@
         ]
       },
       {
-        "van_de": "Đốm lá vi khuẩn, thán thư",
+        "van_de": "Thán thư, đốm lá do nấm",
         "hoat_chat": [
           {
-            "ten": "Mancozeb",
-            "stt": "627",
-            "trang": "226"
+            "ten": "Bacillus amyloliquefaciens",
+            "stt": "131",
+            "trang": "161"
           }
         ],
-        "nguon": [
-          {
-            "ngan": "UF/IFAS",
-            "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
-            "link": "https://edis.ifas.ufl.edu/publication/PP286"
-          }
-        ],
-        "cach_dung": "Phun theo nhãn",
-        "an_toan": [
-          {
-            "ten": "Mancozeb",
-            "cau": "Dạ thuốc này có thể gây dị ứng da ở một số người nên anh/chị đeo găng, khẩu trang khi pha, để xa trẻ nhỏ và vật nuôi, rửa tay sạch sau khi làm ạ."
-          }
-        ]
-      },
-      {
-        "van_de": "Đốm lá do nấm",
-        "hoat_chat": [
-          {
-            "ten": "Chlorothalonil",
-            "stt": "187",
-            "trang": "168"
-          }
-        ],
+        "chu_thich": "(vi khuẩn có ích)",
         "nguon": [
           {
             "ngan": "Clemson",
             "ten": "ĐH Clemson (HGIC 2251): Houseplant Diseases & Disorders",
             "link": "https://hgic.clemson.edu/factsheet/houseplant-diseases-disorders/"
+          },
+          {
+            "ngan": "UConn",
+            "ten": "ĐH Connecticut (UConn): Biological Fungicides",
+            "link": "https://ipm.cahnr.uconn.edu/biological-fungicides/"
           }
         ],
-        "cach_dung": "Phun theo nhãn",
+        "cach_dung": "Phun theo nhãn, thử 1 lá trước; chủ yếu để phòng và làm chậm lan, lá đã đốm không lành lại. Bệnh vẫn lan thì nhắn shop",
         "an_toan": [
           {
-            "ten": "Chlorothalonil",
-            "cau": "Dạ thuốc này có thể làm kích ứng mắt, da và rất độc với cá nên anh/chị đeo găng, kính khi pha, không phun gần hồ cá và không đổ ra cống ạ."
-          }
-        ]
-      },
-      {
-        "van_de": "Đốm lá Myrothecium",
-        "hoat_chat": [
-          {
-            "ten": "Fludioxonil",
-            "stt": "436",
-            "trang": "199"
-          }
-        ],
-        "nguon": [
-          {
-            "ngan": "UF/IFAS",
-            "ten": "ĐH Florida (UF/IFAS): PP286 – Dieffenbachia Diseases (họ Ráy)",
-            "link": "https://edis.ifas.ufl.edu/publication/PP286"
-          }
-        ],
-        "cach_dung": "Phun theo nhãn",
-        "an_toan": [
-          {
-            "ten": "Fludioxonil",
-            "cau": "Dạ thuốc này rất độc với sinh vật dưới nước nên anh/chị không phun gần hồ cá và không đổ ra cống ạ. Anh/chị đeo găng khi pha, để xa trẻ nhỏ và vật nuôi ạ."
+            "ten": "Bacillus amyloliquefaciens",
+            "cau": "Dạ khi pha và phun anh/chị đeo găng, khẩu trang, tránh hít bụi thuốc và tránh để dính mắt ạ. Anh/chị để xa trẻ nhỏ và vật nuôi, rửa tay sạch sau khi làm ạ."
           }
         ]
       },
@@ -637,11 +595,6 @@
             "ten": "Phosphorous acid",
             "stt": "706",
             "trang": "241"
-          },
-          {
-            "ten": "Dimethomorph",
-            "stt": "367",
-            "trang": "190"
           }
         ],
         "nguon": [
@@ -664,10 +617,6 @@
           {
             "ten": "Phosphorous acid",
             "cau": "Dạ khi xử lý anh/chị đeo găng tay, để xa trẻ nhỏ và vật nuôi, rửa tay sạch sau khi làm ạ."
-          },
-          {
-            "ten": "Dimethomorph",
-            "cau": "Dạ thuốc này độc với sinh vật dưới nước nên anh/chị không phun gần hồ cá và không đổ ra cống ạ. Anh/chị đeo găng khi pha, để xa trẻ nhỏ và vật nuôi ạ."
           }
         ]
       }
