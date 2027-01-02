@@ -28,7 +28,7 @@
   "cay_moi_tieu_de": "🌱 Cây mới về nhà",
   "cay_moi_phu": "Dạ anh/chị nhập mã kích hoạt trong ô vàng trên thẻ để thêm cây này vào vườn ạ.",
   "cay_moi_nut": "Kích hoạt ngay",
-  "huong_dan_lan_dau": "👋 Dạ đây là cách chăm cây của anh/chị. Anh/chị nhập mã kích hoạt trong ô vàng trên thẻ để shop nhắc lịch kiểm tra nước và xem ảnh cây giúp, {mien_phi} ạ.",
+  "huong_dan_lan_dau": "👋 Dạ đây là cách chăm cây của anh/chị. Anh/chị nhập mã kích hoạt trong ô vàng trên thẻ để thêm lịch nhắc kiểm tra nước vào điện thoại và gửi ảnh nhờ shop xem, {mien_phi} ạ.",
   "_ghi_chu_1222e": "Anh duyệt 22/12/2026 (\"Duyệt cả hai, cho tải ngay\"): dong_y_gon = bản RÚT GỌN 5 mục hiện khi bấm Xem đầy đủ ở màn Kích hoạt (nguồn: BAO_CAO_TUAN_PHIEN/dong-y-rut-gon-2212.md); toàn văn dong-y.md giữ nguyên chữ, mở bằng dong_y_chi_tiet. khoi_phuc_gon = mô tả chế độ Khôi phục rút gọn. Thiếu khóa thì app quay về toàn văn / câu cũ.",
   "dong_y_gon": [
     {
@@ -54,7 +54,7 @@
   ],
   "dong_y_chi_tiet": "Chi tiết ›",
   "khoi_phuc_gon": "Dạ nếu đã kích hoạt mà đổi máy hoặc trang hỏi lại, anh/chị nhập đúng số điện thoại và mã kích hoạt trong ô vàng, hạn dùng giữ nguyên ạ.",
-  "huong_dan_lan_dau_ngan": "Dạ anh/chị nhập mã kích hoạt (ô vàng trên thẻ) để shop nhắc lịch kiểm tra nước, {mien_phi} ạ.",
+  "huong_dan_lan_dau_ngan": "Dạ anh/chị nhập mã kích hoạt (ô vàng trên thẻ) để thêm lịch nhắc kiểm tra nước vào điện thoại, {mien_phi} ạ.",
   "nut_kich_hoat_ngay": "🔓 Kích hoạt ngay",
   "het_han_dai": "Dạ phần nâng cao đã hết hạn ạ. Anh/chị xem cách tiếp tục ›"
 }

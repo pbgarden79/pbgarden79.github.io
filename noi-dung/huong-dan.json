@@ -3,9 +3,9 @@
   "cau_chu": {
     "tieu_de": "📚 Thư viện hướng dẫn",
     "gioi_thieu": "Dạ mấy bài ngắn giúp cây khỏe hơn ạ. Bấm vào tên bài để xem.",
-    "khoa": "🔒 Dạ bài này nằm trong phần nâng cao ạ. Anh/chị nhập mã kích hoạt trong ô vàng trên thẻ (miễn phí đến hết 24/01/2027) hoặc gia hạn gói là đọc được ngay ạ.",
+    "khoa": "🔒 Dạ bài này nằm trong phần nâng cao ạ. Anh/chị nhập mã kích hoạt trong ô vàng trên thẻ (miễn phí đến hết 24/01/2027) là đọc được ngay ạ.",
     "nhom_khoa": "Phần nâng cao",
-    "cach_mo": "Dạ {so} bài dưới đây nằm trong phần nâng cao ạ. Anh/chị nhập mã kích hoạt trong ô vàng trên thẻ (miễn phí đến hết 24/01/2027) hoặc gia hạn gói là đọc được ngay ạ.",
+    "cach_mo": "Dạ {so} bài dưới đây nằm trong phần nâng cao ạ. Anh/chị nhập mã kích hoạt trong ô vàng trên thẻ (miễn phí đến hết 24/01/2027) là đọc được ngay ạ.",
     "mua_nhan": "Bài theo mùa cho",
     "dang_mua": "Đang vào mùa",
     "da_xem": "Đã xem",
@@ -632,6 +632,7 @@
         },
         {
           "tieu_de": "Lưu ý an toàn",
+          "canh_bao": true,
           "y": [
             "Dạ **hầu hết cây họ Ráy** (Philodendron, Monstera, Trầu bà, Lan ý, Kim tiền, Môn…), cùng Bàng Singapore, Chân chim, Thu hải đường, có **tinh thể canxi oxalat**: nhai phải sẽ rát, sưng miệng; nhựa có thể làm ngứa da ạ.",
             "Dạ Phát tài (Dracaena) có chất saponin, chó mèo ăn phải có thể nôn ạ.",

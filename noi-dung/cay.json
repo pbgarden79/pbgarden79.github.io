@@ -22,7 +22,7 @@
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
       { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
-    "anh": { "link": "https://pbgarden79.github.io/anh/cay/philodendron-ring-of-fire.jpg", "tac_gia": "Yercaud-elango", "giay_phep": "CC BY 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Philodendron_Ring_Of_Fire-1-NRI_Layout-bengaluru-India.jpg" },
+    "anh": { "link": "https://pbgarden79.github.io/anh/cay/philodendron-ring-of-fire.webp", "tac_gia": "Yercaud-elango", "giay_phep": "CC BY 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Philodendron_Ring_Of_Fire-1-NRI_Layout-bengaluru-India.jpg" },
     "moi_truong": {
       "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
       "muc": [
@@ -101,7 +101,7 @@
       { "ten": "ĐH bang Iowa (ISU Extension)", "link": "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home" },
       { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
-    "anh": { "link": "https://pbgarden79.github.io/anh/cay/philodendron-white-knight.jpg", "tac_gia": "Yercaud-elango", "giay_phep": "CC BY 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Philodendron_White_Knight-1-NRI_Layout-bengaluru-India.jpg" },
+    "anh": { "link": "https://pbgarden79.github.io/anh/cay/philodendron-white-knight.webp", "tac_gia": "Yercaud-elango", "giay_phep": "CC BY 4.0", "trang": "https://commons.wikimedia.org/wiki/File:Philodendron_White_Knight-1-NRI_Layout-bengaluru-India.jpg" },
     "moi_truong": {
       "ghi_chu_nguon": "Nguồn nói về chi Philodendron (cây gốc), không riêng giống này.",
       "muc": [
@@ -303,14 +303,14 @@
       { "ten": "Hội Làm vườn Hoàng gia Anh (RHS)", "link": "https://www.rhs.org.uk/plants/epiphytic-ferns/how-to-grow-epiphytic-ferns" }
     ],
     "anh": {
-      "link": "https://pbgarden79.github.io/anh/cay/tai-huou-b.jpg",
+      "link": "https://pbgarden79.github.io/anh/cay/tai-huou-b.webp",
       "tac_gia": "Ảnh thật tại shop Pb Garden 79",
       "giay_phep": "ảnh của shop"
     },
     "cay_con": [
-      { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-a.jpg", "ten": "" },
-      { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-b.jpg", "ten": "" },
-      { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-c.jpg", "ten": "" }
+      { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-a.webp", "ten": "" },
+      { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-b.webp", "ten": "" },
+      { "anh": "https://pbgarden79.github.io/anh/cay/tai-huou-c.webp", "ten": "" }
     ],
     "moi_truong": {
       "ghi_chu_nguon": "Nguồn nói về Platycerium / dương xỉ biểu sinh nói chung; nguồn RHS là hướng dẫn chung cho dương xỉ biểu sinh.",
@@ -354,7 +354,7 @@
     ],
     "anh_dau": { "vi_tri": "3% 50%", "phong_to": false, "dich_len": "31%" },
     "anh": {
-      "link": "https://pbgarden79.github.io/anh/cay/monstera-siam-mint.jpg",
+      "link": "https://pbgarden79.github.io/anh/cay/monstera-siam-mint.webp",
       "tac_gia": "Ảnh thật tại shop Pb Garden 79",
       "giay_phep": "ảnh của shop"
     },
@@ -399,7 +399,7 @@
       { "ten": "ĐH bang North Carolina (NC State Extension)", "link": "https://plants.ces.ncsu.edu/plants/philodendron/" }
     ],
     "anh": {
-      "link": "https://pbgarden79.github.io/anh/cay/melano-orange-variegated.jpg",
+      "link": "https://pbgarden79.github.io/anh/cay/melano-orange-variegated.webp",
       "tac_gia": "Ảnh thật tại shop Pb Garden 79",
       "giay_phep": "ảnh của shop"
     },
