@@ -306,7 +306,7 @@ function veTrangCu(goc, nd, ma, han) {
       ? h('span', { class: 'bt-t' }, bt('sao'), h('span', {}, 'Phần nâng cao – ', h('span', { class: 'cam-chu' }, chuMienPhi(nd))))
       : '⭐ Phần nâng cao – ' + chuMienPhi(nd)),
     // 22/12/2026 (gọn trang cây): câu đã duyệt "Nhắc lịch kiểm tra nước, gửi ảnh nhờ shop khám bệnh, ưu đãi thành viên." tách thành 3 dòng ngắn có biểu tượng (chữ giữ nguyên)
-    h('ul', { class: 'mk-ds' }, ...[['🔔', 'Nhắc lịch kiểm tra nước'], ['📷', 'Gửi ảnh nhờ shop khám bệnh'], ['🎁', 'Ưu đãi thành viên']].map(([ic, ch]) => h('li', {}, h('span', { 'aria-hidden': 'true' }, ic), ch))),
+    h('ul', { class: 'mk-ds' }, ...[['🔔', 'Lịch nhắc kiểm tra nước (thêm vào lịch điện thoại của anh/chị)'], ['📷', 'Gửi ảnh nhờ shop khám bệnh'], ['🎁', 'Ưu đãi thành viên']].map(([ic, ch]) => h('li', {}, h('span', { 'aria-hidden': 'true' }, ic), ch))),
     h('button', { class: 'nut', onclick: hienKichHoat }, BTT('🔓 Nhập mã kích hoạt', 'nut'))));
   // 1214f (N3, anh duyệt 14/12/2026): máy CHƯA kích hoạt → dải hướng dẫn ngay màn đầu (dưới tên cây), nút mở luôn form kích hoạt
   if (!han && nd.loiNhan.huong_dan_lan_dau) {
