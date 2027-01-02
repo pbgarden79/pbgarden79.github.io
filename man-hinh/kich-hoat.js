@@ -22,7 +22,7 @@ function manHinhKichHoat(nd, khiXong, khoiPhucTruoc) {// khoiPhucTruoc = true �
   const bao = h('p', { class: 'bao', role: 'alert' });
   const nut = h('button', { class: 'nut' }, 'Mở phần nâng cao');
   const tieuDe = h('h3', {}, '🔓 Mở phần nâng cao – ' + chuMienPhi(nd)); // 20/12: chữ hạn lấy từ goi.json (chay_thu.chu); tiêu đề dài có thể xuống 2 dòng trên iPhone nhỏ
-  const MO_TA = 'Dạ phần nâng cao có: nhắc lịch kiểm tra nước, nhật ký cây, gửi ảnh nhờ shop xem bệnh, ưu đãi thành viên ạ.'; // anh duyệt 03/12/2026
+  const MO_TA = 'Dạ phần nâng cao có: lịch nhắc kiểm tra nước (thêm vào lịch điện thoại), nhật ký cây, gửi ảnh nhờ shop xem bệnh, ưu đãi thành viên ạ.'; // anh duyệt 03/12/2026
   const moTa = h('p', { class: 'nho' }, MO_TA);
   // 1214f (N2, anh duyệt 14/12/2026): cạnh ô tích chỉ 1 câu ngắn; "Xem đầy đủ" (ngoài label, không tự tích ô) mở toàn văn dong-y.md
   const ln = nd.loiNhan || {};

@@ -198,12 +198,12 @@ function veTrangChu(goc, nd) {
   document.body.classList.add('tc-trang'); // ẩn đầu trang cũ (xem giao-dien.css, khối tc-*)
   const cay = TC_THU_TU.filter(k => nd.cay && nd.cay[k]).map(k => {
     const m = String(nd.cay[k].ten || k).match(/^(.*?)\s*\((.*)\)\s*$/), ten = (m ? m[1] : String(nd.cay[k].ten || k)).replace(/^Philodendron /, ''), phu = m ? m[2].charAt(0).toUpperCase() + m[2].slice(1) : '';
-    return TC_ANH[k] ? { k, ten, phu, anh: '/anh/nho/' + TC_ANH[k] + '.jpg', anhLon: '/anh/' + TC_ANH[k] + '.jpg' } : { k, ten, phu, ve: '/hinh/game/' + TC_VE[k] + '.webp' };
+    return TC_ANH[k] ? { k, ten, phu, anh: '/anh/nho/' + TC_ANH[k] + '.jpg', anhLon: '/anh/' + TC_ANH[k] + '.webp' } : { k, ten, phu, ve: '/hinh/game/' + TC_VE[k] + '.webp' };
   });
 
   // ── ô đầu: ảnh Monstera Albo tràn màn + lá trôi + lời chào + nút quét ──
   const dau = h('section', { class: 'man-xanh tc-dau' },
-    h('div', { class: 'tc-a-anh', 'data-sau': '0.35' }, h('img', { src: '/anh/vuon-hac-cam.jpg', alt: '', fetchpriority: 'high', style: 'object-position:50% 0%' })), // 1215a: ảnh đại diện Fanpage ban đầu, cây Hạc cam đột biến làm tâm (anh duyệt 14/12)
+    h('div', { class: 'tc-a-anh', 'data-sau': '0.35' }, h('img', { src: '/anh/vuon-hac-cam.webp', alt: '', fetchpriority: 'high', style: 'object-position:50% 0%' })), // 1215a: ảnh đại diện Fanpage ban đầu, cây Hạc cam đột biến làm tâm (anh duyệt 14/12)
     h('div', { class: 'tc-a-phu' }),
     ...[
       ['left:-18px;top:120px;opacity:.55', '0.15', { w: 70, hh: 90, st: '--t:11s;--dx:8px;--dy:10px', p: TC_LA_P + '#7ccb55"/><path d="M35 8v76" stroke="#0e5a2c" stroke-width="2" opacity=".5"/>' }],

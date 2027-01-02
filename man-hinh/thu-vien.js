@@ -37,7 +37,7 @@ function theThuVien(conHan) {
       const sangKhoa = () => { if (!khoi) return; khoi.classList.remove('sang'); void khoi.offsetWidth; khoi.classList.add('sang'); khoi.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
       const theBai = x => {
         const { b, khoa, tieu, thang, m } = x, soBuoc = (b.buoc || []).length;
-        const dong = khoa ? '🔒 ' + (cc.nhom_khoa || 'Phần nâng cao') : thang || (soBuoc ? buocChu(soBuoc) + ' · ' : '') + phutChu(tvPhut(b));
+        const dong = khoa ? '🔒 ' + (cc.nhom_khoa || 'Phần nâng cao') : thang || (soBuoc ? buocChu(soBuoc) + ' · ' : '') + phutChu(tvPhut(b, m, kt, sb));
         const t = h('button', { type: 'button', class: 'tv3-the tva-the ' + tvNhom(b, m) + (khoa ? ' khoa' : ''), 'data-ma': b.ma || '' },
           h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, tvEmoji(b, m)), h('b', {}, tieu), h('em', {}, dong),
           !khoa && daXem.includes(b.ma) ? h('span', { class: 'tva-nhan' }, '✓ ' + (cc.da_xem || 'Đã xem')) : '');
@@ -76,7 +76,7 @@ function theThuVien(conHan) {
       const dau = h('div', { class: 'tva-dau' + (m ? '' : ' tva-dau-mau') }, m ? tvTroi(tvTroiLoai(m.loai)) : '',
         quay, h('span', { class: 'tva-to tva-ic', 'aria-hidden': 'true' }, tvEmoji(b, m)),
         h('h3', {}, tieu),
-        h('div', { class: 'tva-chip' }, m && m.thang ? h('span', {}, '🗓️ ' + m.thang) : '', h('span', {}, '⏱️ ' + phutChu(tvPhut(b, gt))), soBuoc ? h('span', {}, buocChu(soBuoc)) : ''));
+        h('div', { class: 'tva-chip' }, m && m.thang ? h('span', {}, '🗓️ ' + m.thang) : '', h('span', {}, '⏱️ ' + phutChu(tvPhut(b, m, kt, sb))), soBuoc ? h('span', {}, buocChu(soBuoc)) : ''));
       vung.replaceChildren(h('div', { class: 'tv3-bai tva-bai c-vao-phai ' + tvNhom(b, m) }, dau,
         gt ? h('p', { class: 'tva-gtb' }, ...tvChu(gt)) : '',
         // 1216e Mẫu 2 (anh duyệt 16/12): bước và phần thành số tròn 1-2-3; thiếu hàm mới thì vẽ như cũ
@@ -152,12 +152,25 @@ function tvGhiDaXem(ma) {
   a.push(ma);
   try { localStorage.setItem('pb_tv_da_xem', JSON.stringify(a.slice(-40))); } catch (e) { /* máy không lưu được: bỏ qua */ }
 }
-/** Số phút đọc ước chừng (khoảng 180 chữ/phút, mỗi bảng/khối dữ liệu cộng 1 phút). */
-function tvPhut(b, gt) {
-  const y = p => (p.y || []).map(x => (typeof x === 'string' ? x : (x.chu || '') + ' ' + (x.con || []).join(' ')));
-  const chu = [gt || '', ...(b.buoc || []), ...(b.phan || []).flatMap(y)].join(' ').replace(/\*\*/g, '');
-  const khoi = (b.phan || []).filter(p => p.du_lieu).length;
-  return Math.max(1, Math.round(chu.split(/\s+/).filter(Boolean).length / 180) + khoi);
+/** Số phút đọc ước chừng = số chữ thật sự hiện trong bài (gồm cả các khối dữ liệu) / 180 chữ mỗi phút, làm tròn, tối thiểu 1 phút.
+ *  Danh sách và trang bài cùng gọi hàm này với cùng (b, m, kt, sb) nên luôn ra cùng một số. Phần gập (khối thuốc, nguồn) không tính. */
+function tvPhut(b, m, kt, sb) {
+  kt = kt || {}; sb = sb || {};
+  const ds = x => (Array.isArray(x) ? x.flatMap(ds) : x && typeof x === 'object' ? [x.chu, ...ds(x.con)] : [x]); // ý là chữ hoặc { chu, con }
+  const dem = x => ds(x).join(' ').replace(/\*\*/g, '').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+  const ks = kt.kieu_song || [], vung = kt.vung || [], nn = kt.nang_nong || {};
+  const the = x => [x.ten, x.nhan_biet, x.vi_sao, x.cach_tri && x.cach_tri.length ? x.cach_tri : x.xu_ly, x.ghi_them];
+  const khoi = {
+    kieu_song: () => dem(ks.map(k => [k.ten, k.mo_ta, k.vi_du])),
+    cham_kieu_song: () => dem(ks.map(k => [k.ten, Object.values(k.cham || {})])),
+    ho: () => dem((kt.ho || {}).hang),
+    hinh_4_tang: () => dem(ks.map(k => k.ten)),
+    vung: () => dem(vung.map(v => [v.ten, v.y])) / (vung.length || 1), // khách chỉ bấm đọc 1 vùng → tính một vùng (trung bình)
+    nang_nong: () => dem([nn.ten, nn.y]),
+    sau_benh: () => dem([sb.cach_tri_mo_dau, sb.benh_tieu_de, (sb.benh || []).map(the), sb.sau_tieu_de, (sb.sau || []).map(the), sb.sau_chung])
+  };
+  const tu = dem([m && m.gt ? m.gt : b.gioi_thieu, b.buoc]) + (b.phan || []).reduce((a, p) => a + dem([p.tieu_de, p.y]) + (khoi[p.du_lieu] ? khoi[p.du_lieu]() : 0), 0);
+  return Math.max(1, Math.round(tu / 180));
 }
 /** Đưa đầu Thư viện lên sát dưới thanh tiêu đề (thanh dính trên cùng ở máy chưa kích hoạt), không để mép thẻ phía trên ló ra.
  *  Giữ chiều cao tối thiểu = màn hình trừ thanh tiêu đề để bài ngắn ở cuối trang vẫn cuộn lên đủ. */
@@ -330,7 +343,7 @@ function tvM2Phan(p, so, kt, sb, mo, khoa) {
   return h('section', { class: 'tvm2-b' }, h('span', { class: 'tvm2-so', 'aria-hidden': 'true' }, String(so)),
     p.tieu_de ? h('h4', { class: 'tvm2-tieu' }, p.tieu_de) : h('div', { class: 'tvm2-tieu tvm2-trong' }),
     p.hinh && p.hinh.length ? h('div', { class: 'tvm2-hinh' }, ...p.hinh.map(x => h('span', { class: 'tva-ic', 'aria-hidden': 'true' }, x)), h('small', {}, 'hình minh họa')) : '',
-    ...(p.y || []).map(tvM2Y), ...con);
+    ...(p.canh_bao && p.y && p.y.length ? [h('div', { class: 'tv-canhbao tv-at', role: 'note' }, ...p.y.map(c => h('p', { class: 'tvsb-dong' }, ...tvChu(typeof c === 'string' ? c : c && c.chu))))] : (p.y || []).map(tvM2Y)), ...con); // cờ "canh_bao": true trong huong-dan.json → các câu nằm chung 1 khung vàng ⚠ có sẵn (như câu an toàn thuốc); giữ nguyên chữ, không thêm CSS
 }
 /** 1218c ẢNH QUÊ GỐC (anh duyệt 16/12/2026: A–D + E, F; câu ghi công nguyên văn bản duyệt). Mỗi thẻ họ cây hiện 1 ảnh của vùng ĐẦU TIÊN trong cột "Quê ngoài tự nhiên"; vùng chưa có ảnh (châu Phi, Thái Bình Dương…) giữ biểu tượng địa cầu.
  *  Ảnh Nam Phi chỉ dùng cho thẻ mà cột quê ghi đúng "Nam Phi" (Thiên điểu). Dùng chung abAnh() (bấm xem lớn, ảnh lỗi thì bỏ khung). Ảnh Úc không dùng, không tải. Kiểu dải cao 96px (khớp ô ảnh quê gốc từ 1216e). */

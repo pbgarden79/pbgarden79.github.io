@@ -195,7 +195,7 @@ function gonThem(vung, nd, ma, han, conHan) {
   // ── Các mục (giữ đủ mục cũ) ──
   let hangTV = null;
   const M = {
-    lich: { ic: 'lich', mau: 'ht-nuoc', tieu: '📅 Nhắc kiểm tra nước', co: conHan && typeof taiLichNhac === 'function', tao: () => gtNhacLich(nd) },
+    lich: { ic: 'lich', mau: 'ht-nuoc', tieu: '📅 Lịch nhắc kiểm tra nước', co: conHan && typeof taiLichNhac === 'function', tao: () => gtNhacLich(nd) },
     cai: { ic: 'dt', tieu: 'Cài app ra màn hình chính', co: true, an: true, tao: () => _tmVoCai },
     kham: { ic: 'kham', mau: 'cam', tieu: '🩺 Nhờ shop khám cây', co: true, tao: () => h('div', {},
       h('p', { class: 'nho' }, 'Dạ anh/chị chụp 3 ảnh (cả cây, cận chỗ lạ, mặt dưới lá), vào mục Cây có vấn đề? chọn dấu hiệu rồi gửi shop ngay trong app ạ.'),

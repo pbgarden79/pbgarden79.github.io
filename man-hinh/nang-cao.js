@@ -5,7 +5,7 @@ function manHinhNangCao(nd, ma, han) {
   return h('section', { class: 'the nang-cao' },
     h('h3', {}, BTT('⭐ Phần nâng cao')),
     h('p', { class: 'han' }, 'Còn ' + conLai + ' ngày · dùng đến hết ' + ngayVN(han)),
-    h('h3', {}, BTT('📅 Nhắc kiểm tra nước')),
+    h('h3', {}, BTT('📅 Lịch nhắc kiểm tra nước')),
     h('p', {}, 'Dạ anh/chị thêm lịch nhắc ' + cay.kiem_tra_ngay + ' ngày một lần vào điện thoại nhé ạ. Lịch chỉ nằm trên máy của anh/chị ạ.'),
     h('button', { class: 'nut', onclick: () => taiLichNhac(cay, ma) }, BTT('📅 Thêm vào lịch điện thoại', 'nut')),
     h('a', { class: 'nut phu', href: linkGoogleLich(cay, ma), target: '_blank', rel: 'noopener' }, 'Hoặc thêm vào Google Lịch'),

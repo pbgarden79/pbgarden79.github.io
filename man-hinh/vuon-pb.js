@@ -158,7 +158,7 @@ html.vp-mo, html.vp-mo body { overflow: hidden; }
 .vp-than { max-width: 520px; margin: 0 auto; padding: 12px 14px 40px; }
 .vp-dau { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .vp-dau h2 { margin: 6px 0; color: var(--xanh-dam); }
-.vp-dong { background: none; border: 1px solid var(--vien, #ddd); border-radius: 99px; padding: 6px 14px; font: inherit; color: var(--xanh-dam); cursor: pointer; }
+.vp-dong { min-height: 44px; background: none; border: 1px solid var(--vien, #ddd); border-radius: 99px; padding: 6px 14px; font: inherit; color: var(--xanh-dam); cursor: pointer; }
 .vp-luoi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 @media (min-width: 440px) { .vp-luoi { grid-template-columns: repeat(3, 1fr); } }
 .vp-the { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 1px solid var(--vien, #e3e8de); border-radius: 18px; padding: 10px 8px 12px; font: inherit; cursor: pointer; text-align: center; }

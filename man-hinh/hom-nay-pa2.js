@@ -73,7 +73,7 @@ function pa2TheCay(nd, chu, moi, tt, x, conHan) {
   // L4 ①: "📅 Đặt nhắc" (chữ anh duyệt 19/12) → tấm "Nhắc kiểm tra nước" (đúng mục của tab Thêm). Chỉ khi còn hạn, như tab Thêm.
   if (conHan && typeof gtNhacLich === 'function' && typeof taiLichNhac === 'function' && typeof tmTam === 'function' && typeof tcTam === 'function') {
     const nhac = h('button', { class: 'pa2-nhac', type: 'button' }, PA2_L4.nhac);
-    nhac.onclick = () => tmTam(true, h('h3', {}, BTT('📅 Nhắc kiểm tra nước')), h('div', { class: 'tm-noi' }, gtNhacLich(nd)));
+    nhac.onclick = () => tmTam(true, h('h3', {}, BTT('📅 Lịch nhắc kiểm tra nước')), h('div', { class: 'tm-noi' }, gtNhacLich(nd)));
     the.append(h('div', { class: 'pa2-nhac-hang' }, nhac));
   }
   return the;
