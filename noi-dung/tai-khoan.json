@@ -51,6 +51,19 @@
   "may_da_kich_hoat": "Dạ máy này đang gắn với tài khoản đã kích hoạt combo nên chưa vào tài khoản khác được ạ. Anh/chị nhắn shop nếu cần hỗ trợ nhé.",
   "qua_nhieu": "Dạ máy này tạo tài khoản nhiều lần quá, anh/chị thử lại sau giúp em ạ.",
 
+  "_nc_ghi_chu": "Mã nâng cao (PB-63 A): anh duyệt 02/01/2027 câu 1–9, 11 (DE_XUAT_RESET_MA_NANG_CAO.md) và câu 13 het_dot (duyệt cùng ngày ở phiên làm). {phut} = số phút còn khóa.",
+  "nc_ten": "Mã nâng cao",
+  "nc_goi_y": "Dạ, anh/chị nhập mã shop gửi để mở phần nâng cao ạ.",
+  "nc_nut": "Mở phần nâng cao",
+  "nc_chon_cay": "Dạ, anh/chị muốn xem cách chăm loại cây nào để thử app ạ?",
+  "nc_dong_y": "Dạ, khi mở phần nâng cao, shop lưu thêm nhật ký chăm cây và ảnh anh/chị gửi nhờ shop xem, để shop trả lời anh/chị ạ.",
+  "nc_xong": "Dạ, phần nâng cao đã mở đến hết ngày 24/01/2027 ạ. Anh/chị dùng thử rồi góp ý giúp shop nhé.",
+  "sai_ma_nc": "Dạ, mã chưa đúng ạ. Anh/chị xem lại tin nhắn shop gửi giúp em nhé.",
+  "ma_da_dung": "Dạ, mã này đã được dùng rồi ạ. Anh/chị nhắn shop để nhận mã khác nhé.",
+  "nc_tam_khoa": "Dạ, anh/chị nhập sai nhiều lần nên tạm khóa {phut} phút ạ. Lát nữa anh/chị thử lại giúp em nhé.",
+  "het_dot": "Dạ, đợt dùng thử đã kết thúc ngày 24/01/2027 ạ. Anh/chị nhắn shop để được hỗ trợ nhé.",
+  "chua_co_tai_khoan": "Dạ, anh/chị tạo tài khoản hoặc đăng nhập trước rồi nhập mã ạ.",
+
   "xoa_nut": "Xóa tài khoản và dữ liệu của tôi",
   "xoa_canh_bao_choi_thu": "Dạ xóa thì mất hết: số điện thoại, mã PIN và toàn bộ dữ liệu đã lưu trên tài khoản (góc cây, danh sách cây đã ghi) — không thể khôi phục lại ạ. Anh/chị có chắc muốn xóa không?",
   "xoa_xong_choi_thu": "Dạ đã xóa xong tài khoản và dữ liệu của anh/chị rồi ạ."
